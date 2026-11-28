@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-11-28T11:54:19-05:00",
+  "generatedAt": "2026-11-28T12:11:51-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 72,
       "lowF": 49,
       "isDaytime": true,
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/rain_showers,70?size=medium",
-      "shortForecast": "Rain Showers Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80?size=medium",
+      "shortForecast": "Rain Showers",
       "highF": 44,
       "lowF": 38,
       "isDaytime": true,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
       "highF": 68,
       "lowF": 57,
       "isDaytime": true,
