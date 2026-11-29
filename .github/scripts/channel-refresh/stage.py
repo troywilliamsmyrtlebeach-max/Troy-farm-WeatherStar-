@@ -177,7 +177,8 @@ if _hr.returncode != 0:
     _gen_prev = datetime.fromisoformat(_hf_prev.get("generatedAt", ""))
     _fresh_prev = (_hf_prev.get("station") == "KNCCAROL120" and len(_hf_prev.get("hours", [])) == 24
                    and 0 <= (datetime.now().astimezone() - _gen_prev).total_seconds() <= 7200)
-    _transient = any(code in (_hr.stderr or "") for code in ("429", "500", "502", "503", "504"))
+    _transient = any(code in (_hr.stderr or "") for code in ("429", "500", "502", "503", "504",
+                                                            "Timeout", "timed out", "SSL", "ConnectionError", "URLError"))
     if _transient and _fresh_prev:
         _hourly_kept_429 = True
         print("hourly-forecast.json KEPT (Open-Meteo transient HTTP error this run; previous file still fresh, generatedAt %s - next run retries)" % _hf_prev.get("generatedAt"))
