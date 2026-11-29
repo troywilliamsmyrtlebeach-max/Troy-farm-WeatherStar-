@@ -6,12 +6,11 @@
 # every 15 minutes, entirely inside GitHub — no Muse involvement. A Muse
 # token outage must not be able to pause this.
 #
-# STATUS: schedule DISABLED. This workflow is workflow_dispatch only until
-# the manual test passes and Troy approves cutover. To enable the 15-minute
-# schedule after cutover approval, uncomment the `schedule` block below.
-# Do NOT enable the schedule while the Muse cron
-# (weatherstar-channel-intl-15min-refresh) is still live — the two writers
-# would race on the same files.
+# STATUS: schedule ENABLED Nov 28, 2026 (Troy approved cutover; commit
+# 0a8239f uncommented the `schedule` block below). The workflow now runs
+# every 15 minutes on its own. Do NOT re-enable the Muse cron
+# (weatherstar-channel-intl-15min-refresh) while this schedule is live —
+# the two writers would race on the same files.
 #
 # What it runs (scripts live in .github/scripts/channel-refresh/):
 #   fetch.py  - curl fetches: WU dashboard (6 generations), WunderMap, OSOILM,
@@ -97,12 +96,14 @@ jobs:
 
       - name: Fetch live sources
         run: |
+          set -eo pipefail
           mkdir -p "$WORK_DIR"
           echo "REFRESH_RUN_ID=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_ENV"
           python3 "$SCRIPTS_DIR/fetch.py" 2>&1 | tee "$WORK_DIR/fetch.log"
 
       - name: Stage fresh data
         run: |
+          set -eo pipefail
           python3 "$SCRIPTS_DIR/stage.py" 2>&1 | tee "$WORK_DIR/stage.log"
 
       - name: Commit and push staged files
