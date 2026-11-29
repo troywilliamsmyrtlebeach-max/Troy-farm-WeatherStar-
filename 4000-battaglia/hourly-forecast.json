@@ -1,25 +1,10 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-11-28T21:38:49-05:00",
-  "updateTime": "2026-11-29T02:38:50.116379+00:00",
+  "generatedAt": "2026-11-28T22:28:41-05:00",
+  "updateTime": "2026-11-29T03:28:41.274631+00:00",
   "source": "Open-Meteo hourly 33.92,-78.57 (same source as Channel/International hourly)",
   "hours": [
-    {
-      "hourLabel": "9 PM",
-      "weekday": "Sat",
-      "tempF": 48,
-      "feelsLikeF": 43,
-      "dewpointF": 39,
-      "relativeHumidity": 70,
-      "shortForecast": "Clear",
-      "windDir": "SW",
-      "windSpeedMph": 6,
-      "pop": 0,
-      "isDaytime": false,
-      "iconCode": "skc",
-      "iconUrl": "https://battaglia.ddns.net/twc/images/r/Clear-1992.gif"
-    },
     {
       "hourLabel": "10 PM",
       "weekday": "Sat",
@@ -345,7 +330,7 @@
       "shortForecast": "Cloudy",
       "windDir": "S",
       "windSpeedMph": 6,
-      "pop": 17,
+      "pop": 16,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -361,6 +346,21 @@
       "windDir": "S",
       "windSpeedMph": 5,
       "pop": 18,
+      "isDaytime": false,
+      "iconCode": "ovc",
+      "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
+    },
+    {
+      "hourLabel": "9 PM",
+      "weekday": "Sun",
+      "tempF": 59,
+      "feelsLikeF": 58,
+      "dewpointF": 55,
+      "relativeHumidity": 88,
+      "shortForecast": "Cloudy",
+      "windDir": "S",
+      "windSpeedMph": 4,
+      "pop": 17,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
