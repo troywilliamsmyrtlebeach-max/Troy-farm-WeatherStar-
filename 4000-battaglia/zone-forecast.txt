@@ -1,19 +1,18 @@
-Expires:202611292345;;684003
-FPUS52 KILM 291031
+Expires:202611300345;;684003
+FPUS52 KILM 291437
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-NCZ106-292345-
+NCZ106-300345-
 Coastal Pender-
 Including the city of Surf City
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the upper 60s. Southwest winds around 5 mph, becoming
-south this afternoon.
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. Southwest
+winds 5 to 10 mph.
 .TONIGHT...Cloudy. A slight chance of showers in the evening,
 then showers after midnight. Breezy with lows around 60.
 Temperature rising into the upper 60s after midnight. South winds
@@ -45,13 +44,13 @@ morning, then partly sunny in the afternoon. Highs in the lower
 
 $$
 
-NCZ105-292345-
+NCZ105-300345-
 Inland Pender-
 Including the city of Burgaw
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the upper 60s. South winds around 5 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. South
+winds around 5 mph.
 .TONIGHT...Mostly cloudy. A slight chance of showers in the
 evening, then showers after midnight. Lows in the upper 50s.
 Temperature rising into the upper 60s after midnight. South winds
@@ -82,15 +81,14 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-NCZ108-292345-
+NCZ108-300345-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the upper 60s. Southwest winds around 5 mph, becoming
-south this afternoon.
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. Southwest
+winds 5 to 10 mph.
 .TONIGHT...Cloudy. A slight chance of showers in the evening,
 then showers after midnight. Breezy with lows in the lower 60s.
 South winds 15 to 25 mph. Chance of rain 90 percent.
@@ -118,13 +116,16 @@ Near steady temperature in the upper 60s. Chance of rain
 
 $$
 
-NCZ107-292345-
+NCZ107-300345-
 Inland New Hanover-
 Including the city of Wilmington
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the upper 60s. Southwest winds around 5 mph.
+...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 4 PM EST THIS
+AFTERNOON...
+
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. South
+winds around 5 mph.
 .TONIGHT...Cloudy. A slight chance of showers in the evening,
 then showers after midnight. Lows in the upper 50s. Temperature
 rising into the upper 60s after midnight. South winds 5 to 10 mph
@@ -157,15 +158,14 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-NCZ110-292345-
+NCZ110-300345-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming cloudy. Highs
-in the upper 60s. Southwest winds around 5 mph, becoming south
-this afternoon.
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. Southwest
+winds 5 to 10 mph.
 .TONIGHT...Cloudy. A slight chance of showers in the evening,
 then showers likely after midnight. Breezy with lows around 60.
 South winds 15 to 25 mph. Chance of rain 70 percent.
@@ -192,15 +192,14 @@ morning, then partly sunny in the afternoon. Highs in the lower
 
 $$
 
-NCZ109-292345-
+NCZ109-300345-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the upper 60s. Southwest winds around 5 mph, becoming
-south around 5 mph this afternoon.
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. South
+winds around 5 mph.
 .TONIGHT...Cloudy. A slight chance of showers in the evening,
 then showers after midnight. Lows in the upper 50s. Temperature
 rising into the mid 60s after midnight. South winds 5 to 10 mph
@@ -232,13 +231,13 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-NCZ096-292345-
+NCZ096-300345-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the mid 60s. South winds
+5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the mid 50s. Temperature rising into the mid
 60s after midnight. South winds 10 to 15 mph. Gusts up to 30 mph
@@ -267,14 +266,14 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-NCZ099-292345-
+NCZ099-300345-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the mid 60s. South winds
+5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the upper 50s. Temperature rising into the mid
 60s after midnight. South winds 10 to 15 mph with gusts up to
@@ -304,13 +303,13 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-NCZ087-292345-
+NCZ087-300345-
 Robeson-
 Including the city of Lumberton
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Partly sunny late this morning, then becoming
+mostly cloudy. Highs in the mid 60s. South winds 5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the mid 50s. Temperature rising into the mid
 60s after midnight. South winds 15 to 20 mph with gusts up to
@@ -338,15 +337,15 @@ morning, then mostly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ054-292345-
+SCZ054-300345-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly cloudy. A slight chance of showers this
-afternoon. Highs in the upper 60s. Southwest winds around 5 mph,
-becoming south this afternoon. Chance of rain 20 percent.
+.REST OF TODAY...Mostly cloudy. A slight chance of showers this
+afternoon. Highs in the upper 60s. South winds 5 to 10 mph.
+Chance of rain 20 percent.
 .TONIGHT...Cloudy. A chance of showers in the evening, then
 showers likely after midnight. Breezy with lows in the upper 50s.
 South winds 15 to 25 mph with gusts up to 35 mph. Chance of rain
@@ -375,13 +374,13 @@ morning, then partly sunny in the afternoon. Highs in the lower
 
 $$
 
-SCZ058-292345-
+SCZ058-300345-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the upper 60s. South winds around 5 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the upper 60s. South
+winds around 5 mph.
 .TONIGHT...Cloudy. A chance of showers in the evening, then
 showers after midnight. Lows in the upper 50s. South winds 10 to
 15 mph with gusts up to 30 mph. Chance of rain 90 percent.
@@ -410,13 +409,13 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ059-292345-
+SCZ059-300345-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds around 5 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the mid 60s. South winds
+around 5 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the upper 50s. Temperature rising into the mid
 60s after midnight. South winds 10 to 15 mph with gusts up to
@@ -446,13 +445,13 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ056-292345-
+SCZ056-300345-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly cloudy. A slight chance of showers this
-afternoon. Highs in the upper 60s. Southwest winds around 5 mph.
+.REST OF TODAY...Mostly cloudy. A slight chance of showers this
+afternoon. Highs in the upper 60s. South winds around 5 mph.
 Chance of rain 20 percent.
 .TONIGHT...Cloudy. A chance of showers in the evening, then
 showers likely after midnight. Near steady temperature in the
@@ -482,12 +481,12 @@ morning, then partly sunny in the afternoon. Highs in the lower
 
 $$
 
-SCZ055-292345-
+SCZ055-300345-
 Inland Georgetown-
 Including the city of Andrews
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly cloudy. A slight chance of showers this
+.REST OF TODAY...Mostly cloudy. A slight chance of showers this
 afternoon. Highs in the mid 60s. South winds around 5 mph. Chance
 of rain 20 percent.
 .TONIGHT...Mostly cloudy. A chance of showers in the evening,
@@ -517,13 +516,13 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ024-292345-
+SCZ024-300345-
 Dillon-
 Including the city of Dillon
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the mid 60s. South winds
+5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the mid 50s. South winds 10 to 15 mph with
 gusts up to 30 mph. Chance of rain near 100 percent.
@@ -550,13 +549,13 @@ morning, then mostly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ033-292345-
+SCZ033-300345-
 Marion-
 Including the cities of Marion and Mullins
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds around 5 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the mid 60s. South winds
+around 5 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the upper 50s. South winds 10 to 15 mph with
 gusts up to 25 mph. Chance of rain near 100 percent.
@@ -583,13 +582,13 @@ morning, then mostly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ032-292345-
+SCZ032-300345-
 Florence-
 Including the city of Florence
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the mid 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the mid 60s. South winds
+5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the mid 50s. South winds 10 to 15 mph with
 gusts up to 25 mph. Chance of rain near 100 percent.
@@ -615,12 +614,12 @@ morning, then mostly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ039-292345-
+SCZ039-300345-
 Williamsburg-
 Including the city of Kingstree
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly cloudy. A slight chance of showers this
+.REST OF TODAY...Mostly cloudy. A slight chance of showers this
 afternoon. Highs in the mid 60s. South winds around 5 mph. Chance
 of rain 20 percent.
 .TONIGHT...A chance of showers in the evening, then showers after
@@ -651,13 +650,13 @@ morning, then partly sunny in the afternoon. Highs in the mid
 
 $$
 
-SCZ017-292345-
+SCZ017-300345-
 Marlboro-
 Including the cities of Bennettsville and McColl
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Mostly sunny this morning, then becoming mostly cloudy.
-Highs in the lower 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Partly sunny late this morning, then becoming
+mostly cloudy. Highs in the lower 60s. South winds 5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the mid 50s. South winds 10 to 15 mph with
 gusts up to 25 mph. Chance of rain near 100 percent.
@@ -683,14 +682,14 @@ morning, then mostly sunny in the afternoon. Highs in the lower
 
 $$
 
-SCZ023-292345-
+SCZ023-300345-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-531 AM EST Sun Nov 29 2026
+937 AM EST Sun Nov 29 2026
 
-.TODAY...Partly sunny this morning, then becoming mostly cloudy.
-Highs in the lower 60s. South winds 5 to 10 mph.
+.REST OF TODAY...Mostly cloudy. Highs in the lower 60s. South
+winds 5 to 10 mph.
 .TONIGHT...A chance of showers in the evening, then showers after
 midnight. Lows in the mid 50s. South winds 15 to 20 mph. Chance
 of rain near 100 percent.

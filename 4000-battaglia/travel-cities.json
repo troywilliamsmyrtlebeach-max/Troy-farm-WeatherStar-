@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-11-29T07:48:57-05:00",
+  "generatedAt": "2026-11-29T11:42:08-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,16 +33,16 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain,90?size=medium",
-      "shortForecast": "Cloudy then Light Rain",
-      "highF": 51,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,90?size=medium",
+      "shortForecast": "Light Rain",
+      "highF": 48,
       "lowF": 39,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 59,
       "lowF": 36,
@@ -56,7 +56,7 @@
       "highF": 50,
       "lowF": 30,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Detroit",
@@ -69,8 +69,8 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 55,
       "lowF": 41,
       "isDaytime": true,
@@ -89,8 +89,8 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,100?size=medium",
       "shortForecast": "Rain Showers",
-      "highF": 50,
-      "lowF": 33,
+      "highF": 49,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -101,7 +101,7 @@
       "highF": 75,
       "lowF": 59,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Miami",
@@ -150,8 +150,8 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 54,
       "lowF": 48,
       "isDaytime": true,
@@ -170,7 +170,7 @@
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/tsra,100/rain,100?size=medium",
       "shortForecast": "Showers And Thunderstorms then Rain",
-      "highF": 51,
+      "highF": 50,
       "lowF": 30,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -182,7 +182,7 @@
       "highF": 66,
       "lowF": 56,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Seattle",
@@ -191,7 +191,7 @@
       "highF": 49,
       "lowF": 44,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Syracuse",
@@ -213,9 +213,9 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 59,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
+      "highF": 63,
       "lowF": 49,
       "isDaytime": true,
       "dayName": "Sunday"
