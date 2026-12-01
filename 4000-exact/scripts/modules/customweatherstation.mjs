@@ -4,22 +4,16 @@ import { getWeatherIconFromIconLink } from './icons.mjs';
 import WeatherDisplay from './weatherdisplay.mjs';
 import { registerDisplay } from './navigation.mjs';
 import { getConditionText } from './utils/weather.mjs';
-
 import ConversionHelpers from './utils/conversionHelpers.mjs';
 
 const SKY_OVERRIDE_KEY = 'farm-sky-condition-override';
-const SKY_OVERRIDE_OPTIONS = [
-	'Sunny', 'Fair', 'Partly Cloudy', 'Cloudy', 'Fog', 'Light Rain', 'Rain',
-	'Heavy Rain', 'Light Snow', 'Snow', 'Heavy Snow', 'Thunderstorm',
-];
+const SKY_OVERRIDE_OPTIONS = ['Sunny', 'Fair', 'Partly Cloudy', 'Cloudy', 'Fog', 'Light Rain', 'Rain', 'Heavy Rain', 'Light Snow', 'Snow', 'Heavy Snow', 'Thunderstorm'];
 
 class CustomWeatherStation extends WeatherDisplay {
 	constructor(navId, elemId, defaultActive) {
 		super(navId, elemId, 'Personal Weather Station', false, defaultActive);
 		this.timing.baseDelay = 5000;
-		this.skyOverrideDialog = null;
 	}
-
 	async getData(_weatherParameters) {
 		if (!super.getData(_weatherParameters)) return;
 		if ((!this.weatherParameters || !this.weatherParameters.customWeather) && window.__latestPwsPayload) {
@@ -29,7 +23,6 @@ class CustomWeatherStation extends WeatherDisplay {
 		this.calcNavTiming();
 		this.setStatus(STATUS.loaded);
 	}
-
 	checkboxChange(e) {
 		super.checkboxChange(e);
 		if (!this.isEnabled) return;
@@ -42,7 +35,6 @@ class CustomWeatherStation extends WeatherDisplay {
 		this.drawCanvas();
 		this.showCanvas();
 	}
-
 	onCustomWeather(detail) {
 		if (detail) {
 			if (!this.weatherParameters) this.weatherParameters = {};
@@ -50,122 +42,105 @@ class CustomWeatherStation extends WeatherDisplay {
 		}
 		this.drawCanvas();
 	}
-
-	addSkyOverrideControls(node) {
-		const condition = node.querySelector('.condition');
-		if (!condition) return;
-		const button = document.createElement('button');
-		button.type = 'button';
-		button.textContent = this.getSkyOverride() ? 'CHANGE SKY (MANUAL)' : 'CHANGE SKY';
-		button.setAttribute('aria-label', 'Manually override current sky conditions');
-		button.style.cssText = 'display:block;margin:4px auto 0;padding:5px 9px;border:2px solid #fff;border-radius:4px;background:#0d47c2;color:#fff;font:bold 12px Arial,sans-serif;cursor:pointer;';
-		button.addEventListener('click', () => this.openSkyOverrideDialog());
-		condition.append(button);
-	}
-
 	getSkyOverride() {
 		try {
 			const value = window.localStorage.getItem(SKY_OVERRIDE_KEY);
 			return SKY_OVERRIDE_OPTIONS.includes(value) ? value : '';
 		} catch (e) { return ''; }
 	}
-
-	openSkyOverrideDialog() {
-		if (!this.skyOverrideDialog) {
-			const dialog = document.createElement('dialog');
-			dialog.setAttribute('aria-labelledby', 'farm-sky-override-title');
-			dialog.style.cssText = 'width:min(360px,calc(100vw - 32px));border:3px solid #fff;border-radius:10px;background:#0B1861;color:#fff;font:16px Arial,sans-serif;padding:20px;box-shadow:0 8px 32px #000;';
-			dialog.innerHTML = '<h2 id="farm-sky-override-title" style="margin:0 0 8px;color:#FAFA2C;font-size:20px">Current Sky Conditions</h2><p style="margin:0 0 14px">Choose a condition to show manually. Automatic reporting continues when you choose “Use Automatic.”</p><label for="farm-sky-override-select">Sky condition</label><select id="farm-sky-override-select" style="display:block;width:100%;margin:7px 0 16px;padding:10px;font-size:16px"><option>Sunny</option><option>Fair</option><option>Partly Cloudy</option><option>Cloudy</option><option>Fog</option><option>Light Rain</option><option>Rain</option><option>Heavy Rain</option><option>Light Snow</option><option>Snow</option><option>Heavy Snow</option><option>Thunderstorm</option></select><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-action="apply" style="flex:1;padding:10px;background:#0d47c2;color:#fff;border:2px solid #fff;font-weight:bold">Apply Override</button><button type="button" data-action="automatic" style="flex:1;padding:10px;background:#26357E;color:#fff;border:2px solid #fff;font-weight:bold">Use Automatic</button><button type="button" data-action="cancel" style="width:100%;padding:8px">Cancel</button></div>';
-			dialog.addEventListener('click', (event) => {
-				const action = event.target.closest('button')?.dataset.action;
-				if (!action) return;
-				if (action === 'apply') {
-					const selection = dialog.querySelector('select').value;
-					try { window.localStorage.setItem(SKY_OVERRIDE_KEY, selection); } catch (e) { /* session-only UI still works until redraw */ }
-				} else if (action === 'automatic') {
-					try { window.localStorage.removeItem(SKY_OVERRIDE_KEY); } catch (e) { /* automatic condition remains available */ }
-				}
-				dialog.close();
-				if (action !== 'cancel') this.drawCanvas();
-			});
-			document.body.append(dialog);
-			this.skyOverrideDialog = dialog;
-		}
-		const current = this.getSkyOverride();
-		this.skyOverrideDialog.querySelector('select').value = current || 'Sunny';
-		this.skyOverrideDialog.showModal();
+	setSkyOverride(value) {
+		try {
+			if (value) window.localStorage.setItem(SKY_OVERRIDE_KEY, value);
+			else window.localStorage.removeItem(SKY_OVERRIDE_KEY);
+		} catch (e) { /* retain current-session behavior */ }
+		this.drawCanvas();
 	}
-
+	addSkyOverrideControls(node) {
+		const condition = node.querySelector('.condition');
+		if (!condition) return;
+		const controls = document.createElement('div');
+		controls.setAttribute('aria-label', 'Manual sky condition controls');
+		controls.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:4px auto 0;max-width:235px;font:11px Arial,sans-serif;';
+		const select = document.createElement('select');
+		select.setAttribute('aria-label', 'Choose sky condition');
+		select.style.cssText = 'box-sizing:border-box;min-width:0;max-width:100%;padding:4px;font:11px Arial,sans-serif;';
+		const automaticOption = document.createElement('option');
+		automaticOption.value = '';
+		automaticOption.textContent = 'Automatic';
+		select.append(automaticOption);
+		SKY_OVERRIDE_OPTIONS.forEach((sky) => {
+			const option = document.createElement('option');
+			option.value = sky;
+			option.textContent = sky;
+			select.append(option);
+		});
+		select.value = this.getSkyOverride();
+		const apply = document.createElement('button');
+		apply.type = 'button';
+		apply.textContent = 'Set Sky';
+		apply.style.cssText = 'padding:4px 7px;border:1px solid #fff;border-radius:3px;background:#0d47c2;color:#fff;font:bold 11px Arial,sans-serif;cursor:pointer;';
+		const automatic = document.createElement('button');
+		automatic.type = 'button';
+		automatic.textContent = 'Use Automatic';
+		automatic.style.cssText = 'padding:4px 7px;border:1px solid #fff;border-radius:3px;background:#26357E;color:#fff;font:bold 11px Arial,sans-serif;cursor:pointer;';
+		apply.addEventListener('click', () => this.setSkyOverride(select.value));
+		automatic.addEventListener('click', () => this.setSkyOverride(''));
+		controls.append(select, apply, automatic);
+		condition.append(controls);
+	}
 	async drawCanvas() {
 		super.drawCanvas();
-		const customWeatherParameters = this.weatherParameters.customWeather;
-		if (!customWeatherParameters) {
-			console.warn('CustomWeatherStation: No custom weather data available, unable to render custom forecast.');
+		const weather = this.weatherParameters.customWeather;
+		if (!weather) {
+			console.warn('CustomWeatherStation: No custom weather data available.');
 			this.finishDraw();
 			return;
 		}
-
-		const skyOverride = this.getSkyOverride();
-		let condition = skyOverride || getConditionText(customWeatherParameters.conditionText, this.weatherParameters.timeZone);
+		const override = this.getSkyOverride();
+		let condition = override || getConditionText(weather.conditionText, this.weatherParameters.timeZone);
 		if (condition.length > 15) condition = `${condition.slice(0, 15)}...`;
-		const iconImage = getWeatherIconFromIconLink(skyOverride || customWeatherParameters.conditionText, this.weatherParameters.timeZone);
-
-		const sustMph = Math.round(ConversionHelpers.convertWindUnits(customWeatherParameters.windSpeed));
-		const gustMph = Math.round(ConversionHelpers.convertWindUnits(customWeatherParameters.windGust || 0));
-		const windSpeed = gustMph >= 16 ? sustMph : Math.max(sustMph, gustMph);
-		const windUnit = ConversionHelpers.getWindUnitText().toUpperCase();
-		const windText = windSpeed === 0 ? 'CALM' : `${customWeatherParameters.windDirection} ${windSpeed}`;
-		const pressureInHg = parseFloat(ConversionHelpers.convertPressureUnits(customWeatherParameters.pressure).toFixed(2));
-		let pressureArrow = '';
-		let pressureTrend = customWeatherParameters.pressureTrend;
-		if (pressureTrend !== 'rising' && pressureTrend !== 'falling' && pressureTrend !== 'steady') {
+		const iconImage = getWeatherIconFromIconLink(override || weather.conditionText, this.weatherParameters.timeZone);
+		const sustainedMph = Math.round(ConversionHelpers.convertWindUnits(weather.windSpeed));
+		const gustMph = Math.round(ConversionHelpers.convertWindUnits(weather.windGust || 0));
+		const windSpeed = gustMph >= 16 ? sustainedMph : Math.max(sustainedMph, gustMph);
+		const windText = windSpeed === 0 ? 'CALM' : `${weather.windDirection} ${windSpeed}`;
+		const pressureInHg = parseFloat(ConversionHelpers.convertPressureUnits(weather.pressure).toFixed(2));
+		let pressureTrend = weather.pressureTrend;
+		if (!['rising', 'falling', 'steady'].includes(pressureTrend)) {
 			pressureTrend = 'steady';
 			try {
-				const prev = parseFloat(window.localStorage.getItem('pwsPressureInHg'));
-				if (!Number.isNaN(prev)) {
-					if (pressureInHg - prev >= 0.02) pressureTrend = 'rising';
-					else if (prev - pressureInHg >= 0.02) pressureTrend = 'falling';
+				const previous = parseFloat(window.localStorage.getItem('pwsPressureInHg'));
+				if (!Number.isNaN(previous)) {
+					if (pressureInHg - previous >= 0.02) pressureTrend = 'rising';
+					else if (previous - pressureInHg >= 0.02) pressureTrend = 'falling';
 				}
-			} catch (e) { /* localStorage unavailable — keep steady */ }
+			} catch (e) { /* localStorage unavailable */ }
 		}
 		try {
 			window.localStorage.setItem('pwsPressureInHg', String(pressureInHg));
 			window.localStorage.setItem('pwsPressureTrend', pressureTrend);
-		} catch (e) { /* localStorage unavailable — no arrow, no crash */ }
-		if (pressureTrend === 'rising') pressureArrow = ' <img class="pressure-arrow" src=\'images/pressure-arrow.png\'></img>';
-		if (pressureTrend === 'falling') pressureArrow = ' <img class="pressure-arrow invert-pressure-arrow" src=\'images/pressure-arrow.png\'></img>';
-
-		const tempF = ConversionHelpers.convertTemperatureUnits(customWeatherParameters.temperature);
-		const feelsF = (customWeatherParameters.feelsLike !== undefined && customWeatherParameters.feelsLike !== null
-			? ConversionHelpers.convertTemperatureUnits(customWeatherParameters.feelsLike)
-			: tempF);
-		const cloudCover = customWeatherParameters.cloudCover;
-		const hasCloudCover = (typeof cloudCover === 'number' && Number.isFinite(cloudCover));
-		const hasWindChillOrHeatIndex = (feelsF !== tempF);
+		} catch (e) { /* localStorage unavailable */ }
+		const pressureArrow = pressureTrend === 'rising' ? ' <img class="pressure-arrow" src="images/pressure-arrow.png">' : pressureTrend === 'falling' ? ' <img class="pressure-arrow invert-pressure-arrow" src="images/pressure-arrow.png">' : '';
+		const tempF = ConversionHelpers.convertTemperatureUnits(weather.temperature);
+		const feelsF = weather.feelsLike != null ? ConversionHelpers.convertTemperatureUnits(weather.feelsLike) : tempF;
+		const hasCloudCover = typeof weather.cloudCover === 'number' && Number.isFinite(weather.cloudCover);
+		const hasWindChillOrHeatIndex = feelsF !== tempF;
 		const fill = {
-			temp: tempF + String.fromCharCode(176),
-			condition,
-			wind: windText,
-			location: 'CALABASH-FARM AT BRUNSWICK',
-			humidity: `${Math.round(customWeatherParameters.humidity)}%`,
-			dewpoint: ConversionHelpers.convertTemperatureUnits(customWeatherParameters.dewPoint) + String.fromCharCode(176),
-			visibility: `${Math.min(10, ConversionHelpers.convertDistanceUnits(customWeatherParameters.visibility))} ${ConversionHelpers.getDistanceUnitText()}`,
-			ceiling: (customWeatherParameters.ceiling != null ? `${Number(customWeatherParameters.ceiling).toLocaleString('en-US')} ft.` : 'Unlimited'),
-			pressure: `${pressureInHg.toFixed(2)}${pressureArrow}`,
-			'feels-like': feelsF + String.fromCharCode(176),
-			icon: { type: 'img', src: iconImage },
+			temp: `${tempF}\u00b0`, condition, wind: windText, location: 'CALABASH-FARM AT BRUNSWICK',
+			humidity: `${Math.round(weather.humidity)}%`, dewpoint: `${ConversionHelpers.convertTemperatureUnits(weather.dewPoint)}\u00b0`,
+			visibility: `${Math.min(10, ConversionHelpers.convertDistanceUnits(weather.visibility))} ${ConversionHelpers.getDistanceUnitText()}`,
+			ceiling: weather.ceiling != null ? `${Number(weather.ceiling).toLocaleString('en-US')} ft.` : 'Unlimited',
+			pressure: `${pressureInHg.toFixed(2)}${pressureArrow}`, 'feels-like': `${feelsF}\u00b0`, icon: { type: 'img', src: iconImage },
 		};
-		if (hasCloudCover) fill.cloud = `${Math.round(cloudCover)}%`;
+		if (hasCloudCover) fill.cloud = `${Math.round(weather.cloudCover)}%`;
 		if (gustMph >= 16) fill['wind-gusts'] = `Gusts ${gustMph}`;
-
 		const area = this.elem.querySelector('.main');
 		area.innerHTML = '';
 		const node = this.fillTemplate('weather', fill);
 		area.append(node);
 		this.addSkyOverrideControls(node);
-		if (hasCloudCover && !hasWindChillOrHeatIndex && node) {
-			const feelsRow = node.querySelector('.feels-like');
-			const row = feelsRow ? feelsRow.closest('.row') : null;
+		if (hasCloudCover && !hasWindChillOrHeatIndex) {
+			const row = node.querySelector('.feels-like')?.closest('.row');
 			if (row) row.style.display = 'none';
 		}
 		this.finishDraw();
