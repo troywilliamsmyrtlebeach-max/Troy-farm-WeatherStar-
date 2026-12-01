@@ -1,5 +1,8 @@
 /*
  * Load the complete WeatherStar emulator from its pinned, known-good source.
+ * jsDelivr serves JavaScript with a browser-compatible JavaScript MIME type;
+ * raw.githubusercontent.com may serve this file as text/plain and be rejected
+ * by browsers enforcing strict MIME checking for scripts.
  * The in-page refresh defaults to enabled; override its interval here so the
  * data refreshes every 15 minutes without reloading the iframe or interrupting
  * playback.
@@ -8,7 +11,7 @@
     "use strict";
 
     var script = document.createElement("script");
-    script.src = "https://raw.githubusercontent.com/troywilliamsmyrtlebeach-max/Troy-farm-WeatherStar-/df59528be73d2ad2ba62c2cef6e96ea673c4e0a7/4000-battaglia/Scripts/index.js?refresh=15m";
+    script.src = "https://cdn.jsdelivr.net/gh/troywilliamsmyrtlebeach-max/Troy-farm-WeatherStar-@df59528be73d2ad2ba62c2cef6e96ea673c4e0a7/4000-battaglia/Scripts/index.js";
     script.async = false;
     script.onload = function () {
         // The upstream script declares this as a global var. Its refresh timer
