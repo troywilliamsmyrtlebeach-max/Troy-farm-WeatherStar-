@@ -39,9 +39,9 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-02T01:18:25+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-02T04:03:19+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'TONIGHT... Partly cloudy, with a low around 44. Northeast wind around 5 mph. Precip chance 1%.',
+				'TONIGHT... Partly cloudy, with a low around 44. North wind around 5 mph. Precip chance 1%.',
 				'WEDNESDAY... Mostly sunny, with a high near 67. North wind 1 to 6 mph. Precip chance 1%.',
 				'WEDNESDAY NIGHT... Partly cloudy, with a low around 48. Northeast wind around 2 mph. Precip chance 2%.',
 				'THURSDAY... Partly sunny, with a high near 71. Northeast wind 1 to 5 mph. Precip chance 13%.',
