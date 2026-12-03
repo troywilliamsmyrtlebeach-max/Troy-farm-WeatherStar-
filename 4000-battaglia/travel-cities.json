@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-03T13:57:38-05:00",
+  "generatedAt": "2026-12-03T14:30:46-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -17,7 +17,7 @@
       "name": "Boston",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 55,
+      "highF": 54,
       "lowF": 43,
       "isDaytime": true,
       "dayName": "Thursday"
@@ -42,10 +42,10 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
-      "highF": 74,
-      "lowF": 52,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "shortForecast": "Rain Showers Likely",
+      "highF": 69,
+      "lowF": 53,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -63,14 +63,14 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
       "highF": 56,
-      "lowF": 42,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Thursday"
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 55,
       "lowF": 40,
       "isDaytime": true,
@@ -125,8 +125,8 @@
       "name": "New York",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 57,
-      "lowF": 45,
+      "highF": 56,
+      "lowF": 46,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -152,8 +152,8 @@
       "name": "Philadelphia",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
-      "highF": 57,
-      "lowF": 40,
+      "highF": 58,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -177,8 +177,8 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,20?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/rain_showers,20?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 59,
       "lowF": 49,
       "isDaytime": true,
@@ -198,16 +198,16 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 59,
-      "lowF": 43,
+      "lowF": 42,
       "isDaytime": true,
       "dayName": "Thursday"
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Patchy Fog then Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 85,
-      "lowF": 71,
+      "lowF": 72,
       "isDaytime": true,
       "dayName": "Thursday"
     },
