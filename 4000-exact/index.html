@@ -199,10 +199,18 @@ body #divTwc.wide #container{box-sizing:border-box!important;background-color:#0
 /* v=7 FARM-NAV (Troy 2026-11-07: arrows to step through all screens):
    big PREV / PAUSE / NEXT bar under the panel, like his library RetroCast.
    Text buttons — the upstream image nav buttons are missing from the repo
-   (images/nav/ does not exist), so they render 0x0 and invisible. */
-#farm-nav-bar{display:flex;gap:8px;width:100%;max-width:854px;margin:10px auto 0;padding:0 6px;box-sizing:border-box}
-#farm-nav-bar button{flex:1!important;min-height:56px!important;font-family:Arial,sans-serif!important;font-size:26px!important;font-weight:900!important;letter-spacing:1px!important;color:#fff!important;background:#1C2A5D!important;border:3px solid #fff!important;border-radius:12px!important;cursor:pointer!important;text-shadow:2px 2px 0 #000!important;-webkit-tap-highlight-color:transparent!important}
+   (images/nav/ does not exist), so they render 0x0 and invisible.
+   DIALS-PATCH 2026-12-04 (Troy: next/previous + music + fullscreen were not
+   showing all together): the bar is now the ONE control surface — PREV /
+   PAUSE / NEXT plus MUSIC and FULL, all five in one row. display:flex
+   is !important so navigation.mjs resize() can no longer hide the bar on
+   wide desktops (showArrows gate); the farm-tv rule below still wins in
+   ?tv=1 by higher specificity, so the TV picture stays clean. Buttons
+   are 20px with short labels so five fit a 390px phone bar. */
+#farm-nav-bar{display:flex!important;gap:8px;width:100%;max-width:854px;margin:10px auto 0;padding:0 6px;box-sizing:border-box}
+#farm-nav-bar button{flex:1 1 0!important;min-width:0!important;min-height:56px!important;font-family:Arial,sans-serif!important;font-size:20px!important;font-weight:900!important;letter-spacing:0!important;color:#fff!important;background:#1C2A5D!important;border:3px solid #fff!important;border-radius:12px!important;cursor:pointer!important;text-shadow:2px 2px 0 #000!important;-webkit-tap-highlight-color:transparent!important;white-space:nowrap!important;overflow:hidden!important;padding:0 2px!important}
 #farm-nav-bar button:active{background:#0d47c2!important}
+#farm-nav-bar button.playing{background:#0d47c2!important}
 /* v=9 TV-CLEAN (Troy 2026-11-07: casting his phone to the TV shows the phone-only arrows AND the TAP FOR SOUND / FULL SCREEN buttons on the TV — the width-based hide cannot tell a cast phone from a phone). In TV mode (?tv=1 or ?arrows=off) hide EVERY control so the TV shows a clean broadcast picture: nav bar, sound button, fullscreen button. Clock, ticker, emblem and screens stay visible. */
 html.farm-tv #farm-nav-bar,html.farm-tv #farm-sound-btn,html.farm-tv #farm-fullscreen-btn{display:none!important}
 /* v=20 ARROWS STAY BIG (Troy 2026-11-08/09: "I want the arrows to show on
@@ -211,10 +219,13 @@ html.farm-tv #farm-nav-bar,html.farm-tv #farm-sound-btn,html.farm-tv #farm-fulls
    farmToggleFullscreen), so the PREV/PAUSE/NEXT bar is inside the
    fullscreen element and stays visible and tappable while big; the panel
    scales to the height above it (84px reserve in navigation.mjs resize()).
-   Sound + fullscreen buttons and the stock #divTwcBottom strip still hide
-   while big. In ?tv=1 the bar stays hidden (farm-tv rule) and the TAP TV
-   button stays hidden — the TV view is already the clean big screen. */
-html.farm-big #farm-sound-btn,html.farm-big #farm-fullscreen-btn,html.farm-big #divTwcBottom{display:none!important}
+   DIALS-PATCH 2026-12-04: the MUSIC and FULL buttons now live INSIDE the
+   bar, so they stay visible while big too — the old rule hid them in
+   fullscreen, which took the music control and the exit-fullscreen
+   control away exactly when Troy was watching big. Only the dead stock
+   #divTwcBottom strip still hides while big. In ?tv=1 the bar stays
+   hidden (farm-tv rule) — the TV view is already the clean big screen. */
+html.farm-big #divTwcBottom{display:none!important}
 /* v=10 EMULATOR-ONLY (Troy 2026-11-07: take off the browser top bar and the
    controls at the bottom — only the emulator itself on screen). In TV mode
    hide EVERYTHING outside the emulator panel: the settings/share/info
@@ -1084,7 +1095,7 @@ try {
   <!-- FARM-NAV v=7 (Troy 2026-11-07): big PREV / PAUSE / NEXT bar under the panel, like his library RetroCast. Text buttons — the stock image nav buttons are missing from the repo so they render invisible. -->
   <div id="farm-nav-bar" role="navigation" aria-label="Screen navigation">
     <button type="button" id="farm-nav-prev" aria-label="Previous screen">&#8249; PREV</button>
-    <button type="button" id="farm-nav-pause" aria-label="Pause or resume the cycle">&#10074;&#10074; PAUSE</button>
+    <button type="button" id="farm-nav-pause" aria-label="Pause or resume the cycle">PAUSE</button>
     <button type="button" id="farm-nav-next" aria-label="Next screen">NEXT &#8250;</button>
   </div>
 
@@ -1541,25 +1552,26 @@ document.addEventListener('DOMContentLoaded', function(){
   var a = new Audio();
   var b = document.createElement('button');
   b.id = 'farm-sound-btn';
-  b.textContent = 'TAP FOR SOUND — TAP FOR MUSIC';
-  b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;padding:10px 14px;font-weight:bold;background:#003366;color:#fff;border:2px solid #fff;border-radius:6px;';
+  b.textContent = 'MUSIC'; b.title = 'Tap for music';
+  b.style.cssText = ''; /* DIALS-PATCH 2026-12-04: no more fixed corner tab — the #farm-nav-bar button rule styles it as a bar button */
   function label(){ var tr = tracks[order[pos]]; return 'NOW PLAYING: ' + tr.artist + ' — ' + tr.title + ' — TAP TO MUTE'; }
   function loadTrack(){ a.src = tracks[order[pos]].url; }
   function tryPlay(tries){
     var p = a.play();
     if (p && p.then) {
-      p.then(function(){ fails = 0; b.textContent = label(); }).catch(function(){
+      p.then(function(){ fails = 0; b.textContent = 'MUSIC'; b.title = label(); b.classList.add('playing'); }).catch(function(){
         fails++;
         if (tries > 0 && fails < 8) { pos = (pos + 1) % order.length; loadTrack(); tryPlay(tries - 1); }
-        else { b.textContent = 'TAP FOR SOUND — TAP TO TRY AGAIN'; }
+        else { b.textContent = 'MUSIC'; b.title = 'Tap to try again'; b.classList.remove('playing'); }
       });
-    } else { b.textContent = label(); }
+    } else { b.textContent = 'MUSIC'; b.title = label(); b.classList.add('playing'); }
   }
   loadTrack();
   a.addEventListener('ended', function(){ if (!wantPlay) return; pos = (pos + 1) % order.length; loadTrack(); tryPlay(3); });
   a.addEventListener('error', function(){ if (!wantPlay || fails >= 8) return; fails++; pos = (pos + 1) % order.length; loadTrack(); tryPlay(3); });
-  b.onclick = function(){ if (a.paused) { wantPlay = true; tryPlay(3); } else { wantPlay = false; a.pause(); b.textContent = 'TAP FOR SOUND — TAP TO RESUME'; } };
-  document.body.appendChild(b);
+  b.onclick = function(){ if (a.paused) { wantPlay = true; tryPlay(3); } else { wantPlay = false; a.pause(); b.textContent = 'MUSIC'; b.title = 'Tap to resume'; b.classList.remove('playing'); } };
+  var _bar = document.getElementById('farm-nav-bar'); /* DIALS-PATCH 2026-12-04: music joins the bar */
+  if (_bar) { _bar.appendChild(b); } else { document.body.appendChild(b); }
 });
 
 // FARM PAGES: images/fonts were not pushed to Pages (binary, connector is
@@ -1589,8 +1601,8 @@ document.addEventListener('DOMContentLoaded', function(){
   } catch (e) {}
   var f = document.createElement('button');
   f.id = 'farm-fullscreen-btn';
-  f.textContent = 'TAP TV — FULL SCREEN';
-  f.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:9999;padding:10px 14px;font-weight:bold;background:#003366;color:#fff;border:2px solid #fff;border-radius:6px;';
+  f.textContent = 'FULL'; f.title = 'Full screen';
+  f.style.cssText = ''; /* DIALS-PATCH 2026-12-04: no more fixed corner tab — the #farm-nav-bar button rule styles it as a bar button */
   f.onclick = function () {
     // v=20 ARROWS STAY BIG (2026-11-09): fullscreen the whole document, not
     // #divTwc — a #divTwc-only fullscreen cut the PREV/PAUSE/NEXT bar (a
@@ -1599,7 +1611,8 @@ document.addEventListener('DOMContentLoaded', function(){
     var r = el.requestFullscreen || el.webkitRequestFullscreen;
     if (r) r.call(el, { navigationUI: 'hide' });
   };
-  document.body.appendChild(f);
+  var _bar2 = document.getElementById('farm-nav-bar'); /* DIALS-PATCH 2026-12-04: fullscreen joins the bar */
+  if (_bar2) { _bar2.appendChild(f); } else { document.body.appendChild(f); }
 })();
 </script>
 <script>
