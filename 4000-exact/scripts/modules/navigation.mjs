@@ -561,7 +561,12 @@ const resize = () => {
 	// document (see farmToggleFullscreen), so the bar stays inside it and
 	// tappable. ?tv=1 still hides every control by design.
 	const showArrows = arrowsParam === 'on' ? true : (arrowsParam === 'off' || tvParam === '1' ? false : (availWidth <= 1200 || navigator.maxTouchPoints > 0));
-	const barReserve = showArrows ? 84 : 0;
+	// DIALS-PATCH 2026-12-04: the unified #farm-nav-bar is now always visible
+	// outside TV mode (its display:flex!important in index.html beats the
+	// showArrows gate below), so the panel must ALWAYS reserve 84px for it —
+	// previously the reserve only applied when showArrows, which is false on
+	// wide desktops, so the bar would have fallen below the fold there.
+	const barReserve = tvMode ? 0 : 84;
 	const targetWidth = (tvMode && isTvWide) ? 854 : 640;
 	const designW = (tvMode && isTvWide) ? targetWidth : (targetWidth + 2 * FRAME_PX);
 	const designH = (tvMode && isTvWide) ? 480 : (480 + 2 * FRAME_PX);
