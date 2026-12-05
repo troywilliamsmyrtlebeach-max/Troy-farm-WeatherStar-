@@ -39,12 +39,12 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-05T08:13:03+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-05T10:54:01+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'OVERNIGHT... Widespread fog and a chance of rain showers. Mostly cloudy, with a low around 65. Southwest wind around 2 mph. Chance of precipitation is 30%. Precip chance 32%.',
-				'SATURDAY... Widespread fog and a chance of rain showers. Partly sunny. High near 78, with temperatures falling to around 72 in the afternoon. Southwest wind 2 to 7 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible. Precip chance 35%.',
-				'SATURDAY NIGHT... A chance of rain showers before 11pm, then areas of fog and a slight chance of rain showers. Partly cloudy, with a low around 60. Northwest wind around 1 mph. Chance of precipitation is 30%. Precip chance 26%.',
-				'SUNDAY... Areas of fog before 8am. Partly sunny, with a high near 74. Southeast wind 0 to 6 mph. Precip chance 2%.',
+				'OVERNIGHT... Areas of fog. Cloudy, with a low around 65. Southwest wind around 2 mph. Precip chance 9%.',
+				'SATURDAY... Areas of fog and a chance of rain showers. Partly sunny. High near 78, with temperatures falling to around 72 in the afternoon. Southwest wind 2 to 7 mph. Chance of precipitation is 40%. Precip chance 40%.',
+				'SATURDAY NIGHT... A chance of rain showers before 8pm, then widespread fog and a slight chance of rain showers. Partly cloudy, with a low around 60. Northwest wind around 1 mph. Chance of precipitation is 40%. Precip chance 38%.',
+				'SUNDAY... Widespread fog before 10am. Partly sunny, with a high near 74. Southeast wind 0 to 6 mph. Precip chance 2%.',
 				'SUNDAY NIGHT... A chance of rain showers after 7pm. Mostly cloudy, with a low around 66. South wind 3 to 13 mph, with gusts as high as 20 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible. Precip chance 47%.',
 				'MONDAY... Rain showers. Mostly cloudy, with a high near 77. Chance of precipitation is 90%. New rainfall amounts less than a tenth of an inch possible. Precip chance 85%.',
 				'MONDAY NIGHT... Rain showers before 1am. Mostly cloudy, with a low around 51. Chance of precipitation is 90%. Precip chance 85%.',
