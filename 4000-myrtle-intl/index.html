@@ -267,6 +267,26 @@ html.farm-big #divTwcBottom{display:none!important}
    (#divTwc) is never touched by this rule. */
 html.farm-tv body > :not(#divTwc):not(script){display:none!important}
 html.farm-tv body{margin:0!important}
+/* v=24 ONE-PANEL (Troy 2026-12-04: "on the channel and international
+   every thing is separated — one simple seeable panel like on the
+   battagila"): in plain mode the page below the panel is stock clutter —
+   GitHub Star/Fork buttons, the simulation blurb, data credits, display
+   checkboxes, Settings, Sharing, Forecast Information, the refresh
+   countdown and the PWS info — plus the Winamp player bar floating at
+   the top-left (#webamp shows in plain mode because html.farm-kiosk is
+   only set by ?kiosk=true). A long scattered tail under the bar, and a
+   floating player above the panel: nothing like Battaglia's one column.
+   Hide it all, so the page is one visible column: the panel + the
+   unified bar, nothing else to scroll to. Same proven pattern as the
+   TV-mode rule above (which hides everything but the panel), one element
+   wider: the bar stays. The hidden sections stay in the DOM and keep
+   updating (checkboxes, settings, Last Update, Station Id are still
+   written by their scripts); only their display is off, so nothing
+   functional breaks — and the MUSIC button does not use Webamp at all
+   (its own Audio element), so hiding the Winamp bar cannot mute it.
+   In ?tv=1 the farm-tv rules still win and the bar stays hidden — the
+   TV picture is unchanged. */
+body > :not(#divTwc):not(#farm-nav-bar):not(script){display:none!important}
 /* v=11 TV-FIT (Troy 2026-11-07: for the TV - move the emblem down a hair more
    and raise the ticker text a little more so it all fits the TV screen
    perfectly). TV mode only, small nudges: emblem top 4px -> 8px (bottom
