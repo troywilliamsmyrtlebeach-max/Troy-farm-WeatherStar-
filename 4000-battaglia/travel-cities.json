@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T06:39:12-05:00",
+  "generatedAt": "2026-12-05T07:36:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -29,7 +29,7 @@
       "highF": 53,
       "lowF": 48,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Cleveland",
@@ -69,7 +69,7 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,40/sct?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,20/sct?size=medium",
       "shortForecast": "Rain then Mostly Sunny",
       "highF": 66,
       "lowF": 36,
@@ -87,12 +87,12 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Areas Of Fog then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/ovc?size=medium",
+      "shortForecast": "Areas Of Fog then Cloudy",
       "highF": 61,
       "lowF": 49,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Los Angeles",
@@ -146,7 +146,7 @@
       "highF": 84,
       "lowF": 69,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Philadelphia",
@@ -155,7 +155,7 @@
       "highF": 69,
       "lowF": 45,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Pittsburgh",
@@ -195,12 +195,12 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60/rain_showers,30?size=medium",
-      "shortForecast": "Rain Showers Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 58,
       "lowF": 35,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Tampa",
@@ -218,7 +218,7 @@
       "highF": 71,
       "lowF": 50,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     }
   ]
 }
