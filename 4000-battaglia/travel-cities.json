@@ -1,13 +1,13 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T00:11:40-05:00",
+  "generatedAt": "2026-12-05T01:15:27-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/sct?size=medium",
-      "shortForecast": "Areas Of Fog then Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
+      "shortForecast": "Areas Of Fog then Partly Sunny",
       "highF": 75,
       "lowF": 61,
       "isDaytime": true,
@@ -51,8 +51,8 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/snow,80?size=medium",
-      "shortForecast": "Patchy Fog",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,40/snow,70?size=medium",
+      "shortForecast": "Patchy Fog then Rain And Snow Showers Likely",
       "highF": 40,
       "lowF": 26,
       "isDaytime": true,
@@ -78,8 +78,8 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40/tsra_hi,60?size=medium",
-      "shortForecast": "Showers And Thunderstorms Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/tsra_hi,50?size=medium",
+      "shortForecast": "Patchy Fog then Chance Showers And Thunderstorms",
       "highF": 79,
       "lowF": 71,
       "isDaytime": true,
@@ -115,7 +115,7 @@
     {
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain,20?size=medium",
-      "shortForecast": "Cloudy then Slight Chance Light Rain",
+      "shortForecast": "Cloudy then Slight Chance Drizzle",
       "highF": 46,
       "lowF": 39,
       "isDaytime": true,
@@ -132,10 +132,10 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,60/tsra_hi,20?size=medium",
-      "shortForecast": "Patchy Fog",
-      "highF": 75,
-      "lowF": 54,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,70/sct?size=medium",
+      "shortForecast": "Patchy Fog then Mostly Sunny",
+      "highF": 74,
+      "lowF": 55,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
+      "shortForecast": "Slight Chance Light Rain",
       "highF": 64,
       "lowF": 48,
       "isDaytime": true,
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
+      "shortForecast": "Patchy Fog then Mostly Cloudy",
       "highF": 63,
       "lowF": 50,
       "isDaytime": true,
