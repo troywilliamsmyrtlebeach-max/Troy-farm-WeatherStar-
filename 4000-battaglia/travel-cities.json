@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T07:36:12-05:00",
+  "generatedAt": "2026-12-05T08:28:10-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -47,7 +47,7 @@
       "highF": 76,
       "lowF": 57,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Denver",
@@ -56,7 +56,7 @@
       "highF": 40,
       "lowF": 26,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Detroit",
@@ -83,7 +83,7 @@
       "highF": 79,
       "lowF": 71,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Indianapolis",
@@ -119,7 +119,7 @@
       "highF": 46,
       "lowF": 39,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "New York",
@@ -151,7 +151,7 @@
     {
       "name": "Philadelphia",
       "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Patchy Fog then Partly Sunny",
+      "shortForecast": "Patchy Fog then Mostly Cloudy",
       "highF": 69,
       "lowF": 45,
       "isDaytime": true,
@@ -173,7 +173,7 @@
       "highF": 59,
       "lowF": 51,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "San Francisco",
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
-      "shortForecast": "Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60/rain_showers,30?size=medium",
+      "shortForecast": "Rain Showers Likely",
       "highF": 58,
       "lowF": 35,
       "isDaytime": true,
