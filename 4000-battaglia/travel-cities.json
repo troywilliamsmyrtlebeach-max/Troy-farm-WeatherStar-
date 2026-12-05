@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T08:28:10-05:00",
+  "generatedAt": "2026-12-05T09:26:26-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,60/sct?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,40/sct?size=medium",
       "shortForecast": "Rain then Mostly Sunny",
       "highF": 63,
       "lowF": 37,
@@ -69,8 +69,8 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,20/sct?size=medium",
-      "shortForecast": "Rain then Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 66,
       "lowF": 36,
       "isDaytime": true,
@@ -132,7 +132,7 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,70/sct?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/sct?size=medium",
       "shortForecast": "Patchy Fog then Mostly Sunny",
       "highF": 74,
       "lowF": 55,
@@ -168,9 +168,9 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/ovc?size=medium",
-      "shortForecast": "Patchy Fog then Cloudy",
-      "highF": 59,
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
+      "highF": 58,
       "lowF": 51,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60/rain_showers,30?size=medium",
-      "shortForecast": "Rain Showers Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/rain_showers,30?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 58,
       "lowF": 35,
       "isDaytime": true,
