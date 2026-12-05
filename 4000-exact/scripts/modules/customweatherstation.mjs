@@ -6,9 +6,6 @@ import { registerDisplay } from './navigation.mjs';
 import { getConditionText } from './utils/weather.mjs';
 import ConversionHelpers from './utils/conversionHelpers.mjs';
 
-const SKY_OVERRIDE_KEY = 'farm-sky-condition-override';
-const SKY_OVERRIDE_OPTIONS = ['Sunny', 'Fair', 'Partly Cloudy', 'Cloudy', 'Fog', 'Light Rain', 'Rain', 'Heavy Rain', 'Light Snow', 'Snow', 'Heavy Snow', 'Thunderstorm'];
-
 class CustomWeatherStation extends WeatherDisplay {
 	constructor(navId, elemId, defaultActive) {
 		super(navId, elemId, 'Personal Weather Station', false, defaultActive);
@@ -42,52 +39,6 @@ class CustomWeatherStation extends WeatherDisplay {
 		}
 		this.drawCanvas();
 	}
-	getSkyOverride() {
-		try {
-			const value = window.localStorage.getItem(SKY_OVERRIDE_KEY);
-			return SKY_OVERRIDE_OPTIONS.includes(value) ? value : '';
-		} catch (e) { return ''; }
-	}
-	setSkyOverride(value) {
-		try {
-			if (value) window.localStorage.setItem(SKY_OVERRIDE_KEY, value);
-			else window.localStorage.removeItem(SKY_OVERRIDE_KEY);
-		} catch (e) { /* retain current-session behavior */ }
-		this.drawCanvas();
-	}
-	addSkyOverrideControls(node) {
-		const condition = node.querySelector('.condition');
-		if (!condition) return;
-		const controls = document.createElement('div');
-		controls.setAttribute('aria-label', 'Manual sky condition controls');
-		controls.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:4px auto 0;max-width:235px;font:11px Arial,sans-serif;';
-		const select = document.createElement('select');
-		select.setAttribute('aria-label', 'Choose sky condition');
-		select.style.cssText = 'box-sizing:border-box;min-width:0;max-width:100%;padding:4px;font:11px Arial,sans-serif;';
-		const automaticOption = document.createElement('option');
-		automaticOption.value = '';
-		automaticOption.textContent = 'Automatic';
-		select.append(automaticOption);
-		SKY_OVERRIDE_OPTIONS.forEach((sky) => {
-			const option = document.createElement('option');
-			option.value = sky;
-			option.textContent = sky;
-			select.append(option);
-		});
-		select.value = this.getSkyOverride();
-		const apply = document.createElement('button');
-		apply.type = 'button';
-		apply.textContent = 'Set Sky';
-		apply.style.cssText = 'padding:4px 7px;border:1px solid #fff;border-radius:3px;background:#0d47c2;color:#fff;font:bold 11px Arial,sans-serif;cursor:pointer;';
-		const automatic = document.createElement('button');
-		automatic.type = 'button';
-		automatic.textContent = 'Use Automatic';
-		automatic.style.cssText = 'padding:4px 7px;border:1px solid #fff;border-radius:3px;background:#26357E;color:#fff;font:bold 11px Arial,sans-serif;cursor:pointer;';
-		apply.addEventListener('click', () => this.setSkyOverride(select.value));
-		automatic.addEventListener('click', () => this.setSkyOverride(''));
-		controls.append(select, apply, automatic);
-		condition.append(controls);
-	}
 	async drawCanvas() {
 		super.drawCanvas();
 		const weather = this.weatherParameters.customWeather;
@@ -96,10 +47,9 @@ class CustomWeatherStation extends WeatherDisplay {
 			this.finishDraw();
 			return;
 		}
-		const override = this.getSkyOverride();
-		let condition = override || getConditionText(weather.conditionText, this.weatherParameters.timeZone);
+		let condition = getConditionText(weather.conditionText, this.weatherParameters.timeZone);
 		if (condition.length > 15) condition = `${condition.slice(0, 15)}...`;
-		const iconImage = getWeatherIconFromIconLink(override || weather.conditionText, this.weatherParameters.timeZone);
+		const iconImage = getWeatherIconFromIconLink(weather.conditionText, this.weatherParameters.timeZone);
 		const sustainedMph = Math.round(ConversionHelpers.convertWindUnits(weather.windSpeed));
 		const gustMph = Math.round(ConversionHelpers.convertWindUnits(weather.windGust || 0));
 		const windSpeed = gustMph >= 16 ? sustainedMph : Math.max(sustainedMph, gustMph);
@@ -138,7 +88,6 @@ class CustomWeatherStation extends WeatherDisplay {
 		area.innerHTML = '';
 		const node = this.fillTemplate('weather', fill);
 		area.append(node);
-		this.addSkyOverrideControls(node);
 		if (hasCloudCover && !hasWindChillOrHeatIndex) {
 			const row = node.querySelector('.feels-like')?.closest('.row');
 			if (row) row.style.display = 'none';
