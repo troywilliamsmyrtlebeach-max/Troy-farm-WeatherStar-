@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T02:28:49-05:00",
+  "generatedAt": "2026-12-05T03:13:11-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -9,16 +9,16 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
       "shortForecast": "Areas Of Fog then Partly Sunny",
       "highF": 75,
-      "lowF": 61,
+      "lowF": 59,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/bkn?size=medium",
-      "shortForecast": "Light Rain Likely then Partly Sunny",
-      "highF": 64,
-      "lowF": 38,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,60/sct?size=medium",
+      "shortForecast": "Rain then Mostly Sunny",
+      "highF": 63,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -123,9 +123,9 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 64,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/bkn?size=medium",
+      "shortForecast": "Chance Rain Showers then Partly Sunny",
+      "highF": 65,
       "lowF": 47,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,20?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 64,
       "lowF": 48,
       "isDaytime": true,
