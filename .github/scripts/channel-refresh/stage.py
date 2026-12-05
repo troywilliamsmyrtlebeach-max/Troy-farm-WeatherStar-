@@ -83,10 +83,15 @@ _OVR_TTL_H = 3.0
 _EYE_MAP = {"Fair": ("Fair", 1), "Sunny": ("Sunny", 0), "Clear": ("Clear", 0),
             "Partly cloudy": ("Partly cloudy", 2), "Mostly cloudy": ("Mostly cloudy", 3),
             "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 3), "Variably Cloudy": ("Variably Cloudy", 4),
-            "Cloudy": ("Cloudy", 3), "Light Rain": ("Light Rain", 61), "Rain": ("Rain", 63),
+            "Cloudy": ("Cloudy", 3), "Fog": ("Fog", 45), "Light Rain": ("Light Rain", 61), "Rain": ("Rain", 63),
             "Heavy Rain": ("Heavy Rain", 65), "Light Snow": ("Light Snow", 71),
             "Snow": ("Snow", 73), "Heavy Snow": ("Heavy Snow", 75),
             "Thunderstorm": ("Thunderstorm", 95)}
+# Case-insensitive lookup: Troy types by voice, so "fair", "FAIR" and "Fair"
+# must all resolve to the canonical key. Duplicate keys that differ only in
+# case ("Partly cloudy"/"Partly Cloudy") map to the same value, so the last
+# spelling wins as the canonical one.
+_EYE_MAP_LOOKUP = {k.lower(): k for k in _EYE_MAP}
 
 
 def _resolve_sky_override(_dispatch_word, _clear, _path, _now):
@@ -100,6 +105,9 @@ def _resolve_sky_override(_dispatch_word, _clear, _path, _now):
     _now: tz-aware UTC datetime for age math.
     """
     _dispatch_word = (_dispatch_word or "").strip()
+    # Accept any capitalisation: resolve to the canonical _EYE_MAP key.
+    # Unknown words still fall through to the assert below ("stop, do not guess").
+    _dispatch_word = _EYE_MAP_LOOKUP.get(_dispatch_word.lower(), _dispatch_word)
     _clear = str(_clear or "").strip().lower() in ("true", "1", "yes")
     if _clear:
         if os.path.exists(_path):
