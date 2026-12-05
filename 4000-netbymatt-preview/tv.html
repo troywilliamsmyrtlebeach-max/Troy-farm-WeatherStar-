@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TROY'S WEATHER CHANNEL — TV</title>
+<style>
+	* { box-sizing: border-box; }
+	html, body { margin: 0; padding: 0; }
+	body {
+		/* Troy's own wooden dresser (photo crop, brightened) over a warm wood base */
+		background-color: #4a2e1a;
+		background-image: url("tv-assets/dresser.jpg");
+		background-repeat: repeat;
+		background-size: 380px 200px;
+		font-family: Arial, Helvetica, sans-serif;
+		color: #fff;
+		min-height: 100vh;
+		padding: 18px 10px 28px;
+	}
+	.wrap { max-width: 920px; margin: 0 auto; }
+
+	/* ---- retro CRT TV ---- */
+	.tv {
+		background: linear-gradient(180deg, #333 0%, #1c1c1c 55%, #111 100%);
+		border-radius: 26px;
+		padding: 20px 20px 0;
+		box-shadow:
+			0 24px 50px rgba(0, 0, 0, .65),
+			inset 0 1px 0 rgba(255, 255, 255, .18),
+			inset 0 -2px 6px rgba(0, 0, 0, .8);
+		border: 1px solid #000;
+	}
+	.screen {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		border-radius: 14px;
+		overflow: hidden;
+		background: #000;
+		box-shadow:
+			inset 0 0 0 3px #050505,
+			inset 0 0 42px rgba(0, 0, 0, .9);
+	}
+	.screen iframe#tv-frame {
+		/* Native app size: the stock engine never scales UP on a normal
+		   page, so the wrapper scales this iframe (see the fit script
+		   below) instead of letting it sit 640 wide in a wider screen.
+		   scrolling="no" + overflow hidden: the app's own document is
+		   taller than its display (long forecast scroll-areas), which
+		   otherwise draws a scrollbar inside the TV screen — and that
+		   scrollbar's gutter shrinks the app from 640 to 625 wide. */
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 640px;
+		height: 578px;
+		border: 0;
+		background: #000;
+		overflow: hidden;
+		transform: translate(-50%, -50%) scale(1);
+		transform-origin: center center;
+	}
+	/* CRT glass: faint vignette + scanlines over the picture, taps pass through */
+	.screen::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		border-radius: 14px;
+		background:
+			radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .28) 100%),
+			repeating-linear-gradient(0deg, rgba(0, 0, 0, .05) 0 1px, rgba(0, 0, 0, 0) 1px 3px);
+	}
+	.tv-base {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 6px 14px;
+		gap: 12px;
+	}
+	.speaker {
+		flex: 0 0 22%;
+		height: 26px;
+		border-radius: 4px;
+		background-image: radial-gradient(#000 1.2px, transparent 1.3px);
+		background-size: 7px 7px;
+		background-color: #1a1a1a;
+		box-shadow: inset 0 1px 3px rgba(0, 0, 0, .9);
+	}
+	.brand {
+		flex: 1;
+		text-align: center;
+		font-weight: bold;
+		font-size: 15px;
+		letter-spacing: 2px;
+		color: #d8d8d8;
+		text-shadow: 0 1px 0 #000;
+		white-space: nowrap;
+	}
+	.brand small {
+		display: block;
+		font-size: 10px;
+		letter-spacing: 4px;
+		color: #9a9a9a;
+	}
+	.led {
+		flex: 0 0 auto;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #e33;
+		box-shadow: 0 0 6px #f66;
+	}
+
+	/* one-panel note: everything lives in this single column */
+	.panel-note {
+		margin: 16px 4px 0;
+		text-align: center;
+		font-size: 13px;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, .85);
+		text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+	}
+
+	/* ---- Sunset Beach cam frame ---- */
+	.cam {
+		margin-top: 26px;
+		background: linear-gradient(180deg, #2e2e2e, #171717);
+		border: 1px solid #000;
+		border-radius: 14px;
+		padding: 12px;
+		box-shadow: 0 14px 30px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
+	}
+	.cam h2 {
+		margin: 0 0 2px;
+		font-size: 15px;
+		letter-spacing: 2px;
+		color: #ffd94d;
+	}
+	.cam p {
+		margin: 0 0 10px;
+		font-size: 12px;
+		color: #bbb;
+	}
+	.cam .frame {
+		aspect-ratio: 16 / 9;
+		border-radius: 8px;
+		overflow: hidden;
+		background: #000;
+	}
+	.cam .frame iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+	.foot {
+		margin-top: 18px;
+		text-align: center;
+		font-size: 12px;
+		color: rgba(255, 255, 255, .75);
+		text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+	}
+	@media (max-width: 480px) {
+		body { padding: 10px 6px 20px; }
+		.tv { border-radius: 18px; padding: 12px 12px 0; }
+		.screen { border-radius: 10px; }
+		.brand { font-size: 12px; letter-spacing: 1px; }
+		.speaker { flex-basis: 18%; }
+	}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+	<div class="tv" role="region" aria-label="Troy's Weather Channel television">
+		<div class="screen">
+			<iframe id="tv-frame" src="index.html" title="TROY'S WEATHER CHANNEL emulator" scrolling="no" allow="autoplay; fullscreen"></iframe>
+		</div>
+		<div class="tv-base">
+			<div class="speaker" aria-hidden="true"></div>
+			<div class="brand">TROY'S WEATHER CHANNEL<small>CALABASH-FARM AT BRUNSWICK</small></div>
+			<div class="led" aria-hidden="true"></div>
+		</div>
+	</div>
+
+	<div class="panel-note">Dials, music &amp; settings live in the one bar under the weather screen inside the TV &mdash; nothing else to tap, nothing floating outside the panel.</div>
+
+	<div class="cam" role="region" aria-label="Sunset Beach marsh and bridge camera">
+		<h2>SUNSET BEACH MARSH &amp; BRIDGE CAM</h2>
+		<p>Sky check only — the cam faces back toward Calabash. It never sets temperature, wind, or rain.</p>
+		<div class="frame">
+			<iframe src="https://www.youtube.com/embed/8e3gfzRQNqA?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0"
+				title="Sunset Beach Waterway and Bridge Webcam"
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				allowfullscreen></iframe>
+		</div>
+	</div>
+
+	<div class="foot">Farm readings from Troy's station KNCCAROL120 &middot; Refreshed every 15 minutes</div>
+
+</div>
+<script>
+(function () {
+	// The stock engine never scales UP on a normal page: at its native
+	// 640x480 (+ search bar + toolbar) it renders 640 wide and leaves
+	// the rest of a wider TV screen black. So the wrapper scales the
+	// iframe itself to fill the TV screen, and hides the desktop search
+	// bar above the display — a TV has no search box; the farm location
+	// is the default and is shown on every screen. Same-origin on
+	// GitHub Pages and on file://, so this reaches into the frame; if
+	// it ever cannot, it falls back to the full 578px height and the bar
+	// simply stays visible — the fit still works either way.
+	var frame = document.getElementById('tv-frame');
+	var screen = frame.closest('.screen');
+	var NATIVE_W = 640, FALLBACK_H = 578;
+	function hideSearchBar() {
+		try {
+			var d = frame.contentDocument;
+			if (!d) return;
+			var twc = d.getElementById('divTwc');
+			if (!twc) return;
+			var el = twc.previousElementSibling;
+			while (el) {
+				if ((el.querySelector && el.querySelector('.location-input'))
+					|| (el.classList && el.classList.contains('location-input'))) {
+					el.style.display = 'none';
+				}
+				el = el.previousElementSibling;
+			}
+		} catch (e) { /* leave the bar in place */ }
+	}
+	function appHeight() {
+		try {
+			var d = frame.contentDocument;
+			var twc = d && d.getElementById('divTwc');
+			if (!twc) return FALLBACK_H;
+			// The visible app ends at the toolbar's bottom edge, not at
+			// #divTwc's own bottom: the toolbar can overflow #divTwc by
+			// a few px, and measuring #divTwc alone clipped it (507px
+			// measured, 520px real — the toolbar's lower edge was cut).
+			var bottom = d.getElementById('divTwcBottom');
+			var h = Math.ceil(twc.getBoundingClientRect().bottom);
+			if (bottom) h = Math.max(h, Math.ceil(bottom.getBoundingClientRect().bottom));
+			return h;
+		} catch (e) {}
+		return FALLBACK_H;
+	}
+	function fit() {
+		var sw = screen.clientWidth, sh = screen.clientHeight;
+		if (!sw || !sh) return;
+		var h = appHeight();
+		frame.style.height = h + 'px';
+		var s = Math.min(sw / NATIVE_W, sh / h);
+		frame.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+	}
+	frame.addEventListener('load', function () {
+		hideSearchBar();
+		fit();
+		// Re-fit while the app settles: its own resize + font load can
+		// shift the toolbar by a few px after first paint.
+		setTimeout(fit, 500);
+		setTimeout(fit, 1500);
+		setTimeout(fit, 4000);
+	});
+	window.addEventListener('resize', fit);
+	window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
+	fit();
+})();
+</script>
+</body>
+</html>
