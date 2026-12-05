@@ -254,6 +254,9 @@ html.farm-tv body{margin:0!important}
    In ?tv=1 the farm-tv rules still win and the bar stays hidden — the
    TV picture is unchanged. */
 body > :not(#divTwc):not(#farm-nav-bar):not(script){display:none!important}
+/* v=25 BAR-UNDER-PANEL (Troy 2026-12-04: "put them exactly right up under my emulator screen" — the bar sat BESIDE the panel, off-screen right: .kiosk #divTwc is display:flex with default row direction (no flex-direction, no flex-wrap anywhere) and #farm-nav-bar is a child of #divTwc, so it laid out in a row after the 640px #container — x≈646px on a 390px phone, clipped by body.kiosk overflow-x:hidden. Stack #divTwc vertically so the bar follows the panel in flow, where resize()'s width/marginLeft math already puts it exactly under the scaled panel. The v=24 one-panel rule only hid direct children of <body> — the tail (GitHub buttons, Settings, Sharing, etc.) lives INSIDE #divTwc, so hide it at that level too, or it would stack below the bar.) */
+#divTwc{flex-direction:column!important}
+#divTwc > :not(#container):not(#farm-nav-bar):not(script){display:none!important}
 /* v=11 TV-FIT (Troy 2026-11-07: for the TV - move the emblem down a hair more
    and raise the ticker text a little more so it all fits the TV screen
    perfectly). TV mode only, small nudges: emblem top 4px -> 8px (bottom
