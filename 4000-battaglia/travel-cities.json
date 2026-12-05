@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T04:07:50-05:00",
+  "generatedAt": "2026-12-05T04:58:03-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -150,16 +150,16 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/sct?size=medium",
-      "shortForecast": "Patchy Fog then Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
+      "shortForecast": "Patchy Fog then Partly Sunny",
       "highF": 69,
-      "lowF": 44,
+      "lowF": 45,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,20?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,70/rain,20?size=medium",
       "shortForecast": "Light Rain Likely",
       "highF": 64,
       "lowF": 48,
