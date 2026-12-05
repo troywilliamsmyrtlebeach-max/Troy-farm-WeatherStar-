@@ -1545,6 +1545,24 @@ chan = open(os.path.join(SRC, "4000-myrtle-intl/farm-data.json"), "rb").read()
 assert batt == chan, "Battaglia farm-data.json != Channel copy"
 print("staged 4000-battaglia/farm-data.json (byte-for-byte Channel copy)")
 
+# --- netbymatt preview: re-feed fresh farm-data + sunset-beach (Day 4) ---
+# The preview (4000-netbymatt-preview/) is a static copy of the netbymatt
+# build whose farm-data adapter refuses data older than 60 min - without a
+# re-feed every run it shows NO LOCAL OBSERVATIONS AVAILABLE. Stage the
+# same live files the Channel copy just received, byte-for-byte, with real
+# timestamps (never faked). The folder may not exist when this first runs
+# (the preview deploy lands separately), so create it defensively.
+os.makedirs(os.path.join(SRC, "4000-netbymatt-preview"), exist_ok=True)
+shutil.copyfile(os.path.join(SRC, "4000-myrtle-intl/farm-data.json"),
+                os.path.join(SRC, "4000-netbymatt-preview/farm-data.json"))
+shutil.copyfile(os.path.join(SRC, "4000-myrtle-intl/sunset-beach.json"),
+                os.path.join(SRC, "4000-netbymatt-preview/sunset-beach.json"))
+_pv_fd = open(os.path.join(SRC, "4000-netbymatt-preview/farm-data.json"), "rb").read()
+_pv_sb = open(os.path.join(SRC, "4000-netbymatt-preview/sunset-beach.json"), "rb").read()
+assert _pv_fd == chan, "preview farm-data.json != Channel copy"
+assert _pv_sb == open(os.path.join(SRC, "4000-myrtle-intl/sunset-beach.json"), "rb").read(), "preview sunset-beach.json != Channel copy"
+print("staged 4000-netbymatt-preview/farm-data.json + sunset-beach.json (byte-for-byte Channel copies)")
+
 # --- Battaglia: zone-forecast.txt (KEEP if body identical; re-stage otherwise,
 # preserving the staged Expires-line suffix from the live file) ---
 zhtml = open(os.path.join(HF, "zfp_run%d.html" % RUN)).read()
@@ -1861,6 +1879,10 @@ allowed = {
     "4000-myrtle-intl/index.html", "4000-exact/index.html", "4000-myrtle-stream/index.html",
     "4000-exact/styles/main.css",
     "4000-battaglia/farm-data.json", "4000-battaglia/zone-forecast.txt",
+    # Day 4 netbymatt preview re-feed - staged every run by the block above;
+    # without these entries the manifest assert aborts on "unexpected changed
+    # files" (run-1195 precedent).
+    "4000-netbymatt-preview/farm-data.json", "4000-netbymatt-preview/sunset-beach.json",
     "4000-battaglia/regional-metars.xml", "4000-battaglia/regional-map-metars.xml",
     "4000-battaglia/outlook.json", "4000-battaglia/hourly-forecast.json",
     "4000-battaglia/monthly-precip.json",
