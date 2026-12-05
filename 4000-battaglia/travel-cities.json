@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T01:15:27-05:00",
+  "generatedAt": "2026-12-05T01:42:21-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -60,8 +60,8 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/ovc?size=medium",
-      "shortForecast": "Slight Chance Light Rain then Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 54,
       "lowF": 43,
       "isDaytime": true,
@@ -69,8 +69,8 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
-      "shortForecast": "Areas Of Fog then Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/sct?size=medium",
+      "shortForecast": "Patchy Fog then Mostly Sunny",
       "highF": 67,
       "lowF": 35,
       "isDaytime": true,
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 58,
-      "lowF": 45,
+      "lowF": 46,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/few?size=medium",
-      "shortForecast": "Patchy Fog then Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 85,
       "lowF": 72,
       "isDaytime": true,
