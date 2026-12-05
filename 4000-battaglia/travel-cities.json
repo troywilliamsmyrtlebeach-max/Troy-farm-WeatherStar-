@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T15:56:18-05:00",
+  "generatedAt": "2026-12-05T17:28:09-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 62,
       "lowF": 37,
       "isDaytime": true,
@@ -25,7 +25,7 @@
     {
       "name": "Chicago",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
-      "shortForecast": "Slight Chance Drizzle",
+      "shortForecast": "Chance Drizzle",
       "highF": 54,
       "lowF": 48,
       "isDaytime": true,
@@ -42,9 +42,9 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,80?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
-      "highF": 76,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,70?size=medium",
+      "shortForecast": "Showers And Thunderstorms Likely",
+      "highF": 81,
       "lowF": 57,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -89,7 +89,7 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
       "shortForecast": "Cloudy",
-      "highF": 60,
+      "highF": 59,
       "lowF": 50,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain?size=medium",
-      "shortForecast": "Slight Chance Drizzle",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
+      "shortForecast": "Chance Drizzle",
       "highF": 46,
       "lowF": 38,
       "isDaytime": true,
