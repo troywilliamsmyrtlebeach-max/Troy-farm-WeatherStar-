@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T01:42:21-05:00",
-  "updateTime": "2026-12-05T06:42:21.583524+00:00",
+  "generatedAt": "2026-12-05T02:28:48-05:00",
+  "updateTime": "2026-12-05T07:28:48.866538+00:00",
   "source": "Storm Prediction Center categorical outlooks (Day 1/2/3 GeoJSON) for 33.92,-78.57",
   "sources": {
     "1": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
@@ -25,14 +25,14 @@
     },
     {
       "day": 2,
-      "dateLabel": "Sat Dec 5",
+      "dateLabel": "Sun Dec 6",
       "riskCode": "TSTM",
       "riskLabel": "General Thunderstorms",
       "color": "#C1E9C1",
-      "validFrom": "2026-12-05T07:00:00-05:00",
-      "validTo": "2026-12-06T07:00:00-05:00",
-      "validLabel": "Sat 7 AM - Sun 7 AM EST",
-      "issued": "2026-12-04T12:30:00-05:00",
+      "validFrom": "2026-12-06T07:00:00-05:00",
+      "validTo": "2026-12-07T07:00:00-05:00",
+      "validLabel": "Sun 7 AM - Mon 7 AM EST",
+      "issued": "2026-12-05T01:54:00-05:00",
       "source": "https://www.spc.noaa.gov/products/outlook/day2otlk_cat.lyr.geojson",
       "matchedPolygon": "TSTM"
     },

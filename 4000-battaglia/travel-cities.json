@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-05T01:42:21-05:00",
+  "generatedAt": "2026-12-05T02:28:49-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80/bkn?size=medium",
-      "shortForecast": "Rain Showers then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/bkn?size=medium",
+      "shortForecast": "Light Rain Likely then Partly Sunny",
       "highF": 64,
       "lowF": 38,
       "isDaytime": true,
@@ -24,19 +24,19 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,20?size=medium",
-      "shortForecast": "Chance Rain then Slight Chance Drizzle",
-      "highF": 54,
-      "lowF": 50,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,30?size=medium",
+      "shortForecast": "Slight Chance Drizzle",
+      "highF": 53,
+      "lowF": 48,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/ovc?size=medium",
-      "shortForecast": "Slight Chance Light Rain then Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
+      "shortForecast": "Slight Chance Light Rain",
       "highF": 56,
-      "lowF": 46,
+      "lowF": 47,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 84,
       "lowF": 78,
       "isDaytime": true,
@@ -141,10 +141,10 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/rain_showers,20?size=medium",
-      "shortForecast": "Areas Of Fog then Slight Chance Rain Showers",
-      "highF": 85,
-      "lowF": 70,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/tsra_hi,20?size=medium",
+      "shortForecast": "Areas Of Fog then Slight Chance Showers And Thunderstorms",
+      "highF": 84,
+      "lowF": 69,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -188,8 +188,8 @@
       "name": "Seattle",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 48,
-      "lowF": 39,
+      "highF": 49,
+      "lowF": 40,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -215,8 +215,8 @@
       "name": "Washington DC",
       "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
       "shortForecast": "Patchy Fog then Partly Sunny",
-      "highF": 72,
-      "lowF": 49,
+      "highF": 71,
+      "lowF": 50,
       "isDaytime": true,
       "dayName": "Sunday"
     }
