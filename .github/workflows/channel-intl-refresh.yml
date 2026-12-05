@@ -46,7 +46,7 @@ on:
   workflow_dispatch:
     inputs:
       sky_override:
-        description: "Optional sky override - Troy's eye-report word (Fair, Sunny, Clear, Partly cloudy, Mostly cloudy, Cloudy, Variably Cloudy, Light Rain, Rain, Heavy Rain, Light Snow, Snow, Heavy Snow, Thunderstorm). Empty = automated sky. A word set here is stored in the repo and governs scheduled runs too, for 3 hours."
+        description: "Optional sky override - Troy's eye-report word (Fair, Sunny, Clear, Partly Cloudy, Mostly Cloudy, Cloudy, Fog, Variably Cloudy, Light Rain, Rain, Heavy Rain, Light Snow, Snow, Heavy Snow, Thunderstorm - any capitalisation works, e.g. fair / FAIR / Fair). Empty = automated sky. A word set here is stored in the repo and governs scheduled runs too, for 3 hours."
         required: false
         default: ""
         type: string
