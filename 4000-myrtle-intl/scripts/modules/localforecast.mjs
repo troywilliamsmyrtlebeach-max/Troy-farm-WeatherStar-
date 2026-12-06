@@ -38,9 +38,9 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-06T04:03:45+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-06T06:25:16+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'TONIGHT... Widespread fog. Mostly cloudy, with a low around 61. Wind around 0 mph. Precip chance 13%.',
+				'OVERNIGHT... Widespread fog. Mostly cloudy, with a low around 61. Wind around 0 mph. Precip chance 10%.',
 				'SUNDAY... Widespread fog. Mostly cloudy. High near 74, with temperatures falling to around 68 in the afternoon. Southeast wind 0 to 5 mph. Precip chance 4%.',
 				'SUNDAY NIGHT... Patchy fog before 10pm. Mostly cloudy, with a low around 66. South wind 3 to 12 mph, with gusts as high as 18 mph. Precip chance 8%.',
 				'MONDAY... Showers and thunderstorms after 7am. Mostly cloudy, with a high near 75. Southwest wind 6 to 12 mph, with gusts as high as 20 mph. Chance of precipitation is 90%. New rainfall amounts less than a tenth of an inch possible. Precip chance 87%.',
