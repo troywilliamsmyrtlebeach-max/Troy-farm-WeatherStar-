@@ -209,7 +209,7 @@
 	// bar above the display — a TV has no search box; the farm location
 	// is the default and is shown on every screen. Same-origin on
 	// GitHub Pages and on file://, so this reaches into the frame; if
-	// it ever cannot, it falls back to the full 578px height and the bar
+	// it ever cannot, it falls back to the full app height and the bar
 	// simply stays visible — the fit still works either way.
 	var frame = document.getElementById('tv-frame');
 	var screen = frame.closest('.screen');
@@ -242,6 +242,12 @@
 			var bottom = d.getElementById('divTwcBottom');
 			var h = Math.ceil(twc.getBoundingClientRect().bottom);
 			if (bottom) h = Math.max(h, Math.ceil(bottom.getBoundingClientRect().bottom));
+			// Troy's big farm bar sits below #divTwc (outside it, so the
+			// mobile scale never shrinks it) — include its bottom edge,
+			// or the bar is clipped by the iframe height. When the bar
+			// is hidden its rect is 0, so this is a no-op for it.
+			var bar = d.getElementById('farm-nav-bar');
+			if (bar) h = Math.max(h, Math.ceil(bar.getBoundingClientRect().bottom));
 			return h;
 		} catch (e) {}
 		return FALLBACK_H;
