@@ -1,24 +1,25 @@
-Expires:202612061330;;684003
-FPUS52 KILM 060017
+Expires:202612061600;;684003
+FPUS52 KILM 060300
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-NCZ106-061330-
+NCZ106-061600-
 Coastal Pender-
 Including the city of Surf City
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening.
-Patchy fog this evening, then areas of fog after midnight.
-Visibility one quarter mile or less at times after midnight. Lows
-around 60. West winds around 5 mph this evening, becoming light
-and variable. Chance of rain 40 percent.
-.SUNDAY...Mostly cloudy. Areas of dense fog in the morning, then
-patchy fog in the afternoon. Visibility one quarter mile or less
-at times in the morning. Highs in the lower 70s. East winds 5 to
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. A chance of showers late this
+evening, then a slight chance of showers. Patchy fog late this
+evening, then areas of fog. Visibility one quarter mile or less
+at times. Near steady temperature in the lower 60s. Light and
+variable winds. Chance of rain 30 percent.
+.SUNDAY...Mostly cloudy. Areas of fog in the morning, then patchy
+fog in the afternoon. Highs in the lower 70s. East winds 5 to
 10 mph.
 .SUNDAY NIGHT...Mostly cloudy. Patchy fog. Lows in the mid 60s.
 South winds 10 to 15 mph with gusts up to 25 mph.
@@ -46,15 +47,17 @@ partly cloudy. A 40 percent chance of showers. Lows in the lower
 
 $$
 
-NCZ105-061330-
+NCZ105-061600-
 Inland Pender-
 Including the city of Burgaw
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening. Areas
-of fog after midnight. Visibility one quarter mile or less at
-times after midnight. Lows in the upper 50s. Light and variable
-winds. Chance of rain 50 percent.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. A chance of showers late this
+evening. Patchy fog late this evening, then areas of fog.
+Visibility one quarter mile or less at times. Lows around 60.
+Light and variable winds. Chance of rain 30 percent.
 .SUNDAY...Mostly cloudy in the morning, then becoming partly
 sunny. Areas of fog in the morning. Visibility one quarter mile
 or less at times in the morning. Highs in the mid 70s. Southeast
@@ -81,18 +84,19 @@ partly cloudy. A 40 percent chance of showers. Lows around 40.
 
 $$
 
-NCZ108-061330-
+NCZ108-061600-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening.
-Patchy fog this evening, then areas of fog after midnight.
-Visibility one quarter mile or less at times after midnight. Lows
-in the lower 60s. West winds around 5 mph this evening, becoming
-light and variable. Chance of rain 40 percent.
-.SUNDAY...Mostly cloudy. Areas of dense fog in the morning, then
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy with a 20 percent chance of showers.
+Patchy fog late this evening. Widespread fog. Visibility one
+quarter mile or less at times. Lows in the lower 60s. Light and
+variable winds.
+.SUNDAY...Mostly cloudy. Widespread fog in the morning, then
 patchy fog in the afternoon. Visibility one quarter mile or less
 at times in the morning. Highs in the lower 70s. East winds
 around 5 mph.
@@ -121,18 +125,22 @@ the lower 40s.
 
 $$
 
-NCZ107-061330-
+NCZ107-061600-
 Inland New Hanover-
 Including the city of Wilmington
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening. Areas
-of fog after midnight. Visibility one quarter mile or less at
-times after midnight. Lows around 60. Light and variable winds.
-Chance of rain 50 percent.
-.SUNDAY...Mostly cloudy. Areas of dense fog in the morning, then
-patchy fog in the afternoon. Visibility one quarter mile or less
-at times in the morning. Highs in the mid 70s. East winds around
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. A chance of showers late this evening, then a
+slight chance of showers. Patchy fog late this evening, then
+widespread fog. Visibility one quarter mile or less at times.
+Lows in the lower 60s. Light and variable winds. Chance of rain
+30 percent.
+.SUNDAY...Mostly cloudy. Areas of fog in the morning, then patchy
+fog in the afternoon. Visibility one quarter mile or less at
+times in the morning. Highs in the mid 70s. East winds around
 5 mph.
 .SUNDAY NIGHT...Mostly cloudy. Patchy fog. Lows in the mid 60s.
 South winds 10 to 15 mph.
@@ -157,20 +165,22 @@ partly cloudy. A 40 percent chance of showers. Lows in the lower
 
 $$
 
-NCZ110-061330-
+NCZ110-061600-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening.
-Patchy fog this evening, then areas of dense fog after midnight
-with visibility one quarter mile or less at times. Lows in the
-lower 60s. Southwest winds around 5 mph this evening, becoming
-light and variable. Chance of rain 50 percent.
-.SUNDAY...Mostly cloudy. Areas of dense fog in the morning, then
-patchy fog in the afternoon. Visibility one quarter mile or less
-at times in the morning. Highs in the lower 70s. East winds
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. A slight chance of showers late this
+evening. Patchy fog late this evening, then widespread dense fog
+with visibility one quarter mile or less at times. Near steady
+temperature in the lower 60s. Light and variable winds. Chance of
+rain 20 percent.
+.SUNDAY...Mostly cloudy. Widespread dense fog in the morning,
+then patchy fog in the afternoon. Visibility one quarter mile or
+less at times in the morning. Highs in the lower 70s. East winds
 around 5 mph, becoming southeast around 5 mph in the afternoon.
 .SUNDAY NIGHT...Mostly cloudy. Patchy fog. Near steady
 temperature in the upper 60s. South winds 10 to 15 mph with gusts
@@ -202,21 +212,22 @@ the upper 30s.
 
 $$
 
-NCZ109-061330-
+NCZ109-061600-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening.
-Patchy fog this evening, then areas of fog after midnight.
-Visibility one quarter mile or less at times after midnight. Lows
-in the lower 60s. Light and variable winds. Chance of rain
-50 percent.
-.SUNDAY...Partly sunny. Areas of dense fog in the morning, then
-patchy fog in the afternoon. Visibility one quarter mile or less
-at times in the morning. Highs in the mid 70s. Southeast winds
-around 5 mph.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy with a 20 percent chance of showers.
+Patchy fog late this evening. Widespread fog. Visibility one
+quarter mile or less at times. Lows in the lower 60s. Light and
+variable winds.
+.SUNDAY...Mostly cloudy in the morning, then becoming partly
+sunny. Widespread fog in the morning, then patchy fog in the
+afternoon. Visibility one quarter mile or less at times in the
+morning. Highs in the mid 70s. Southeast winds around 5 mph.
 .SUNDAY NIGHT...Mostly cloudy. Patchy fog. Near steady
 temperature in the upper 60s. South winds 5 to 10 mph.
 .MONDAY...A slight chance of thunderstorms. Showers. Highs in the
@@ -239,17 +250,20 @@ Lows in the mid 30s.
 
 $$
 
-NCZ096-061330-
+NCZ096-061600-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening. Areas
-of dense fog after midnight with visibility one quarter mile or
-less at times. Lows in the upper 50s. Light and variable winds.
-Chance of rain 50 percent.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. A slight chance of showers late this evening.
+Patchy fog late this evening, then widespread fog. Visibility one
+quarter mile or less at times. Lows around 60. Light and variable
+winds. Chance of rain 20 percent.
 .SUNDAY...Mostly cloudy in the morning, then becoming partly
-sunny. Areas of dense fog in the morning with visibility one
+sunny. Widespread dense fog in the morning with visibility one
 quarter mile or less at times. Highs in the mid 70s. East winds
 around 5 mph, becoming southeast around 5 mph in the afternoon.
 .SUNDAY NIGHT...Mostly cloudy. Patchy fog after midnight. Near
@@ -278,19 +292,23 @@ Lows in the lower 30s.
 
 $$
 
-NCZ099-061330-
+NCZ099-061600-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening. Areas
-of dense fog after midnight with visibility one quarter mile or
-less at times. Lows around 60. Light and variable winds. Chance
-of rain 50 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny.
-Visibility one quarter mile or less at times in the morning.
-Highs in the mid 70s. Southeast winds around 5 mph.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. A slight chance of showers late this evening.
+Patchy fog late this evening, then widespread dense fog with
+visibility one quarter mile or less at times. Lows in the lower
+60s. Light and variable winds. Chance of rain 20 percent.
+.SUNDAY...Mostly cloudy in the morning, then becoming partly
+sunny. Widespread fog in the morning. Visibility one quarter mile
+or less at times in the morning. Highs in the mid 70s. Southeast
+winds around 5 mph.
 .SUNDAY NIGHT...Patchy fog in the evening. Mostly cloudy. Near
 steady temperature in the upper 60s. South winds 5 to 10 mph.
 .MONDAY...Showers with a slight chance of thunderstorms. Highs in
@@ -314,18 +332,18 @@ Lows in the lower 30s.
 
 $$
 
-NCZ087-061330-
+NCZ087-061600-
 Robeson-
 Including the city of Lumberton
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A slight chance of showers this
-evening. Areas of dense fog after midnight with visibility one
-quarter mile or less at times. Lows in the upper 50s. Northwest
-winds around 5 mph this evening, becoming light and variable.
-Chance of rain 20 percent.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. Areas of fog late this evening, then
+widespread dense fog. Visibility one quarter mile or less at
+times. Lows around 60. Light and variable winds.
 .SUNDAY...Mostly cloudy in the morning, then becoming partly
-sunny. Areas of dense fog in the morning with visibility one
+sunny. Widespread dense fog in the morning with visibility one
 quarter mile or less at times. Highs in the mid 70s. East winds
 around 5 mph, becoming southeast in the afternoon.
 .SUNDAY NIGHT...Mostly cloudy with a slight chance of showers. A
@@ -357,18 +375,19 @@ the lower 30s.
 
 $$
 
-SCZ054-061330-
+SCZ054-061600-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy with a chance of showers this evening,
-then mostly cloudy after midnight. Areas of dense fog after
-midnight with visibility one quarter mile or less at times. Lows
-in the lower 60s. Southwest winds around 5 mph this evening,
-becoming light and variable. Chance of rain 50 percent.
-.SUNDAY...Partly sunny. Areas of dense fog in the morning, then
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. Patchy fog late this evening, then widespread
+dense fog with visibility one quarter mile or less at times. Near
+steady temperature in the mid 60s. Light and variable winds.
+.SUNDAY...Partly sunny. Widespread dense fog in the morning, then
 patchy fog in the afternoon. Visibility one quarter mile or less
 at times in the morning. Highs in the lower 70s. Southeast winds
 around 5 mph.
@@ -403,17 +422,18 @@ the upper 30s.
 
 $$
 
-SCZ058-061330-
+SCZ058-061600-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy with a chance of showers this evening,
-then mostly cloudy after midnight. Areas of dense fog after
-midnight with visibility one quarter mile or less at times. Lows
-in the lower 60s. Light and variable winds. Chance of rain
-50 percent.
-.SUNDAY...Partly sunny. Areas of dense fog in the morning, then
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. Patchy fog late this evening, then widespread
+dense fog with visibility one quarter mile or less at times. Lows
+in the lower 60s. Light and variable winds.
+.SUNDAY...Partly sunny. Widespread dense fog in the morning, then
 patchy fog in the afternoon. Visibility one quarter mile or less
 at times in the morning. Highs in the mid 70s. Southeast winds
 around 5 mph.
@@ -441,16 +461,19 @@ Lows in the mid 30s.
 
 $$
 
-SCZ059-061330-
+SCZ059-061600-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A chance of showers this evening. Areas
-of dense fog after midnight with visibility one quarter mile or
-less at times. Lows around 60. Light and variable winds. Chance
-of rain 50 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. A slight chance of showers late this evening.
+Patchy fog late this evening, then widespread dense fog with
+visibility one quarter mile or less at times. Lows in the lower
+60s. Light and variable winds. Chance of rain 20 percent.
+.SUNDAY...Widespread dense fog in the morning. Partly sunny.
 Visibility one quarter mile or less at times in the morning.
 Highs in the upper 70s. Southeast winds around 5 mph.
 .SUNDAY NIGHT...Patchy fog in the evening. Mostly cloudy. Near
@@ -477,18 +500,18 @@ Lows in the lower 30s.
 
 $$
 
-SCZ056-061330-
+SCZ056-061600-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy with a chance of showers this evening,
-then mostly cloudy after midnight. Patchy fog this evening, then
-areas of dense fog after midnight with visibility one quarter
-mile or less at times. Lows in the lower 60s. Southwest winds
-around 5 mph this evening, becoming light and variable. Chance of
-rain 30 percent.
-.SUNDAY...Partly sunny. Areas of dense fog in the morning, then
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. Patchy fog late this evening, then widespread fog.
+Visibility one quarter mile or less at times. Lows in the lower
+60s. Light and variable winds.
+.SUNDAY...Partly sunny. Widespread dense fog in the morning, then
 patchy fog in the afternoon. Visibility one quarter mile or less
 at times in the morning. Highs in the mid 70s. Southeast winds
 around 5 mph.
@@ -522,17 +545,17 @@ the upper 30s.
 
 $$
 
-SCZ055-061330-
+SCZ055-061600-
 Inland Georgetown-
 Including the city of Andrews
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly clear with a chance of showers this evening,
-then partly cloudy after midnight. Areas of dense fog after
-midnight with visibility one quarter mile or less at times. Lows
-in the lower 60s. Light and variable winds. Chance of rain
-30 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy. Widespread dense fog with visibility
+one quarter mile or less at times. Lows in the lower 60s. Light
+and variable winds.
+.SUNDAY...Widespread dense fog in the morning. Partly sunny.
 Visibility one quarter mile or less at times in the morning.
 Highs in the mid 70s. Southeast winds around 5 mph.
 .SUNDAY NIGHT...Mostly cloudy. Near steady temperature in the
@@ -564,19 +587,20 @@ the mid 30s.
 
 $$
 
-SCZ024-061330-
+SCZ024-061600-
 Dillon-
 Including the city of Dillon
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A slight chance of showers this
-evening. Areas of dense fog after midnight with visibility one
-quarter mile or less at times. Lows in the upper 50s. Light and
-variable winds. Chance of rain 20 percent.
-.SUNDAY...Areas of dense fog in the morning. Mostly cloudy in the
-morning, then partly sunny with a slight chance of showers in the
-afternoon. Visibility one quarter mile or less at times in the
-morning. Highs in the mid 70s. Southeast winds 5 to 10 mph.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. Patchy fog late this evening, then
+widespread dense fog with visibility one quarter mile or less at
+times. Lows around 60. Light and variable winds.
+.SUNDAY...Widespread dense fog in the morning. Mostly cloudy in
+the morning, then partly sunny with a slight chance of showers in
+the afternoon. Visibility one quarter mile or less at times in
+the morning. Highs in the mid 70s. Southeast winds 5 to 10 mph.
 Chance of rain 20 percent.
 .SUNDAY NIGHT...Mostly cloudy with a slight chance of showers. A
 slight chance of thunderstorms after midnight. Near steady
@@ -606,16 +630,17 @@ Lows in the lower 30s.
 
 $$
 
-SCZ033-061330-
+SCZ033-061600-
 Marion-
 Including the cities of Marion and Mullins
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy with a chance of showers this evening,
-then mostly cloudy after midnight. Areas of dense fog after
-midnight with visibility one quarter mile or less at times. Lows
-around 60. Light and variable winds. Chance of rain 30 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. Widespread dense fog with visibility
+one quarter mile or less at times. Lows around 60. Light and
+variable winds.
+.SUNDAY...Widespread dense fog in the morning. Partly sunny.
 Visibility one quarter mile or less at times in the morning.
 Highs in the upper 70s. Southeast winds around 5 mph.
 .SUNDAY NIGHT...Mostly cloudy. A slight chance of showers in the
@@ -646,17 +671,17 @@ the lower 30s.
 
 $$
 
-SCZ032-061330-
+SCZ032-061600-
 Florence-
 Including the city of Florence
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy with a slight chance of showers this
-evening, then mostly cloudy after midnight. Areas of dense fog
-after midnight with visibility one quarter mile or less at times.
-Lows in the upper 50s. Light and variable winds. Chance of rain
-20 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Widespread dense fog with visibility one quarter mile or
+less at times. Lows around 60. Light and variable winds.
+.SUNDAY...Widespread dense fog in the morning. Partly sunny.
 Visibility one quarter mile or less at times in the morning.
 Highs in the upper 70s. Southeast winds around 5 mph.
 .SUNDAY NIGHT...Mostly cloudy. A slight chance of showers in the
@@ -686,16 +711,17 @@ the lower 30s.
 
 $$
 
-SCZ039-061330-
+SCZ039-061600-
 Williamsburg-
 Including the city of Kingstree
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy. A slight chance of showers this
-evening. Areas of dense fog after midnight with visibility one
-quarter mile or less at times. Lows around 60. Light and variable
-winds. Chance of rain 20 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny.
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Partly cloudy. Widespread dense fog with visibility
+one quarter mile or less at times. Lows around 60. Light and
+variable winds.
+.SUNDAY...Widespread dense fog in the morning. Partly sunny.
 Visibility one quarter mile or less at times in the morning.
 Highs in the upper 70s. South winds around 5 mph.
 .SUNDAY NIGHT...Mostly cloudy. Lows in the mid 60s. South winds
@@ -722,16 +748,17 @@ Lows in the lower 30s.
 
 $$
 
-SCZ017-061330-
+SCZ017-061600-
 Marlboro-
 Including the cities of Bennettsville and McColl
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Mostly cloudy. A slight chance of showers this
-evening. Areas of dense fog after midnight with visibility one
-quarter mile or less at times. Lows in the upper 50s. Light and
-variable winds. Chance of rain 20 percent.
-.SUNDAY...Mostly cloudy. Areas of dense fog in the morning. A
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. Areas of fog late this evening, then
+widespread dense fog. Visibility one quarter mile or less at
+times. Lows in the upper 50s. Light and variable winds.
+.SUNDAY...Mostly cloudy. Widespread dense fog in the morning. A
 slight chance of showers in the afternoon. Visibility one quarter
 mile or less at times in the morning. Highs in the mid 70s.
 Southeast winds 5 to 10 mph. Chance of rain 20 percent.
@@ -760,20 +787,20 @@ Lows around 30.
 
 $$
 
-SCZ023-061330-
+SCZ023-061600-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-717 PM EST Sat Dec 5 2026
+1000 PM EST Sat Dec 5 2026
 
-.TONIGHT...Partly cloudy with a slight chance of showers this
-evening, then mostly cloudy after midnight. Areas of dense fog
-after midnight with visibility one quarter mile or less at times.
-Lows in the upper 50s. Light and variable winds. Chance of rain
-20 percent.
-.SUNDAY...Areas of dense fog in the morning. Partly sunny in the
-morning, then mostly cloudy with a slight chance of showers in
-the afternoon. Visibility one quarter mile or less at times in
+...DENSE FOG ADVISORY IN EFFECT UNTIL 10 AM EST SUNDAY...
+
+.OVERNIGHT...Mostly cloudy. Patchy fog late this evening, then
+widespread dense fog with visibility one quarter mile or less at
+times. Lows around 60. Light and variable winds.
+.SUNDAY...Widespread dense fog in the morning. Partly sunny in
+the morning, then mostly cloudy with a slight chance of showers
+in the afternoon. Visibility one quarter mile or less at times in
 the morning. Highs in the upper 70s. Southeast winds 5 to 10 mph.
 Chance of rain 20 percent.
 .SUNDAY NIGHT...Mostly cloudy with a chance of showers with a
