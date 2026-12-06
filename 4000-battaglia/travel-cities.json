@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-06T03:18:04-05:00",
+  "generatedAt": "2026-12-06T05:18:30-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -61,7 +61,7 @@
     {
       "name": "Detroit",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,70/tsra,100?size=medium",
-      "shortForecast": "Rain",
+      "shortForecast": "Light Rain then Showers And Thunderstorms Likely",
       "highF": 60,
       "lowF": 35,
       "isDaytime": true,
@@ -115,7 +115,7 @@
     {
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,20/bkn?size=medium",
-      "shortForecast": "Slight Chance Light Rain then Mostly Cloudy",
+      "shortForecast": "Areas Of Fog then Mostly Cloudy",
       "highF": 43,
       "lowF": 26,
       "isDaytime": true,
@@ -125,7 +125,7 @@
       "name": "New York",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 57,
+      "highF": 59,
       "lowF": 56,
       "isDaytime": true,
       "dayName": "Monday"
@@ -150,10 +150,10 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 57,
-      "lowF": 54,
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain_showers,20?size=medium",
+      "shortForecast": "Cloudy then Slight Chance Rain Showers",
+      "highF": 55,
+      "lowF": 55,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -170,7 +170,7 @@
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/tsra,100/tsra,40?size=medium",
       "shortForecast": "Showers And Thunderstorms",
-      "highF": 65,
+      "highF": 66,
       "lowF": 34,
       "isDaytime": true,
       "dayName": "Monday"
@@ -186,10 +186,10 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain,20?size=medium",
-      "shortForecast": "Mostly Cloudy then Slight Chance Light Rain",
-      "highF": 49,
-      "lowF": 42,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 50,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/few?size=medium",
+      "shortForecast": "Areas Of Fog then Sunny",
       "highF": 86,
       "lowF": 71,
       "isDaytime": true,
@@ -213,8 +213,8 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain,20?size=medium",
-      "shortForecast": "Cloudy then Patchy Drizzle",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain,20?size=medium",
+      "shortForecast": "Mostly Cloudy then Patchy Drizzle",
       "highF": 59,
       "lowF": 56,
       "isDaytime": true,
