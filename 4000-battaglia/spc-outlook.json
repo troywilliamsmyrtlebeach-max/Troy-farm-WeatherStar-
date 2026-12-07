@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-06T22:41:01-05:00",
-  "updateTime": "2026-12-07T03:41:02.135232+00:00",
+  "generatedAt": "2026-12-07T04:07:40-05:00",
+  "updateTime": "2026-12-07T09:07:40.520184+00:00",
   "source": "Storm Prediction Center categorical outlooks (Day 1/2/3 GeoJSON) for 33.92,-78.57",
   "sources": {
     "1": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
@@ -12,19 +12,6 @@
   "days": [
     {
       "day": 1,
-      "dateLabel": "Sun Dec 6",
-      "riskCode": "TSTM",
-      "riskLabel": "General Thunderstorms",
-      "color": "#C1E9C1",
-      "validFrom": "2026-12-06T20:00:00-05:00",
-      "validTo": "2026-12-07T07:00:00-05:00",
-      "validLabel": "Sun 8 PM - Mon 7 AM EST",
-      "issued": "2026-12-06T19:59:00-05:00",
-      "source": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
-      "matchedPolygon": "TSTM"
-    },
-    {
-      "day": 2,
       "dateLabel": "Mon Dec 7",
       "riskCode": "MRGL",
       "riskLabel": "Marginal Risk",
@@ -32,12 +19,12 @@
       "validFrom": "2026-12-07T07:00:00-05:00",
       "validTo": "2026-12-08T07:00:00-05:00",
       "validLabel": "Mon 7 AM - Tue 7 AM EST",
-      "issued": "2026-12-06T12:14:00-05:00",
-      "source": "https://www.spc.noaa.gov/products/outlook/day2otlk_cat.lyr.geojson",
+      "issued": "2026-12-07T00:21:00-05:00",
+      "source": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
       "matchedPolygon": "MRGL"
     },
     {
-      "day": 3,
+      "day": 2,
       "dateLabel": "Tue Dec 8",
       "riskCode": "NONE",
       "riskLabel": "No Severe Outlook",
@@ -45,7 +32,20 @@
       "validFrom": "2026-12-08T07:00:00-05:00",
       "validTo": "2026-12-09T07:00:00-05:00",
       "validLabel": "Tue 7 AM - Wed 7 AM EST",
-      "issued": "2026-12-06T12:58:00-05:00",
+      "issued": "2026-12-07T01:32:00-05:00",
+      "source": "https://www.spc.noaa.gov/products/outlook/day2otlk_cat.lyr.geojson",
+      "matchedPolygon": null
+    },
+    {
+      "day": 3,
+      "dateLabel": "Wed Dec 9",
+      "riskCode": "NONE",
+      "riskLabel": "No Severe Outlook",
+      "color": "#FFFFFF",
+      "validFrom": "2026-12-09T07:00:00-05:00",
+      "validTo": "2026-12-10T07:00:00-05:00",
+      "validLabel": "Wed 7 AM - Thu 7 AM EST",
+      "issued": "2026-12-07T03:18:00-05:00",
       "source": "https://www.spc.noaa.gov/products/outlook/day3otlk_cat.lyr.geojson",
       "matchedPolygon": null
     }
