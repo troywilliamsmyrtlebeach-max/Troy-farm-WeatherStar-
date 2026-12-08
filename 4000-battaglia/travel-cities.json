@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-08T02:59:55-05:00",
+  "generatedAt": "2026-12-08T09:31:22-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -11,7 +11,7 @@
       "highF": 59,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Boston",
@@ -20,7 +20,7 @@
       "highF": 47,
       "lowF": 34,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Chicago",
@@ -29,7 +29,7 @@
       "highF": 46,
       "lowF": 30,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Cleveland",
@@ -38,16 +38,16 @@
       "highF": 46,
       "lowF": 33,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
       "highF": 55,
-      "lowF": 41,
+      "lowF": 40,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Denver",
@@ -56,7 +56,7 @@
       "highF": 42,
       "lowF": 24,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Detroit",
@@ -65,7 +65,7 @@
       "highF": 43,
       "lowF": 30,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Hartford",
@@ -74,7 +74,7 @@
       "highF": 47,
       "lowF": 32,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Houston",
@@ -83,7 +83,7 @@
       "highF": 59,
       "lowF": 50,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Indianapolis",
@@ -92,7 +92,7 @@
       "highF": 48,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Los Angeles",
@@ -101,7 +101,7 @@
       "highF": 72,
       "lowF": 47,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Miami",
@@ -110,16 +110,16 @@
       "highF": 83,
       "lowF": 76,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 46,
-      "lowF": 32,
+      "highF": 45,
+      "lowF": 31,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "New York",
@@ -128,7 +128,7 @@
       "highF": 49,
       "lowF": 42,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Norfolk",
@@ -137,7 +137,7 @@
       "highF": 51,
       "lowF": 34,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Orlando",
@@ -146,7 +146,7 @@
       "highF": 79,
       "lowF": 63,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Philadelphia",
@@ -155,7 +155,7 @@
       "highF": 48,
       "lowF": 33,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Pittsburgh",
@@ -164,16 +164,16 @@
       "highF": 46,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/skc?size=medium",
-      "shortForecast": "Patchy Fog then Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "shortForecast": "Sunny",
       "highF": 51,
-      "lowF": 29,
+      "lowF": 31,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "San Francisco",
@@ -182,13 +182,13 @@
       "highF": 60,
       "lowF": 47,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90/tsra,60?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100/tsra,50?size=medium",
       "shortForecast": "Showers And Thunderstorms",
-      "highF": 55,
+      "highF": 54,
       "lowF": 46,
       "isDaytime": true,
       "dayName": "Wednesday"
@@ -200,7 +200,7 @@
       "highF": 44,
       "lowF": 35,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Tampa",
@@ -209,7 +209,7 @@
       "highF": 82,
       "lowF": 66,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Washington DC",
@@ -218,7 +218,7 @@
       "highF": 51,
       "lowF": 33,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     }
   ]
 }
