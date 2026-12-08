@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-08T13:08:05-05:00",
+  "generatedAt": "2026-12-08T15:10:51-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -9,7 +9,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 59,
-      "lowF": 43,
+      "lowF": 42,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -18,16 +18,16 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 47,
-      "lowF": 34,
+      "lowF": 33,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 46,
-      "lowF": 30,
+      "lowF": 31,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -60,10 +60,10 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 43,
-      "lowF": 30,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
+      "highF": 44,
+      "lowF": 29,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -72,16 +72,16 @@
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 47,
-      "lowF": 32,
+      "lowF": 29,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,20?size=medium",
-      "shortForecast": "Partly Sunny then Slight Chance Rain Showers",
-      "highF": 59,
-      "lowF": 50,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+      "shortForecast": "Slight Chance Rain Showers",
+      "highF": 58,
+      "lowF": 48,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -98,8 +98,8 @@
       "name": "Los Angeles",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 72,
-      "lowF": 47,
+      "highF": 71,
+      "lowF": 51,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -108,7 +108,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 83,
-      "lowF": 76,
+      "lowF": 75,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -116,8 +116,8 @@
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 45,
-      "lowF": 31,
+      "highF": 46,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -126,7 +126,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 49,
-      "lowF": 42,
+      "lowF": 41,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -135,14 +135,14 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 51,
-      "lowF": 34,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 79,
       "lowF": 63,
       "isDaytime": true,
@@ -159,7 +159,7 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 45,
       "lowF": 28,
@@ -168,7 +168,7 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 51,
       "lowF": 29,
@@ -177,7 +177,7 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 60,
       "lowF": 47,
@@ -186,10 +186,10 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100/tsra,50?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
-      "highF": 54,
-      "lowF": 46,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80/rain,30?size=medium",
+      "shortForecast": "Light Rain",
+      "highF": 55,
+      "lowF": 47,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -198,14 +198,14 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 44,
-      "lowF": 35,
+      "lowF": 34,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 82,
       "lowF": 66,
       "isDaytime": true,
@@ -215,7 +215,7 @@
       "name": "Washington DC",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 51,
+      "highF": 52,
       "lowF": 33,
       "isDaytime": true,
       "dayName": "Tuesday"
