@@ -1,18 +1,18 @@
-Expires:202612081200;;684003
-FPUS52 KILM 072300
+Expires:202612081515;;684003
+FPUS52 KILM 080211
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-NCZ106-081200-
+NCZ106-081515-
 Coastal Pender-
 Including the city of Surf City
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Partly cloudy this evening, then clearing. Lows in the
-mid 40s. North winds 10 to 15 mph with gusts up to 25 mph.
+.OVERNIGHT...Mostly clear. Lows in the mid 40s. North winds 10 to
+15 mph with gusts up to 25 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 10 to
 15 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the upper 30s. Northeast
@@ -42,12 +42,13 @@ upper 60s. Chance of rain 70 percent.
 
 $$
 
-NCZ105-081200-
+NCZ105-081515-
 Inland Pender-
 Including the city of Burgaw
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows around 40. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 30s. Northeast
@@ -76,15 +77,14 @@ upper 60s. Chance of rain 70 percent.
 
 $$
 
-NCZ108-081200-
+NCZ108-081515-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Partly cloudy this evening, then clearing. Lows in the
-mid 40s. North winds 10 to 15 mph, becoming northeast after
-midnight.
+.OVERNIGHT...Mostly clear. Lows in the upper 40s. North winds
+10 to 15 mph with gusts up to 25 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 10 to
 15 mph with gusts up to 25 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 40s. Northeast
@@ -114,13 +114,13 @@ upper 60s. Chance of rain 70 percent.
 
 $$
 
-NCZ107-081200-
+NCZ107-081515-
 Inland New Hanover-
 Including the city of Wilmington
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-clear. Lows in the lower 40s. North winds 5 to 10 mph.
+.OVERNIGHT...Mostly clear. Lows in the mid 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs around 60. Northeast winds 5 to 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the upper 30s. North
 winds around 5 mph.
@@ -148,15 +148,14 @@ Chance of rain 70 percent.
 
 $$
 
-NCZ110-081200-
+NCZ110-081515-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Partly cloudy this evening, then clearing. Lows in the
-mid 40s. Northwest winds 10 to 15 mph, becoming northeast after
-midnight.
+.OVERNIGHT...Mostly clear. Lows in the upper 40s. North winds
+10 to 15 mph with gusts up to 25 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 10 to
 15 mph with gusts up to 25 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 40s. Northeast
@@ -185,14 +184,14 @@ upper 60s. Chance of rain 60 percent.
 
 $$
 
-NCZ109-081200-
+NCZ109-081515-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-clear. Lows in the lower 40s. North winds 5 to 10 mph.
+.OVERNIGHT...Mostly clear. Lows in the mid 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs around 60. Northeast winds 5 to 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the upper 30s. Northeast
 winds around 5 mph.
@@ -220,12 +219,13 @@ Chance of rain 70 percent.
 
 $$
 
-NCZ096-081200-
+NCZ096-081515-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows in the upper 30s. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Partly cloudy in the evening, then becoming
@@ -252,14 +252,13 @@ Highs in the upper 60s. Chance of rain 70 percent.
 
 $$
 
-NCZ099-081200-
+NCZ099-081515-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows in the lower 40s. North winds 5 to
-10 mph.
+.OVERNIGHT...Clear. Lows in the mid 40s. North winds 5 to 10 mph.
 .TUESDAY...Sunny. Highs around 60. Northeast winds 5 to 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the mid 30s. Northeast
 winds around 5 mph in the evening, becoming light and variable.
@@ -288,12 +287,13 @@ Chance of rain 60 percent.
 
 $$
 
-NCZ087-081200-
+NCZ087-081515-
 Robeson-
 Including the city of Lumberton
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows in the upper 30s. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 30s. Northeast
@@ -324,14 +324,14 @@ upper 60s. Chance of rain 60 percent.
 
 $$
 
-SCZ054-081200-
+SCZ054-081515-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows in the mid 40s. Northwest winds
-5 to 10 mph, becoming north 10 to 15 mph after midnight.
+.OVERNIGHT...Mostly clear. Lows in the upper 40s. North winds
+10 to 15 mph.
 .TUESDAY...Mostly sunny. Highs in the upper 50s. Northeast winds
 5 to 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows around 40. Northeast winds
@@ -360,13 +360,12 @@ upper 60s. Chance of rain 60 percent.
 
 $$
 
-SCZ058-081200-
+SCZ058-081515-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows in the lower 40s. North winds 5 to
-10 mph.
+.OVERNIGHT...Clear. Lows in the mid 40s. North winds 5 to 10 mph.
 .TUESDAY...Mostly sunny. Highs around 60. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the upper 30s. Northeast
@@ -394,13 +393,12 @@ Chance of rain 60 percent.
 
 $$
 
-SCZ059-081200-
+SCZ059-081515-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows in the lower 40s. North winds 5 to
-10 mph.
+.OVERNIGHT...Clear. Lows in the mid 40s. North winds 5 to 10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the mid 30s. Light and
@@ -428,14 +426,13 @@ Chance of rain 60 percent.
 
 $$
 
-SCZ056-081200-
+SCZ056-081515-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-clear. Lows in the mid 40s. Northwest winds 5 to 10 mph, becoming
-north after midnight. Gusts up to 25 mph.
+.OVERNIGHT...Mostly clear. Lows in the upper 40s. North winds
+10 to 15 mph with gusts up to 25 mph.
 .TUESDAY...Mostly sunny. Highs in the upper 50s. Northeast winds
 10 to 15 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 40s. Northeast
@@ -464,13 +461,13 @@ Highs in the upper 60s.
 
 $$
 
-SCZ055-081200-
+SCZ055-081515-
 Inland Georgetown-
 Including the city of Andrews
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows in the lower 40s. Northwest winds
-around 5 mph, becoming north after midnight.
+.OVERNIGHT...Mostly clear. Lows in the upper 40s. North winds
+5 to 10 mph.
 .TUESDAY...Mostly sunny. Highs in the upper 50s. Northeast winds
 5 to 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows around 40. Northeast winds
@@ -498,12 +495,13 @@ Highs around 70.
 
 $$
 
-SCZ024-081200-
+SCZ024-081515-
 Dillon-
 Including the city of Dillon
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows in the upper 30s. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 30s. Northeast
@@ -532,12 +530,12 @@ upper 60s. Chance of rain 60 percent.
 
 $$
 
-SCZ033-081200-
+SCZ033-081515-
 Marion-
 Including the cities of Marion and Mullins
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows around 40. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the mid 40s. North winds 5 to 10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds around
 5 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the mid 30s. Light and
@@ -564,12 +562,13 @@ Chance of rain 60 percent.
 
 $$
 
-SCZ032-081200-
+SCZ032-081515-
 Florence-
 Including the city of Florence
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows around 40. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Mostly sunny. Highs in the upper 50s. Northeast winds
 5 to 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the mid 30s. Northeast
@@ -596,13 +595,13 @@ Highs in the upper 60s.
 
 $$
 
-SCZ039-081200-
+SCZ039-081515-
 Williamsburg-
 Including the city of Kingstree
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Mostly clear. Lows in the lower 40s. Northwest winds
-around 5 mph, becoming northeast around 5 mph after midnight.
+.OVERNIGHT...Clear. Lows in the mid 40s. North winds around
+5 mph.
 .TUESDAY...Mostly sunny. Highs in the upper 50s. Northeast winds
 around 5 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the upper 30s. Light and
@@ -630,12 +629,13 @@ Highs in the upper 60s.
 
 $$
 
-SCZ017-081200-
+SCZ017-081515-
 Marlboro-
 Including the cities of Bennettsville and McColl
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows in the upper 30s. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the lower 30s. Northeast
@@ -664,13 +664,14 @@ Highs in the upper 60s.
 
 $$
 
-SCZ023-081200-
+SCZ023-081515-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-600 PM EST Mon Dec 7 2026
+911 PM EST Mon Dec 7 2026
 
-.TONIGHT...Clear. Lows in the upper 30s. North winds 5 to 10 mph.
+.OVERNIGHT...Clear. Lows in the lower 40s. North winds 5 to
+10 mph.
 .TUESDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .TUESDAY NIGHT...Mostly cloudy. Lows in the mid 30s. Northeast
