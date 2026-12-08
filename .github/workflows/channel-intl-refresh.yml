@@ -78,7 +78,7 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "7/15 * * * *"
+    - cron: "7 * * * *"
 
 permissions:
   contents: write
