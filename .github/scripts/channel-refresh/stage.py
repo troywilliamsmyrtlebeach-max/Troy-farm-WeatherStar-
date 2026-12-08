@@ -86,7 +86,10 @@ _EYE_MAP = {"Fair": ("Fair", 1), "Sunny": ("Sunny", 0), "Clear": ("Clear", 0),
             "Cloudy": ("Cloudy", 3), "Fog": ("Fog", 45), "Light Rain": ("Light Rain", 61), "Rain": ("Rain", 63),
             "Heavy Rain": ("Heavy Rain", 65), "Light Snow": ("Light Snow", 71),
             "Snow": ("Snow", 73), "Heavy Snow": ("Heavy Snow", 75),
-            "Thunderstorm": ("Thunderstorm", 95)}
+            "Thunderstorm": ("Thunderstorm", 95),
+            # Dec 7, 2026 - Troy's pick-list additions (resolve via _EYE_MAP_LOOKUP):
+            "Overcast": ("Overcast", 3), "Mostly Clear": ("Mostly Clear", 1), "A Few Clouds": ("A Few Clouds", 1),
+            "Fog and Mist": ("Fog and Mist", 45), "Heavy Thunderstorm": ("Heavy Thunderstorm", 95)}
 # Case-insensitive lookup: Troy types by voice, so "fair", "FAIR" and "Fair"
 # must all resolve to the canonical key. Duplicate keys that differ only in
 # case ("Partly cloudy"/"Partly Cloudy") map to the same value, so the last
@@ -105,6 +108,10 @@ def _resolve_sky_override(_dispatch_word, _clear, _path, _now):
     _now: tz-aware UTC datetime for age math.
     """
     _dispatch_word = (_dispatch_word or "").strip()
+    # "None" is the workflow choice default - it means no override, so treat
+    # it as empty (a default dispatch is a plain refresh, not an override).
+    if _dispatch_word.lower() == "none":
+        _dispatch_word = ""
     # Accept any capitalisation: resolve to the canonical _EYE_MAP key.
     # Unknown words still fall through to the assert below ("stop, do not guess").
     _dispatch_word = _EYE_MAP_LOOKUP.get(_dispatch_word.lower(), _dispatch_word)
@@ -1300,7 +1307,8 @@ except Exception as _e:
 # or Sunny; under Cloudy/Mostly Cloudy/Overcast/precipitation ALWAYS stage
 # the actual KCRE ceiling. Override the KCRE-derived ceiling to None
 # (UNLIMITED) for the clear-sky set. Future run scripts must carry this.
-if SKY_WORD in ("Fair", "Partly cloudy", "Clear", "Sunny", "Variably Cloudy"):
+# Dec 7, 2026: clear-sky set extended with Mostly Clear + A Few Clouds (Troy's pick-list words).
+if SKY_WORD in ("Fair", "Partly cloudy", "Clear", "Sunny", "Variably Cloudy", "Mostly Clear", "A Few Clouds"):
     if CEILING_FT is not None:
         print("Troy vis/ceiling rule: staged sky %s -> ceiling UNLIMITED (KCRE reported %d ft, not staged)" % (SKY_WORD, CEILING_FT))
     CEILING_FT = None
