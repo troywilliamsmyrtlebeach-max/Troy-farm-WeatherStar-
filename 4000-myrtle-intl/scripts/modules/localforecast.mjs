@@ -38,14 +38,13 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-09T07:44:08+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-09T17:54:35+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'OVERNIGHT... Mostly cloudy, with a low around 41. North wind around 2 mph. Precip chance 1%.',
-				'WEDNESDAY... Mostly cloudy, with a high near 59. North wind around 5 mph. Precip chance 4%.',
-				'WEDNESDAY NIGHT... Rain showers after 9pm. Cloudy, with a low around 44. Northeast wind around 1 mph. Chance of precipitation is 80%. New rainfall amounts less than a tenth of an inch possible. Precip chance 79%.',
+				'THIS AFTERNOON... Mostly cloudy, with a high near 59. North wind around 5 mph. Precip chance 4%.',
+				'TONIGHT... Rain showers after 9pm. Cloudy, with a low around 45. Northeast wind around 1 mph. Chance of precipitation is 80%. New rainfall amounts less than a tenth of an inch possible. Precip chance 79%.',
 				'THURSDAY... A chance of rain showers before 1pm. Cloudy, with a high near 58. Northwest wind 1 to 5 mph. Chance of precipitation is 50%. New rainfall amounts between a tenth and quarter of an inch possible. Precip chance 52%.',
 				'THURSDAY NIGHT... Partly cloudy, with a low around 41. West wind 5 to 12 mph, with gusts as high as 18 mph. Precip chance 5%.',
-				'FRIDAY... Sunny, with a high near 55. Precip chance 2%.',
+				'FRIDAY... Sunny, with a high near 55. West wind 9 to 14 mph, with gusts as high as 23 mph. Precip chance 2%.',
 				'FRIDAY NIGHT... Clear, with a low around 32. Precip chance 0%.',
 				'SATURDAY... Sunny, with a high near 57. Precip chance 0%.',
 				'SATURDAY NIGHT... Partly cloudy, with a low around 40. Precip chance 0%.',
@@ -53,7 +52,8 @@ class LocalForecast extends WeatherDisplay {
 				'SUNDAY NIGHT... Rain showers. Mostly cloudy, with a low around 59. Chance of precipitation is 80%. Precip chance 75%.',
 				'MONDAY... Rain showers before 7am, then showers and thunderstorms. Cloudy, with a high near 72. Chance of precipitation is 90%. Precip chance 86%.',
 				'MONDAY NIGHT... Showers and thunderstorms likely. Mostly cloudy, with a low around 58. Chance of precipitation is 70%. Precip chance 74%.',
-				'TUESDAY... A chance of rain showers. Partly sunny, with a high near 68. Precip chance 29%.',
+				'TUESDAY... A chance of rain showers. Partly sunny, with a high near 68. Chance of precipitation is 30%. Precip chance 29%.',
+				'TUESDAY NIGHT... A chance of rain showers. Mostly cloudy, with a low around 46. Precip chance 36%.',
 				];
 		} else {
 			this.screenTexts = conditions.map((condition) => condition.Text);
