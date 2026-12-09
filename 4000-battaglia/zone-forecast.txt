@@ -1,18 +1,19 @@
-Expires:202612091200;;684003
-FPUS52 KILM 082259
+Expires:202612091515;;684003
+FPUS52 KILM 090203
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-NCZ106-091200-
+NCZ106-091515-
 Coastal Pender-
 Including the city of Surf City
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the upper 30s. Northeast winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the mid 40s. Northeast winds
+around 5 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -42,16 +43,16 @@ Highs in the upper 60s.
 
 $$
 
-NCZ105-091200-
+NCZ105-091515-
 Inland Pender-
 Including the city of Burgaw
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Northeast winds around 5 mph this
-evening, becoming light and variable.
-.WEDNESDAY...Mostly cloudy. A slight chance of rain showers in
-the afternoon. Highs in the upper 50s. North winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the upper 30s. Northeast winds
+around 5 mph late this evening, becoming light and variable.
+.WEDNESDAY...Mostly cloudy. A slight chance of showers in the
+afternoon. Highs in the upper 50s. North winds around 5 mph.
 Chance of rain 20 percent.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
 then showers after midnight. Lows in the lower 40s. Light and
@@ -79,13 +80,13 @@ sunny. A 40 percent chance of showers. Highs in the upper 60s.
 
 $$
 
-NCZ108-091200-
+NCZ108-091515-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
 cloudy. Lows in the lower 40s. Northeast winds 5 to 10 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 5 to 10 mph.
@@ -116,13 +117,14 @@ Highs in the upper 60s.
 
 $$
 
-NCZ107-091200-
+NCZ107-091515-
 Inland New Hanover-
 Including the city of Wilmington
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the upper 30s. Northeast winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the lower 40s. Northeast winds
+around 5 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -149,14 +151,15 @@ showers. Lows in the mid 50s. Highs in the upper 60s.
 
 $$
 
-NCZ110-091200-
+NCZ110-091515-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the lower 40s. Northeast winds 5 to 10 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the upper 40s. Northeast winds
+5 to 10 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 5 to 10 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -185,14 +188,15 @@ Highs in the upper 60s.
 
 $$
 
-NCZ109-091200-
+NCZ109-091515-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows around 40. Northeast winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the lower 40s. Northeast winds
+around 5 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -221,13 +225,13 @@ Highs in the upper 60s.
 
 $$
 
-NCZ096-091200-
+NCZ096-091515-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Light and variable winds.
+.OVERNIGHT...Partly cloudy. Lows in the mid 30s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. A slight chance of rain showers in
 the afternoon. Highs in the upper 50s. North winds around 5 mph.
 Chance of rain 20 percent.
@@ -256,14 +260,14 @@ Highs in the upper 60s. Chance of rain 30 percent.
 
 $$
 
-NCZ099-091200-
+NCZ099-091515-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the upper 30s. Light and variable winds.
+.OVERNIGHT...Partly cloudy. Near steady temperature in the upper
+30s. Light and variable winds.
 .WEDNESDAY...Mostly cloudy. A slight chance of showers in the
 afternoon. Highs in the upper 50s. North winds around 5 mph.
 Chance of rain 20 percent.
@@ -292,14 +296,13 @@ sunny. A 30 percent chance of showers. Highs in the upper 60s.
 
 $$
 
-NCZ087-091200-
+NCZ087-091515-
 Robeson-
 Including the city of Lumberton
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Northeast winds around 5 mph this
-evening, becoming light and variable.
+.OVERNIGHT...Partly cloudy. Lows in the mid 30s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. A chance of rain showers in the
 afternoon. Highs in the upper 50s. Light and variable winds,
 becoming north around 5 mph in the afternoon. Chance of rain
@@ -330,14 +333,15 @@ Highs in the upper 60s. Chance of rain 30 percent.
 
 $$
 
-SCZ054-091200-
+SCZ054-091515-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the lower 40s. Northeast winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the mid 40s. Northeast winds
+around 5 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -367,13 +371,14 @@ Highs in the upper 60s.
 
 $$
 
-SCZ058-091200-
+SCZ058-091515-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the upper 30s. Northeast winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the lower 40s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -400,13 +405,14 @@ Highs in the upper 60s.
 
 $$
 
-SCZ059-091200-
+SCZ059-091515-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the upper 30s. Light and variable winds.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature around 40. Light and variable
+winds.
 .WEDNESDAY...Mostly cloudy. A slight chance of showers in the
 afternoon. Highs in the upper 50s. North winds around 5 mph.
 Chance of rain 20 percent.
@@ -434,13 +440,14 @@ sunny. A 30 percent chance of showers. Highs in the upper 60s.
 
 $$
 
-SCZ056-091200-
+SCZ056-091515-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the mid 40s. Northeast winds around 5 mph.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the upper 40s. Northeast winds
+around 5 mph.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -469,14 +476,14 @@ sunny. A 40 percent chance of showers. Highs in the upper 60s.
 
 $$
 
-SCZ055-091200-
+SCZ055-091515-
 Inland Georgetown-
 Including the city of Andrews
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the lower 40s. Northeast winds around 5 mph this
-evening, becoming light and variable.
+.OVERNIGHT...Clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the mid 40s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
@@ -504,17 +511,16 @@ Highs in the upper 60s.
 
 $$
 
-SCZ024-091200-
+SCZ024-091515-
 Dillon-
 Including the city of Dillon
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Northeast winds around 5 mph this
-evening, becoming light and variable.
-.WEDNESDAY...Mostly cloudy. A slight chance of rain showers in
-the afternoon. Highs in the mid 50s. Light and variable winds.
-Chance of rain 20 percent.
+.OVERNIGHT...Partly cloudy. Lows in the mid 30s. Light and
+variable winds.
+.WEDNESDAY...Mostly cloudy. A slight chance of showers in the
+afternoon. Highs in the mid 50s. Light and variable winds. Chance
+of rain 20 percent.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
 then showers after midnight. Lows in the lower 40s. Light and
 variable winds. Chance of rain 80 percent.
@@ -541,13 +547,14 @@ Chance of rain 30 percent.
 
 $$
 
-SCZ033-091200-
+SCZ033-091515-
 Marion-
 Including the cities of Marion and Mullins
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Light and variable winds.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the upper 30s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. A slight chance of showers in the
 afternoon. Highs in the upper 50s. Light and variable winds.
 Chance of rain 20 percent.
@@ -574,14 +581,14 @@ Highs in the upper 60s. Chance of rain 30 percent.
 
 $$
 
-SCZ032-091200-
+SCZ032-091515-
 Florence-
 Including the city of Florence
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Northeast winds around 5 mph this
-evening, becoming light and variable.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the upper 30s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. A slight chance of showers in the
 afternoon. Highs in the upper 50s. Light and variable winds.
 Chance of rain 20 percent.
@@ -610,13 +617,14 @@ Chance of rain 30 percent.
 
 $$
 
-SCZ039-091200-
+SCZ039-091515-
 Williamsburg-
 Including the city of Kingstree
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the upper 30s. Light and variable winds.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Near steady temperature in the lower 40s. Light and
+variable winds.
 .WEDNESDAY...Mostly cloudy. Highs in the upper 50s. North winds
 around 5 mph.
 .WEDNESDAY NIGHT...Showers. Lows in the lower 40s. Light and
@@ -645,17 +653,16 @@ Chance of rain 30 percent.
 
 $$
 
-SCZ017-091200-
+SCZ017-091515-
 Marlboro-
 Including the cities of Bennettsville and McColl
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the lower 30s. Northeast winds around 5 mph this
-evening, becoming light and variable.
-.WEDNESDAY...Mostly cloudy. A chance of rain showers in the
-afternoon. Highs in the mid 50s. Light and variable winds. Chance
-of rain 30 percent.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Lows in the mid 30s. Light and variable winds.
+.WEDNESDAY...Cloudy. A chance of rain showers in the afternoon.
+Highs in the mid 50s. Light and variable winds. Chance of rain
+30 percent.
 .WEDNESDAY NIGHT...Cloudy. A chance of showers in the evening,
 then showers after midnight. Lows in the lower 40s. Light and
 variable winds. Chance of rain 80 percent.
@@ -678,18 +685,17 @@ evening. Lows in the lower 50s. Chance of rain 50 percent.
 
 $$
 
-SCZ023-091200-
+SCZ023-091515-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-559 PM EST Tue Dec 8 2026
+903 PM EST Tue Dec 8 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. Lows in the mid 30s. Northeast winds around 5 mph this
-evening, becoming light and variable.
-.WEDNESDAY...Mostly cloudy. A chance of rain showers in the
-afternoon. Highs in the mid 50s. Light and variable winds. Chance
-of rain 40 percent.
+.OVERNIGHT...Mostly clear late this evening, then becoming mostly
+cloudy. Lows in the mid 30s. Light and variable winds.
+.WEDNESDAY...Cloudy. A chance of showers in the afternoon. Highs
+in the mid 50s. Light and variable winds. Chance of rain
+40 percent.
 .WEDNESDAY NIGHT...Showers. Lows in the lower 40s. Light and
 variable winds. Chance of rain 80 percent.
 .THURSDAY...Showers likely in the morning, then partly sunny with
