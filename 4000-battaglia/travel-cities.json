@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T06:46:51-05:00",
+  "generatedAt": "2026-12-12T07:02:26-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -20,7 +20,7 @@
       "highF": 46,
       "lowF": 31,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Chicago",
@@ -38,7 +38,7 @@
       "highF": 51,
       "lowF": 45,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Dallas",
@@ -65,7 +65,7 @@
       "highF": 51,
       "lowF": 44,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Hartford",
@@ -92,7 +92,7 @@
       "highF": 55,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Los Angeles",
@@ -114,7 +114,7 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/snow,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/snow,90?size=medium",
       "shortForecast": "Chance Light Rain then Rain And Snow",
       "highF": 39,
       "lowF": 23,
@@ -128,7 +128,7 @@
       "highF": 49,
       "lowF": 42,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Norfolk",
@@ -137,7 +137,7 @@
       "highF": 52,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Orlando",
@@ -155,7 +155,7 @@
       "highF": 48,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Pittsburgh",
