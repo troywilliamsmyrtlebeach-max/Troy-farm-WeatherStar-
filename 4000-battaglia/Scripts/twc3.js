@@ -16574,6 +16574,23 @@ var DrawCurrentConditions = function (WeatherParameters, context)
             break;
     }
 
+    // TROY-FARM (2026-12-12, Troy's request): every letter in the
+    // bottom ticker is CAPITAL LETTERS. Uppercase here, at the one
+    // draw point for all ticker frames, so no farm-data text can
+    // leak lower case. The Title frame is re-fitted after the
+    // transform because capitals are wider.
+    text = String(text).toUpperCase();
+    if (_UpdateWeatherCurrentConditionType == CurrentConditionTypes.Title)
+    {
+        size = "24pt";
+        context.font = size + " '" + font + "'";
+        while (context.measureText(text).width > 630 && parseInt(size, 10) > 12)
+        {
+            size = (parseInt(size, 10) - 2) + "pt";
+            context.font = size + " '" + font + "'";
+        }
+    }
+
     // Draw the current condition.
     DrawText(context, font, size, color, x, y, text, shadow);
 
@@ -16601,7 +16618,9 @@ var DrawCustomScrollText = function (WeatherParameters, context)
     // Clear the date and time area.
     context.drawImage(canvasBackGroundCurrentConditions[0], 0, 0, 640, 75, 0, 405, 640, 75);
 
-    text = _ScrollText;
+    // TROY-FARM (2026-12-12): bottom ticker ALL CAPS (see
+    // DrawCurrentConditions).
+    text = String(_ScrollText).toUpperCase();
 
     x = 640 - ((_UpdateCustomScrollTextMs / _UpdateWeatherUpdateMs) * 8);
     if (x < ((text.length + 10) * 15 * -1)) // Wait an extra 5 characters.
@@ -16646,6 +16665,10 @@ var DrawScrollHazardText = function (WeatherParameters, context)
     {
         text = WeatherHazardConditions.HazardsScrollText;
     }
+
+    // TROY-FARM (2026-12-12): bottom ticker ALL CAPS (see
+    // DrawCurrentConditions).
+    text = String(text).toUpperCase();
 
     x = 640 - ((_UpdateScrollHazardTextMs / _UpdateWeatherUpdateMs) * 5);
     if (x < ((text.length + 10) * 15 * -1)) // Wait an extra 5 characters.
