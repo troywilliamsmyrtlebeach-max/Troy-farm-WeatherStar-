@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T01:31:57-05:00",
+  "generatedAt": "2026-12-12T01:46:41-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -17,17 +17,17 @@
       "name": "Boston",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 47,
-      "lowF": 32,
+      "highF": 46,
+      "lowF": 31,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 54,
-      "lowF": 33,
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/rain_showers,20?size=medium",
+      "shortForecast": "Mostly Sunny then Slight Chance Rain Showers",
+      "highF": 56,
+      "lowF": 35,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -44,8 +44,8 @@
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 72,
-      "lowF": 44,
+      "highF": 73,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/rain,20?size=medium",
-      "shortForecast": "Mostly Sunny then Slight Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct/rain,40?size=medium",
+      "shortForecast": "Mostly Sunny then Chance Light Rain",
       "highF": 59,
       "lowF": 35,
       "isDaytime": true,
@@ -198,7 +198,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/snow,40/bkn?size=medium",
       "shortForecast": "Chance Snow Showers then Partly Sunny",
       "highF": 42,
-      "lowF": 34,
+      "lowF": 35,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -206,8 +206,8 @@
       "name": "Tampa",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 73,
-      "lowF": 62,
+      "highF": 75,
+      "lowF": 63,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -216,7 +216,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 50,
-      "lowF": 36,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Sunday"
     }
