@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T13:33:29-05:00",
+  "generatedAt": "2026-12-12T13:47:30-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/snow,90?size=medium",
-      "shortForecast": "Chance Light Rain then Rain And Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,70?size=medium",
+      "shortForecast": "Light Snow Likely",
       "highF": 39,
       "lowF": 23,
       "isDaytime": true,
@@ -141,8 +141,8 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 74,
       "lowF": 61,
       "isDaytime": true,
@@ -206,7 +206,7 @@
       "name": "Tampa",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 75,
+      "highF": 74,
       "lowF": 63,
       "isDaytime": true,
       "dayName": "Saturday"
