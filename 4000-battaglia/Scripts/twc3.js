@@ -45,6 +45,7 @@ var divCeiling;
 var divVisibility;
 var divWind;
 var divPressure;
+var divCloudCover;
 var divGust;
 var divHeatIndex;
 var canvasCurrentWeather;
@@ -268,6 +269,9 @@ var ApplyFarmConditions = function (WeatherParameters)
     cc.VisibilityC = Math.round(parseFloat(f.visibility) * 10) / 10;
     cc.Ceiling = (f.ceiling != null && f.ceiling !== "" ? parseInt(f.ceiling, 10) : "");
     cc.CeilingC = "";
+    // TROY-FARM (2026-12-11): cloud cover % from farm-data.json,
+    // shown under Pressure on Current Conditions (Troy approved).
+    cc.CloudCover = (f.cloudCover != null && f.cloudCover !== "" && !isNaN(parseFloat(f.cloudCover))) ? Math.max(0, Math.min(100, Math.round(parseFloat(f.cloudCover)))) : "";
     cc.HeatIndex = tempF;
     cc.HeatIndexC = cc.TemperatureC;
     cc.WindChill = "";
@@ -3666,6 +3670,7 @@ setTimeout(() =>
         divVisibility = $("#divVisibility");
         divWind = $("#divWind");
         divPressure = $("#divPressure");
+        divCloudCover = $("#divCloudCover");
         divGust = $("#divGust");
         divHeatIndex = $("#divHeatIndex");
         canvasCurrentWeather = $("#canvasCurrentWeather");
@@ -6990,6 +6995,7 @@ var PopulateCurrentConditions = function (WeatherParameters)
     divVisibility.html("Visibility: " + parseInt(WeatherCurrentConditions.Visibility) + " mi.");
     divWind.html("Wind: " + WeatherCurrentConditions.WindDirection + " " + WeatherCurrentConditions.WindSpeed);
     divPressure.html("Pressure: " + WeatherCurrentConditions.Pressure + " " + WeatherCurrentConditions.PressureDirection);// + " " + WeatherCurrentConditions.PressureDirection);
+    divCloudCover.html(WeatherCurrentConditions.CloudCover === "" || WeatherCurrentConditions.CloudCover == null ? "" : "Cloud Cover: " + WeatherCurrentConditions.CloudCover + "%");
     
     //switch (WeatherCurrentConditions.PressureDirection)
     //{
@@ -7109,6 +7115,15 @@ var PopulateCurrentConditions = function (WeatherParameters)
                     DrawTriangle(context, "#FFFF00", 550, 324, 541, 314, 559, 314);
                     DrawBox(context, "#FFFF00", 548, 301, 4, 15);
                     break;
+            }
+
+            // TROY-FARM (2026-12-11): Cloud Cover directly under
+            // Pressure (y 365, the row below Pressure at y 325).
+            // Farm HeatIndex is staged equal to temperature, so this
+            // row is otherwise empty on the farm screen.
+            if (WeatherCurrentConditions.CloudCover !== "" && WeatherCurrentConditions.CloudCover != null)
+            {
+                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "Cloud Cover: " + WeatherCurrentConditions.CloudCover + "%", 2);
             }
 
             //WeatherCurrentConditions.HeatIndex = "100";
