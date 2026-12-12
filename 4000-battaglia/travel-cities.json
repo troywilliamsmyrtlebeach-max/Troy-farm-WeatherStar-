@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T13:17:35-05:00",
+  "generatedAt": "2026-12-12T13:33:29-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -51,8 +51,8 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/few/snow,20?size=medium",
-      "shortForecast": "Sunny then Slight Chance Light Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct/snow,20?size=medium",
+      "shortForecast": "Mostly Sunny then Slight Chance Light Snow",
       "highF": 36,
       "lowF": 18,
       "isDaytime": true,
@@ -69,7 +69,7 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 46,
       "lowF": 29,
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,70?size=medium",
-      "shortForecast": "Light Snow Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/snow,90?size=medium",
+      "shortForecast": "Chance Light Rain then Rain And Snow",
       "highF": 39,
       "lowF": 23,
       "isDaytime": true,
