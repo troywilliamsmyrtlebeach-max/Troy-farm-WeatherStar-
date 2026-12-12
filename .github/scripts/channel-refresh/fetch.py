@@ -1,63 +1,107 @@
-"""Curl-based fetch - GitHub Actions port (mirrors the Muse run-1249 fetch
-(URLs, output filenames, recheck cadence) but uses curl, because the
-egress tunnel returns 403 for Python urllib CONNECTs to *.wunderground.com
-while curl succeeds (verified 2026-11-25 ~19:35 EST). Stage script reads
-only the files, so the fetch tool does not matter. Log goes to
-fetch_run1249.log (same file the urllib run wrote to)."""
-import os, time, subprocess
+"""Fetch live public sources for Troy's hourly OSOILM-first refresh.
+
+Current farm conditions come only from the latest NWS OSO product for ILM
+(api.weather.gov), parsed in stage.py from the exact
+CALABASH-FARM AT BRUNSWICK row. Weather Underground is not fetched.
+No API key or credential is used.
+
+Schedule reliability: the workflow starts once at :31. On a scheduled run,
+if the newest OSO bulletin is still the previous hour's (issuance >45 min
+old), this script retries the index/product for up to about 4.5 minutes
+inside the same run. That is preferable to duplicate :31 and :32 workflow
+runs racing/queueing and potentially committing twice. Manual dispatch does
+not wait for the next bulletin; it uses the latest valid row (stage.py still
+rejects partial/MM or >3-hour-old rows).
+"""
+import json
+import os
+import subprocess
+import sys
+import time
 from datetime import datetime, timezone
 
 RUN = int(os.environ.get("REFRESH_RUN_ID", datetime.now(timezone.utc).strftime("%Y%m%d%H%M")))
 HF = os.environ["WORK_DIR"]
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+EVENT = os.environ.get("REFRESH_EVENT", "")
+UA = "Muse-WeatherStar-Channel (Troy farm CALABASH-FARM AT BRUNSWICK; public NWS data)"
 
-def fetch(url, path, tries=3):
+
+def fetch(url, path, tries=3, min_bytes=1000, accept=None):
     last = ""
     for i in range(tries):
-        r = subprocess.run(["curl", "-sS", "--max-time", "120", "-A", UA,
-                            "-o", path, url], capture_output=True, text=True)
-        if r.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 1000:
-            print("OK %s -> %s %d bytes" % (url[:80], os.path.basename(path), os.path.getsize(path)), flush=True)
+        cmd = ["curl", "-sS", "--max-time", "120", "-A", UA, "-o", path]
+        if accept:
+            cmd += ["-H", f"Accept: {accept}"]
+        cmd.append(url)
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > min_bytes:
+            print("OK %s -> %s %d bytes" % (url[:100], os.path.basename(path), os.path.getsize(path)), flush=True)
             return True
-        last = (r.stderr or "")[:200]
-        print("TRY %d FAIL %s: rc=%s %r" % (i + 1, url[:80], r.returncode, last), flush=True)
+        last = (r.stderr or "")[:300]
+        print("TRY %d FAIL %s: rc=%s %r" % (i + 1, url[:100], r.returncode, last), flush=True)
         if os.path.exists(path):
             os.remove(path)
-        time.sleep(5)
+        if i + 1 < tries:
+            time.sleep(5)
     print("FAILED %s %r" % (url, last), flush=True)
     return False
 
-# WU dashboard x4 (separate fetches)
-for suffix in ("a", "b", "c", "d"):
-    fetch("https://www.wunderground.com/dashboard/pws/KNCCAROL120",
-          os.path.join(HF, "wu_run%d_%s.html" % (RUN, suffix)))
-# Recheck generations (a,b each), ~60s apart
-for gen in ("recheck", "recheck2", "recheck3", "recheck4", "recheck5"):
-    time.sleep(60)
-    for suffix in ("a", "b"):
-        fetch("https://www.wunderground.com/dashboard/pws/KNCCAROL120",
-              os.path.join(HF, "wu_run%d_%s_%s.html" % (RUN, gen, suffix)))
-fetch("https://www.wunderground.com/weather/us/nc/carolina-shores/KNCCAROL120",
-      os.path.join(HF, "wundermap_run%d.html" % RUN))
-fetch("https://forecast.weather.gov/product.php?site=NWS&issuedby=ILM&product=OSO&format=CI&version=1&glossary=0",
-      os.path.join(HF, "oso_run%d.html" % RUN))
+
+def fetch_osoilm():
+    """Fetch latest OSO index + product; retry inside scheduled runs."""
+    index_path = os.path.join(HF, "osoilm_index_run%d.json" % RUN)
+    product_path = os.path.join(HF, "osoilm_product_run%d.json" % RUN)
+    attempts = 7 if EVENT == "schedule" else 1
+    last_product = None
+
+    for attempt in range(1, attempts + 1):
+        if not fetch(
+            "https://api.weather.gov/products/types/OSO/locations/ILM",
+            index_path,
+            tries=3,
+            min_bytes=100,
+            accept="application/ld+json",
+        ):
+            raise SystemExit("OSOILM index fetch failed; leaving latest staged readings up")
+        with open(index_path, encoding="utf-8") as fh:
+            index = json.load(fh)
+        graph = index.get("@graph") or []
+        latest_url = graph[0].get("@id") if graph else None
+        if not latest_url:
+            raise SystemExit("OSOILM index has no @graph[0].@id; leaving latest staged readings up")
+        if not fetch(latest_url, product_path, tries=3, min_bytes=100, accept="application/ld+json"):
+            raise SystemExit("OSOILM product fetch failed; leaving latest staged readings up")
+        with open(product_path, encoding="utf-8") as fh:
+            last_product = json.load(fh)
+        issuance_raw = last_product.get("issuanceTime")
+        try:
+            issuance = datetime.fromisoformat(str(issuance_raw).replace("Z", "+00:00"))
+            if issuance.tzinfo is None:
+                issuance = issuance.replace(tzinfo=timezone.utc)
+            age_min = (datetime.now(timezone.utc) - issuance).total_seconds() / 60.0
+        except Exception:
+            age_min = 9999.0
+        print(
+            "OSOILM attempt %d/%d issuance %s age %.1f min product %s"
+            % (attempt, attempts, issuance_raw, age_min, last_product.get("id")),
+            flush=True,
+        )
+        # At :31 the expected bulletin was issued around :30. An issuance
+        # older than 45 minutes is almost certainly last hour's bulletin.
+        if EVENT != "schedule" or age_min <= 45 or attempt == attempts:
+            return last_product
+        print("OSOILM bulletin not yet rolled to this hour; waiting 45s inside same run", flush=True)
+        time.sleep(45)
+    return last_product
+
+
+fetch_osoilm()
+
 fetch("https://api.weather.gov/gridpoints/ILM/68,59/forecast",
       os.path.join(HF, "nws_forecast_run%d.json" % RUN))
-# RUN-1239 FIX: the generic fetch() above requires >1000 bytes, but a
-# 0-feature alerts response is only 229 bytes - fetch() "failed" it 3x and
-# deleted the file, aborting the stage at the alerts assert (run 1239 first
-# attempt). Fetch alerts separately with a >100-byte threshold.
-_alerts_path = os.path.join(HF, "alerts_run%d.json" % RUN)
-_r = subprocess.run(["curl", "-sS", "--max-time", "120", "-A", UA,
-                     "-o", _alerts_path,
-                     "https://api.weather.gov/alerts/active?point=33.92,-78.57"],
-                    capture_output=True, text=True)
-if _r.returncode == 0 and os.path.exists(_alerts_path) and os.path.getsize(_alerts_path) > 100:
-    print("OK alerts -> %s %d bytes" % (os.path.basename(_alerts_path), os.path.getsize(_alerts_path)), flush=True)
-else:
-    print("ALERTS FAIL rc=%s stderr=%r - removing partial file" % (_r.returncode, _r.stderr[:300]), flush=True)
-    if os.path.exists(_alerts_path):
-        os.remove(_alerts_path)
+# Alerts can be a small 0-feature JSON response; use a >100-byte threshold.
+fetch("https://api.weather.gov/alerts/active?point=33.92,-78.57",
+      os.path.join(HF, "alerts_run%d.json" % RUN), min_bytes=100)
 fetch("https://api.weather.gov/stations/KCRE/observations/latest",
       os.path.join(HF, "kcre_run%d.json" % RUN))
 fetch("https://forecast.weather.gov/product.php?site=ILM&issuedby=ILM&product=ZFP&format=CI&version=1&glossary=0",
@@ -68,7 +112,7 @@ _map_url = "https://aviationweather.gov/api/data/metar?format=xml&hours=1&bbox=3
 _map_path = os.path.join(HF, "regional-map-metars_run%d.xml" % RUN)
 _r = subprocess.run(["curl", "-sS", "--max-time", "120", "--retry", "3", "--retry-all-errors",
                      "-A", UA, "-o", _map_path, _map_url], capture_output=True, text=True)
-if _r.returncode == 0 and os.path.getsize(_map_path) > 100000:
+if _r.returncode == 0 and os.path.exists(_map_path) and os.path.getsize(_map_path) > 100000:
     print("OK curl bbox -> %s %d bytes" % (os.path.basename(_map_path), os.path.getsize(_map_path)), flush=True)
 else:
     print("CURL BBOX FAIL rc=%s stderr=%r - removing partial file" % (_r.returncode, _r.stderr[:300]), flush=True)
@@ -77,12 +121,10 @@ else:
 for kind in ("temp", "prcp"):
     fetch("https://www.cpc.ncep.noaa.gov/products/predictions/30day/off14_%s.gif" % kind,
           os.path.join(HF, "cpc_off14_%s_run%d.gif" % (kind, RUN)))
-fetch("https://www.wunderground.com/history/monthly/us/nc/carolina-shores/KNCCAROL120/date/2026-11",
-      os.path.join(HF, "wu_monthly_run%d.html" % RUN))
 fetch("https://api.weather.gov/gridpoints/ILM/68,59/forecast",
       os.path.join(HF, "nws_forecast_run%d_recheck.json" % RUN))
 fetch("https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/se/GEOCOLOR/GOES19-SE-GEOCOLOR-600x600.gif",
       os.path.join(HF, "goes_run%d.gif" % RUN))
 fetch("https://radar.weather.gov/ridge/standard/KLTX_loop.gif",
       os.path.join(HF, "kltx_run%d.gif" % RUN))
-print("FETCH DONE", flush=True)
+print("FETCH DONE (OSOILM-first; Weather Underground not fetched)", flush=True)

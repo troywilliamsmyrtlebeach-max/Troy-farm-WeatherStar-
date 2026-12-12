@@ -1,12 +1,14 @@
-"""Channel / International / Battaglia 15-minute refresh - GitHub Actions port.
+"""Channel / International / Battaglia hourly OSOILM refresh - GitHub Actions.
 
-Adapted from the Muse pipeline's run-1249 stage script (2026-11-27). Same
-fetch+stage logic, same asserts, same staging rules (sky from Open-Meteo
-cloud cover at the farm point with the thin-cirrus cap, Nov 22 vis/ceiling
-rule, precip triple-check, wind/rounding/pressure-trend rules, source order
-WU -> WunderMap -> OSOILM). Runs entirely inside GitHub: the checkout is the
-repo, GITHUB_TOKEN pushes, no Muse involvement. Differences from the Muse
-version are marked ACTIONS.
+Troy's Dec 11, 2026 source decision: current farm conditions come from the
+NWS OSOILM exact CALABASH-FARM AT BRUNSWICK row, scheduled hourly at :31
+(after the station posts around :26), with manual workflow dispatch retained
+as backup. Weather Underground is not fetched for current conditions. Sky
+remains Troy's 3-hour eye override first, otherwise farm-point Open-Meteo
+cloud cover with the thin-cirrus cap and the existing GOES freshness cross-
+check; visibility/ceiling retain the existing KCRE exception. A partial/MM
+or >3-hour-old OSOILM row aborts before farm-data is written, leaving the
+latest staged readings up rather than substituting another station.
 """
 import json, os, re, shutil, hashlib, glob, subprocess, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -288,273 +290,45 @@ if _tc.returncode != 0:
 _tc_now = json.load(open(os.path.join(SRC, "4000-battaglia/travel-cities.json")))
 print("travel-cities.json regenerated (generatedAt %s; %d cities)" % (_tc_now.get("generatedAt"), len(_tc_now.get("cities", []))))
 
-# --- WU dashboard, widget-scoped parse with per-widget units (unit-flip-safe) ---
-def parse_wu_widgets(path):
-    h = open(path).read()
-    def widget(tag):
-        m = re.search(r'<%s[^>]{0,600}>' % tag, h)
-        assert m, "%s missing in %s" % (tag, path)
-        return m.group(0)
-    def attr(tag_html, k):
-        m = re.search(k + r'="([^"]*)"', tag_html)
-        assert m, "%s missing in %s" % (k, tag_html[:80])
-        return m.group(1)
-    t = widget("temp-widget-view")
-    w = widget("wind-widget-view")
-    p = widget("pressure-widget-view")
-    hu = widget("humidity-widget-view")
-    unit = attr(t, "data-unit")
-    assert attr(w, "data-unit") == unit and attr(p, "data-unit") == unit and attr(hu, "data-unit") == unit, \
-        "widget units disagree in %s" % path
-    m = re.search(r'data-obs-time-utc="([^"]*)"', h)
-    assert m, "obs time missing in %s" % path
-    raw = {
-        "temp": float(attr(t, "data-temp")),
-        "feels": float(attr(t, "data-feels-like")),
-        "dew": float(attr(hu, "data-dew-point")),
-        "pressure": float(attr(p, "data-pressure")),
-        "humidity": int(attr(hu, "data-humidity")),
-        "wind": float(attr(w, "data-wind-speed")),
-        "gust": float(attr(w, "data-wind-gust")),
-        "wind_dir": int(attr(w, "data-wind-dir")),
-        "obs": m.group(1),
-        "unit": unit,
-    }
-    if unit == "m":
-        c = dict(raw)
-        c["temp"] = raw["temp"] * 1.8 + 32
-        c["feels"] = raw["feels"] * 1.8 + 32
-        c["dew"] = raw["dew"] * 1.8 + 32
-        c["pressure"] = raw["pressure"] / 33.8649
-        c["wind"] = raw["wind"] / 1.60936
-        c["gust"] = raw["gust"] / 1.60936
-    elif unit == "e":
-        c = dict(raw)
-    elif unit == "h":
-        c = dict(raw)
-        c["temp"] = raw["temp"] * 1.8 + 32
-        c["feels"] = raw["feels"] * 1.8 + 32
-        c["dew"] = raw["dew"] * 1.8 + 32
-        c["pressure"] = raw["pressure"] / 33.8649
-    else:
-        raise AssertionError("unknown widget unit %r in %s" % (unit, path))
-    c["unit"] = unit
-    return c
-
-def gen(files):
-    vals = [parse_wu_widgets(os.path.join(HF, f)) for f in files]
-    # RUN-726 FIX (same class as run-702/716 display-precision lessons): the
-    # station can re-report IDENTICAL values under a NEW obs timestamp inside
-    # one generation pair (r3a obs 17:06:40 vs r3b 17:06:53, all values equal).
-    # The old _key included the obs string, so the pair assert aborted the
-    # run pre-write. Values agreeing at display precision stage the LATEST
-    # obs; only a real value disagreement still aborts.
-    def _vkey(v):
-        return (round(v["temp"], 1), round(v["feels"], 1), round(v["dew"], 1),
-                round(v["pressure"], 2), v["humidity"], int(v["wind"] + 0.5),
-                int(v["gust"] + 0.5), v["wind_dir"])
-    if all(_vkey(v) == _vkey(vals[0]) for v in vals):
-        latest = max(vals, key=lambda v: _obs_dt(v))
-        if len(set(v["obs"] for v in vals)) > 1:
-            print("NOTE: %s values identical at display precision, obs times differ %s - staging latest obs %s" % (
-                files, [v["obs"][:25] for v in vals], latest["obs"][:25]))
-        return latest
-    # RUN-737 FIX (same class as run-726 value-only pair comparison): a pair
-    # can carry two DIFFERENT obs timestamps AND different wind directions
-    # (r2a obs 19:48:10 dir 90 E, r2b obs 19:49:14 dir 23 NNE) while every
-    # other value agrees at display precision. At 2 mph sustained the vane
-    # is noisy (this run's gens read 0/90/23/90/68; OSO 1441Z reads 340,
-    # RC 1441n reads 158) - direction is not a value disagreement. Stage
-    # the LATEST obs with a NOTE; only a real non-dir value disagreement
-    # still aborts.
-    def _vkey_nodir(v):
-        return (round(v["temp"], 1), round(v["feels"], 1), round(v["dew"], 1),
-                round(v["pressure"], 2), v["humidity"], int(v["wind"] + 0.5),
-                int(v["gust"] + 0.5))
-    if all(_vkey_nodir(v) == _vkey_nodir(vals[0]) for v in vals):
-        latest = max(vals, key=lambda v: _obs_dt(v))
-        print("NOTE: %s agree at display precision except wind dir %s (obs %s) - light-wind vane noise; staging latest obs %s dir %d" % (
-            files, [v["wind_dir"] for v in vals], [v["obs"][:25] for v in vals], latest["obs"][:25], latest["wind_dir"]))
-        return latest
-    # RUN-750 FIX (same class as run-726/737): a pair can straddle a station
-    # re-report - r4a obs 23:06:20 (63.3F wind 1 dir 270) vs r4b obs 23:07:27
-    # (63.1F wind 5 dir 45), dew/P/RH/gust identical, and r5 (23:08:03)
-    # corroborates the new temp 63.1F. A new obs ~1 min later is drift, not
-    # a serving failure. Stage the LATEST obs with a NOTE when the pair's
-    # values sit inside the standing cross-check tolerances (temp/feels/dew
-    # 2.0F, P 0.02 inHg, RH 2, wind/gust 5.0 mph); anything wider still
-    # aborts at the _key assert below.
-    # RUN-846 FIX (same class): r4a obs 23:21:20 wind 11.3 km/h dir 45 vs
-    # r4b obs 23:22:27 wind 3.2 km/h dir 23, everything else identical,
-    # r5 (23:23:10/23Z) corroborates the new 2 mph - a genuine re-report
-    # straddle, but the raw converted wind swing is 7.02-1.99 = 5.03 mph,
-    # 0.03 over the 5.0 tolerance: a km/h quantization artifact. At
-    # whole-mph display precision (the run-702 rule used by _key) the
-    # swing is exactly 7-2 = 5 mph. Wind/gust tolerances are now compared
-    # at whole-mph display precision, matching the tolerance's intent;
-    # temp/feels/dew/P/RH stay raw. Future runs must carry this version.
-    if len(set(v["obs"] for v in vals)) > 1:
-        _d = lambda k: max(abs(a[k] - b[k]) for a in vals for b in vals)
-        _dw = lambda k: max(abs(int(a[k] + 0.5) - int(b[k] + 0.5)) for a in vals for b in vals)
-        if (_d("temp") <= 2.0 and _d("feels") <= 2.0 and _d("dew") <= 2.0
-                and _d("pressure") <= 0.02 and _d("humidity") <= 2
-                and _dw("wind") <= 5.0 and _dw("gust") <= 5.0):
-            latest = max(vals, key=lambda v: _obs_dt(v))
-            print("NOTE: %s straddle a station re-report (obs %s, temp %.1f->%.1fF wind %.0f->%.0f dir %s) - drift within cross-check tolerances; staging latest obs %s" % (
-                files, [v["obs"][:25] for v in vals], vals[0]["temp"], latest["temp"],
-                vals[0]["wind"], latest["wind"], [v["wind_dir"] for v in vals], latest["obs"][:25]))
-            return latest
-    # RUN-861 FIX: a pair can straddle a station re-report where ONLY the
-    # sustained wind spikes for a single obs (r1a 03:02:29 wind 2 gust 7 vs
-    # r1b 03:03:33 wind 11 gust 11; temp/feels/dew/P/RH/dir identical) and
-    # the spike reverts within minutes - r2-r5 read wind 2/4/2/2, gust 11.
-    # The 5 mph wind tolerance above is for genuine re-report drift, not
-    # a one-obs spike. When the pair agrees on every non-wind value at
-    # display precision, obs differ, and >=2 later generations already on
-    # disk corroborate the LATEST pair obs's gust while their sustained
-    # wind sits within 5 mph (display) of the EARLIER pair obs's wind,
-    # the spike is transient: stage the latest pair obs with a NOTE.
-    # Anything else still aborts at the _key assert below.
-    if len(set(v["obs"] for v in vals)) > 1:
-        _nw = lambda v: (round(v["temp"], 1), round(v["feels"], 1), round(v["dew"], 1),
-                         round(v["pressure"], 2), v["humidity"], v["wind_dir"])
-        if all(_nw(v) == _nw(vals[0]) for v in vals):
-            _lp = max(vals, key=lambda v: _obs_dt(v))
-            _ep = min(vals, key=lambda v: _obs_dt(v))
-            _later = []
-            for _f in sorted(glob.glob(os.path.join(HF, "wu_run%d_*.html" % RUN))):
-                if os.path.basename(_f) in [os.path.basename(x) for x in files]:
-                    continue
-                try:
-                    _v = parse_wu_widgets(_f)
-                except Exception:
-                    continue
-                if _obs_dt(_v) > _obs_dt(_lp):
-                    _later.append(_v)
-            if (len(_later) >= 2
-                    and all(int(x["gust"] + 0.5) == int(_lp["gust"] + 0.5) for x in _later)
-                    and all(abs(int(x["wind"] + 0.5) - int(_ep["wind"] + 0.5)) <= 5 for x in _later)):
-                print("NOTE: %s transient sustained-wind spike (obs %s wind %.0f->%.0f gust %.0f->%.0f, all other values identical; %d later gens corroborate gust %.0f, wind back to %.0f-%.0f) - staging latest pair obs %s" % (
-                    files, [v["obs"][:25] for v in vals], _ep["wind"], _lp["wind"],
-                    _ep["gust"], _lp["gust"], len(_later), _lp["gust"],
-                    min(x["wind"] for x in _later), max(x["wind"] for x in _later), _lp["obs"][:25]))
-                return _lp
-    # RUN-702 LESSON: WU can serve MIXED units WITHIN one generation pair
-    # (recheck2: a="m" wind 3.2 km/h/gust 8 km/h, b="h" wind 2 mph/gust 5 mph
-    # - same obs 11:04:40, same temp/dew/P/RH/dir, wind/gust equal only after
-    # unit conversion + whole-mph rounding). Compare the CONVERTED observation
-    # at display precision, not the raw widget dicts (unit label + km/h->mph
-    # float rounding differ even for the identical observation). Same obs
-    # time, temps/dew/P/RH/dir exact, wind/gust equal at whole mph.
-    def _key(v):
-        # RUN-1125 FIX: dew compared at whole-degree display precision (was
-        # 1-decimal) - r2's hybrid ("h") gen converts dew 64.9F while the
-        # imperial gens read 65.0F for the SAME obs; a 0.1F unit-conversion
-        # quantization artifact, same class as the run-846 km/h wind artifact.
-        # Dew displays whole-degree everywhere, so 64.9 and 65.0 stage the
-        # identical value; the 1-decimal comparison false-aborted pre-write.
-        return (v["obs"], round(v["temp"], 1), round(v["feels"], 1), int(v["dew"] + 0.5),
-                round(v["pressure"], 2), v["humidity"], int(v["wind"] + 0.5),
-                int(v["gust"] + 0.5), v["wind_dir"])
-    assert all(_key(v) == _key(vals[0]) for v in vals), "files in one generation differ: %s" % files
-    return vals[0]
-
-def _display_key(v):
-    # Module-level copy of gen()'s display-precision key (run-702 rule):
-    # same obs time, temps/P/RH/dir exact at 1 decimal, dew + wind/gust at
-    # whole-unit display precision (RUN-1125 FIX: dew 1-decimal -> whole
-    # degree, same quantization class as run-846 wind).
-    return (v["obs"], round(v["temp"], 1), round(v["feels"], 1), int(v["dew"] + 0.5),
-            round(v["pressure"], 2), v["humidity"], int(v["wind"] + 0.5),
-            int(v["gust"] + 0.5), v["wind_dir"])
+# --- OSOILM exact farm row (primary current-conditions source) ---
+# fetch.py saves the latest api.weather.gov OSO product JSON. The strict
+# parser rejects the whole row on any MM/partial/implausible field or an
+# observation older than 3 hours. That abort happens before farm-data writes,
+# so the latest staged readings stay up; no town/airport row is substituted.
+from osoilm import OsoilmError, parse_osoilm_product
+_now = datetime.now(timezone.utc)
+_oso_product_path = os.path.join(HF, "osoilm_product_run%d.json" % RUN)
+try:
+    with open(_oso_product_path, encoding="utf-8") as _oso_fh:
+        _oso_product = json.load(_oso_fh)
+    _oso_obs = parse_osoilm_product(_oso_product, now=_now, max_age_hours=3.0)
+except Exception as _oso_e:
+    raise AssertionError("OSOILM farm row rejected (%r) - leaving latest staged readings up" % (_oso_e,))
 
 def _obs_dt(g):
     return datetime.strptime(g["obs"][:24], "%a %b %d %Y %H:%M:%S").replace(tzinfo=timezone.utc)
 
-x4 = gen(["wu_run%d_%s.html" % (RUN, s) for s in "abcd"])
-r1 = gen(["wu_run%d_recheck_%s.html" % (RUN, s) for s in ("a", "b")])
-r2 = gen(["wu_run%d_recheck2_%s.html" % (RUN, s) for s in ("a", "b")])
-r3 = gen(["wu_run%d_recheck3_%s.html" % (RUN, s) for s in ("a", "b")])
-r4 = gen(["wu_run%d_recheck4_%s.html" % (RUN, s) for s in ("a", "b")])
-r5 = gen(["wu_run%d_recheck5_%s.html" % (RUN, s) for s in ("a", "b")])
-gens = [("x4", x4), ("r1", r1), ("r2", r2), ("r3", r3), ("r4", r4), ("r5", r5)]
-for name, g in gens:
-    print("%s unit=%s obs=%s temp=%.1fF feels=%.1fF dew=%.1fF P=%.2f inHg RH=%d wind=%.1f gust=%.1f dir=%d" % (
-        name, g["unit"], g["obs"][:25], g["temp"], g["feels"], g["dew"], g["pressure"],
-        g["humidity"], g["wind"], g["gust"], g["wind_dir"]))
-# Plausibility asserts (ranges, not exact prior values - run-427 lesson).
-_now = datetime.now(timezone.utc)
-# RUN-961 RC FALLBACK (body rule: WU/WunderMap/OSO stale -> stage RetroCast
-# whole, reject RC data older than 1h): the freshest WU obs is 03:27:25Z and
-# no newer obs exists anywhere (WunderMap 62/Rain, OSO 2227 row, RC 2256n all
-# the same obs; fresh dashboard re-fetch at 23:10 EST still 03:27:25). If the
-# newest RC file's wu_obs_utc is within 1h AND equals that obs, authorise the
-# 1h window instead of the usual 30-min gate - the staged values are that same
-# farm obs, nothing mixed or invented. Otherwise the 1800s gate stands.
-_rc_fallback_ok = False
-try:
-    _rc_max_obs = max(_obs_dt(g) for g in (x4, r1, r2, r3, r4, r5))
-    for _cand in sorted(glob.glob(os.path.expanduser("~/workspace/goals/troy-s-personal-retrocast/hidden_files/retrocast-15min-data-*.json")), reverse=True):
-        _d = json.load(open(_cand))
-        _rc_dt = datetime.fromisoformat(_d["wu_obs_utc"].replace("Z", "+00:00"))
-        if _rc_dt == _rc_max_obs and 0 <= (_now - _rc_dt).total_seconds() <= 3600:
-            _rc_fallback_ok = True
-            print("RC FALLBACK: %s wu_obs %s (%.0f min old, within 1h) == freshest WU obs - staging that obs under the body RC rule" % (os.path.basename(_cand), _d["wu_obs_utc"], (_now - _rc_dt).total_seconds() / 60))
-            break
-except Exception as _rc_e:
-    print("RC FALLBACK check failed (%r) - 30-min gate stands" % (_rc_e,))
-for g in (x4, r1, r2, r3, r4, r5):
-    # RUN-1017 FIX: temp/feels upper cap 75.0 false-aborted this run - r1 feels
-    # 75.02F (r2 75.4F) on a 73.8F / 94% RH afternoon is legitimate (feels-like
-    # runs above air temp in saturated air). Same stale-assert class as
-    # run-427/451/725 - a cap written when conditions were cooler. 30..90F is
-    # the plausibility range for a November farm afternoon; garbage parses
-    # (750F, negatives) still abort.
-    assert 30.0 <= g["temp"] <= 90.0, g
-    assert 30.0 <= g["feels"] <= 90.0, g
-    assert 20.0 <= g["dew"] <= g["temp"] + 0.6, g  # dew can't exceed temp
-    # RUN-1236 FIX: the 29.5 floor false-aborted on a real coastal-low pressure:
-    # ALL 14 WU gens read 29.34 inHg (obs 11:34-11:39 EST Nov 26) and the OSOILM
-    # farm row independently reads 29.34 (KCRE 29.58, Longwood 29.24 - a real
-    # local gradient in the storm). Same stale-assert class as run-427/451/725/
-    # 1017/1195 - a cap written when pressures sat near 30.0-30.8. Standing
-    # plausibility range per AGENTS.md is 28..32 inHg; garbage parses still abort.
-    assert 28.0 <= g["pressure"] <= 32.0, g
-    assert 40 <= g["humidity"] <= 100, g  # RUN-725 FIX: RH drifted to 78-79% as temp rose to 67F; the old 80-100 floor was written when RH sat in the 80s (same stale-assert class as run-427/451) - 40-100 is the plausibility range
-    # RUN-1195 FIX: gust hit 16.0 in ALL six gens (15:34-15:38Z) - a real
-    # reading, and 16+ is Troy's gust-display branch (sustained + "Gusts to"),
-    # not garbage. The 15 cap was written when gusts never reached 16 (same
-    # stale-assert class as run-427/451/725/1017). 0..40 wind / 0..60 gust
-    # are plausibility bounds; garbage parses still abort.
-    assert 0 <= g["wind"] <= 40 and 0 <= g["gust"] <= 60, g
-    assert 0 <= g["wind_dir"] < 360, g
-    # RUN-1096 FIX: the freshness gate used to be asserted on EVERY gen here.
-    # First stage attempt aborted pre-write: x4/r1-r3 carried obs 13:39:15Z
-    # (station's 28-min reporting gap straddled the fetch) and aged past
-    # 1800s by stage time, while r4/r5 carried a fresh 14:07:35/14:07:41Z obs
-    # (~2 min old) - the station IS reporting and the staged values come
-    # ONLY from the freshest gen. The gate now applies to the freshest obs
-    # (asserted below, after _max_obs), which is what staging actually uses;
-    # per-gen plausibility asserts above are unchanged. Same stale-assert
-    # class as run-427/451/725/1017 - a check written when all gens always
-    # shared one fresh obs.
-# Obs times non-decreasing; freshest generation (max obs time) governs. Gens
-# sharing the max obs time must carry identical values (same obs served twice).
-_obs_times = [_obs_dt(g) for _, g in gens]
-assert _obs_times == sorted(_obs_times), "obs times not non-decreasing: %s" % _obs_times
-_max_obs = max(_obs_times)
-assert 0 <= (_now - _max_obs).total_seconds() <= (3600 if _rc_fallback_ok else 1800), "freshest WU obs too old: %s (RC fallback %s)" % (_max_obs, _rc_fallback_ok)
-_fresh = [g for _, g in gens if _obs_dt(g) == _max_obs]
-# RUN-716 FIX (same class as run-702): gens sharing the freshest obs can
-# arrive in different widget units (r4="m", r5="h") with identical converted
-# values at display precision - raw-dict equality fails on the "unit" key
-# and on km/h->mph float rounding. Compare the display-precision key, as
-# gen() already does; stage the LAST freshest gen (matches _fresh_name).
-assert all(_display_key(g) == _display_key(_fresh[0]) for g in _fresh), "gens sharing freshest obs differ at display precision: %s" % [(_display_key(g), g["unit"]) for g in _fresh]
-w = _fresh[-1]
-_fresh_name = [n for n, g in gens if _obs_dt(g) == _max_obs][-1]
-print("STAGING freshest obs %s (%s): temp %.1fF feels %.1fF dew %.1fF P %.2f inHg RH %d wind %.1f gust %.1f dir %d" % (
-    w["obs"][:25], _fresh_name, w["temp"], w["feels"], w["dew"], w["pressure"], w["humidity"], w["wind"], w["gust"], w["wind_dir"]))
+# OSOILM reports whole-number temp/dew/RH and no feels-like. Keep the existing
+# farm-data schema by staging feelsLike equal to air temperature (neutral: it
+# must not invent a separate feels-like display). Sky/vis/ceiling are handled
+# by their existing rules below, never from another town's conditions.
+w = {
+    "temp": _oso_obs["temp_f"],
+    "feels": _oso_obs["temp_f"],
+    "dew": _oso_obs["dewpoint_f"],
+    "pressure": _oso_obs["pressure_inhg"],
+    "humidity": _oso_obs["humidity"],
+    "wind": _oso_obs["wind_mph"],
+    "gust": _oso_obs["gust_mph"],
+    "wind_dir": _oso_obs["wind_dir_deg"],
+    "obs": _oso_obs["obs_utc"].strftime("%a %b %d %Y %H:%M:%S GMT"),
+}
+gens = [("osoilm", w)]
+_fresh_name = "osoilm"
+print("STAGING OSOILM exact row %s | obs %s | age %.0f min | temp %.0fF dew %.0fF RH %d wind %.0f gust %.0f dir %d P %.2f rain1h %.2f daily %.2f" % (
+    _oso_obs["raw_row"], _oso_obs["obs"].isoformat(), _oso_obs["age_seconds"] / 60.0,
+    w["temp"], w["dew"], w["humidity"], w["wind"], w["gust"], w["wind_dir"],
+    w["pressure"], _oso_obs["rain_1h_in"], _oso_obs["rain_today_in"]))
 
 # --- Convert freshest obs to metric-native staged values (1 decimal C/km/h) ---
 def f2c(f):
@@ -581,93 +355,11 @@ HUMIDITY = w["humidity"]
 WIND_DIR_DEG = int(w["wind_dir"])
 WIND_KMH = mph2kmh(w["wind"])
 WIND_GUST_KMH = mph2kmh(w["gust"])
-# RUN-922 FIX: rain today was hardcoded 0.0 in every run script - this run
-# the WU rain widget reads precip-total 0.01 in on ALL 14 gens (rate 0.01
-# in/hr) and OSO corroborates 0.01, so the staged 0.00 was wrong by 0.01 in
-# (rainfall keeps 2 decimals on the pages). Parse precip-total from the
-# freshest gen's file; a missing widget still aborts (never stage a guess).
-# RUN-931 FIX: the run-922 rain parse read data-precip-total raw as inches,
-# but the WU dashboard serves the rain widget in MM when the page's unit is
-# metric (r2/r5 this run: 2.29 mm = 0.09 in; imperial gens read 0.09 in).
-# The first stage attempt staged 2.29 in (25.4x too high) and was caught
-# before pushing by the imperial/metric cross-check below. Parse every gen's
-# precip-total with ITS OWN unit (mm/25.4 when "m"), assert all gens agree
-# within 0.02 in, stage the freshest converted value. Future runs must carry
-# this conversion, never the raw parse.
-_rain_suffixes = {"x4": "d", "r1": "recheck_b", "r2": "recheck2_b",
-                  "r3": "recheck3_b", "r4": "recheck4_b", "r5": "recheck5_b"}
-_rain_vals = {}
-for _gn, _sfx in _rain_suffixes.items():
-    _rpath = os.path.join(HF, "wu_run%d_%s.html" % (RUN, _sfx))
-    _ru = parse_wu_widgets(_rpath)["unit"]
-    _rhtml = open(_rpath).read()
-    _rm = re.search(r'data-precip-total="([^"]*)"', _rhtml)
-    assert _rm, "rain widget precip-total missing in %s gen file" % _gn
-    _raw = float(_rm.group(1))
-    # RUN-932 FIX: the run-931 conversion handled unit "m" only, but the
-    # hybrid unit "h" ALSO serves the rain widget in mm - r1 this run read
-    # 2.29 with unit "h", exactly the mm value of the "m" gens (x4/r2
-    # 2.29 mm = 0.09 in) while imperial gens read 0.09 in. The first stage
-    # attempt aborted pre-write on the cross-check (2.29 vs 0.09). Convert
-    # mm/25.4 for both "m" and "h"; imperial "e" stays raw inches.
-    _conv = round(_raw / 25.4, 2) if _ru in ("m", "h") else round(_raw, 2)
-    _rain_vals[_gn] = _conv
-    print("RAIN gen %s unit=%s raw %s -> %.2f in" % (_gn, _ru, _rm.group(1), _conv))
-# RUN-967 FIX: rain is FALLING, so the total genuinely rises between gens
-# (0.30 in at 00:29 -> 0.37 in at 00:37, farm rate 0.55 in/hr) - the old
-# 0.02 spread assert was written for a stable total and false-aborts on
-# accumulation. The spread is allowed only when the totals are monotonic
-# non-decreasing in obs-time order AND the rise fits the farm rain rate
-# over the gen span (rise <= rate * hours + 0.02). A unit flip (2.29 vs
-# 0.09 = 2.20 spread) or any non-monotonic jump still aborts. The staged
-# value stays the freshest gen's, as before.
-_rain_order = ["x4", "r1", "r2", "r3", "r4", "r5"]
-_rain_seq = [_rain_vals[g] for g in _rain_order]
-# RUN-1061 FIX (midnight rollover): the WU rain widget is a TODAY total, so it
-# resets to 0.00 at local midnight. This run straddles the reset: x4/r1 still
-# serve Nov 22's cached 1.18 in (obs 00:03/00:04 EST) while r2-r5 serve Nov 23's
-# 0.00 in (obs 00:05-00:08 EST). The strict monotonic assert false-aborts on
-# that legitimate reset. Allow exactly ONE downward step when ALL of these
-# hold: (a) freshest obs is within 60 min after local midnight, (b) the value
-# before the step equals the previously staged rainTodayIn (clone live HEAD),
-# (c) the post-step subsequence is itself monotonic non-decreasing. The
-# spread/rate checks then run on the post-step subsequence only, and the staged
-# value stays the freshest gen's. Any other non-monotonic pattern still aborts.
-# Future runs must carry this allowance, never the bare assert.
-_rain_drops = [i for i in range(1, len(_rain_seq)) if _rain_seq[i] < _rain_seq[i-1]]
-_rain_seq_chk = _rain_seq
-if _rain_drops:
-    _prev_rain = json.load(open(os.path.join(CLONE, "4000-myrtle-intl/farm-data.json")))["rainTodayIn"]
-    _fresh_est = _obs_dt(w).astimezone(timezone(timedelta(hours=-5)))
-    _mins_after_midnight = _fresh_est.hour * 60 + _fresh_est.minute
-    _rollover_ok = (len(_rain_drops) == 1 and _mins_after_midnight <= 60
-                    and abs(_rain_seq[_rain_drops[0] - 1] - _prev_rain) <= 0.005
-                    and all(b >= a for a, b in zip(_rain_seq[_rain_drops[0]:], _rain_seq[_rain_drops[0] + 1:])))
-    assert _rollover_ok, "rain totals not monotonic non-decreasing: %s (not a midnight rollover: drops=%s, freshest %d min after midnight, prev staged %.2f)" % (_rain_vals, _rain_drops, _mins_after_midnight, _prev_rain)
-    print("RAIN midnight rollover: pre-reset %.2f in (prev staged %.2f) -> post-reset %s; spread checks use post-reset subsequence; staging freshest %.2f in" % (_rain_seq[_rain_drops[0] - 1], _prev_rain, _rain_seq[_rain_drops[0]:], _rain_vals[_fresh_name]))
-    _rain_seq_chk = _rain_seq[_rain_drops[0]:]
-else:
-    assert all(b >= a for a, b in zip(_rain_seq, _rain_seq[1:])), "rain totals not monotonic non-decreasing: %s" % _rain_vals
-_rain_spread = max(_rain_seq_chk) - min(_rain_seq_chk)
-_p_rate_early = None
-try:
-    _re_path = os.path.join(HF, "wu_run%d_%s.html" % (RUN, _rain_suffixes[_fresh_name]))
-    _re_html = open(_re_path).read()
-    _re_m = re.search(r'data-precip-rate="([^"]*)"', _re_html)
-    _re_u = parse_wu_widgets(_re_path)["unit"]
-    if _re_m:
-        _p_rate_early = round(float(_re_m.group(1)) / 25.4, 3) if _re_u in ("m", "h") else round(float(_re_m.group(1)), 3)
-except Exception as _re_e:
-    print("early rain-rate parse failed (%r) - strict 0.02 rain spread stands" % (_re_e,))
-if _p_rate_early is not None:
-    _span_h = (_obs_dt(w) - _obs_dt(gens[0][1])).total_seconds() / 3600.0
-    _allowed = _p_rate_early * _span_h + 0.02
-    assert _rain_spread <= _allowed, "rain totals spread %.2f exceeds rate-explained %.2f (rate %.3f in/hr over %.3fh): %s" % (_rain_spread, _allowed, _p_rate_early, _span_h, _rain_vals)
-    print("RAIN spread %.2f in across gens EXPLAINED by accumulation (rate %.3f in/hr over %.3fh, allowed %.2f) - staging freshest %.2f in" % (_rain_spread, _p_rate_early, _span_h, _allowed, _rain_vals[_fresh_name]))
-else:
-    assert _rain_spread <= 0.02, "rain totals disagree across gens after unit conversion: %s" % _rain_vals
-RAIN_IN = _rain_vals[_fresh_name]
-print("RAIN today %.2f in (WU rain widget precip-total, unit-converted, freshest gen %s)" % (RAIN_IN, _fresh_name))
+# Rain comes from the same exact OSOILM farm row: daily accumulation stages
+# as rainTodayIn (2 decimals); the 1-hour accumulation is the farm precip
+# evidence/intensity input for the gate below. No WU rain widget is read.
+RAIN_IN = _oso_obs["rain_today_in"]
+print("RAIN today %.2f in; last hour %.2f in (OSOILM exact farm row)" % (RAIN_IN, _oso_obs["rain_1h_in"]))
 # RUN-959: VISIBILITY_KM is derived LIVE from the fresh KCRE obs below
 # (old hardcoded 16.09 = 10 mi staged 10 mi even when KCRE said 7.0 mi).
 _DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"]
@@ -711,19 +403,15 @@ assert (CUR_INHG > prev_p_inhg) == (TREND == "rising"), (CUR_INHG, prev_p_inhg, 
 assert (CUR_INHG == prev_p_inhg) == (TREND == "steady"), (CUR_INHG, prev_p_inhg, TREND)
 print("PRESSURE TREND: prev %.2f inHg -> now %.2f inHg = %s (prev from clone live HEAD)" % (prev_p_inhg, CUR_INHG, TREND))
 
-# --- Cross-checks (informational, printed; WU freshest governs) ---
-# WunderMap sky: parse the KNCCAROL120 station-conditions icon + title.
-_wm = open(os.path.join(HF, "wundermap_run%d.html" % RUN)).read()
-assert "KNCCAROL120" in _wm, "WunderMap station block missing KNCCAROL120"
-_si = _wm.find('data-station-id="KNCCAROL120"')
-_sc = _wm.find("station-conditions", _si)
-assert _sc >= 0, "WunderMap station-conditions span missing"
-_m = re.search(r'class="icon ([a-z-]+)" title="([^"]+)"', _wm[_sc:_sc+400])
-assert _m, "WunderMap sky icon/title not parseable"
-WM_ICON, WM_TITLE = _m.group(1), _m.group(2)
-print("WunderMap: icon %s title %r for KNCCAROL120" % (WM_ICON, WM_TITLE))
+# --- Sky derivation (OSOILM has no sky word) ---
+# Weather Underground/WunderMap is no longer fetched. These sentinels keep
+# downstream log wording explicit without letting a WU title decide sky or
+# precipitation. Automated sky is farm-point cloud cover below; if that
+# fails, the previously staged sky is kept.
+WM_ICON, WM_TITLE = "unavailable", "Unavailable"
+print("WunderMap not fetched (OSOILM-first source decision)")
 # RUN-1218: Open-Meteo farm-point sky derivation (see header note). _OM_OK
-# False on any failure -> WunderMap fallback below. Never aborts.
+# False on any failure -> previously staged sky is kept. Never aborts.
 # RUN-1219 CIRRUS RULE (Troy's eyes, Nov 24 ~4:30 PM EST): a percentage alone
 # does not measure cloud THICKNESS. Thin high cirrus can cover 87% of the sky
 # and still look Fair / Mainly clear (live farm point 4:30 PM: total 87, low 0,
@@ -794,7 +482,7 @@ try:
         _OM_CODE, _OM_COVER, _om_cur.get("cloud_cover_low"), _om_cur.get("cloud_cover_mid"),
         _om_cur.get("cloud_cover_high"), _OM_WORD, _OM_CT, _OM_PRECIP_TYPE))
 except Exception as _om_e:
-    print("OPEN-METEO farm sky fetch failed (%r) - falling back to WunderMap word" % (_om_e,))
+    print("OPEN-METEO farm sky fetch failed (%r) - keeping previously staged sky" % (_om_e,))
 SKY_MAP = {"Clear": ("Clear", 0), "Sunny": ("Sunny", 0), "Fair": ("Fair", 1),
            "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 3), "Variably Cloudy": ("Variably Cloudy", 4),
            "Cloudy": ("Cloudy", 3)}
@@ -840,18 +528,9 @@ _PRECIP_TITLES = {"Rain", "Light Rain", "Heavy Rain", "Rain Shower",
                   "Sleet", "Drizzle", "Light Drizzle"}
 _PRECIP_ICONS = {"rain", "showers", "thunderstorm", "snow", "sleet",
                  "freezing-rain", "drizzle", "rain-shower"}
-_p_title_hit = (_OM_PRECIP_TYPE is not None) or (WM_TITLE in _PRECIP_TITLES or WM_ICON in _PRECIP_ICONS)
-_p_rate = None
-try:
-    _p_fresh_path = os.path.join(HF, "wu_run%d_%s.html" % (RUN, _rain_suffixes[_fresh_name]))
-    _p_fresh_html = open(_p_fresh_path).read()
-    _p_rm = re.search(r'data-precip-rate="([^"]*)"', _p_fresh_html)
-    _p_ru = parse_wu_widgets(_p_fresh_path)["unit"]
-    if _p_rm:
-        _p_rate = round(float(_p_rm.group(1)) / 25.4, 3) if _p_ru in ("m", "h") else round(float(_p_rm.group(1)), 3)
-    print("PRECIP rate %s in/hr (freshest gen %s, unit %s)" % (_p_rate, _fresh_name, _p_ru))
-except Exception as _p_e:
-    print("PRECIP rate parse failed (%r) - rate leg unavailable" % (_p_e,))
+_p_title_hit = (_OM_PRECIP_TYPE is not None)
+_p_rate = _oso_obs["rain_1h_in"]
+print("PRECIP farm evidence: OSOILM 1-hour rain %.2f in; daily %.2f in" % (_p_rate, RAIN_IN))
 # KCRE read for the log ONLY (Troy 2026-11-21): North Myrtle Beach airport
 # is not the farm - it never gates and never sets intensity.
 _p_kcre_wx = None
@@ -914,6 +593,7 @@ try:
         print("PRECIP RADAR: no KLTX loop file found")
 except Exception as _p_e:
     print("PRECIP RADAR scan failed (%r) - radar leg unavailable" % (_p_e,))
+_p_sat_age = None
 try:
     _p_sat_path = os.path.join(HF, "goes_run%d.gif" % RUN)
     if os.path.exists(_p_sat_path):
@@ -923,19 +603,7 @@ try:
         print("SATELLITE leg: no GOES image this run (fetch added run 955) - radar+station decide")
 except Exception as _p_e:
     print("SATELLITE leg check failed (%r)" % (_p_e,))
-_p_type = None
-if _OM_PRECIP_TYPE is not None:
-    _p_type = _OM_PRECIP_TYPE
-elif _p_title_hit:
-    _p_t = WM_TITLE.lower()
-    if "thunderstorm" in _p_t or WM_ICON == "thunderstorm":
-        _p_type = "thunderstorm"
-    elif "snow" in _p_t or WM_ICON == "snow":
-        _p_type = "snow"
-    elif "sleet" in _p_t or "freezing" in _p_t:
-        _p_type = "sleet"
-    else:
-        _p_type = "rain"
+_p_type = _OM_PRECIP_TYPE
 # No KCRE family check: the airport never decides the precip word (Troy 2026-11-21).
 _p_farm_falling = bool((_p_rate is not None and _p_rate > 0) or RAIN_IN > prev["rainTodayIn"])
 _p_gate = bool(_p_title_hit and _p_type and _p_radar_last is not None and _p_radar_last > 20 and _p_farm_falling)
@@ -958,56 +626,29 @@ if _p_gate:
         _p_code, _p_word = 63, "Rain"
     SKY_WORD, CONDITION_TEXT = _p_word, _p_code
     _precip_staged = True
-    print("SKY PRECIP gate PASSED: %s (conditionText %d) - title %r icon %s, farm rate %s in/hr, radar farm-box last %d px" % (SKY_WORD, CONDITION_TEXT, WM_TITLE, WM_ICON, _p_rate, _p_radar_last))
+    print("SKY PRECIP gate PASSED: %s (conditionText %d) - Open-Meteo type %s, farm 1-hour rain %s in, radar farm-box last %d px" % (SKY_WORD, CONDITION_TEXT, _p_type, _p_rate, _p_radar_last))
 elif _p_title_hit:
-    print("SKY PRECIP gate FAILED (Open-Meteo WMO %s / title %r icon %s type %s rate %s radar last %s falling %s) - falling through to cloud-cover sky" % (_OM_CODE_STR, WM_TITLE, WM_ICON, _p_type, _p_rate, _p_radar_last, _p_farm_falling))
+    print("SKY PRECIP gate FAILED (Open-Meteo WMO %s type %s farm1h %s radar last %s falling %s) - falling through to cloud-cover sky" % (_OM_CODE_STR, _p_type, _p_rate, _p_radar_last, _p_farm_falling))
 # RUN-1218: automated sky is the Open-Meteo cloud-cover word when the OM
 # fetch succeeded (Fog 45 when WMO is 45/48; a precip WMO code with a
 # FAILED gate falls through to the cloud-cover word - no precip stages
-# without radar+farm-rate confirmation). WunderMap word is the fallback
-# when OM failed; unknown WunderMap titles use the corroborated fallback.
+# without radar+farm-rain confirmation). When OM fails, the previously
+# staged sky is kept; no airport/town sky is substituted.
 _SKY_SRC = None
 if _precip_staged:
-    _SKY_SRC = "precip gate (Open-Meteo WMO %s / WunderMap %s/%s, radar+farm-rate confirmed)" % (_OM_CODE_STR, WM_ICON, WM_TITLE)
-    print("SKY PRECIP staged %s (conditionText %d) - radar+farm-rate confirmed (farm/neighborhood evidence only)" % (SKY_WORD, CONDITION_TEXT))
+    _SKY_SRC = "precip gate (Open-Meteo WMO %s, KLTX farm echo + OSOILM farm rain confirmed)" % (_OM_CODE_STR,)
+    print("SKY PRECIP staged %s (conditionText %d) - radar+OSOILM farm-rain confirmed" % (SKY_WORD, CONDITION_TEXT))
 elif _OM_OK and _OM_WORD is not None:
     SKY_WORD, CONDITION_TEXT = _OM_WORD, _OM_CT
     _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d)" % (_OM_COVER, _OM_CODE)
-elif WM_TITLE in SKY_MAP:
-    SKY_WORD, CONDITION_TEXT = SKY_MAP[WM_TITLE]
-    _SKY_SRC = "WunderMap %s/%s (Open-Meteo unavailable)" % (WM_ICON, WM_TITLE)
 else:
-    _SKY_SRC = "corroborated fallback (Open-Meteo unavailable)"
-    print("NOTE: unknown WunderMap sky title %r (icon %s) - present-weather phrase, not a sky word; falling back to corroborated sky" % (WM_TITLE, WM_ICON))
-    _corrob = {}
-    # ACTIONS: RetroCast/Jr files do not exist on a GitHub runner; when either
-    # is missing the corroboration cannot be unanimous, so fall through to
-    # "keep previously staged sky" below instead of crashing on [-1].
-    try:
-        _rcf2 = sorted(glob.glob(os.path.expanduser("~/workspace/goals/troy-s-personal-retrocast/hidden_files/retrocast-15min-data-*.json")))[-1]
-        _corrob["RC"] = json.load(open(_rcf2)).get("sky")
-        _jrf2 = sorted(glob.glob(os.path.expanduser("~/workspace/goals/weatherstar-jr-farm-conditions-hourly-screenshots/hidden_files/jr_data_*.json")))[-1]
-        _corrob["Jr"] = json.load(open(_jrf2)).get("sky")
-    except (IndexError, FileNotFoundError, KeyError, ValueError) as _corrob_e:
-        print("NOTE: corroboration files unavailable in Actions (%r) - keeping previously staged sky" % (_corrob_e,))
-        _corrob["RC"] = _corrob["Jr"] = _corrob["KCRE"] = None
-    _corrob["KCRE"] = json.load(open(os.path.join(HF, "kcre_run%d.json" % RUN)))["properties"].get("textDescription")
-    _reg = open(os.path.join(HF, "regional-metars_run%d.xml" % RUN)).read()
-    _reg_sky = sorted(set(re.findall(r'<sky_condition[^>]*sky_cover="([^"]*)"[^>]*/>', _reg)))
-    _reg_wx = sorted(set(re.findall(r'<wx_string>([^<]*)</wx_string>', _reg)))
-    print("corroboration: RC %r Jr %r KCRE %r regional sky_cover %s wx %s" % (_corrob["RC"], _corrob["Jr"], _corrob["KCRE"], _reg_sky, _reg_wx))
-    _norm = {"clear": "Clear", "sunny": "Sunny", "fair": "Fair",
-             "partly cloudy": "Partly cloudy", "mostly cloudy": "Mostly cloudy", "cloudy": "Cloudy"}
-    _words = set(_norm.get(str(v).strip().lower(), None) for v in _corrob.values())
-    if len(_words) == 1 and None not in _words and _reg_sky == ["CLR"] and not _reg_wx:
-        SKY_WORD, CONDITION_TEXT = SKY_MAP[_words.pop()]
-        print("SKY fallback: corroborated unanimous %s (conditionText %d); WunderMap title %r NOT staged" % (SKY_WORD, CONDITION_TEXT, WM_TITLE))
-    else:
-        _prev_ct = json.load(open(os.path.join(CLONE, "4000-myrtle-intl/farm-data.json")))["conditionText"]
-        _obs_est2 = datetime.now(_NY_TZ)
-        _ct_word = {0: ("Sunny" if 6 <= _obs_est2.hour < 18 else "Clear"), 1: "Fair", 2: "Partly cloudy", 3: "Mostly cloudy", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 71: "Light Snow", 73: "Snow", 75: "Heavy Snow", 95: "Thunderstorm", 99: "Thunderstorm"}[_prev_ct]
-        SKY_WORD, CONDITION_TEXT = _ct_word, _prev_ct
-        print("SKY fallback: corroboration disagrees %s - KEEP previously staged sky %s (conditionText %d) from live HEAD; WunderMap title %r NOT staged" % (_corrob, SKY_WORD, CONDITION_TEXT, WM_TITLE))
+    _prev_ct = json.load(open(os.path.join(CLONE, "4000-myrtle-intl/farm-data.json")))["conditionText"]
+    _obs_est2 = datetime.now(_NY_TZ)
+    _ct_word = {0: ("Sunny" if 6 <= _obs_est2.hour < 18 else "Clear"), 1: "Fair", 2: "Partly cloudy", 3: "Mostly cloudy", 4: "Variably Cloudy", 45: "Fog", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 71: "Light Snow", 73: "Snow", 75: "Heavy Snow", 95: "Thunderstorm", 99: "Thunderstorm"}.get(_prev_ct)
+    assert _ct_word is not None, "previously staged conditionText %r has no sky-word mapping" % (_prev_ct,)
+    SKY_WORD, CONDITION_TEXT = _ct_word, _prev_ct
+    _SKY_SRC = "previously staged sky kept (Open-Meteo unavailable; no airport/town substitution)"
+    print("SKY fallback: KEEP previously staged sky %s (conditionText %d)" % (SKY_WORD, CONDITION_TEXT))
 # Daytime Clear -> Sunny per standing rule (6 AM-6 PM); at night Clear stays Clear.
 _obs_est = _obs_dt(w).astimezone(_NY_TZ)
 if SKY_WORD == "Clear" and 6 <= _obs_est.hour < 18:
@@ -1043,198 +684,13 @@ if _EYE is not None:
         else:
             print("EYE OVERRIDE: %r (%.1fh old) - staging eye sky %s (conditionText %d) over model sky %s (ct %d)" % (_EYE["condition"], _EYE["age_h"], _EYE["word"], _EYE["code"], SKY_WORD, CONDITION_TEXT))
             SKY_WORD, CONDITION_TEXT = _EYE["word"], _EYE["code"]
-# OSO farm row.
-_oso = open(os.path.join(HF, "oso_run%d.html" % RUN)).read()
-_i = _oso.find("CALABASH-FARM")
-assert _i >= 0, "OSO farm row missing"
-print("OSO farm row:", _oso[_i:_i+120].replace("\n", " "))
-# RetroCast newest + Jr newest.
-# RUN-855 FIX: the newest RC file can carry a STALE wu_obs - 1956n was written
-# 01:12Z with wu_obs 2026-11-20T00:57:44Z (~24h old Nov 19 evening values,
-# P 30.12 vs WU+OSO 29.99) while the previous file (1941n, obs 00:45:49Z) is
-# fresh and corroborates WU exactly. Body rule: reject RetroCast data older
-# than 1 hour. Pick the newest RC file whose wu_obs_utc is within 1h of now
-# (freshest WU obs); cross-checks use that file. If no RC file is fresh,
-# skip the RC cross-checks with a NOTE - WU+OSO govern, RC is only a
-# cross-check when WU is fresh - instead of aborting on stale data.
-# (The WunderMap-unknown-title sky fallback above still picks the newest
-# file; its unanimity requirement fails safe to "keep staged sky" on a
-# stale RC night - align it to this helper if it ever fires then.)
-_rcf = None
-_rc = None
-_rc_fresh = False
-for _cand in sorted(glob.glob(os.path.expanduser("~/workspace/goals/troy-s-personal-retrocast/hidden_files/retrocast-15min-data-*.json")), reverse=True):
-    _d = json.load(open(_cand))
-    try:
-        _age = (_now - datetime.fromisoformat(str(_d.get("wu_obs_utc", "")).replace("Z", "+00:00"))).total_seconds()
-    except Exception:
-        _age = 1e9
-    if _age <= 3600:
-        _rcf, _rc, _rc_fresh = _cand, _d, True
-        break
-    print("NOTE: RC %s wu_obs %s is %.1fh old - STALE, skipping to previous file" % (_d.get("run"), _d.get("wu_obs_utc"), _age / 3600))
-if not _rc_fresh:
-    print("NOTE: no fresh RetroCast file (all wu_obs >1h old) - RC cross-checks SKIPPED; WU+OSO govern")
-    _rc = {"run": "none-fresh", "wu_obs_utc": "none", "temp": "n/a", "feelsLike": "n/a",
-           "dewpoint": "n/a", "humidity": "n/a", "wind_speed": "n/a", "windGust": "n/a",
-           "pressure": "n/a", "wind_dir_deg": "n/a", "sky": "n/a"}
-if _rc_fresh:
-    # RC wu_raw may be a HYBRID flip (run 0526n: temp C, wind km/h, pressure hPa
-    # in the raw widgets) - cross-check against RC's NORMALIZED fields (F/mph/inHg),
-    # never the raw widget values.
-    print("RC %s (wu_raw obs %s, hybrid_flip=%s): raw temp %s feels %s dew %s RH %s wind %s gust %s P %s dir %s sky %s | normalized temp %sF feels %sF dew %sF RH %s wind %s mph gust %s mph P %s inHg dir %s" % (
-        _rc["run"], _rc["wu_obs_utc"], _rc.get("hybrid_flip"), _rc["wu_raw"]["temp"], _rc["wu_raw"]["feels"], _rc["wu_raw"]["dew"],
-        _rc["wu_raw"]["humidity"], _rc["wu_raw"]["wind_speed"], _rc["wu_raw"]["wind_gust"],
-        _rc["wu_raw"]["pressure"], _rc["wu_raw"]["wind_dir"], _rc["sky"],
-        _rc["temp"], _rc["feelsLike"], _rc["dewpoint"], _rc["humidity"], _rc["wind_speed"], _rc["windGust"], _rc["pressure"], _rc["wind_dir_deg"]))
-    # RUN-774 FIX (same class as run-720 temp / run-708 dew / run-702/734 gust
-    # relaxations): RC normalized pressure is stored to ONE decimal (30.1 =
-    # 30.05-30.15), while WU freshest reads 30.08 with pressure falling
-    # 30.10->30.08 across this run's gens and the RC obs ~9.5 min older than
-    # the freshest WU obs (04:58:18Z vs 05:07:44Z). A 0.02 spread exactly at
-    # the old strict < 0.02 boundary is quantization + inter-obs drift, not a
-    # normalization failure (OSO 2356Z independently reads 30.10, agreeing
-    # with RC). A real normalization failure would be off by ~1 inHg or be
-    # hPa-scale. Tolerance 0.05 with a NOTE at >= 0.02; WU freshest governs.
-    _p_spread = abs(float(_rc["pressure"]) - PRESS_INHG)
-    if _p_spread >= 0.02:
-        print("NOTE: RC normalized pressure %s inHg vs WU freshest %.2f inHg (spread %.2f, RC obs %s vs WU %s, RC stored to 1 decimal) - inter-obs drift + quantization; WU freshest governs" % (_rc["pressure"], PRESS_INHG, _p_spread, _rc["wu_obs_utc"], w["obs"][:25]))
-    assert _p_spread < 0.05, "RC normalized pressure disagrees: %s vs %.2f" % (_rc["pressure"], PRESS_INHG)
-    # RUN-720 LESSON (same class as run-708 dew drift and run-702/710 gust
-    # relaxations): RC normalized temp can lag the freshest WU obs by ~1.5F when
-    # the RC obs is ~10 min older and the temp is rising - RC 1026n obs 15:27:50Z
-    # reads 62F, corroborated by OSO 1026Z 62F, while WU gens rose 63.0F (15:32Z)
-    # to 63.5F (15:38Z freshest). A 1.5F spread across a 10-min gap with a rising
-    # temp trend is inter-obs drift, not a source failure. Tolerance 2.0 with a
-    # NOTE at >= 1.0; a real normalization failure would be off by tens of
-    # degrees. WU freshest governs per body source priority.
-    _temp_spread = abs(float(_rc["temp"]) - w["temp"])
-    if _temp_spread >= 1.0:
-        print("NOTE: RC normalized temp %sF vs WU freshest temp %.1fF (spread %.1f, RC obs %s vs WU %s) - inter-obs temp drift on a rising trend; WU freshest governs" % (_rc["temp"], w["temp"], _temp_spread, _rc["wu_obs_utc"], w["obs"][:25]))
-    # RUN-1024 FIX (same quantization class as run-774 pressure): RC
-    # normalized temp is stored WHOLE-degree, so a true 1.5F drift reads as
-    # 2.0 at the boundary - this run RC raw 74.5F (obs 19:28:48Z, hybrid
-    # False) normalizes to 75F vs WU freshest 73.0F (19:39:05Z); raw spread
-    # 1.5F, and the nearest-in-time WU gen (x4, 19:33:15Z) reads 73.8F,
-    # 0.7F from RC raw, on a falling trend (73.8 -> 73.0 over the run).
-    # A real normalization failure would be off by tens of degrees.
-    # Tolerance stays 2.0 but the boundary is now inclusive; WU freshest
-    # governs. Future runs must carry this version, not the strict < 2.0.
-    assert _temp_spread <= 2.0, "RC normalized temp disagrees: %s vs %.1f" % (_rc["temp"], w["temp"])
-    # RUN-708 LESSON: dew cross-check tolerance 1.5 was too tight when the RC obs
-    # is >10 min older than the freshest WU obs - WU dew rose 49.0F (12:22Z) to
-    # 50.0F (12:33-12:39Z) while RC 0726n (obs 12:26:16Z) still read 48F, which
-    # OSO 0726 independently corroborates (dew 48). A 2.0F spread across a
-    # 13-min gap with a rising dew trend is inter-obs drift, not a source
-    # failure (same class as the run-702 gust relaxation). Tolerance 2.5 with
-    # a NOTE at >= 1.5; a real normalization failure would be off by tens
-    # of degrees. WU freshest governs per body source priority.
-    # RUN-914 FIX (same class as run-708/720/774 relaxations): WU's own six
-    # gens this run span dew 61.0F (x4 16:17:43Z) to 64.0F (r5 16:22:16Z) - a
-    # 3.0F internal spread in ~5 min - while OSO 1111Z, RC 1111n (obs
-    # 16:12:14Z) and Jr 1051 (dewpoint_f 61) all independently read 61F. The
-    # 2.5 cross-check tolerance is tighter than the source's own noise, so it
-    # false-aborted pre-write on a 3.0 spread. Tolerance 3.5 with a NOTE at
-    # >= 1.5; a real normalization failure would be off by tens of degrees.
-    # WU freshest governs per body source priority (staged dew 64.0F, r5).
-    _dew_spread = abs(float(_rc["dewpoint"]) - w["dew"])
-    if _dew_spread >= 1.5:
-        print("NOTE: RC normalized dew %sF vs WU freshest dew %.1fF (spread %.1f, RC obs %s vs WU %s) - inter-obs dew drift; WU freshest governs" % (_rc["dewpoint"], w["dew"], _dew_spread, _rc["wu_obs_utc"], w["obs"][:25]))
-    # RUN-1203 FIX (same class as run-1024 temp / run-708/914 dew drift):
-    # dew FELL 46F -> 41F in ~11 min (RC 1226n obs 17:27:24Z dew 46,
-    # corroborated by OSO 1226Z dew 46; WU gens fall monotonically
-    # 44.0 (17:33:52Z) -> 43.0 -> 42.1 -> 41.0 (17:38:04Z freshest) -
-    # real dry-air advection, wind NE 10-14 mph, RH 64 -> 53).
-    # Comparing the 11-min-old RC dew against the freshest WU dew
-    # (spread 5.0) false-aborts on real inter-obs drift. Compare RC
-    # against the NEAREST-IN-TIME WU gen instead (x4, 17:33:52Z, dew
-    # 44.0F, spread 2.0, within the 3.5 tolerance); a real
-    # normalization failure would still be off by tens of degrees.
-    # WU freshest still governs the staged value. Future runs must
-    # carry this nearest-gen version, not the freshest-only assert.
-    _rc_dt = datetime.fromisoformat(str(_rc["wu_obs_utc"]).replace("Z", "+00:00"))
-    _near_name, _near = min(gens, key=lambda ng: abs((_obs_dt(ng[1]) - _rc_dt).total_seconds()))
-    _dew_spread_near = abs(float(_rc["dewpoint"]) - _near["dew"])
-    print("NOTE: RC dew cross-check vs nearest-in-time WU gen %s (obs %s, dew %.1fF): spread %.1f (vs freshest spread %.1f on the falling-dew trend)" % (_near_name, _near["obs"][:25], _near["dew"], _dew_spread_near, _dew_spread))
-    assert _dew_spread_near < 3.5, "RC normalized dew disagrees vs nearest WU gen %s: %s vs %.1f" % (_near_name, _rc["dewpoint"], _near["dew"])
-    # RUN-702 LESSON: gust cross-check tolerance 0.6 was too tight at light wind -
-    # WU gust decayed 6->5 mph between obs (all six WU gens this run agree on 5;
-    # OSO 0556 + RC 0556n, both ~10 min older, still read 6). A 1 mph spread at
-    # 2 mph sustained is inter-obs gust decay, not a source failure. Tolerance
-    # 1.5 (same as dew); print a NOTE when the spread exceeds 0.6.
-    # RUN-710 LESSON: the gust can also RISE fast - WU gust rose 7->10 mph in
-    # ~10 min (OSO 0756 + RC 0756n both read 7 at 12:56Z; all six WU gens read
-    # 10 at 13:02-13:06Z; KCRE 12:35Z sustained ~9 mph NE, no gust reported).
-    # A 3.0 mph spread across a 10-min gap with a rising gust trend is real
-    # inter-obs gust change, not a normalization failure (temp/dew/P all agree).
-    # Tolerance 3.5 with a NOTE at >= 0.6; WU freshest governs per body.
-    # RUN-734 LESSON (same class): the gust can rise FURTHER - WU gust rose 7->11
-    # mph (RC 1356n obs 18:58:39Z reads 7, OSO 1341Z reads 9, all six WU gens
-    # obs 19:03-19:07Z read 11; regionally corroborated - KSUT gust 17 kt,
-    # KCRE sustained 11 kt NE at 18:45-18:53Z; temp/dew/P all agree within
-    # tolerance). A 4.0 mph spread across a ~9-min gap with a rising gust trend
-    # is real inter-obs gust change, not a normalization failure. Tolerance is
-    # now 5.0 mph with a NOTE at >= 0.6; WU freshest governs. Future run
-    # scripts must carry the run-734 version, not the old 3.5 assert.
-    _gust_spread = abs(float(_rc["windGust"]) - w["gust"])
-    if _gust_spread >= 0.6:
-        print("NOTE: RC normalized gust %s mph vs WU freshest gust %.1f mph (spread %.1f) - inter-obs gust change; WU freshest governs" % (_rc["windGust"], w["gust"], _gust_spread))
-    # RUN-784 LESSON (same class as run-734): the gust can rise 7->13 mph in
-    # ~1 min and then PERSIST - WU x4 obs 07:34:29Z reads gust 7 (RC 0226n
-    # obs 07:34:29Z agrees, OSO 0226Z gust 7), but r1 obs 07:35:18Z (49s
-    # later) reads gust 13 and r2-r5 (07:36-07:40Z) all read 13, sustained
-    # 3-5 mph. A live re-fetch after the abort (obs 07:42:33Z) STILL reads
-    # gust 13 with sustained 1 mph - a real gust regime, not a parse glitch:
-    # regional flow is NE 7-9 mph sustained (KHYW 7kt, KSUT 8kt, KMYR 8kt,
-    # KCRE 10 mph), so farm gusts to 13 are consistent. A 6.0 mph spread
-    # across a ~6-min gap with a rising-then-persistent gust trend is real
-    # inter-obs gust change, not a normalization failure (temp/dew/P all
-    # agree within tolerance). Tolerance is now 7.0 mph with a NOTE at
-    # >= 0.6; WU freshest governs. Future run scripts must carry the
-    # run-785 version, not the old 5.0 assert. (Gust 13 < 16 mph, so the
-    # display rule shows the higher-of 13 mph with no gust wording.)
-    assert _gust_spread < 7.0, "RC normalized gust disagrees: %s vs %.1f" % (_rc["windGust"], w["gust"])
-    if _rc["sky"] != SKY_WORD and not (_rc["sky"] == "Clear" and SKY_WORD == "Sunny"):
-        print("NOTE: RC sky %r differs from WunderMap sky %r - WunderMap governs per body source priority" % (_rc["sky"], SKY_WORD))
-# ACTIONS: Jr files do not exist on a GitHub runner. When missing, Jr values
-# are n/a and monthly precip keeps the previous staged file (see below) -
-# never abort on a missing Jr file.
-_jr_files = sorted(glob.glob(os.path.expanduser("~/workspace/goals/weatherstar-jr-farm-conditions-hourly-screenshots/hidden_files/jr_data_*.json")))
-if _jr_files:
-    _jrf = _jr_files[-1]
-    _jr = json.load(open(_jrf))
-else:
-    _jrf = "none"
-    _jr = {}
-    print("NOTE: no Jr data file in Actions - Jr sky/temp/precip n/a; monthly precip keeps previous file")
-# RUN-1000 FIX (same class as run-825/890): the newest Jr file
-# (jr_data_20261122_0750.json onward) moved the staged values into a nested
-# "staged" dict - top-level "nov_precip_in" / "sky" / "temp_f" no longer
-# exist, so the old parse returned None and the run aborted at the
-# monthly-precip assert AFTER farm-data/forecast/METARs were staged
-# (partial stage; source restored from clone live HEAD before re-running).
-# Lookup order: staged.nov_precip_in -> top-level november_precip_in ->
-# top-level nov_precip_in -> leading number of "nov_precip_basis"
-# ("1.49 in = Nov 7 0.02 + Nov 21 0.31 + Nov 22 1.16 so far"). A missing or
-# non-numeric value still aborts below at the monthly-precip assert -
-# never stage unverified. Future runs: if Jr restructures again, extend
-# this lookup, never drop the verification.
-_jr_staged = _jr.get("staged") or {}
-_jr_sky = _jr_staged.get("sky", _jr.get("sky"))
-_jr_temp = _jr_staged.get("temp_f", _jr.get("temp_f"))
-_jr_precip = _jr_staged.get("nov_precip_in")
-if _jr_precip is None:
-    _jr_precip = _jr.get("november_precip_in") if _jr.get("november_precip_in") is not None else _jr.get("nov_precip_in")
-if _jr_precip is None and isinstance(_jr.get("nov_precip_basis"), str):
-    _pm0 = re.match(r'^\s*([0-9]*\.?[0-9]+)', _jr["nov_precip_basis"])
-    if _pm0:
-        _jr_precip = float(_pm0.group(1))
-        print("NOTE: Jr precip taken from nov_precip_basis leading number (%.2f) - staged-dict/top-level keys absent" % _jr_precip)
-if isinstance(_jr_precip, str):
-    _pm = re.match(r'^\s*([0-9]*\.?[0-9]+)', _jr_precip)
-    assert _pm, "Jr precip not numeric: %r" % _jr_precip
-    _jr_precip = float(_pm.group(1))
-print("Jr %s: sky %s temp %sF Nov precip %s" % (os.path.basename(_jrf), _jr_sky, _jr_temp, _jr_precip))
+# RetroCast/Jr cross-check files are not part of the OSOILM-first Actions
+# source path and are unavailable on a runner. Monthly precip therefore keeps
+# the previous staged file below rather than inventing a total.
+_rc = {"run": "not-used", "sky": "n/a"}
+_jrf = "none"
+_jr_sky = _jr_temp = _jr_precip = None
+print("RC/Jr cross-checks not used (OSOILM exact farm row governs current conditions)")
 # KCRE + alerts.
 _kc = json.load(open(os.path.join(HF, "kcre_run%d.json" % RUN)))["properties"]
 print("KCRE: %s %sC wind %s deg %s km/h vis %s m obs %s" % (_kc.get("textDescription"), _kc["temperature"]["value"], _kc["windDirection"]["value"], _kc["windSpeed"]["value"], _kc["visibility"]["value"], _kc["timestamp"]))
@@ -1353,34 +809,31 @@ assert not _blocking, "severe alert in effect: %s" % _blocking
 LAST_UPDATED = _obs_est.isoformat(timespec="seconds")
 print("lastUpdated %s" % LAST_UPDATED)
 
-GEN_SUMMARY = "; ".join("%s obs %s (%.1fF, feels %.1fF, dew %.1fF, P %.2f inHg, RH %d, wind %.0f mph, gust %.0f mph, dir %d)" % (
-    n, g["obs"][:25], g["temp"], g["feels"], g["dew"], g["pressure"], g["humidity"], g["wind"], g["gust"], g["wind_dir"]) for n, g in gens)
-SOURCE = ("WU-first via my own WU dashboard fetch this run. Six generations, IN ORDER: " + GEN_SUMMARY +
-    ". STAGED the FRESHEST generation, %s %s = %s EST %s: "
-    "temp %dF display (%.1fF raw), feels %dF, dew %dF, pressure %.2f inHg, RH %d, wind %.0f mph, gust %.0f mph, rain %.2f in. "
-    "Wind direction: WU freshest obs reports dir %d (%s) - a real vane reading, staged as-is. "
-    "Cross-checked by OSO farm row (see run log) and RetroCast %s (normalized, obs %s: temp %sF, feels %sF, dew %sF, RH %s, wind %s mph, gust %s mph, P %s inHg, dir %s, sky %s). "
-    "Jr %s (sky %s, %sF, %s in Nov precip). "
-    "Staged metric-native schema farm-data.json carries (app converts C->F, km/h->mph, hPa->inHg): temp %sC = %dF (app display %dF, round-half-up), "
-    "feels %sC = %dF (display %dF), dew %sC = %dF (display %dF), pressure %.2f inHg = %s hPa, wind %s km/h (%.0f mph) sustained, gust %s km/h (%.0f mph). "
-    "WunderMap station block fetched this run - icon %s, title %s, station KNCCAROL120 confirmed - SKY %s (conditionText %d); "
-    "RetroCast %s sky %s. KCRE latest - %s, %sC, wind %s deg %s km/h, vis %s m (%.1f mi), obs %s - the airport's own sky word; "
-    "farm sky %s governs from the WunderMap station block. Visibility %.1f mi%s. Alerts: NONE this run - api.weather.gov alerts active for the farm point returned 0 features. "
-    "Pressure trend %s: previously staged %.2f inHg (live HEAD %s) -> now %.2f inHg (XL mechanical rule). " % (
-    _fresh_name, w["obs"][:25], _obs_est.strftime("%I:%M %p"), _obs_est.strftime("%Y-%m-%d"),
-    int(w["temp"] + 0.5), w["temp"], int(w["feels"] + 0.5), int(w["dew"] + 0.5), PRESS_INHG, HUMIDITY, w["wind"], w["gust"], RAIN_IN,
-    WIND_DIR_DEG, WIND_DIR, _rc["run"], _rc["wu_obs_utc"], _rc["temp"], _rc["feelsLike"], _rc["dewpoint"],
-    _rc["humidity"], _rc["wind_speed"], _rc["windGust"], _rc["pressure"], _rc["wind_dir_deg"], _rc["sky"],
-    os.path.basename(_jrf), _jr_sky, _jr_temp, _jr_precip, TEMP_C, int(w["temp"] + 0.5), int(w["temp"] + 0.5), FEELS_C, int(w["feels"] + 0.5), int(w["feels"] + 0.5),
-    DEW_C, int(w["dew"] + 0.5), int(w["dew"] + 0.5), PRESS_INHG, PRESS_HPA, WIND_KMH, w["wind"], WIND_GUST_KMH, w["gust"],
-    WM_ICON, WM_TITLE, SKY_WORD, CONDITION_TEXT,
-    _rc["run"], _rc["sky"], _kc.get("textDescription"), _kc["temperature"]["value"], _kc["windDirection"]["value"], _kc["windSpeed"]["value"], _kc["visibility"]["value"], _kc_vis_mi, _kc["timestamp"],
-    SKY_WORD, _kc_vis_mi, (", ceiling %d ft" % CEILING_FT if CEILING_FT is not None else ""),
-    TREND.upper(), prev_p_inhg, LIVE_HEAD[:8], CUR_INHG))
+SOURCE = (
+    "OSOILM-first via NWS api.weather.gov latest OSO product for ILM. "
+    "Exact row: %s. Bulletin issued %s; observation %s (%s EST), age %.0f min at staging. "
+    "Staged whole-number farm values: temp %dF, dew %dF, RH %d%%, wind %.0f mph gust %.0f mph dir %d (%s), pressure %.2f inHg, rain last hour %.2f in, rain today %.2f in. "
+    "OSOILM reports no feels-like, so feelsLike is staged neutral/equal to air temperature (%dF) only to preserve the farm-data schema. "
+    "Sky %s (conditionText %d) from %s; Troy eye override, when present, governs for 3 hours subject to the farm precip gate. "
+    "GOES-East SE GeoColor cross-check image age: %s. "
+    "Visibility %.1f mi and ceiling %s retain the existing KCRE exception because the farm station reports neither; KCRE does not decide farm temperature, wind, rain, sky, or precipitation. "
+    "Staged metric-native schema: temp %sC, dew %sC, pressure %.2f inHg = %s hPa, wind %s km/h, gust %s km/h. "
+    "Pressure trend %s: previously staged %.2f inHg (live HEAD %s) -> now %.2f inHg. "
+    "Weather Underground was not fetched for current conditions."
+) % (
+    _oso_obs["raw_row"], _oso_obs["issuance_time"].isoformat(), _oso_obs["obs"].isoformat(),
+    _obs_est.strftime("%I:%M %p %Y-%m-%d"), _oso_obs["age_seconds"] / 60.0,
+    int(w["temp"] + 0.5), int(w["dew"] + 0.5), HUMIDITY, w["wind"], w["gust"],
+    WIND_DIR_DEG, WIND_DIR, PRESS_INHG, _oso_obs["rain_1h_in"], RAIN_IN,
+    int(w["temp"] + 0.5), SKY_WORD, CONDITION_TEXT, _SKY_SRC,
+    ("%.0f min" % _p_sat_age if _p_sat_age is not None else "unavailable"),
+    _kc_vis_mi, ("%d ft" % CEILING_FT if CEILING_FT is not None else "Unlimited"),
+    TEMP_C, DEW_C, PRESS_INHG, PRESS_HPA, WIND_KMH, WIND_GUST_KMH,
+    TREND.upper(), prev_p_inhg, LIVE_HEAD[:8], CUR_INHG)
 if _EYE is not None:
     SOURCE += (" Eye report: Troy himself reported %r at %s (%.1fh before staging) - his eyes govern the sky word for 3h; "
-               "staged %s (conditionText %d), corroborated by the farm precip gate (WunderMap %s, farm rate %s in/hr, radar echo over the farm). " % (
-               _EYE["condition"], _EYE["reported_at"], _EYE["age_h"], SKY_WORD, CONDITION_TEXT, WM_TITLE, _p_rate))
+               "staged %s (conditionText %d); precipitation eye words still require the KLTX farm-echo + OSOILM farm-rain gate. " % (
+               _EYE["condition"], _EYE["reported_at"], _EYE["age_h"], SKY_WORD, CONDITION_TEXT))
 
 # CLOUD-COVER DISPLAY FIELD (Troy, Nov 25, clarified Nov 27): the main
 # current-conditions screens show the Open-Meteo total cloud-cover % at the
@@ -1774,7 +1227,7 @@ else:
         print("outlook.json RE-STAGED %s -> %s (classification re-read from fresh GIFs; From/To per body rule)" % (staged_out, new_outlook))
         outlook_changed = True
 
-# --- monthly-precip.json: WU monthly page carries no Precip Sum to verify as a sum (all precip:null in this run's fetch); Jr best-supported value governs per body ---
+# --- monthly-precip.json: no verifiable monthly total in the OSOILM-first Actions path; keep previous staged file ---
 # RUN-925 FIX: Jr's November total rose 0.02 -> 0.03 this run (Nov 7 0.02 per
 # Troy's own station reading + Nov 21 0.01, today's 0.01 confirmed by WU
 # dashboard precip-total 0.01 AND OSOILM today 0.01; farm rain was 0.00
@@ -1789,16 +1242,15 @@ staged_mp = json.load(open(os.path.join(SRC, "4000-battaglia/monthly-precip.json
 _cur_month = datetime.now(_NY_TZ).strftime("%B")
 if staged_mp.get("month") != _cur_month:
     # ACTIONS: the staged month rolled (e.g. November file in December). There
-    # is no verifiable new-month total on a runner (WU monthly carries no
-    # precip sum; Jr is unavailable), so keep the previous file and log it -
+    # is no verifiable new-month total on a runner, so keep the previous file and log it -
     # never stage an unverified value, and never abort the whole run over it.
     print("monthly-precip.json UNCHANGED (staged month %s != current %s; no verifiable new-month total in Actions - previous file kept)" % (staged_mp.get("month"), _cur_month))
     mp_changed = False
     new_mp = staged_mp
 elif _jr_precip is None:
-    # ACTIONS: no Jr value on a runner and WU monthly cannot verify a sum -
-    # keep the previous staged file, never stage an unverified value.
-    print("monthly-precip.json UNCHANGED (no Jr value in Actions and WU monthly unverifiable - previous %.2f in kept)" % staged_mp.get("precipIn"))
+    # ACTIONS: no verifiable monthly total on a runner - keep the previous
+    # staged file, never stage an unverified value.
+    print("monthly-precip.json UNCHANGED (no verifiable monthly total in Actions - previous %.2f in kept)" % staged_mp.get("precipIn"))
     mp_changed = False
     new_mp = staged_mp
 else:
