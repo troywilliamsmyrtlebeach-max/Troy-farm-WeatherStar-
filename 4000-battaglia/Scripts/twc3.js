@@ -11016,8 +11016,6 @@ var _P28DrawHourlyHeader = function (context)
     // Single-line title, netbymatt .title.single (left170, top40,
     // Star4000 32px yellow). Baseline 72 = top40 + 32px font ascent.
     DrawText(context, "Star4000", "32px", "#FFFF00", 170, 72, "Hourly Forecast", 3);
-    DrawLogoImage(context);
-    DrawCurrentDateTime(context, undefined);
     // Column header band y90 h20, labels Star4000 Small 32px
     // (netbymatt top:-14 within the band -> baseline 108).
     context.fillStyle = "#200057";
@@ -11025,6 +11023,10 @@ var _P28DrawHourlyHeader = function (context)
     DrawText(context, "Star4000 Small", "32px", "#FFFF00", 355, 108, "TEMP", 3);
     DrawText(context, "Star4000 Small", "32px", "#FFFF00", 435, 108, "LIKE", 3);
     DrawText(context, "Star4000 Small", "32px", "#FFFF00", 535, 108, "WIND", 3);
+    // Emblem last (netbymatt logo z-index 10): its box ends y97,
+    // below the band top y90, and must not be cut by the band.
+    DrawLogoImage(context);
+    DrawCurrentDateTime(context, undefined);
 };
 
 var _P28DrawHourly = function (WeatherParameters, subMs)
@@ -11076,9 +11078,11 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
             var _likeColor = (_row.feelsLikeF > _row.tempF) ? "#EE0000" : ((_row.feelsLikeF < _row.tempF) ? "#8080FF" : "#FFFF00");
             DrawText(context, "Star4000 Large", "32px", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
         }
-        // Netbymatt wind form: direction padded to 3 + speed padded
-        // to 3, right-aligned at x605. Calm when 0.
-        var _wind = (_row.windSpeedMph === 0) ? "Calm" : ((_row.windDir + "   ").slice(0, 3) + ("   " + _row.windSpeedMph).slice(-3));
+        // Wind right-aligned at x605, single space: Battaglia's
+        // Star4000 Large is wider than netbymatt's rendered face,
+        // so netbymatt's padded "ESE   4" (135px) overlapped LIKE
+        // (ends x483); "ESE 4" is 96px, starts x509, clear gap.
+        var _wind = (_row.windSpeedMph === 0) ? "Calm" : (_row.windDir + " " + _row.windSpeedMph);
         DrawText(context, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
 
         var _hourlyIconUrl = _P28HourlyIconUrl(_row.iconCode, _row.isDaytime);
