@@ -1090,17 +1090,32 @@ if not os.path.exists(_reg_path):
     reg = None
 else:
     reg = open(_reg_path).read()
-    assert re.search(r'num_results="6"', reg), "regional METARs num_results != 6"
-    assert set(re.findall(r'<station_id>([A-Z0-9]+)</station_id>', reg)) == {"KHYW","KLBT","KMYR","KSUT","KCRE","KILM"}, "regional stations mismatch"
     obs_times = re.findall(r'<observation_time>([^<]+)</observation_time>', reg)
-    # RUN-755 FIX (UTC midnight rollover): obs dates straddle Nov 19/20 UTC - the
-    # age check below (0-7200s vs _now) is the real freshness gate; a hardcoded
-    # UTC-date regex wrongly rejects fresh Nov-20 obs after midnight UTC.
+    # Dec 12, 2026 FIX: KHYW/KSUT METARs stuck at 06:55Z (>2h old) while
+    # other stations were fresh; the hard age assert aborted the whole
+    # refresh AFTER farm OSOILM staging, so nothing committed. Cron intent:
+    # stale/missing/invalid regional METARs keep the previous staged
+    # regional-metars.xml and the run continues staging farm conditions -
+    # never abort, never stage stale-as-fresh, never invent METARs. Stage
+    # the fresh fetch only when all 6 required stations are present and
+    # every obs is within the existing 0-7200s freshness rule.
+    _reg_ids = set(re.findall(r'<station_id>([A-Z0-9]+)</station_id>', reg))
+    _reg_stale = []
     for t in obs_times:
-        _ot = datetime.fromisoformat(t.replace("Z", "+00:00"))
-        assert 0 <= (_now - _ot).total_seconds() <= 7200, "regional METAR obs too old: %s" % t
+        try:
+            _ot = datetime.fromisoformat(t.replace("Z", "+00:00"))
+            if not (0 <= (_now - _ot).total_seconds() <= 7200):
+                _reg_stale.append(t)
+        except Exception:
+            _reg_stale.append(t)
+    _reg_ok = (bool(re.search(r'num_results="6"', reg))
+               and _reg_ids == {"KHYW","KLBT","KMYR","KSUT","KCRE","KILM"}
+               and len(obs_times) == 6 and not _reg_stale)
     reg_staged = open(os.path.join(SRC, "4000-battaglia/regional-metars.xml")).read()
-    if reg == reg_staged:
+    if not _reg_ok:
+        print("regional-metars.xml KEPT (fresh fetch stale/missing/invalid: ids %s, obs %s, stale %s - previous staged file kept per body)" % (sorted(_reg_ids), obs_times, _reg_stale))
+        reg_changed = False
+    elif reg == reg_staged:
         print("regional-metars.xml KEPT (byte-identical to staged)")
         reg_changed = False
     else:
