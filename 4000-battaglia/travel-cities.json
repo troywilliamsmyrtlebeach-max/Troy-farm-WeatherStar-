@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T12:02:14-05:00",
+  "generatedAt": "2026-12-12T12:16:56-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_bkn/rain_showers?size=medium",
-      "shortForecast": "Partly Sunny then Slight Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/rain_showers?size=medium",
+      "shortForecast": "Mostly Sunny then Slight Chance Rain Showers",
       "highF": 56,
       "lowF": 33,
       "isDaytime": true,
@@ -51,8 +51,8 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/snow,20?size=medium",
-      "shortForecast": "Mostly Sunny then Slight Chance Light Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/few/snow,20?size=medium",
+      "shortForecast": "Sunny then Slight Chance Light Snow",
       "highF": 36,
       "lowF": 18,
       "isDaytime": true,
@@ -90,7 +90,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 56,
-      "lowF": 43,
+      "lowF": 42,
       "isDaytime": true,
       "dayName": "Saturday"
     },
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers/rain,40?size=medium",
-      "shortForecast": "Chance Rain Showers then Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 61,
       "lowF": 35,
       "isDaytime": true,
