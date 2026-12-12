@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T14:32:16-05:00",
-  "updateTime": "2026-12-12T19:32:17.062931+00:00",
+  "generatedAt": "2026-12-12T14:46:57-05:00",
+  "updateTime": "2026-12-12T19:46:58.361730+00:00",
   "source": "Storm Prediction Center categorical outlooks (Day 1/2/3 GeoJSON) for 33.92,-78.57",
   "sources": {
     "1": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
@@ -16,10 +16,10 @@
       "riskCode": "NONE",
       "riskLabel": "No Severe Outlook",
       "color": "#FFFFFF",
-      "validFrom": "2026-12-12T11:30:00-05:00",
+      "validFrom": "2026-12-12T15:00:00-05:00",
       "validTo": "2026-12-13T07:00:00-05:00",
-      "validLabel": "Sat 11 AM - Sun 7 AM EST",
-      "issued": "2026-12-12T11:23:00-05:00",
+      "validLabel": "Sat 3 PM - Sun 7 AM EST",
+      "issued": "2026-12-12T14:42:00-05:00",
       "source": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
       "matchedPolygon": null
     },
@@ -45,7 +45,7 @@
       "validFrom": "2026-12-14T07:00:00-05:00",
       "validTo": "2026-12-15T07:00:00-05:00",
       "validLabel": "Mon 7 AM - Tue 7 AM EST",
-      "issued": "2026-12-12T02:44:00-05:00",
+      "issued": "2026-12-12T14:35:00-05:00",
       "source": "https://www.spc.noaa.gov/products/outlook/day3otlk_cat.lyr.geojson",
       "matchedPolygon": "TSTM"
     }
