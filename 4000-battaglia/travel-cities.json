@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T01:16:47-05:00",
+  "generatedAt": "2026-12-12T01:31:57-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,10 +24,10 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/rain_showers,20?size=medium",
-      "shortForecast": "Mostly Sunny then Slight Chance Rain Showers",
-      "highF": 56,
-      "lowF": 35,
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 54,
+      "lowF": 33,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -90,7 +90,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
       "highF": 55,
-      "lowF": 44,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -198,7 +198,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/snow,40/bkn?size=medium",
       "shortForecast": "Chance Snow Showers then Partly Sunny",
       "highF": 42,
-      "lowF": 35,
+      "lowF": 34,
       "isDaytime": true,
       "dayName": "Sunday"
     },
