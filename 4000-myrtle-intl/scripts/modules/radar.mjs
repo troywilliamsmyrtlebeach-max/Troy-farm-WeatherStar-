@@ -10,6 +10,8 @@ import { DateTime } from '../vendor/auto/luxon.mjs';
 // re-added as overlays so they stay visible at this crop. The GIF
 // animates itself, so there are no Leaflet/RainViewer frames any more.
 const KLTX_LOOP_URL = 'https://radar.weather.gov/ridge/standard/KLTX_loop.gif';
+// Troy 2026-12-12: radar refreshes every 5 minutes between hourly runs.
+const KLTX_REFRESH_MS = 5 * 60 * 1000;
 
 class Radar extends WeatherDisplay {
 	constructor(navId, elemId) {
@@ -34,7 +36,7 @@ class Radar extends WeatherDisplay {
 		if (mapEl.querySelector('.kltx-wrap')) return true;
 		mapEl.innerHTML = `
 			<div class="kltx-wrap">
-				<img class="kltx-loop" src="${KLTX_LOOP_URL}" alt="KLTX radar loop">
+				<img class="kltx-loop" src="${KLTX_LOOP_URL}?t=${Date.now()}" alt="KLTX radar loop">
 				<div class="kltx-warnbar">
 					<span class="w-tornado">TORNADO</span><span class="w-svr">SEVERE THUNDERSTORM</span><span class="w-flood">FLASH FLOOD</span><span class="w-marine">SPECIAL MARINE</span>
 				</div>
@@ -43,6 +45,16 @@ class Radar extends WeatherDisplay {
 				<div class="kltx-dbz"><span>-30</span><span>-20</span><span>-10</span><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80&nbsp;dBZ</span></div>
 			</div>`;
 		const img = mapEl.querySelector('.kltx-loop');
+		// Near-real-time radar: preload a fresh loop every 5 minutes and
+		// swap it in only after it loads, so a failed fetch keeps the
+		// current loop on screen. Conditions stay hourly :31 OSOILM.
+		if (!this.kltxRefreshTimer) {
+			this.kltxRefreshTimer = setInterval(() => {
+				const next = new Image();
+				next.onload = () => { img.src = next.src; this.kltxRetries = 0; };
+				next.src = `${KLTX_LOOP_URL}?t=${Date.now()}`;
+			}, KLTX_REFRESH_MS);
+		}
 		img.addEventListener('error', () => {
 			if (this.kltxRetries < 3) {
 				this.kltxRetries += 1;

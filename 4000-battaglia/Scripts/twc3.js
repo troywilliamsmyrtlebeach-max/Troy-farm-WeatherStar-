@@ -3528,6 +3528,7 @@ var GetWeatherForecast = function (WeatherParameters)
     };
     var _ParseForecastText = function (text)
     {
+        WeatherParameters._LastZoneForecastText = text;
         // TROY-FARM P19 (2026-11-14): a throw in the parser or in
         // PopulateLocalForecast used to escape the $.ajaxCORS success
         // handler as an uncaught exception and leave WordedForecast at
@@ -3592,6 +3593,28 @@ var GetWeatherForecast = function (WeatherParameters)
     //    });
     //};
     //DoAjax();
+
+    // Troy 2026-12-12: Local Forecast updates when NWS updates it.
+    // Every 15 minutes fetch the live ILM ZFP, extract Troy's zone
+    // (NCZ109), and re-draw only when the text changed. Failure
+    // keeps the staged forecast. Conditions stay hourly :31 OSOILM.
+    if (!WeatherParameters._LiveForecastRefreshTimer)
+    {
+        WeatherParameters._LiveForecastRefreshTimer = window.setInterval(function ()
+        {
+            $.ajaxCORS({ type: "GET", url: _ZfpUrl, dataType: "text",
+                crossDomain: true, cache: false,
+                success: function (zfpText)
+                {
+                    var zoneText = _ExtractZone(zfpText, WeatherParameters.ZoneId);
+                    if (zoneText && zoneText.indexOf(".") !== -1 && zoneText !== WeatherParameters._LastZoneForecastText)
+                    {
+                        _ParseForecastText(zoneText);
+                    }
+                },
+                error: function () { /* staged forecast stays */ } });
+        }, 15 * 60 * 1000);
+    }
 
     $.ajaxCORS({
         type: "GET",
@@ -14760,13 +14783,15 @@ var ShowDopplerMap = function (WeatherParameters)
                                 DrawBox(context, "rgb(250, 122, 232)", 320, 85, 28, 20);
                                 DrawText(context, "Arial", "bold 18pt", "#ffffff", 355, 105, "= Incomplete Data", 2);
 
-                                window.setInterval(function ()
+                                if (window._DopplerRadarCopyTimer) { window.clearInterval(window._DopplerRadarCopyTimer); }
+                                window._DopplerRadarCopyTimer = window.setInterval(function ()
                                 {
                                     context.drawImage(cnvDopplerMap[0], 0, 0, 640, 367, 0, 113, 640, 367);
                                     UpdateWeatherCanvas(WeatherParameters, canvasLocalRadar);
                                 }, 100);
 
                                 WeatherParameters.Progress.DopplerRadar = LoadStatuses.Loaded;
+                                ScheduleDopplerRadarRefresh(WeatherParameters);
                             };
                             BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround4_1.png";
                             //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround4_" + _Themes.toString() + ".png";
@@ -14808,6 +14833,19 @@ var ShowDopplerMap = function (WeatherParameters)
         //img.src = "https://battaglia.ddns.net/twc/images/4000RadarMap2.png";
     }
 }
+
+// Troy 2026-12-12: radar refreshes every 5 minutes between hourly
+// :31 OSOILM condition runs. Re-runs the live NWS mosaic load; if a
+// reload fails the previous frames stay until the next cycle.
+var _DopplerRadarRefreshTimer = null;
+var ScheduleDopplerRadarRefresh = function (WeatherParameters)
+{
+    if (_DopplerRadarRefreshTimer != null) { return; }
+    _DopplerRadarRefreshTimer = window.setInterval(function ()
+    {
+        try { ShowDopplerMap(WeatherParameters); } catch (e) { console.error("Radar refresh failed: " + e); }
+    }, 5 * 60 * 1000);
+};
 
 var ShowDopplerMap2 = function (WeatherParameters)
 {

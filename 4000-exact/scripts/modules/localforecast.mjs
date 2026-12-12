@@ -60,6 +60,11 @@ class LocalForecast extends WeatherDisplay {
 			this.screenTexts = conditions.map((condition) => condition.Text);
 		}
 
+		this.renderForecast();
+		this.startLiveForecastRefresh();
+	}
+
+	renderForecast() {
 		// Troy 2026-11-07 (screenshot 987_1_5ss8.png): the Local Forecast screen writes
 		// the forecast out in paragraph form — period label in yellow caps on its own
 		// line, then the text in white. Troy 2026-11-08 (v=23): ONE period per screen,
@@ -90,6 +95,39 @@ class LocalForecast extends WeatherDisplay {
 		this.timing.totalScreens = Math.max(1, forecastsElem.scrollHeight / this.pageHeight);
 		this.calcNavTiming();
 		this.setStatus(STATUS.loaded);
+	}
+
+	// Troy 2026-12-12: Local Forecast updates when NWS updates it.
+	// Check the farm-point forecast (33.92,-78.57) every 15 minutes;
+	// when generatedAt is newer, re-render from the live periods.
+	// Fetch failure keeps the staged forecast. Conditions stay
+	// hourly :31 OSOILM.
+	async refreshLiveForecast() {
+		try {
+			const pointRes = await fetch('https://api.weather.gov/points/33.92,-78.57', { headers: { Accept: 'application/geo+json' } });
+			if (!pointRes.ok) return;
+			const point = await pointRes.json();
+			const forecastUrl = point?.properties?.forecast;
+			if (!forecastUrl) return;
+			const res = await fetch(forecastUrl, { headers: { Accept: 'application/geo+json' } });
+			if (!res.ok) return;
+			const data = await res.json();
+			const generatedAt = data?.properties?.generatedAt;
+			const periods = data?.properties?.periods;
+			if (!generatedAt || !Array.isArray(periods) || !periods.length) return;
+			if (this.liveForecastGeneratedAt && generatedAt <= this.liveForecastGeneratedAt) return;
+			const texts = periods.slice(0, 14).map((period) => `${String(period.name || '').toUpperCase()}... ${period.detailedForecast || period.shortForecast || ''}`.trim()).filter((t) => t.length > 4);
+			if (!texts.length) return;
+			this.liveForecastGeneratedAt = generatedAt;
+			this.screenTexts = texts;
+			this.renderForecast();
+		} catch (e) { /* staged forecast stays */ }
+	}
+
+	startLiveForecastRefresh() {
+		if (this.liveForecastTimer) return;
+		this.refreshLiveForecast();
+		this.liveForecastTimer = setInterval(() => this.refreshLiveForecast(), 15 * 60 * 1000);
 	}
 
 	async drawCanvas() {
