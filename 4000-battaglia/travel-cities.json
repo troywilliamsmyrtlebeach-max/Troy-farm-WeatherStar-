@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-11T19:07:25-05:00",
+  "generatedAt": "2026-12-11T19:22:43-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -78,12 +78,12 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 70,
-      "lowF": 58,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,80/tsra_sct,50?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
+      "highF": 74,
+      "lowF": 65,
       "isDaytime": true,
-      "dayName": "Friday"
+      "dayName": "Saturday"
     },
     {
       "name": "Indianapolis",
@@ -114,12 +114,12 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/snow,30?size=medium",
-      "shortForecast": "Chance Light Rain then Slight Chance Rain And Snow",
-      "highF": 42,
-      "lowF": 24,
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 49,
+      "lowF": 36,
       "isDaytime": true,
-      "dayName": "Saturday"
+      "dayName": "Friday"
     },
     {
       "name": "New York",
@@ -168,12 +168,12 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 57,
-      "lowF": 44,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct/rain,30?size=medium",
+      "shortForecast": "Mostly Sunny then Chance Light Rain",
+      "highF": 60,
+      "lowF": 36,
       "isDaytime": true,
-      "dayName": "Friday"
+      "dayName": "Saturday"
     },
     {
       "name": "San Francisco",
