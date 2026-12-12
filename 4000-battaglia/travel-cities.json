@@ -1,15 +1,15 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T02:01:55-05:00",
+  "generatedAt": "2026-12-12T02:16:46-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
-      "highF": 57,
-      "lowF": 41,
+      "highF": 56,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -51,9 +51,9 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/snow,30?size=medium",
-      "shortForecast": "Mostly Sunny then Chance Light Snow",
-      "highF": 35,
+      "iconLink": "https://api.weather.gov/icons/land/day/few/snow,20?size=medium",
+      "shortForecast": "Sunny then Slight Chance Light Snow",
+      "highF": 36,
       "lowF": 18,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -71,7 +71,7 @@
       "name": "Hartford",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 47,
+      "highF": 46,
       "lowF": 29,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -115,9 +115,9 @@
     {
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,40/snow,90?size=medium",
-      "shortForecast": "Light Rain Likely then Rain And Snow",
-      "highF": 41,
-      "lowF": 24,
+      "shortForecast": "Chance Light Rain then Rain And Snow",
+      "highF": 39,
+      "lowF": 23,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -143,7 +143,7 @@
       "name": "Orlando",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 73,
+      "highF": 74,
       "lowF": 61,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -198,7 +198,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/snow,40/bkn?size=medium",
       "shortForecast": "Chance Snow Showers then Partly Sunny",
       "highF": 42,
-      "lowF": 35,
+      "lowF": 34,
       "isDaytime": true,
       "dayName": "Sunday"
     },
