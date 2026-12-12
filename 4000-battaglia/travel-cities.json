@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T06:02:13-05:00",
+  "generatedAt": "2026-12-12T06:16:48-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -11,7 +11,7 @@
       "highF": 57,
       "lowF": 41,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Boston",
@@ -20,7 +20,7 @@
       "highF": 46,
       "lowF": 31,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Chicago",
@@ -65,7 +65,7 @@
       "highF": 51,
       "lowF": 44,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Hartford",
@@ -74,7 +74,7 @@
       "highF": 46,
       "lowF": 29,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Houston",
@@ -92,7 +92,7 @@
       "highF": 55,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Los Angeles",
@@ -110,7 +110,7 @@
       "highF": 79,
       "lowF": 77,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Minneapolis",
@@ -137,7 +137,7 @@
       "highF": 52,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Orlando",
@@ -146,7 +146,7 @@
       "highF": 74,
       "lowF": 61,
       "isDaytime": true,
-      "dayName": "Saturday"
+      "dayName": "Sunday"
     },
     {
       "name": "Philadelphia",
@@ -155,7 +155,7 @@
       "highF": 48,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Pittsburgh",
@@ -164,7 +164,7 @@
       "highF": 50,
       "lowF": 39,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "St. Louis",
@@ -209,7 +209,7 @@
       "highF": 75,
       "lowF": 63,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     },
     {
       "name": "Washington DC",
@@ -218,7 +218,7 @@
       "highF": 50,
       "lowF": 37,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Saturday"
     }
   ]
 }
