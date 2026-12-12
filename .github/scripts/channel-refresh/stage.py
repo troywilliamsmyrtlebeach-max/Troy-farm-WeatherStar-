@@ -1024,6 +1024,31 @@ assert _pv_fd == chan, "preview farm-data.json != Channel copy"
 assert _pv_sb == open(os.path.join(SRC, "4000-myrtle-intl/sunset-beach.json"), "rb").read(), "preview sunset-beach.json != Channel copy"
 print("staged 4000-netbymatt-preview/farm-data.json + sunset-beach.json (byte-for-byte Channel copies)")
 
+# --- netbymatt Almanac: official daily-history archive growth (Dec 11) ---
+# Troy: official daily weather history updates at 11:55 PM nightly (the
+# Muse nightly job appends + pushes then). This hourly stage is the
+# no-token safety net: if Battaglia's daily-history.json holds a day newer
+# than the archive's latest, append it (deduped by date). Older official
+# values are never overwritten (e.g. Dec 4 high 77F vs staged 78F), and a
+# stale Battaglia file appends nothing.
+try:
+    _arch_p = os.path.join(SRC, "4000-netbymatt-preview/daily-history-archive.json")
+    _batt_hist = json.load(open(os.path.join(SRC, "4000-battaglia/daily-history.json")))
+    _arch = json.load(open(_arch_p))
+    _latest = max((d["date"] for d in _arch.get("days", [])), default="")
+    if _batt_hist.get("date", "") > _latest:
+        _arch["days"] = sorted(_arch.get("days", []) + [_batt_hist],
+                               key=lambda d: d["date"])
+        _arch["updated"] = _batt_hist.get("asOf") or _arch.get("updated")
+        with open(_arch_p, "w") as _f:
+            json.dump(_arch, _f, indent=2)
+            _f.write("\n")
+        print("netbymatt daily-history archive: appended", _batt_hist["date"])
+    else:
+        print("netbymatt daily-history archive: unchanged (latest", _latest + ")")
+except Exception as _e:
+    print("netbymatt daily-history archive: skipped (%s)" % _e)
+
 # --- Battaglia: zone-forecast.txt (KEEP if body identical; re-stage otherwise,
 # preserving the staged Expires-line suffix from the live file) ---
 zhtml = open(os.path.join(HF, "zfp_run%d.html" % RUN)).read()
@@ -1343,6 +1368,7 @@ allowed = {
     # without these entries the manifest assert aborts on "unexpected changed
     # files" (run-1195 precedent).
     "4000-netbymatt-preview/farm-data.json", "4000-netbymatt-preview/sunset-beach.json",
+    "4000-netbymatt-preview/daily-history-archive.json",
     "4000-battaglia/regional-metars.xml", "4000-battaglia/regional-map-metars.xml",
     "4000-battaglia/outlook.json", "4000-battaglia/hourly-forecast.json",
     "4000-battaglia/monthly-precip.json",
