@@ -4649,7 +4649,7 @@ var _PlayMsOffsets = {
     LatestObservations_Loaded: false,
     HourlyForecast_Start: 0,
     HourlyForecast_End: 0,
-    HourlyForecast_Length: 30000,
+    HourlyForecast_Length: 34600,
     HourlyForecast_Loaded: false,
     TravelForecast_Start: 0,
     TravelForecast_End: 0,
@@ -4763,7 +4763,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
         // TROY-FARM P28 rebuild: hourly list scrolls continuously (see
         // _P28DrawHourly); slot 30s (was 36s) — TROY 2026-11-22 speed-up,
         // like Channel/International.
-        _PlayMsOffsets.HourlyForecast_Length = 30000;
+        _PlayMsOffsets.HourlyForecast_Length = 34600;
     }
     else
     {
@@ -10407,11 +10407,11 @@ var _P28BuildSunsetBeachRow = function (WeatherParameters)
 var _P28LastSubMs = 0;
 var _P28HourlyBg = null;
 var _P28IconCache = {};
-var _P28ScrollMaxOffset = 1450;
+var _P28ScrollMaxOffset = 1428;
 
 var _P28ScrollOffsetForMs = function (subMs)
 {
-    var _off = (subMs - 3000) * 0.06;
+    var _off = (subMs - 3000) * 0.05;
     if (_off < 0) _off = 0;
     if (_off > _P28ScrollMaxOffset) _off = _P28ScrollMaxOffset;
     return _off;
@@ -10443,13 +10443,13 @@ var _P28HourlyIconUrl = function (iconCode, isDaytime)
             _gif = _day ? "Sunny.gif" : "Clear-1992.gif";
             break;
         case "few":
-            _gif = _day ? "Sunny.gif" : "Mostly-Clear.gif";
+            _gif = _day ? "Sunny.gif" : "Partly-Cloudy-Night.gif";
             break;
         case "sct":
-            _gif = _day ? "Partly-Cloudy.gif" : "Mostly-Clear.gif";
+            _gif = _day ? "Partly-Cloudy.gif" : "Partly-Clear-1994.gif";
             break;
         case "bkn":
-            _gif = _day ? "Mostly-Cloudy.gif" : "Mostly-Clear.gif";
+            _gif = _day ? "Mostly-Cloudy-1994.gif" : "Partly-Clear-1994.gif";
             break;
         case "ovc":
             _gif = "Cloudy.gif";
@@ -10460,7 +10460,7 @@ var _P28HourlyIconUrl = function (iconCode, isDaytime)
         case "light_drizzle":
             // TROY-FARM 2026-11-23 (Match): WMO 51 — Channel shows
             // Scattered-Showers-1994-2.gif by day, the Night file after dark.
-            _gif = _day ? "Scattered-Showers-1994-2.gif" : "Scattered-Showers-Night.gif";
+            _gif = _day ? "Scattered-Showers-1994.gif" : "Scattered-Showers-Night-1994.gif";
             break;
         case "rain":
             _gif = "Shower.gif";
@@ -10481,16 +10481,16 @@ var _P28HourlyIconUrl = function (iconCode, isDaytime)
             break;
         case "snow":
         case "blizzard":
-            _gif = "Heavy-Snow.gif";
+            _gif = "Heavy-Snow-1994.gif";
             break;
         case "snow_showers":
-            _gif = _day ? "Scattered-Snow-Showers-1994-2.gif" : "Heavy-Snow.gif";
+            _gif = "Light-Snow.gif";
             break;
         case "snow_showers_lt":
             // TROY-FARM 2026-11-23 (Match): WMO 85 — same day file as
             // snow_showers, but Light-Snow.gif at night (Channel case
             // 85-night); 86 keeps Heavy-Snow.gif at night.
-            _gif = _day ? "Scattered-Snow-Showers-1994-2.gif" : "Light-Snow.gif";
+            _gif = "Light-Snow.gif";
             break;
         case "tsra":
         case "tsra_sct":
@@ -10507,10 +10507,11 @@ var _P28HourlyIconUrl = function (iconCode, isDaytime)
             _gif = "Freezing-Rain-1992.gif";
             break;
         default:
-            _gif = _day ? "Partly-Cloudy.gif" : "Mostly-Clear.gif";
+            _gif = _day ? "Partly-Cloudy.gif" : "Partly-Clear-1994.gif";
             break;
     }
-    return "https://battaglia.ddns.net/twc/images/r/" + _gif;
+    // Exact original netbymatt icon files (regional-maps set).
+    return "../4000-netbymatt-preview/images/icons/regional-maps/" + _gif;
 };
 
 // TROY-FARM 2026-11-23 (icons in motion): SuperGif only ever moves a
@@ -10985,6 +10986,47 @@ var _P28DrawHourlyIconMotion = function (context, iconCode, isDaytime, x, y, w, 
     context.restore();
 };
 
+// TROY-FARM (2026-12-12, Troy: header "keeps erasing off" + look was
+// still the Muse-created one, text overlapping sky icons): Hourly now
+// matches netbymatt's ORIGINAL hourly screen geometry exactly
+// (_weather-display.scss + _hourly.scss, 640x480):
+//   header 90px: emblem x50 y30, single-line title "Hourly Forecast"
+//     Star4000 32px at x170 (top:40), clock/date right x415 w170;
+//   column band y90 h20 #200057, labels Star4000 Small 32px
+//     TEMP x355 LIKE x435 WIND x535;
+//   list window y110..400 (310px), rows 72px, first row top y120
+//     (10px padding), text Star4000 Large 32px top-anchored +8,
+//     hour x25, icon box x255 w70 (center 290, centerline row+20,
+//     natural size, never wider than the 70px box), TEMP x355,
+//     LIKE x425, WIND right edge x605;
+//   repeating 338px gradient scrolling with rows; scroll 50px/s
+//     after a 3s hold, max offset 1428, 3s final pause (34.6s slot).
+// Header-erase fix: rows/gradient are clipped to y110..400 and the
+// WHOLE header (orange band, title, emblem, clock, column band) is
+// redrawn LAST on every play frame AND on every overlay tick
+// (UpdateWeatherCanvas), so no scroll slice, overlay clear, or
+// datetime background copy can ever erase it between frames.
+// No invented icon-motion overlay: original icons only, confined to
+// their 70px box so text can never overlap them.
+var _P28DrawHourlyHeader = function (context)
+{
+    // Orange/amber header band with dark-blue diagonal accent.
+    DrawHorizontalGradientSingle(context, 0, 30, 500, 90, _TopColor1, _TopColor2);
+    DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
+    // Single-line title, netbymatt .title.single (left170, top40,
+    // Star4000 32px yellow). Baseline 72 = top40 + 32px font ascent.
+    DrawText(context, "Star4000", "32px", "#FFFF00", 170, 72, "Hourly Forecast", 3);
+    DrawLogoImage(context);
+    DrawCurrentDateTime(context, undefined);
+    // Column header band y90 h20, labels Star4000 Small 32px
+    // (netbymatt top:-14 within the band -> baseline 108).
+    context.fillStyle = "#200057";
+    context.fillRect(0, 90, 640, 20);
+    DrawText(context, "Star4000 Small", "32px", "#FFFF00", 355, 108, "TEMP", 3);
+    DrawText(context, "Star4000 Small", "32px", "#FFFF00", 435, 108, "LIKE", 3);
+    DrawText(context, "Star4000 Small", "32px", "#FFFF00", 535, 108, "WIND", 3);
+};
+
 var _P28DrawHourly = function (WeatherParameters, subMs)
 {
     var HourlyForecast = WeatherParameters.HourlyForecast;
@@ -10994,27 +11036,19 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
     _P28LastSubMs = subMs;
     var _offset = _P28ScrollOffsetForMs(subMs);
 
-    context.drawImage(_P28HourlyBg, 0, 0);
+    if (_P28HourlyBg && _P28HourlyBg.complete && _P28HourlyBg.naturalWidth > 0)
+    {
+        context.drawImage(_P28HourlyBg, 0, 0);
+    }
 
-    // Orange/amber header band with the dark-blue diagonal accent, same
-    // as every other screen in this app.
-    DrawHorizontalGradientSingle(context, 0, 30, 500, 90, _TopColor1, _TopColor2);
-    DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
-
-    DrawTitleText(context, "Hourly", "Forecast");
-
-    // Channel hourly list: deep-blue gradient panel, dark purple/navy
-    // header band (#200057, 20px) with yellow Star4000 Small 24pt labels,
-    // rows Star4000 Large 24pt yellow, 72px tall. Columns (640px
-    // display): hour left x25, icon centered x290, TEMP left x355,
-    // LIKE left x425, WIND right edge x605.
-    // TROY-FARM (2026-12-12, Troy: Hourly Forecast "exactly like the
-    // one on my netbymatt...original look"): netbymatt's hourly-lines
-    // background is a REPEATING 338px gradient (#001040 -> #102080
-    // at 136px -> #102080 at 202px -> #001040 at 338px) that scrolls
-    // WITH the rows. Draw the same repeating bands, offset by the
-    // scroll position, instead of one fixed panel gradient.
-    for (var _bandY = 96 - (_offset % 338) - 338; _bandY < 404; _bandY += 338)
+    // Repeating 338px list gradient scrolling WITH the rows,
+    // clipped to the list window y110..400 so it can never paint
+    // over the header.
+    context.save();
+    context.beginPath();
+    context.rect(0, 110, 640, 290);
+    context.clip();
+    for (var _bandY = 110 - (_offset % 338) - 338; _bandY < 400; _bandY += 338)
     {
         var _listGrad = context.createLinearGradient(0, _bandY, 0, _bandY + 338);
         _listGrad.addColorStop(0, "#001040");
@@ -11022,135 +11056,67 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         _listGrad.addColorStop(202 / 338, "#102080");
         _listGrad.addColorStop(1, "#001040");
         context.fillStyle = _listGrad;
-        context.fillRect(0, Math.max(96, _bandY), 640, Math.min(404, _bandY + 338) - Math.max(96, _bandY));
+        context.fillRect(0, _bandY, 640, 338);
     }
 
-    // Scrolling rows, clipped to the list window below the header band
-    // (y116-404) so they slide under it like Channel's sticky header.
-    // Rows fully outside the window are skipped.
-    context.save();
-    context.beginPath();
-    context.rect(0, 116, 640, 288);
-    context.clip();
     for (var i = 0; i < 24; i++)
     {
         var _row = HourlyForecast.hours[i];
-        var _top = 116 + 10 + i * 72 - _offset;
-        if (_top + 72 < 116 || _top > 404) continue;
-        // TROY-FARM ?v=129 (Channel match): rows render at 20pt, not
-        // 24pt, and glyphs top-anchor 8px below the row top, exactly
-        // like Channel's .hourly-row (top:8px). Battaglia's Star4000
-        // Large cut renders ~20% wider than the font Channel's rows
-        // actually render in (Channel's @font-face 404s, so its rows
-        // render in the fallback face: "Mon 11 PM" 142px vs 173px on
-        // this canvas at 24pt), so at 24pt the hour text sprawled to
-        // x120 and ate the gap to the icon — the "bunched up" look
-        // Troy reported. At 20pt the widths match Channel's rendered
-        // widths ("Mon 11 PM" 144 vs 142, "61" 32 vs 34, "NNW 4" 80
-        // vs 82), the hour ends at x169, and the 86px gap to the icon
-        // box is Channel's 88px. Baseline _top+37 puts the glyph top
-        // at _top+8 (20pt ascent 29px, measured live).
+        var _top = 120 + i * 72 - _offset;
+        if (_top + 72 < 110 || _top > 400) continue;
+        // Text top-anchored 8px below row top, 32px Star4000 Large:
+        // baseline _top+40 (32px ascent ~32 measured on kiosk).
         var _y = _top + 40;
 
-        // Hour: weekday short + hour, e.g. "Tue 8 PM" — Channel form.
-        DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 25, _y, _row.weekday + " " + _row.hourLabel, 3);
-        // TEMP: bare number padded to 3, no degree symbol — Channel form.
-        DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 355, _y, ("   " + _row.tempF).slice(-3), 3);
-        // LIKE (feels-like): ALWAYS shown (Troy 2026-11-23: "add the
-        // feels like temperature on there too"). It used to show only
-        // when it differed from TEMP (Channel form) — but tonight
-        // feels-like equals temp in all 24 hours, so the whole LIKE
-        // column was blank and looked missing. Same value twice is
-        // fine; the column is there now, under its LIKE header.
+        DrawText(context, "Star4000 Large", "32px", "#FFFF00", 25, _y, _row.weekday + " " + _row.hourLabel, 3);
+        DrawText(context, "Star4000 Large", "32px", "#FFFF00", 355, _y, ("   " + _row.tempF).slice(-3), 3);
         if (typeof _row.feelsLikeF === "number")
         {
-            // Netbymatt original: LIKE is red for heat index, pale
-            // blue (#8080FF) for wind chill, yellow when equal.
+            // Netbymatt original LIKE colors: heat #e00, chill #8080FF.
             var _likeColor = (_row.feelsLikeF > _row.tempF) ? "#EE0000" : ((_row.feelsLikeF < _row.tempF) ? "#8080FF" : "#FFFF00");
-            DrawText(context, "Star4000 Large", "24pt", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
+            DrawText(context, "Star4000 Large", "32px", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
         }
-        // WIND: direction + speed, right-aligned; Calm with no direction
-        // when 0. NWS hourly carries no gust, so hourly rows show
-        // sustained wind only — same as Channel (Open-Meteo wind only).
-        // No MPH on this table — same as Latest Observations.
-        var _wind = (_row.windSpeedMph === 0) ? "Calm" : _row.windDir + " " + _row.windSpeedMph;
-        DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 605, _y, _wind, 3, "end");
+        // Netbymatt wind form: direction padded to 3 + speed padded
+        // to 3, right-aligned at x605. Calm when 0.
+        var _wind = (_row.windSpeedMph === 0) ? "Calm" : ((_row.windDir + "   ").slice(0, 3) + ("   " + _row.windSpeedMph).slice(-3));
+        DrawText(context, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
 
-        // Sky icon (best-effort, must never wedge the screen): Channel/
-        // International's images/r/*.gif for this hour's NWS code + its own
-        // day/night (see _P28HourlyIconUrl) — moon at night, sun by day.
-        // NOT the staged NWS wtf PNG. Cached per URL so redraws are
-        // synchronous once loaded. TROY-FARM ?v=129 (Channel match):
-        // drawn at NATURAL size, aspect-preserving, top-anchored 8px
-        // below the row top and centered on x290 — exactly how
-        // Channel renders them (.icon box left:255 width:70, icon at
-        // natural size). The old forced 60x60 square stretched every
-        // non-square GIF (Cloudy 52x36 stretched 67% taller, Clear-1992
-        // 36x38 stretched 67% wider) — the "squeezed" look Troy
-        // reported. Cloudy now renders 52x36 (30.7x21.3 CSS px on his
-        // phone), identical to Channel's live render.
         var _hourlyIconUrl = _P28HourlyIconUrl(_row.iconCode, _row.isDaytime);
         if (_hourlyIconUrl)
         {
-            (function (_iconUrl, _iconTop, _iconRow, _iconIndex)
+            (function (_iconUrl, _iconTop)
             {
                 var _img = _P28IconCache[_iconUrl];
                 if (!_img)
                 {
                     _img = new Image();
                     _P28IconCache[_iconUrl] = _img;
-                    _img.onload = function ()
-                    {
-                        // Repaint the WHOLE current view at the last
-                        // known scroll position, not just one slot:
-                        // several rows often share one icon URL (e.g. four
-                        // "scattered clouds" hours in a row). The other
-                        // rows were drawn while the image was still
-                        // loading, so a single-slot repaint would leave
-                        // them icon-less. Redrawing is idempotent — the
-                        // cached image is complete by now, so every row
-                        // draws synchronously and no new load starts.
-                        _P28DrawHourly(WeatherParameters, _P28LastSubMs);
-                    };
+                    _img.onload = function () { _P28DrawHourly(WeatherParameters, _P28LastSubMs); };
                     _img.src = _iconUrl;
                 }
                 if (_img.complete && _img.naturalWidth > 0)
                 {
-                    var _dw = _img.naturalWidth, _dh = _img.naturalHeight;
+                    // Natural size, hard-confined to the original
+                    // 70px icon box (x255..325): scale down only if
+                    // a file is wider/taller, so it can never reach
+                    // the hour text (ends <=x198) or TEMP (x355).
+                    var _scale = Math.min(1, 70 / _img.naturalWidth, 64 / _img.naturalHeight);
+                    var _dw = Math.round(_img.naturalWidth * _scale);
+                    var _dh = Math.round(_img.naturalHeight * _scale);
                     var _dx = 290 - Math.floor(_dw / 2);
                     var _dy = _iconTop + 20 - Math.floor(_dh / 2);
                     context.drawImage(_img, _dx, _dy, _dw, _dh);
-                    // TROY-FARM animated icons (2026-11-23): canvas
-                    // freezes GIFs on their first frame, so the motion
-                    // is drawn here, on top of the still icon, on
-                    // every play tick — rain falls under the icon, the
-                    // sun shines across, snow falls, lightning
-                    // flashes, clouds drift.
-                    _P28DrawHourlyIconMotion(context, _iconRow.iconCode, _iconRow.isDaytime, _dx, _dy, _dw, _dh, subMs, _iconIndex);
                 }
-            })(_hourlyIconUrl, _top, _row, i);
+            })(_hourlyIconUrl, _top);
         }
     }
     context.restore();
 
-    // Sticky header band + labels, drawn last so scrolling rows pass
-    // under it (Channel's column-headers are position:sticky).
-    context.fillStyle = "#200057";
-    context.fillRect(0, 96, 640, 20);
-    DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 355, 114, "TEMP", 3);
-    DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 435, 114, "LIKE", 3);
-    DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 535, 114, "WIND", 3);
+    // Header LAST, every frame: nothing scrolls over it, ever.
+    _P28DrawHourlyHeader(context);
 
     UpdateWeatherCanvas(WeatherParameters, canvasHourlyForecast);
 
-    // TROY-FARM ?v=120 (white line): draw the thin white divider at the
-    // top of the ticker box LAST, ungated, so it sits on top of the
-    // hourly list, the ticker background and the scroll text on every
-    // frame — matching the line the other screens get from the panel
-    // at the same place (canvas y 402, just above the y 405 ticker
-    // strip). 3px so it stays visible at the 640 -> 390 phone scale
-    // (~1.8 CSS px). The ?v=119 copy in UpdateWeatherCanvas never drew
-    // (it was gated on a custom scroll text Troy never sets).
     context.fillStyle = "#ffffff";
     context.fillRect(0, 402, 640, 3);
 };
@@ -16154,6 +16120,13 @@ var UpdateWeatherCanvas = function (WeatherParameters, Canvas)
     if (OkToDrawNoaaImage == true)
     {
         DrawNoaaImage(context);
+    }
+
+    if (Canvas[0] == canvasHourlyForecast[0] && typeof _P28DrawHourlyHeader == "function")
+    {
+        // TROY-FARM (2026-12-12): header redrawn on every overlay
+        // tick too — it must never erase between play frames.
+        _P28DrawHourlyHeader(context);
     }
 
     if (OkToDrawCurrentConditions == true)
