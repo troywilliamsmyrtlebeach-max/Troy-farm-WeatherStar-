@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-11T23:31:45-05:00",
+  "generatedAt": "2026-12-11T23:46:50-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -78,10 +78,10 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,80/tsra_sct,50?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
-      "highF": 74,
-      "lowF": 65,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,60/tsra_hi,30?size=medium",
+      "shortForecast": "Showers And Thunderstorms Likely then Slight Chance Showers And Thunderstorms",
+      "highF": 75,
+      "lowF": 64,
       "isDaytime": true,
       "dayName": "Saturday"
     },
@@ -168,10 +168,10 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/rain,30?size=medium",
-      "shortForecast": "Mostly Sunny then Chance Light Rain",
-      "highF": 60,
-      "lowF": 36,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct/rain,20?size=medium",
+      "shortForecast": "Mostly Sunny then Slight Chance Light Rain",
+      "highF": 59,
+      "lowF": 35,
       "isDaytime": true,
       "dayName": "Saturday"
     },
