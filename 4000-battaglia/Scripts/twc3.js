@@ -7009,16 +7009,22 @@ var PopulateCurrentConditions = function (WeatherParameters)
             break;
     }
 
+    // TROY-FARM (2026-12-12, Troy's choice "Everything on screen
+    // capital"): every letter on the Current Conditions screen is a
+    // CAPITAL LETTER. _caps is applied at every render point below
+    // (table + canvas) so live farm-data words cannot leak lower
+    // case. Numbers and symbols are unchanged.
+    var _caps = function (v) { return String(v).toUpperCase(); };
     divTemperature.html(WeatherCurrentConditions.Temperature + "&deg;");
-    divStation.html(WeatherCurrentConditions.StationName);
-    divConditions.html(WeatherCurrentConditions.Conditions);
-    divHumidity.html("Humidity: " + WeatherCurrentConditions.Humidity + "%");
-    divDewpoint.html("Dewpoint: " + WeatherCurrentConditions.DewPoint + "&deg;");
-    divCeiling.html("Ceiling: " + (WeatherCurrentConditions.Ceiling == "" ? "Unlimited" : WeatherCurrentConditions.Ceiling + " ft."));
-    divVisibility.html("Visibility: " + parseInt(WeatherCurrentConditions.Visibility) + " mi.");
-    divWind.html("Wind: " + WeatherCurrentConditions.WindDirection + " " + WeatherCurrentConditions.WindSpeed);
-    divPressure.html("Pressure: " + WeatherCurrentConditions.Pressure + " " + WeatherCurrentConditions.PressureDirection);// + " " + WeatherCurrentConditions.PressureDirection);
-    divCloudCover.html(WeatherCurrentConditions.CloudCover === "" || WeatherCurrentConditions.CloudCover == null ? "" : "Cloud Cover: " + WeatherCurrentConditions.CloudCover + "%");
+    divStation.html(_caps(WeatherCurrentConditions.StationName));
+    divConditions.html(_caps(WeatherCurrentConditions.Conditions));
+    divHumidity.html("HUMIDITY: " + WeatherCurrentConditions.Humidity + "%");
+    divDewpoint.html("DEWPOINT: " + WeatherCurrentConditions.DewPoint + "&deg;");
+    divCeiling.html("CEILING: " + (WeatherCurrentConditions.Ceiling == "" ? "UNLIMITED" : WeatherCurrentConditions.Ceiling + " FT."));
+    divVisibility.html("VISIBILITY: " + parseInt(WeatherCurrentConditions.Visibility) + " MI.");
+    divWind.html("WIND: " + _caps(WeatherCurrentConditions.WindDirection + " " + WeatherCurrentConditions.WindSpeed));
+    divPressure.html("PRESSURE: " + WeatherCurrentConditions.Pressure + " " + _caps(WeatherCurrentConditions.PressureDirection));
+    divCloudCover.html(WeatherCurrentConditions.CloudCover === "" || WeatherCurrentConditions.CloudCover == null ? "" : "CLOUD COVER: " + WeatherCurrentConditions.CloudCover + "%");
     
     //switch (WeatherCurrentConditions.PressureDirection)
     //{
@@ -7033,13 +7039,13 @@ var PopulateCurrentConditions = function (WeatherParameters)
     divHeatIndex.empty();
     if (WeatherCurrentConditions.HeatIndex != WeatherCurrentConditions.Temperature)
     {
-        divHeatIndex.html("Heat Index: " + WeatherCurrentConditions.HeatIndex + "&deg;");
+        divHeatIndex.html("HEAT INDEX: " + WeatherCurrentConditions.HeatIndex + "&deg;");
     }
 
     divGust.empty();
     if (WeatherCurrentConditions.WindGust != "")
     {
-        divGust.html("Gust to " + WeatherCurrentConditions.WindGust);
+        divGust.html("GUST TO " + WeatherCurrentConditions.WindGust);
     }
 
     divIcon.html("<img src='" + WeatherCurrentConditions.Icon + "' />");
@@ -7059,7 +7065,7 @@ var PopulateCurrentConditions = function (WeatherParameters)
             DrawHorizontalGradientSingle(context, 0, 90, 52, 399, _SideColor1, _SideColor2);
             DrawHorizontalGradientSingle(context, 584, 90, 640, 399, _SideColor1, _SideColor2);
 
-            DrawTitleText(context, "Current", "Conditions");
+            DrawTitleText(context, "CURRENT", "CONDITIONS");
 
             DrawText(context, "Star4000 Large", "24pt", "#FFFFFF", 170, 135, Temperature + String.fromCharCode(176), 2);
 
@@ -7075,39 +7081,39 @@ var PopulateCurrentConditions = function (WeatherParameters)
             //DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 190, 170, WeatherCurrentConditions.Conditions, 2, "center");
             //DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 190, 170, WeatherCurrentConditions.ShortConditions, 2, "center");
             //Conditions = "12345679012345";
-            DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 195, 170, Conditions, 2, "center");
+            DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 195, 170, _caps(Conditions), 2, "center");
 
             //gifIcon.get_canvas().width = gifIcon.get_canvas().width * 0.75;
 
-            DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 80, 330, "Wind:", 2);
+            DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 80, 330, "WIND:", 2);
             //DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 205, 330, WeatherCurrentConditions.WindDirection, 2, "center");
-            DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 300, 330, WeatherCurrentConditions.WindDirection + " " + WindSpeed, 2, "right");
+            DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 300, 330, _caps(WeatherCurrentConditions.WindDirection + " " + WindSpeed), 2, "right");
 
             //WeatherCurrentConditions.WindGust = 10;
             if (WindGust != "")
             {
-                DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 80, 375, "Gusts to " + WindGust, 2);
+                DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 80, 375, "GUSTS TO " + WindGust, 2);
             }
 
             // TROY-FARM: show the full farm name; shrink the font when it
             // is longer than the stock 20-character field.
             var _StationName = WeatherCurrentConditions.StationName;
             var _StationFont = _StationName.length > 20 ? "bold 12pt" : "bold 16pt";
-            DrawText(context, "Star4000 Large", _StationFont, "#FFFF00", 315, 120, _StationName, 2);
+            DrawText(context, "Star4000 Large", _StationFont, "#FFFF00", 315, 120, _caps(_StationName), 2);
 
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 165, "Humidity:", 2);
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 165, "HUMIDITY:", 2);
             DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 165, Humidity + "%", 2, "right");
 
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 205, "Dewpoint:", 2);
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 205, "DEWPOINT:", 2);
             DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 205, DewPoint + String.fromCharCode(176), 2, "right");
 
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 245, "Ceiling:", 2);
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 245, (Ceiling == "" ? "Unlimited" : Ceiling + CeilingUnit), 2, "right");
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 245, "CEILING:", 2);
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 245, (Ceiling == "" ? "UNLIMITED" : Ceiling + CeilingUnit.toUpperCase()), 2, "right");
 
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 285, "Visibility:", 2);
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 285, parseInt(Visibility) + VisibilityUnit, 2, "right");
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 285, "VISIBILITY:", 2);
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 285, parseInt(Visibility) + _caps(VisibilityUnit), 2, "right");
 
-            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 325, "Pressure:", 2);
+            DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 325, "PRESSURE:", 2);
             DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 535, 325, Pressure, 2, "right");
             //WeatherCurrentConditions.PressureDirection = "R";
             switch (WeatherCurrentConditions.PressureDirection)
@@ -7146,18 +7152,18 @@ var PopulateCurrentConditions = function (WeatherParameters)
             // row is otherwise empty on the farm screen.
             if (WeatherCurrentConditions.CloudCover !== "" && WeatherCurrentConditions.CloudCover != null)
             {
-                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "Cloud Cover: " + WeatherCurrentConditions.CloudCover + "%", 2);
+                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "CLOUD COVER: " + WeatherCurrentConditions.CloudCover + "%", 2);
             }
 
             //WeatherCurrentConditions.HeatIndex = "100";
             if (HeatIndex != Temperature)
             {
-                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "Heat Index:", 2);
+                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "HEAT INDEX:", 2);
                 DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 365, HeatIndex + String.fromCharCode(176), 2, "right");
             }
             else if (WindChill != "" && WindChill < Temperature)
             {
-                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "Wind Chill:", 2);
+                DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 365, "WIND CHILL:", 2);
                 DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 365, WindChill + String.fromCharCode(176), 2, "right");
             }
 
@@ -10995,13 +11001,22 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
     // rows Star4000 Large 24pt yellow, 72px tall. Columns (640px
     // display): hour left x25, icon centered x290, TEMP left x355,
     // LIKE left x425, WIND right edge x605.
-    var _listGrad = context.createLinearGradient(0, 96, 0, 404);
-    _listGrad.addColorStop(0, "#001040");
-    _listGrad.addColorStop(0.44, "#102080");
-    _listGrad.addColorStop(0.66, "#102080");
-    _listGrad.addColorStop(1, "#001040");
-    context.fillStyle = _listGrad;
-    context.fillRect(0, 96, 640, 308);
+    // TROY-FARM (2026-12-12, Troy: Hourly Forecast "exactly like the
+    // one on my netbymatt...original look"): netbymatt's hourly-lines
+    // background is a REPEATING 338px gradient (#001040 -> #102080
+    // at 136px -> #102080 at 202px -> #001040 at 338px) that scrolls
+    // WITH the rows. Draw the same repeating bands, offset by the
+    // scroll position, instead of one fixed panel gradient.
+    for (var _bandY = 96 - (_offset % 338) - 338; _bandY < 404; _bandY += 338)
+    {
+        var _listGrad = context.createLinearGradient(0, _bandY, 0, _bandY + 338);
+        _listGrad.addColorStop(0, "#001040");
+        _listGrad.addColorStop(136 / 338, "#102080");
+        _listGrad.addColorStop(202 / 338, "#102080");
+        _listGrad.addColorStop(1, "#001040");
+        context.fillStyle = _listGrad;
+        context.fillRect(0, Math.max(96, _bandY), 640, Math.min(404, _bandY + 338) - Math.max(96, _bandY));
+    }
 
     // Scrolling rows, clipped to the list window below the header band
     // (y116-404) so they slide under it like Channel's sticky header.
@@ -11028,12 +11043,12 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         // vs 82), the hour ends at x169, and the 86px gap to the icon
         // box is Channel's 88px. Baseline _top+37 puts the glyph top
         // at _top+8 (20pt ascent 29px, measured live).
-        var _y = _top + 37;
+        var _y = _top + 40;
 
         // Hour: weekday short + hour, e.g. "Tue 8 PM" — Channel form.
-        DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 25, _y, _row.weekday + " " + _row.hourLabel, 3);
+        DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 25, _y, _row.weekday + " " + _row.hourLabel, 3);
         // TEMP: bare number padded to 3, no degree symbol — Channel form.
-        DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 355, _y, ("   " + _row.tempF).slice(-3), 3);
+        DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 355, _y, ("   " + _row.tempF).slice(-3), 3);
         // LIKE (feels-like): ALWAYS shown (Troy 2026-11-23: "add the
         // feels like temperature on there too"). It used to show only
         // when it differed from TEMP (Channel form) — but tonight
@@ -11042,14 +11057,17 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         // fine; the column is there now, under its LIKE header.
         if (typeof _row.feelsLikeF === "number")
         {
-            DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
+            // Netbymatt original: LIKE is red for heat index, pale
+            // blue (#8080FF) for wind chill, yellow when equal.
+            var _likeColor = (_row.feelsLikeF > _row.tempF) ? "#EE0000" : ((_row.feelsLikeF < _row.tempF) ? "#8080FF" : "#FFFF00");
+            DrawText(context, "Star4000 Large", "24pt", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
         }
         // WIND: direction + speed, right-aligned; Calm with no direction
         // when 0. NWS hourly carries no gust, so hourly rows show
         // sustained wind only — same as Channel (Open-Meteo wind only).
         // No MPH on this table — same as Latest Observations.
         var _wind = (_row.windSpeedMph === 0) ? "Calm" : _row.windDir + " " + _row.windSpeedMph;
-        DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 605, _y, _wind, 3, "end");
+        DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 605, _y, _wind, 3, "end");
 
         // Sky icon (best-effort, must never wedge the screen): Channel/
         // International's images/r/*.gif for this hour's NWS code + its own
@@ -11093,7 +11111,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                 {
                     var _dw = _img.naturalWidth, _dh = _img.naturalHeight;
                     var _dx = 290 - Math.floor(_dw / 2);
-                    var _dy = _iconTop + 8;
+                    var _dy = _iconTop + 20 - Math.floor(_dh / 2);
                     context.drawImage(_img, _dx, _dy, _dw, _dh);
                     // TROY-FARM animated icons (2026-11-23): canvas
                     // freezes GIFs on their first frame, so the motion
@@ -12057,8 +12075,16 @@ var PopulateTravelCities = function (WeatherParameters)
             //DrawTitleText(context, "Travel Forecast", "For " + TravelCities[0].WeatherTravelForecast.DayName);
             DrawTitleText(context, "Travel Forecast", "For " + GetTravelCitiesDayName(TravelCities));
 
-            DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 455, 105, "LOW", 2);
-            DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 510, 105, "HIGH", 2);
+            // TROY-FARM (2026-12-12, Troy: Travel Cities "the same
+            // look as the travel forecast" on netbymatt original):
+            // dark-purple column-header band (#200057, 20px) with
+            // LOW/HIGH centered over their columns (low box
+            // 455+50, high box 510+60), like netbymatt's travel
+            // column-headers.
+            context.fillStyle = "#200057";
+            context.fillRect(0, 90, 640, 20);
+            DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 480, 105, "LOW", 2, "center");
+            DrawText(context, "Star4000 Small", "24pt", "#FFFF00", 540, 105, "HIGH", 2, "center");
 
             var y = 0;
 
@@ -12139,13 +12165,21 @@ var PopulateTravelCities = function (WeatherParameters)
 
         DrawBox(context, "rgb(35, 50, 112)", 0, 0, 640, 1728);
 
-        for (var Index = 0; Index <= 4; Index++)
+        // Netbymatt original travel-lines background: repeating
+        // 338px gradient, same stops as its Hourly Forecast.
+        for (var Index = 0; Index * 338 < 1728; Index++)
         {
-            var y = Index * 346;
-            DrawHorizontalGradient(context, 0, y, 640, y + 346, "#102080", "#001040");
+            var y = Index * 338;
+            var _tGrad = context.createLinearGradient(0, y, 0, y + 338);
+            _tGrad.addColorStop(0, "#001040");
+            _tGrad.addColorStop(136 / 338, "#102080");
+            _tGrad.addColorStop(202 / 338, "#102080");
+            _tGrad.addColorStop(1, "#001040");
+            context.fillStyle = _tGrad;
+            context.fillRect(0, y, 640, Math.min(338, 1728 - y));
         }
 
-        var y = 50;
+        var y = 43;
         var Counter = 0;
         var MaxIcons = TravelCities.length;
 
@@ -12154,7 +12188,7 @@ var PopulateTravelCities = function (WeatherParameters)
             var TravelCity = this;
             var WeatherTravelForecast = TravelCity.WeatherTravelForecast;
             
-            DrawText(context, "Star4000 Large Compressed", "24pt", "#FFFF00", 80, y, TravelCity.Name, 2);
+            DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 80, y, TravelCity.Name, 2);
 
             if (WeatherTravelForecast && WeatherTravelForecast.Icon != "https://battaglia.ddns.net/twc/images/r/")
             {
@@ -12176,13 +12210,11 @@ var PopulateTravelCities = function (WeatherParameters)
 
                 //DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 460, y, WeatherTravelForecast.MinimumTemperature, 2);
                 //var MinimumTemperature = WeatherTravelForecast.MinimumTemperature.toString();
-                var x = (500 - (MinimumTemperature.length * 20));
-                DrawText(context, "Star4000 Large", "24pt", "#FFFF00", x, y, MinimumTemperature, 2);
+                DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 480, y, MinimumTemperature, 2, "center");
 
                 //DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 520, y, WeatherTravelForecast.MaximumTemperature, 2);
                 //var MaximumTemperature = WeatherTravelForecast.MaximumTemperature.toString();
-                var x = (560 - (MaximumTemperature.length * 20));
-                DrawText(context, "Star4000 Large", "24pt", "#FFFF00", x, y, MaximumTemperature, 2);
+                DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 540, y, MaximumTemperature, 2, "center");
 
                 if (_DontLoadGifs == true)
                 {
@@ -12200,7 +12232,7 @@ var PopulateTravelCities = function (WeatherParameters)
                         auto_play: true,
                         canvas: cnvTravelCitiesScroll[0],
                         x: 330,
-                        y: y - 35,
+                        y: y - 28,
                         max_width: 47,
                     });
 
@@ -16548,7 +16580,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
         case CurrentConditionTypes.VisibilityCeiling:
             text = "Visib: " + parseInt(Visibility).toString() + VisibilityUnit;
             text += "  ";
-            text += "Ceiling: " + (Ceiling == "" ? "Unlimited" : Ceiling + CeilingUnit);
+            text += "Ceiling: " + (Ceiling == "" ? "UNLIMITED" : Ceiling + CeilingUnit.toUpperCase());
             break;
         case CurrentConditionTypes.MonthPrecipitation:
             if (PrecipitationTotal.toString() == "")
