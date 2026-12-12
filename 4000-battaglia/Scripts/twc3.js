@@ -16673,7 +16673,7 @@ var DrawCustomScrollText = function (WeatherParameters, context)
     // DrawCurrentConditions).
     text = String(_ScrollText).toUpperCase();
 
-    x = 640 - ((_UpdateCustomScrollTextMs / _UpdateWeatherUpdateMs) * 8);
+    x = 640 - ((_UpdateCustomScrollTextMs / _UpdateWeatherUpdateMs) * 16); // 16: tick is 100ms now (2026-12-12 perf), same scroll speed
     if (x < ((text.length + 10) * 15 * -1)) // Wait an extra 5 characters.
     {
         _UpdateCustomScrollTextMs = 0;
@@ -16721,7 +16721,7 @@ var DrawScrollHazardText = function (WeatherParameters, context)
     // DrawCurrentConditions).
     text = String(text).toUpperCase();
 
-    x = 640 - ((_UpdateScrollHazardTextMs / _UpdateWeatherUpdateMs) * 5);
+    x = 640 - ((_UpdateScrollHazardTextMs / _UpdateWeatherUpdateMs) * 10); // 10: tick is 100ms now (2026-12-12 perf), same scroll speed
     if (x < ((text.length + 10) * 15 * -1)) // Wait an extra 5 characters.
     {
         _UpdateScrollHazardTextMs = 0;
