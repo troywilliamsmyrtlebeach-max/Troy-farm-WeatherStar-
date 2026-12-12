@@ -322,6 +322,7 @@ var _UpdateScrollHazardTextMs = 0;
 var _UpdateTravelCitiesInterval = 150;
 var _UpdateTravelCitiesCounterMs = 0;
 var _UpdateTravelCitiesY = 0;
+var _TravelIconMotion = [];
 
 //var _UpdateHazardsInterval = 30;
 var _UpdateHazardsInterval = 150;
@@ -11006,8 +11007,8 @@ var _P28DrawHourlyIconMotion = function (context, iconCode, isDaytime, x, y, w, 
 // redrawn LAST on every play frame AND on every overlay tick
 // (UpdateWeatherCanvas), so no scroll slice, overlay clear, or
 // datetime background copy can ever erase it between frames.
-// No invented icon-motion overlay: original icons only, confined to
-// their 70px box so text can never overlap them.
+// Icons confined to their 70px box so text can never overlap them;
+// motion overlay (2026-12-12) is clipped to that same box.
 var _P28DrawHourlyHeader = function (context)
 {
     // Orange/amber header band with dark-blue diagonal accent.
@@ -11088,7 +11089,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         var _hourlyIconUrl = _P28HourlyIconUrl(_row.iconCode, _row.isDaytime);
         if (_hourlyIconUrl)
         {
-            (function (_iconUrl, _iconTop)
+            (function (_iconUrl, _iconTop, _iconRow, _iconIndex)
             {
                 var _img = _P28IconCache[_iconUrl];
                 if (!_img)
@@ -11110,8 +11111,16 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                     var _dx = 290 - Math.floor(_dw / 2);
                     var _dy = _iconTop + 20 - Math.floor(_dh / 2);
                     context.drawImage(_img, _dx, _dy, _dw, _dh);
+                    // TROY-FARM 2026-12-12 (Troy: sun shine across
+                    // like Travel Forecast, rain moving): canvas
+                    // drawImage only paints a GIF's first frame, so
+                    // draw the motion on top, clipped to the 70px
+                    // icon box — sun shine sweep + turning rays,
+                    // rain falling under the cloud, snow, lightning,
+                    // cloud drift. Header redrawn last, no overlap.
+                    _P28DrawHourlyIconMotion(context, _iconRow.iconCode, _iconRow.isDaytime, 255, _dy, 70, _dh, subMs, _iconIndex);
                 }
-            })(_hourlyIconUrl, _top);
+            })(_hourlyIconUrl, _top, _row, i);
         }
     }
     context.restore();
@@ -12106,6 +12115,15 @@ var PopulateTravelCities = function (WeatherParameters)
                 }
 
                 context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY, 640, 289, 0, 110, 640, 289);
+                // TROY-FARM 2026-12-12: sun shine / rain motion on
+                // Travel icons too, clipped to each icon box; the
+                // copy above repaints first so motion never smears.
+                for (var _ti = 0; _ti < _TravelIconMotion.length; _ti++)
+                {
+                    var _ty = 110 + _TravelIconMotion[_ti].y - _UpdateTravelCitiesY;
+                    if (_ty < 110 || _ty > 399) continue;
+                    _DrawStillIconMotion(context, _TravelIconMotion[_ti].kind, 330, _ty, 47, 40, _PlayMs);
+                }
             }, 100);
 
             WeatherParameters.Progress.TravelForecast = LoadStatuses.Loaded;
@@ -12159,6 +12177,7 @@ var PopulateTravelCities = function (WeatherParameters)
         }
 
         var y = 43;
+        _TravelIconMotion = [];
         var Counter = 0;
         var MaxIcons = TravelCities.length;
 
@@ -12205,6 +12224,7 @@ var PopulateTravelCities = function (WeatherParameters)
                 }
                 else
                 {
+                    _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 28 });
                     var gifIcon = new SuperGif({
                         src: WeatherTravelForecast.Icon,
                         loop_delay: 100,
