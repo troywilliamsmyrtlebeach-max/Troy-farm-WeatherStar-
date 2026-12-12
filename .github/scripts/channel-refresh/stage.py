@@ -1267,44 +1267,57 @@ else:
         print("outlook.json RE-STAGED %s -> %s (classification re-read from fresh GIFs; From/To per body rule)" % (staged_out, new_outlook))
         outlook_changed = True
 
-# --- monthly-precip.json: no verifiable monthly total in the OSOILM-first Actions path; keep previous staged file ---
-# RUN-925 FIX: Jr's November total rose 0.02 -> 0.03 this run (Nov 7 0.02 per
-# Troy's own station reading + Nov 21 0.01, today's 0.01 confirmed by WU
-# dashboard precip-total 0.01 AND OSOILM today 0.01; farm rain was 0.00
-# through 12:41 PM, 0.01 by 1:41 PM). The old `assert _jr_precip == 0.02`
-# hardcoded the previous total and aborted the run AFTER farm-data /
-# forecast / METARs were staged (partial stage; restored from clone live
-# HEAD before re-running). The body rule stages the best-supported Jr value
-# when WU monthly cannot verify a sum; the staged file follows the Jr
-# value, never a hardcode. A non-numeric or out-of-range Jr value still
-# aborts (never stage an unverified value).
+# --- monthly-precip.json: official archive month sum + today's farm rain ---
+# (History: RUN-925 Jr best-supported November value; the Actions port then
+# kept the previous file forever, which froze November 5.05 in into
+# December - fixed Dec 12, 2026 below.)
 staged_mp = json.load(open(os.path.join(SRC, "4000-battaglia/monthly-precip.json")))
 _cur_month = datetime.now(_NY_TZ).strftime("%B")
-if staged_mp.get("month") != _cur_month:
-    # ACTIONS: the staged month rolled (e.g. November file in December). There
-    # is no verifiable new-month total on a runner, so keep the previous file and log it -
-    # never stage an unverified value, and never abort the whole run over it.
-    print("monthly-precip.json UNCHANGED (staged month %s != current %s; no verifiable new-month total in Actions - previous file kept)" % (staged_mp.get("month"), _cur_month))
-    mp_changed = False
-    new_mp = staged_mp
-elif _jr_precip is None:
-    # ACTIONS: no verifiable monthly total on a runner - keep the previous
-    # staged file, never stage an unverified value.
-    print("monthly-precip.json UNCHANGED (no verifiable monthly total in Actions - previous %.2f in kept)" % staged_mp.get("precipIn"))
-    mp_changed = False
-    new_mp = staged_mp
-else:
-    assert isinstance(_jr_precip, (int, float)) and 0 <= _jr_precip <= 10, _jr_precip
-    new_mp = {"month": _cur_month, "precipIn": _jr_precip}
+# Dec 12, 2026 FIX (December rollover): the old logic kept the previous
+# month's file forever in Actions (November 5.05 in still showing Dec 12)
+# because no verifiable total existed on a runner. Now there is one: the
+# official daily-history archive (nightly 11:55 PM records, appended above
+# by the safety net) summed over the current month's completed days, plus
+# today's OSOILM rainTodayIn (RAIN_IN). The archive may already hold today
+# after the 11:55 PM nightly append, so today counts once via
+# max(archive today, RAIN_IN). Within a month the staged total never
+# decreases (a missed nightly/backfill gap holds the last verified total
+# instead of dropping); a month rollover stages the new month from the
+# archive sum + today, so Jan 1 needs no manual fix. On any read failure
+# keep the previous file - never abort the run, never invent a value.
+try:
+    _today_str = datetime.now(_NY_TZ).strftime("%Y-%m-%d")
+    _ym = _today_str[:7]
+    _arch_days = json.load(open(os.path.join(
+        SRC, "4000-netbymatt-preview/daily-history-archive.json"))).get("days", [])
+    _mp_sum = 0.0
+    _mp_today_arch = None
+    for _d in _arch_days:
+        _date = _d.get("date", "")
+        if _date[:7] != _ym or not isinstance(_d.get("rainIn"), (int, float)):
+            continue
+        if _date < _today_str:
+            _mp_sum += _d["rainIn"]
+        elif _date == _today_str:
+            _mp_today_arch = _d["rainIn"]
+    _mp_total = round(_mp_sum + max(RAIN_IN, _mp_today_arch or 0.0), 2)
+    assert 0 <= _mp_total <= 30, _mp_total
+    if staged_mp.get("month") == _cur_month and isinstance(staged_mp.get("precipIn"), (int, float)):
+        _mp_total = max(_mp_total, round(staged_mp["precipIn"], 2))
+    new_mp = {"month": _cur_month, "precipIn": _mp_total}
     if staged_mp == new_mp:
-        print("monthly-precip.json UNCHANGED (Jr %s %.2f in best-supported, already staged)" % (os.path.basename(_jrf), _jr_precip))
+        print("monthly-precip.json UNCHANGED (%s %.2f in = archive month sum + today %.2f, already staged)" % (_cur_month, _mp_total, RAIN_IN))
         mp_changed = False
     else:
         with open(os.path.join(SRC, "4000-battaglia/monthly-precip.json"), "w") as f:
             json.dump(new_mp, f)
             f.write("\n")
-        print("monthly-precip.json RE-STAGED %s -> %s (Jr best-supported %s)" % (staged_mp, new_mp, os.path.basename(_jrf)))
+        print("monthly-precip.json RE-STAGED %s -> %s (official archive month sum + today rain %.2f in)" % (staged_mp, new_mp, RAIN_IN))
         mp_changed = True
+except Exception as _mp_e:
+    print("monthly-precip.json UNCHANGED (archive-sum failed: %s - previous file kept)" % _mp_e)
+    mp_changed = False
+    new_mp = staged_mp
 
 # --- Battaglia hourly-forecast.json: verify fresh (<2h), regenerated this run ---
 hf = json.load(open(os.path.join(SRC, "4000-battaglia/hourly-forecast.json")))
