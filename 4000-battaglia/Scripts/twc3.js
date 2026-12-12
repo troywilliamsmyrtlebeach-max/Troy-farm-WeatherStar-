@@ -293,7 +293,11 @@ var _LogoImage = null;
 var _NoaaImage = null;
 var _UpdateWeatherCanvasInterval = null;
 //var _UpdateWeatherUpdateMs = 500;
-var _UpdateWeatherUpdateMs = 50;
+// TROY-FARM perf (2026-12-12, Troy: Travel Cities + other pages
+// "running pretty slow" on the live kiosk): overlay redraw was
+// every 50ms; 100ms still ticks the clock/ticker smoothly and
+// halves the canvas work on every screen.
+var _UpdateWeatherUpdateMs = 100;
 var canvasBackGroundDateTime = null;
 var canvasBackGroundCurrentConditions = null;
 
@@ -4654,7 +4658,7 @@ var _PlayMsOffsets = {
     // cities; at 8s only the first ~6 would ever appear and the list
     // restarts each cycle. The pre-P28 slot was 60s. Other screens
     // keep their 8s dwell.
-    TravelForecast_Length: 60000,
+    TravelForecast_Length: 30000,
     TravelForecast_Loaded: false,
     RegionalForecast1_Start: 0,
     RegionalForecast1_End: 0,
@@ -4773,7 +4777,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     {
         // TROY-FARM (2026-11-23): 60s so the full 24-city scroll fits
         // (see the defaults comment above); 0 when not loaded.
-        _PlayMsOffsets.TravelForecast_Length = 60000;
+        _PlayMsOffsets.TravelForecast_Length = 30000;
     }
     else
     {
@@ -5289,7 +5293,10 @@ var UpdatePlayPosition = function ()
         if (SubMs >= 3000)
         {
             //y += 1;
-            _UpdateTravelCitiesY = 3 * ((SubMs - 3000) / _PlayInterval);
+            // TROY-FARM perf (2026-12-12, Troy: Travel Cities
+            // "running pretty slow"): 6px/tick = 60px/s, same
+            // crawl as Hourly Forecast (was 30px/s over a 60s slot).
+            _UpdateTravelCitiesY = 6 * ((SubMs - 3000) / _PlayInterval);
         }
         if (_UpdateTravelCitiesY > cnvTravelCitiesScroll.height() - 289)
         {
@@ -12120,8 +12127,10 @@ var PopulateTravelCities = function (WeatherParameters)
 
             window.setInterval(function ()
             {
-                var Elm = document.elementFromPoint(0, 100);
-                if (Elm != canvas)
+                // TROY-FARM perf (2026-12-12): rect check instead of
+                // a forced hit-test every 100ms forever.
+                var _r = canvas.getBoundingClientRect();
+                if (_r.bottom < 0 || _r.top > window.innerHeight)
                 {
                     return;
                 }
@@ -15168,6 +15177,13 @@ var ShowDopplerMap2 = function (WeatherParameters)
 
                             window.setInterval(function ()
                             {
+                                // TROY-FARM perf (2026-12-12): don't
+                                // copy/redraw radar while offscreen.
+                                var _rr = canvasLocalRadar[0].getBoundingClientRect();
+                                if (_rr.bottom < 0 || _rr.top > window.innerHeight)
+                                {
+                                    return;
+                                }
                                 context.drawImage(cnvDopplerMap[0], 0, 0, 640, 367, 0, 113, 640, 367);
                                 UpdateWeatherCanvas(WeatherParameters, canvasLocalRadar);
                             }, 100);
@@ -16002,12 +16018,15 @@ var UpdateWeatherCanvases = function (WeatherParameters)
         return;
     }
 
+    // TROY-FARM perf (2026-12-12): one hit-test per tick, not one
+    // per canvas (~15 forced hit-tests every tick before).
+    var _VisibleCanvasEl = document.elementFromPoint(0, 0);
     $(WeatherParameters.WeatherCanvases).each(function ()
     {
         var WeatherCanvas = this;
 
         // Attempt to save battery/cpu.
-        if (document.elementFromPoint(0, 0) != WeatherCanvas[0])
+        if (_VisibleCanvasEl != WeatherCanvas[0])
         {
             return true;
         }
