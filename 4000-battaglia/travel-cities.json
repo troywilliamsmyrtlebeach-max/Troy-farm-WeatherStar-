@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T02:01:50-05:00",
+  "generatedAt": "2026-12-13T02:17:01-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -27,7 +27,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 43,
-      "lowF": 30,
+      "lowF": 29,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -42,10 +42,10 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra,80?size=medium",
-      "shortForecast": "Mostly Cloudy then Showers And Thunderstorms",
-      "highF": 50,
-      "lowF": 36,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,90?size=medium",
+      "shortForecast": "Partly Sunny then Rain Showers",
+      "highF": 56,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -60,9 +60,9 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/bkn?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/bkn?size=medium",
       "shortForecast": "Chance Light Rain then Mostly Cloudy",
-      "highF": 50,
+      "highF": 49,
       "lowF": 34,
       "isDaytime": true,
       "dayName": "Monday"
@@ -87,8 +87,8 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/bkn?size=medium",
-      "shortForecast": "Light Rain Likely then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,20?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 48,
       "lowF": 36,
       "isDaytime": true,
@@ -123,10 +123,10 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 55,
-      "lowF": 51,
+      "lowF": 52,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -171,7 +171,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 49,
-      "lowF": 34,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Monday"
     },
