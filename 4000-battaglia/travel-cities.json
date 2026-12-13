@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T13:39:37-05:00",
+  "generatedAt": "2026-12-13T13:54:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,19 +33,19 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,70/rain,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
       "shortForecast": "Light Rain",
       "highF": 50,
-      "lowF": 43,
+      "lowF": 44,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,90?size=medium",
-      "shortForecast": "Partly Sunny then Rain Showers",
-      "highF": 53,
-      "lowF": 37,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,90?size=medium",
+      "shortForecast": "Rain Showers",
+      "highF": 54,
+      "lowF": 36,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -78,10 +78,10 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60/tsra,90?size=medium",
-      "shortForecast": "Areas Of Drizzle then Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 70,
-      "lowF": 46,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -123,8 +123,8 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 55,
       "lowF": 51,
       "isDaytime": true,
@@ -133,9 +133,9 @@
     {
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 62,
-      "lowF": 55,
+      "shortForecast": "Mostly Cloudy",
+      "highF": 61,
+      "lowF": 53,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -161,7 +161,7 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
       "shortForecast": "Light Rain Likely",
-      "highF": 58,
+      "highF": 54,
       "lowF": 44,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 57,
-      "lowF": 44,
+      "lowF": 45,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -204,10 +204,10 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
-      "shortForecast": "Isolated Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra,40?size=medium",
+      "shortForecast": "Mostly Cloudy then Isolated Showers And Thunderstorms",
       "highF": 81,
-      "lowF": 71,
+      "lowF": 72,
       "isDaytime": true,
       "dayName": "Sunday"
     },
