@@ -122,6 +122,9 @@ var _canvasIds = [
     "canvasMarineForecast",
     "canvasAirQuality",
     "canvasLocalRadar",
+    // TROY-FARM (2026-12-12): canvasSunsetCam missing here made the
+    // cam page close-up/cropped in fullscreen (same class as P29).
+    "canvasSunsetCam",
     "canvasHazards"
 ];
 
@@ -343,6 +346,17 @@ var FullScreenResize = function (AutoRefresh)
         var canvas = iframeDoc.find("#" + this.toString());
         canvas.css("width", NewWidth);
         canvas.css("height", NewHeight);
+    });
+
+    // TROY-FARM (2026-12-12): scale the cam embed overlay with the
+    // canvas (560x244 at 40,126 in 640x480 space), else it stays
+    // intrinsic-size and looks zoomed/cropped in fullscreen.
+    var _camScale = (inFullScreen && NewWidth) ? (parseFloat(NewWidth) / 640) : 1;
+    iframeDoc.find("#divSunsetCam").css({
+        left: (40 * _camScale) + "px",
+        top: (126 * _camScale) + "px",
+        width: (560 * _camScale) + "px",
+        height: (244 * _camScale) + "px"
     });
 
     if (inFullScreen == true)
