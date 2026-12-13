@@ -616,7 +616,7 @@ var LoadTwcData = function (Url, AutoRefresh)
                     return;
                 }
 
-                iframeTwc.attr("src", "twc3.html?_=" + (new Date).getTime().toString());
+                iframeTwc.attr("src", "twc3.html?_=" + (new Date).getTime().toString() + (/[?&]kiosk=true/.test(window.location.search) ? "&kiosk=true" : ""));
                 break;
 
             default:
@@ -1322,7 +1322,7 @@ $(function ()
             //    switch (iframeTwc.attr("src"))
             //    {
             //        case "about:blank":
-            //            iframeTwc.attr("src", "twc3.html?_=" + (new Date).getTime().toString());
+            //            iframeTwc.attr("src", "twc3.html?_=" + (new Date).getTime().toString() + (/[?&]kiosk=true/.test(window.location.search) ? "&kiosk=true" : ""));
             //            //iframeTwc.attr("src", "twc3.html?a");
             //            break;
 
