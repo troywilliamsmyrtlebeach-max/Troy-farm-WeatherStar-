@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T01:47:01-05:00",
+  "generatedAt": "2026-12-13T02:01:50-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -9,7 +9,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,40?size=medium",
       "shortForecast": "Mostly Cloudy then Chance Rain Showers",
       "highF": 60,
-      "lowF": 55,
+      "lowF": 56,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -108,7 +108,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/tsra_hi,30?size=medium",
       "shortForecast": "Mostly Sunny then Chance Showers And Thunderstorms",
       "highF": 82,
-      "lowF": 80,
+      "lowF": 79,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -161,8 +161,8 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,40/rain,30?size=medium",
       "shortForecast": "Chance Light Rain",
-      "highF": 52,
-      "lowF": 43,
+      "highF": 53,
+      "lowF": 42,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -171,7 +171,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 49,
-      "lowF": 32,
+      "lowF": 34,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -186,9 +186,9 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,80?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 49,
+      "highF": 48,
       "lowF": 45,
       "isDaytime": true,
       "dayName": "Monday"
