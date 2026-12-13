@@ -10336,8 +10336,8 @@ var _P28DrawSunsetCam = function ()
         DrawHorizontalGradientSingle(context, 0, 90, 52, 399, _SideColor1, _SideColor2);
         DrawHorizontalGradientSingle(context, 584, 90, 640, 399, _SideColor1, _SideColor2);
         DrawTitleText(context, "Sunset Beach", "Cam");
-        DrawText(context, "Star4000", "20pt", "#FFFF00", 320, 112, "SUNSET BEACH CAM - FACING CALABASH", 2, "center");
-        DrawBox(context, "#000000", 40, 122, 560, 252);
+        DrawText(context, "Star4000", "20pt", "#FFFF00", 320, 108, "SUNSET BEACH CAM - FACING CALABASH", 2, "center");
+        DrawBox(context, "#000000", 40, 126, 560, 244);
         DrawText(context, "Star4000", "18pt", "#FFFFFF", 320, 398, "SKY CHECK ONLY", 2, "center");
     };
     BackGroundImage.onload = _draw;

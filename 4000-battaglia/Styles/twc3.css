@@ -181,9 +181,9 @@ audio
     display: none;
     position: absolute;
     left: 40px;
-    top: 122px;
+    top: 126px;
     width: 560px;
-    height: 252px;
+    height: 244px;
     background: #000000;
     z-index: 10000;
 }
