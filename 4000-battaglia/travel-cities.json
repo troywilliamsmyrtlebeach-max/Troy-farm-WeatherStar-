@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T01:32:05-05:00",
+  "generatedAt": "2026-12-13T01:47:01-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -60,9 +60,9 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/bkn?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/bkn?size=medium",
       "shortForecast": "Chance Light Rain then Mostly Cloudy",
-      "highF": 49,
+      "highF": 50,
       "lowF": 34,
       "isDaytime": true,
       "dayName": "Monday"
@@ -108,25 +108,25 @@
       "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/tsra_hi,30?size=medium",
       "shortForecast": "Mostly Sunny then Chance Showers And Thunderstorms",
       "highF": 82,
-      "lowF": 79,
+      "lowF": 80,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow/sct?size=medium",
-      "shortForecast": "Scattered Snow Showers then Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow/bkn?size=medium",
+      "shortForecast": "Chance Snow Showers then Partly Sunny",
       "highF": 29,
-      "lowF": 21,
+      "lowF": 20,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 55,
-      "lowF": 52,
+      "lowF": 51,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -134,7 +134,7 @@
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 64,
+      "highF": 62,
       "lowF": 55,
       "isDaytime": true,
       "dayName": "Monday"
@@ -161,8 +161,8 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,40/rain,30?size=medium",
       "shortForecast": "Chance Light Rain",
-      "highF": 53,
-      "lowF": 42,
+      "highF": 52,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -171,7 +171,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 49,
-      "lowF": 34,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -186,9 +186,9 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,90?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 48,
+      "highF": 49,
       "lowF": 45,
       "isDaytime": true,
       "dayName": "Monday"
