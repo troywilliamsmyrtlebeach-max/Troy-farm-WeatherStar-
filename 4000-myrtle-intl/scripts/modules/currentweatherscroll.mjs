@@ -262,7 +262,7 @@ const drawCondition = (text) => {
 // ---------------------------------------------------------------------------
 const ALERT_KEYWORDS = ['Tornado', 'Severe Thunderstorm', 'Flash Flood', 'Flood', 'Hurricane', 'Tropical Storm', 'Storm Surge', 'Extreme Wind'];
 const ALERT_CHECK_MS = 5 * 60 * 1000; // re-check NWS every 5 minutes
-const ALERT_CRAWL_PX_PER_SEC = 120; // sideways ticker crawl speed
+const ALERT_CRAWL_PX_PER_SEC = 60; // sideways ticker crawl speed (Troy Dec 13, 2026: red alert ticker too fast — half speed)
 const ALERT_SCROLL_PX_PER_SEC = 40; // upward main-screen scroll speed
 let alertActive = false;
 let activeAlerts = [];
