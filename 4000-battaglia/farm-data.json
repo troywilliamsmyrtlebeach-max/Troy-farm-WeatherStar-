@@ -1,6 +1,6 @@
 {
   "ceiling": null,
-  "cloudCover": 86,
+  "cloudCover": 92,
   "conditionText": 3,
   "dewPoint": 7.8,
   "feelsLike": 8.3,
@@ -10,7 +10,7 @@
   "pressure": 1021.37,
   "pressureTrend": "steady",
   "rainTodayIn": 0.0,
-  "source": "OSOILM-first via NWS api.weather.gov latest OSO product for ILM. Exact row: CALABASH-FARM AT BRUNSWICK 0341 47 46 99 70 0 0 30.16 0.00 0.00. Bulletin issued 2026-12-13T08:45:00+00:00; observation 2026-12-13T03:41:00-05:00 (03:41 AM 2026-12-13 EST), age 8 min at staging. Staged whole-number farm values: temp 47F, dew 46F, RH 99%, wind 0 mph gust 0 mph dir 70 (ENE), pressure 30.16 inHg, rain last hour 0.00 in, rain today 0.00 in. OSOILM reports no feels-like, so feelsLike is staged neutral/equal to air temperature (47F) only to preserve the farm-data schema. Sky Mostly cloudy (conditionText 3) from previously staged sky kept (Open-Meteo unavailable; no airport/town substitution); Troy eye override, when present, governs for 3 hours subject to the farm precip gate. GOES-East SE GeoColor cross-check image age: 0 min. Visibility 10.0 mi and ceiling Unlimited retain the existing KCRE exception because the farm station reports neither; KCRE does not decide farm temperature, wind, rain, sky, or precipitation. Staged metric-native schema: temp 8.3C, dew 7.8C, pressure 30.16 inHg = 1021.37 hPa, wind 0.0 km/h, gust 0.0 km/h. Pressure trend STEADY: previously staged 30.16 inHg (live HEAD d899ef5a) -> now 30.16 inHg. Weather Underground was not fetched for current conditions.",
+  "source": "OSOILM-first via NWS api.weather.gov latest OSO product for ILM. Exact row: CALABASH-FARM AT BRUNSWICK 0341 47 46 99 70 0 0 30.16 0.00 0.00. Bulletin issued 2026-12-13T08:45:00+00:00; observation 2026-12-13T03:41:00-05:00 (03:41 AM 2026-12-13 EST), age 21 min at staging. Staged whole-number farm values: temp 47F, dew 46F, RH 99%, wind 0 mph gust 0 mph dir 70 (ENE), pressure 30.16 inHg, rain last hour 0.00 in, rain today 0.00 in. OSOILM reports no feels-like, so feelsLike is staged neutral/equal to air temperature (47F) only to preserve the farm-data schema. Sky Cloudy (conditionText 3) from Open-Meteo cloud_cover 92% (WMO 3); Troy eye override, when present, governs for 3 hours subject to the farm precip gate. GOES-East SE GeoColor cross-check image age: 0 min. Visibility 10.0 mi and ceiling Unlimited retain the existing KCRE exception because the farm station reports neither; KCRE does not decide farm temperature, wind, rain, sky, or precipitation. Staged metric-native schema: temp 8.3C, dew 7.8C, pressure 30.16 inHg = 1021.37 hPa, wind 0.0 km/h, gust 0.0 km/h. Pressure trend STEADY: previously staged 30.16 inHg (live HEAD 74b12294) -> now 30.16 inHg. Weather Underground was not fetched for current conditions.",
   "temperature": 8.3,
   "uvIndex": null,
   "visibility": 16.09,
