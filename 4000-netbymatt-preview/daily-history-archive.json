@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "label": "CALABASH-FARM AT BRUNSWICK",
-  "updated": "2026-12-11T23:56:00-05:00",
-  "source": "WU dashboard history for KNCCAROL120 \u2014 official nightly daily-history records (11:55 PM America/New_York). Backfilled Dec 5-11, 2026 from full WU history days (288 obs/day; Dec 11 at 11:55 PM tail convention); no day invented. Dec 4 high 77F is Troy's official summary value.",
+  "updated": "2026-12-12T23:55:40-05:00",
+  "source": "WU dashboard history for KNCCAROL120 \u2014 official nightly daily-history records (11:55 PM America/New_York); no day invented.",
   "days": [
     {
       "date": "2026-09-28",
@@ -391,6 +391,33 @@
       "sourceKind": "all",
       "asOf": "2026-12-11T23:56:08-05:00",
       "asOfLabel": "11:56 PM",
+      "source": "WU history all KNCCAROL120"
+    },
+    {
+      "station": "KNCCAROL120",
+      "date": "2026-12-12",
+      "dateLabel": "SATURDAY, DECEMBER 12, 2026",
+      "dateShort": "SAT DEC 12, 2026",
+      "highF": 62,
+      "highTime": "2 PM",
+      "lowF": 31,
+      "lowTime": "7 AM",
+      "avgTempF": 45,
+      "humidityHigh": 99,
+      "humidityLow": 46,
+      "dewHigh": 46,
+      "dewLow": 31,
+      "peakWindMph": 9,
+      "peakGustMph": 9,
+      "peakGustDir": "E",
+      "pressureMax": 30.23,
+      "pressureMin": 30.0,
+      "rainIn": 0.0,
+      "sunrise": "7:10 AM",
+      "sunset": "5:05 PM",
+      "sourceKind": "all",
+      "asOf": "2026-12-12T23:55:40-05:00",
+      "asOfLabel": "11:55 PM",
       "source": "WU history all KNCCAROL120"
     }
   ]
