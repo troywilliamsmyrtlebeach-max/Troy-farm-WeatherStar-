@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T11:01:53-05:00",
-  "updateTime": "2026-12-13T16:01:53.535581+00:00",
+  "generatedAt": "2026-12-13T11:17:46-05:00",
+  "updateTime": "2026-12-13T16:17:47.038452+00:00",
   "source": "Open-Meteo hourly 33.92,-78.57 (same source as Channel/International hourly)",
   "hours": [
     {
@@ -15,7 +15,7 @@
       "shortForecast": "Cloudy",
       "windDir": "NE",
       "windSpeedMph": 2,
-      "pop": 3,
+      "pop": 1,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -30,7 +30,7 @@
       "shortForecast": "Cloudy",
       "windDir": "ENE",
       "windSpeedMph": 4,
-      "pop": 14,
+      "pop": 8,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -45,7 +45,7 @@
       "shortForecast": "Cloudy",
       "windDir": "E",
       "windSpeedMph": 6,
-      "pop": 13,
+      "pop": 16,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -75,7 +75,7 @@
       "shortForecast": "Cloudy",
       "windDir": "ESE",
       "windSpeedMph": 8,
-      "pop": 8,
+      "pop": 7,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -135,7 +135,7 @@
       "shortForecast": "Cloudy",
       "windDir": "ESE",
       "windSpeedMph": 11,
-      "pop": 7,
+      "pop": 6,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -150,7 +150,7 @@
       "shortForecast": "Cloudy",
       "windDir": "ESE",
       "windSpeedMph": 9,
-      "pop": 4,
+      "pop": 3,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -165,7 +165,7 @@
       "shortForecast": "Cloudy",
       "windDir": "ESE",
       "windSpeedMph": 12,
-      "pop": 6,
+      "pop": 4,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -195,7 +195,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 13,
-      "pop": 13,
+      "pop": 14,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -210,7 +210,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 13,
-      "pop": 15,
+      "pop": 16,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -225,7 +225,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 12,
-      "pop": 20,
+      "pop": 18,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -240,7 +240,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 14,
-      "pop": 23,
+      "pop": 21,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -270,7 +270,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 13,
-      "pop": 33,
+      "pop": 30,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -285,7 +285,7 @@
       "shortForecast": "Heavy Drizzle",
       "windDir": "SSE",
       "windSpeedMph": 15,
-      "pop": 66,
+      "pop": 60,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -345,7 +345,7 @@
       "shortForecast": "Heavy Rain",
       "windDir": "S",
       "windSpeedMph": 16,
-      "pop": 94,
+      "pop": 100,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
