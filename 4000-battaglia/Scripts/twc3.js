@@ -4603,10 +4603,30 @@ $.fn.scrollIntoView = function ()
         _camOverlay.style.display = _isCam ? "block" : "none";
         if (_isCam)
         {
-            var _camFrame = document.getElementById("iframeSunsetCam");
-            if (_camFrame && !_camFrame.getAttribute("src"))
+            // Kiosk/stream: YouTube bot-checks the stream computer and
+            // the embed broadcasts a sign-in prompt (2026-12-12). There
+            // show the official live thumbnail still, refreshed 10s;
+            // phone/browser keeps the working embed.
+            if (/[?&]kiosk=true/.test(window.location.search))
             {
-                _camFrame.setAttribute("src", "https://www.youtube-nocookie.com/embed/8e3gfzRQNqA?autoplay=1&mute=1&playsinline=1&rel=0");
+                var _camFrame2 = document.getElementById("iframeSunsetCam");
+                if (_camFrame2) _camFrame2.remove();
+                var _still = document.getElementById("imgSunsetCamStill");
+                if (_still)
+                {
+                    _still.style.display = "block";
+                    var _refreshStill = function () { _still.src = "https://i.ytimg.com/vi/8e3gfzRQNqA/maxresdefault_live.jpg?t=" + Date.now(); };
+                    _refreshStill();
+                    if (!window._sunsetStillTimer) window._sunsetStillTimer = setInterval(_refreshStill, 10000);
+                }
+            }
+            else
+            {
+                var _camFrame = document.getElementById("iframeSunsetCam");
+                if (_camFrame && !_camFrame.getAttribute("src"))
+                {
+                    _camFrame.setAttribute("src", "https://www.youtube-nocookie.com/embed/8e3gfzRQNqA?autoplay=1&mute=1&playsinline=1&rel=0");
+                }
             }
         }
     }
