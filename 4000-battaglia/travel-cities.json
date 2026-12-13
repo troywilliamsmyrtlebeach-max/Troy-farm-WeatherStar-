@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T09:32:22-05:00",
+  "generatedAt": "2026-12-13T09:47:46-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 50,
       "lowF": 41,
       "isDaytime": true,
@@ -69,8 +69,8 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 52,
       "lowF": 39,
       "isDaytime": true,
@@ -101,7 +101,7 @@
       "highF": 67,
       "lowF": 47,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Miami",
@@ -191,7 +191,7 @@
       "highF": 48,
       "lowF": 45,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Syracuse",
