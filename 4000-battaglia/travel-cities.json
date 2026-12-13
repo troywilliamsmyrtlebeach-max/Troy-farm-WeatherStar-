@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T09:47:46-05:00",
+  "generatedAt": "2026-12-13T10:03:00-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,8 +87,8 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,30?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 47,
       "lowF": 36,
       "isDaytime": true,
@@ -101,7 +101,7 @@
       "highF": 67,
       "lowF": 47,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Miami",
@@ -161,7 +161,7 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
       "shortForecast": "Chance Light Rain",
-      "highF": 56,
+      "highF": 58,
       "lowF": 44,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -182,7 +182,7 @@
       "highF": 57,
       "lowF": 44,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Seattle",
