@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T06:32:32-05:00",
+  "generatedAt": "2026-12-13T06:47:05-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -20,7 +20,7 @@
       "highF": 50,
       "lowF": 41,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Chicago",
@@ -65,7 +65,7 @@
       "highF": 49,
       "lowF": 34,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Hartford",
@@ -74,7 +74,7 @@
       "highF": 52,
       "lowF": 39,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Houston",
@@ -89,10 +89,10 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,20?size=medium",
       "shortForecast": "Chance Light Rain",
-      "highF": 48,
+      "highF": 47,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Los Angeles",
@@ -128,7 +128,7 @@
       "highF": 55,
       "lowF": 51,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Norfolk",
@@ -164,7 +164,7 @@
       "highF": 53,
       "lowF": 44,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "St. Louis",
@@ -200,7 +200,7 @@
       "highF": 50,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Tampa",
