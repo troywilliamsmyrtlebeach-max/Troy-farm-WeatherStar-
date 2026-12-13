@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T11:48:00-05:00",
+  "generatedAt": "2026-12-13T12:02:20-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_bkn/tsra_hi,30?size=medium",
-      "shortForecast": "Partly Sunny then Chance Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/tsra_hi,30?size=medium",
+      "shortForecast": "Mostly Sunny then Chance Showers And Thunderstorms",
       "highF": 82,
       "lowF": 79,
       "isDaytime": true,
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
-      "shortForecast": "Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 58,
       "lowF": 44,
       "isDaytime": true,
@@ -169,8 +169,8 @@
     {
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 49,
+      "shortForecast": "Mostly Cloudy",
+      "highF": 48,
       "lowF": 32,
       "isDaytime": true,
       "dayName": "Sunday"
