@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-12T19:16:55-05:00",
+  "generatedAt": "2026-12-12T19:31:45-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -42,12 +42,12 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 74,
-      "lowF": 45,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra,80?size=medium",
+      "shortForecast": "Mostly Cloudy then Showers And Thunderstorms",
+      "highF": 50,
+      "lowF": 36,
       "isDaytime": true,
-      "dayName": "Saturday"
+      "dayName": "Sunday"
     },
     {
       "name": "Denver",
@@ -78,12 +78,12 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,30?size=medium",
-      "shortForecast": "Chance Showers And Thunderstorms",
-      "highF": 74,
-      "lowF": 65,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,60/tsra_sct,90?size=medium",
+      "shortForecast": "Areas Of Drizzle then Showers And Thunderstorms",
+      "highF": 70,
+      "lowF": 44,
       "isDaytime": true,
-      "dayName": "Saturday"
+      "dayName": "Sunday"
     },
     {
       "name": "Indianapolis",
