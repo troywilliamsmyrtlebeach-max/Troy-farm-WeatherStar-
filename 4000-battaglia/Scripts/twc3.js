@@ -69,6 +69,7 @@ var divHi3;
 var canvasExtendedForecast1;
 var canvasExtendedForecast2;
 var canvasSpcOutlook;
+var canvasSunsetCam;
 
 var tblLocalForecast;
 var divLocalForecast1;
@@ -363,7 +364,11 @@ var CanvasTypes = {
     Outlook: 16,
     DailyHistory: 17,
     LocalRadar: 18,
-    Hazards: 19,
+    // TROY-FARM Sunset Beach cam (2026-12-12): its own page in the
+    // cycle, after Local Radar, so the whole emulator stays full
+    // size. Hazards shifts to 20; references are symbolic.
+    SunsetCam: 19,
+    Hazards: 20,
 };
 var _FirstCanvasType = CanvasTypes.Progress;
 var _LastCanvasType = CanvasTypes.Hazards;
@@ -3722,6 +3727,7 @@ setTimeout(() =>
         canvasExtendedForecast1 = $("#canvasExtendedForecast1");
         canvasExtendedForecast2 = $("#canvasExtendedForecast2");
         canvasSpcOutlook = $("#canvasSpcOutlook");
+        canvasSunsetCam = $("#canvasSunsetCam");
 
         tblLocalForecast = $("#tblLocalForecast");
         divLocalForecast1 = $("#divLocalForecast1");
@@ -3810,6 +3816,7 @@ setTimeout(() =>
         WeatherCanvases.push(canvasSpcOutlook);
         WeatherCanvases.push(canvasHazards);
         WeatherCanvases.push(canvasLocalRadar);
+        WeatherCanvases.push(canvasSunsetCam);
         _WeatherParameters.WeatherCanvases = WeatherCanvases;
 
         $(WeatherCanvases).each(function ()
@@ -3821,6 +3828,7 @@ setTimeout(() =>
             WeatherCanvas.hide();
         });
         canvasProgress.show();
+        _P28DrawSunsetCam();
 
         _WeatherParameters.TravelCities = _TravelCities;
 
@@ -4187,6 +4195,11 @@ var NavigateNext = function ()
     {
         _PlayMs = 0;
     }
+    else if (_CurrentCanvasType == CanvasTypes.SunsetCam)
+    {
+        // 18s cam slot: one NEXT tap leaves the page
+        _PlayMs = _PlayMsOffsets.SunsetCam_End;
+    }
     else
     {
         _PlayMs += 8000;
@@ -4207,7 +4220,11 @@ var NavigatePrevious = function ()
     //    Navigate(-1);
     //}
 
-    if (_CurrentCanvasType == CanvasTypes.Progress)
+    if (_CurrentCanvasType == CanvasTypes.SunsetCam)
+    {
+        _PlayMs = _PlayMsOffsets.LocalRadar_Start;
+    }
+    else if (_CurrentCanvasType == CanvasTypes.Progress)
     {
         _PlayMs = _PlayMsOffsets.End - 8000;
     }
@@ -4539,6 +4556,9 @@ var Navigate = function (Offset)
             //window.location.hash = "aLocalRadar";
             canvasLocalRadar.scrollIntoView();
             break;
+        case CanvasTypes.SunsetCam:
+            canvasSunsetCam.scrollIntoView();
+            break;
         case CanvasTypes.Hazards:
             if (_WeatherParameters.Progress.Hazards != LoadStatuses.Loaded || Hazards.length == 0)
             {
@@ -4572,6 +4592,24 @@ var Navigate = function (Offset)
 $.fn.scrollIntoView = function ()
 {
     var _self = this;
+
+    // TROY-FARM Sunset Beach cam overlay: the YouTube iframe sits over
+    // the cam canvas only while that page is showing; src loads lazily
+    // on first visit and then keeps playing.
+    var _camOverlay = document.getElementById("divSunsetCam");
+    if (_camOverlay)
+    {
+        var _isCam = (_self[0] && _self[0].id == "canvasSunsetCam");
+        _camOverlay.style.display = _isCam ? "block" : "none";
+        if (_isCam)
+        {
+            var _camFrame = document.getElementById("iframeSunsetCam");
+            if (_camFrame && !_camFrame.getAttribute("src"))
+            {
+                _camFrame.setAttribute("src", "https://www.youtube-nocookie.com/embed/8e3gfzRQNqA?autoplay=1&mute=1&playsinline=1&rel=0");
+            }
+        }
+    }
     var date = new Date();
     var OkToFadeOut = true;
 
@@ -4717,6 +4755,10 @@ var _PlayMsOffsets = {
     LocalRadar_End: 0,
     LocalRadar_Length: 12000,
     LocalRadar_Loaded: false,
+    SunsetCam_Start: 0,
+    SunsetCam_End: 0,
+    SunsetCam_Length: 18000,
+    SunsetCam_Loaded: false,
     Hazards_Start: 0,
     Hazards_End: 0,
     Hazards_Length: 0,
@@ -4954,8 +4996,13 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     }
     _PlayMsOffsets.LocalRadar_End = _PlayMsOffsets.LocalRadar_Start + _PlayMsOffsets.LocalRadar_Length;
 
+    //SunsetCam — always in the cycle, 18s dwell (Troy 2026-12-12)
+    _PlayMsOffsets.SunsetCam_Start = _PlayMsOffsets.LocalRadar_End;
+    _PlayMsOffsets.SunsetCam_Length = 18000;
+    _PlayMsOffsets.SunsetCam_End = _PlayMsOffsets.SunsetCam_Start + _PlayMsOffsets.SunsetCam_Length;
+
     //Hazards
-    _PlayMsOffsets.Hazards_Start = _PlayMsOffsets.LocalRadar_End;
+    _PlayMsOffsets.Hazards_Start = _PlayMsOffsets.SunsetCam_End;
     if (Progress.Hazards == LoadStatuses.Loaded && Hazards.length > 0)
     {
         _PlayMsOffsets.Hazards_Length = (((385 + cnvHazardsScroll.height()) / 385) * 13000) + 3000;
@@ -5226,6 +5273,9 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
             case CanvasTypes.LocalRadar:
                 _PlayMs = _PlayMsOffsets.LocalRadar_Start;
                 break;
+            case CanvasTypes.SunsetCam:
+                _PlayMs = _PlayMsOffsets.SunsetCam_Start;
+                break;
             case CanvasTypes.Hazards:
                 _PlayMs = _PlayMsOffsets.Hazards_Start;
                 break;
@@ -5413,6 +5463,11 @@ var UpdatePlayPosition = function ()
         //_CurrentPosition += _DopplerRadarImageIndex / 10;
 
         UpdateDopplarRadarImage();
+    }
+    else if (_PlayMs >= _PlayMsOffsets.SunsetCam_Start && _PlayMs < _PlayMsOffsets.SunsetCam_End)
+    {
+        _CurrentCanvasType = CanvasTypes.SunsetCam;
+        _CurrentPosition = _CurrentCanvasType;
     }
     else if (_PlayMs >= _PlayMsOffsets.Hazards_Start && _PlayMs < _PlayMsOffsets.Hazards_End)
     {
@@ -10257,6 +10312,38 @@ var PopulateSpcOutlookUnavailable = function (WeatherParameters)
         return;
     }
     _P28DrawSpcOutlook(WeatherParameters, true);
+};
+
+// TROY-FARM Sunset Beach cam screen (2026-12-12, Troy: "add the cam
+// to a separate page ... cycling through each page" so "my whole
+// emulator is full size"). Canvas draws the frame/labels; the live
+// YouTube embed is an HTML overlay (#divSunsetCam in twc3.html) shown
+// only while this page is up. Sky cross-reference only.
+var _P28DrawSunsetCam = function ()
+{
+    if (!canvasSunsetCam || !canvasSunsetCam[0]) return;
+    var canvas = canvasSunsetCam[0];
+    var context = canvas.getContext("2d", { willReadFrequently: true });
+    var BackGroundImage = new Image();
+    var _drawn = false;
+    var _draw = function ()
+    {
+        if (_drawn) return;
+        _drawn = true;
+        context.drawImage(BackGroundImage, 0, 0);
+        DrawHorizontalGradientSingle(context, 0, 30, 500, 90, _TopColor1, _TopColor2);
+        DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
+        DrawHorizontalGradientSingle(context, 0, 90, 52, 399, _SideColor1, _SideColor2);
+        DrawHorizontalGradientSingle(context, 584, 90, 640, 399, _SideColor1, _SideColor2);
+        DrawTitleText(context, "Sunset Beach", "Cam");
+        DrawText(context, "Star4000", "20pt", "#FFFF00", 320, 112, "SUNSET BEACH CAM - FACING CALABASH", 2, "center");
+        DrawBox(context, "#000000", 40, 122, 560, 252);
+        DrawText(context, "Star4000", "18pt", "#FFFFFF", 320, 398, "SKY CHECK ONLY", 2, "center");
+    };
+    BackGroundImage.onload = _draw;
+    BackGroundImage.onerror = _draw;
+    window.setTimeout(_draw, 8000);
+    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
 };
 
 // TROY-FARM (2026-11-23): Sunset Beach replaces Wilmington on Latest
