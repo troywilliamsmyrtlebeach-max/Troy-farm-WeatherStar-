@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T08:19:35-05:00",
+  "generatedAt": "2026-12-13T08:32:19-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -44,7 +44,7 @@
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,90?size=medium",
       "shortForecast": "Partly Sunny then Rain Showers",
-      "highF": 56,
+      "highF": 53,
       "lowF": 37,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -56,7 +56,7 @@
       "highF": 36,
       "lowF": 20,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Detroit",
@@ -69,8 +69,8 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 52,
       "lowF": 39,
       "isDaytime": true,
@@ -78,7 +78,7 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,60/tsra_sct,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60/tsra,90?size=medium",
       "shortForecast": "Areas Of Drizzle then Showers And Thunderstorms",
       "highF": 70,
       "lowF": 46,
@@ -195,9 +195,9 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,20?size=medium",
-      "shortForecast": "Mostly Cloudy then Slight Chance Rain Showers",
-      "highF": 51,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,40?size=medium",
+      "shortForecast": "Partly Sunny then Chance Rain Showers",
+      "highF": 50,
       "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
