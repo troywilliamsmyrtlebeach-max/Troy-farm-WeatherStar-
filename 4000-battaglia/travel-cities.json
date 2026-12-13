@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T01:16:49-05:00",
+  "generatedAt": "2026-12-13T01:32:05-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -17,8 +17,8 @@
       "name": "Boston",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 49,
-      "lowF": 42,
+      "highF": 50,
+      "lowF": 41,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -60,9 +60,9 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/bkn?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/bkn?size=medium",
       "shortForecast": "Chance Light Rain then Mostly Cloudy",
-      "highF": 50,
+      "highF": 49,
       "lowF": 34,
       "isDaytime": true,
       "dayName": "Monday"
@@ -108,7 +108,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/wind_sct/tsra_hi,30?size=medium",
       "shortForecast": "Mostly Sunny then Chance Showers And Thunderstorms",
       "highF": 82,
-      "lowF": 80,
+      "lowF": 79,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -161,8 +161,8 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,40/rain,30?size=medium",
       "shortForecast": "Chance Light Rain",
-      "highF": 52,
-      "lowF": 43,
+      "highF": 53,
+      "lowF": 42,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -186,9 +186,9 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,80?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 49,
+      "highF": 48,
       "lowF": 45,
       "isDaytime": true,
       "dayName": "Monday"
@@ -204,10 +204,10 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra_sct,40?size=medium",
-      "shortForecast": "Mostly Cloudy then Slight Chance Showers And Thunderstorms",
-      "highF": 80,
-      "lowF": 71,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra,40?size=medium",
+      "shortForecast": "Mostly Cloudy then Isolated Showers And Thunderstorms",
+      "highF": 81,
+      "lowF": 72,
       "isDaytime": true,
       "dayName": "Monday"
     },

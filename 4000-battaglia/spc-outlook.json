@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T01:16:49-05:00",
-  "updateTime": "2026-12-13T06:16:49.701043+00:00",
+  "generatedAt": "2026-12-13T01:32:04-05:00",
+  "updateTime": "2026-12-13T06:32:05.646584+00:00",
   "source": "Storm Prediction Center categorical outlooks (Day 1/2/3 GeoJSON) for 33.92,-78.57",
   "sources": {
     "1": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
@@ -25,16 +25,16 @@
     },
     {
       "day": 2,
-      "dateLabel": "Sun Dec 13",
-      "riskCode": "NONE",
-      "riskLabel": "No Severe Outlook",
-      "color": "#FFFFFF",
-      "validFrom": "2026-12-13T07:00:00-05:00",
-      "validTo": "2026-12-14T07:00:00-05:00",
-      "validLabel": "Sun 7 AM - Mon 7 AM EST",
-      "issued": "2026-12-12T12:30:00-05:00",
+      "dateLabel": "Mon Dec 14",
+      "riskCode": "MRGL",
+      "riskLabel": "Marginal Risk",
+      "color": "#66A366",
+      "validFrom": "2026-12-14T07:00:00-05:00",
+      "validTo": "2026-12-15T07:00:00-05:00",
+      "validLabel": "Mon 7 AM - Tue 7 AM EST",
+      "issued": "2026-12-13T01:15:00-05:00",
       "source": "https://www.spc.noaa.gov/products/outlook/day2otlk_cat.lyr.geojson",
-      "matchedPolygon": null
+      "matchedPolygon": "MRGL"
     },
     {
       "day": 3,
