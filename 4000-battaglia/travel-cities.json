@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T06:47:05-05:00",
+  "generatedAt": "2026-12-13T07:04:10-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -20,7 +20,7 @@
       "highF": 50,
       "lowF": 41,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Chicago",
@@ -155,7 +155,7 @@
       "highF": 57,
       "lowF": 47,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Pittsburgh",
@@ -218,7 +218,7 @@
       "highF": 58,
       "lowF": 48,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     }
   ]
 }
