@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T12:31:55-05:00",
+  "generatedAt": "2026-12-13T12:46:57-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_bkn/tsra_sct,30?size=medium",
-      "shortForecast": "Partly Sunny then Chance Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,30?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 82,
       "lowF": 79,
       "isDaytime": true,
@@ -133,7 +133,7 @@
     {
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "shortForecast": "Partly Sunny",
       "highF": 62,
       "lowF": 55,
       "isDaytime": true,
@@ -159,7 +159,7 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,60?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
       "shortForecast": "Light Rain Likely",
       "highF": 58,
       "lowF": 44,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,40?size=medium",
-      "shortForecast": "Isolated Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra,40?size=medium",
+      "shortForecast": "Mostly Cloudy then Isolated Showers And Thunderstorms",
       "highF": 81,
       "lowF": 72,
       "isDaytime": true,
