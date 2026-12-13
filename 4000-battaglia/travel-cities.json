@@ -1,12 +1,12 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T00:46:42-05:00",
+  "generatedAt": "2026-12-13T01:01:59-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,30?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,40?size=medium",
       "shortForecast": "Mostly Cloudy then Chance Rain Showers",
       "highF": 60,
       "lowF": 55,
@@ -81,7 +81,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,60/tsra_sct,90?size=medium",
       "shortForecast": "Areas Of Drizzle then Showers And Thunderstorms",
       "highF": 70,
-      "lowF": 44,
+      "lowF": 46,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -195,10 +195,10 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,20?size=medium",
-      "shortForecast": "Partly Sunny then Slight Chance Rain Showers",
-      "highF": 51,
-      "lowF": 44,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,40?size=medium",
+      "shortForecast": "Partly Sunny then Chance Rain Showers",
+      "highF": 50,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Monday"
     },
