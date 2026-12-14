@@ -1,17 +1,17 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T18:31:50-05:00",
+  "generatedAt": "2026-12-14T18:47:11-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,30?size=medium",
-      "shortForecast": "Slight Chance Showers And Thunderstorms",
-      "highF": 68,
-      "lowF": 43,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 47,
+      "lowF": 31,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Boston",
@@ -33,12 +33,12 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
-      "shortForecast": "Light Rain",
-      "highF": 50,
-      "lowF": 36,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/snow,80?size=medium",
+      "shortForecast": "Rain And Snow Likely",
+      "highF": 38,
+      "lowF": 31,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Dallas",
@@ -60,12 +60,12 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_snow,90?size=medium",
-      "shortForecast": "Light Rain",
-      "highF": 40,
-      "lowF": 28,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 35,
+      "lowF": 24,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Hartford",
@@ -78,8 +78,8 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 51,
       "lowF": 37,
       "isDaytime": true,
@@ -114,21 +114,21 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 31,
+      "highF": 34,
       "lowF": 9,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
-      "shortForecast": "Rain",
-      "highF": 65,
-      "lowF": 59,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "shortForecast": "Patchy Fog then Rain Showers Likely",
+      "highF": 63,
+      "lowF": 45,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Norfolk",
@@ -141,21 +141,21 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70?size=medium",
-      "shortForecast": "Showers And Thunderstorms Likely",
-      "highF": 83,
-      "lowF": 67,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90/tsra,70?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
+      "highF": 69,
+      "lowF": 43,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
-      "shortForecast": "Heavy Rain",
-      "highF": 64,
-      "lowF": 59,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80/rain,90?size=medium",
+      "shortForecast": "Light Rain",
+      "highF": 66,
+      "lowF": 42,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Pittsburgh",
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,50?size=medium",
-      "shortForecast": "Chance Light Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
+      "shortForecast": "Light Snow Likely",
       "highF": 36,
       "lowF": 24,
       "isDaytime": true,
@@ -195,21 +195,21 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
-      "shortForecast": "Light Rain Likely",
-      "highF": 61,
-      "lowF": 51,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/rain_showers,20?size=medium",
+      "shortForecast": "Chance Rain Showers",
+      "highF": 60,
+      "lowF": 32,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70/rain_showers,90?size=medium",
-      "shortForecast": "Widespread Rain Showers",
-      "highF": 71,
-      "lowF": 46,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60?size=medium",
+      "shortForecast": "Scattered Showers And Thunderstorms",
+      "highF": 82,
+      "lowF": 68,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Washington DC",
