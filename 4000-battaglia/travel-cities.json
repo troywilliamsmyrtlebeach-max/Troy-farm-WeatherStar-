@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T10:34:49-05:00",
+  "generatedAt": "2026-12-14T10:51:47-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,7 +87,7 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain_snow,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain_snow,100?size=medium",
       "shortForecast": "Light Rain",
       "highF": 39,
       "lowF": 28,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80/tsra,80?size=medium",
-      "shortForecast": "Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
       "highF": 83,
       "lowF": 68,
       "isDaytime": true,
