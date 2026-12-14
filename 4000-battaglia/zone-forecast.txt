@@ -1,21 +1,21 @@
-Expires:202612150215;;684003
-FPUS52 KILM 141315
+Expires:202612150330;;684003
+FPUS52 KILM 141418
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-NCZ106-150215-
+NCZ106-150330-
 Coastal Pender-
 Including the city of Surf City
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 ...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 1 PM EST THIS
 AFTERNOON...
+...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
+...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
 .REST OF TODAY...A chance of thunderstorms. Showers. Patchy fog.
 Windy with highs in the lower 70s. Southeast winds 20 to 30 mph,
@@ -44,10 +44,10 @@ Lows in the upper 30s.
 
 $$
 
-NCZ105-150215-
+NCZ105-150330-
 Inland Pender-
 Including the city of Burgaw
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
@@ -75,17 +75,17 @@ Lows in the lower 30s.
 
 $$
 
-NCZ108-150215-
+NCZ108-150330-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 ...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 1 PM EST THIS
 AFTERNOON...
+...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
+...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
 .REST OF TODAY...A chance of thunderstorms. Showers. Patchy fog.
 Windy. Near steady temperature in the upper 60s. Southeast winds
@@ -113,19 +113,19 @@ Lows around 40.
 
 $$
 
-NCZ107-150215-
+NCZ107-150330-
 Inland New Hanover-
 Including the city of Wilmington
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 ...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 2 PM EST THIS
 AFTERNOON...
 
-.REST OF TODAY...A chance of thunderstorms. Showers early this
+.REST OF TODAY...A chance of thunderstorms. Showers late this
 morning, then showers likely this afternoon. Patchy fog. Locally
-heavy rainfall possible early this morning. Breezy with highs in
+heavy rainfall possible late this morning. Breezy with highs in
 the lower 70s. Southeast winds 15 to 25 mph, becoming south 15 to
 20 mph this afternoon. Gusts up to 50 mph. Chance of rain near
 100 percent.
@@ -149,22 +149,22 @@ Lows in the mid 30s.
 
 $$
 
-NCZ110-150215-
+NCZ110-150330-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 ...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 1 PM EST THIS
 AFTERNOON...
+...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
+...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
-.REST OF TODAY...Showers with a chance of thunderstorms early
-this morning, then showers likely with a slight chance of
+.REST OF TODAY...Showers with a chance of thunderstorms late this
+morning, then showers likely with a slight chance of
 thunderstorms this afternoon. Patchy fog. Windy. Near steady
-temperature in the mid 60s. Southeast winds 20 to 30 mph,
+temperature in the upper 60s. Southeast winds 20 to 30 mph,
 becoming southwest 15 to 25 mph this afternoon. Gusts up to
 50 mph. Chance of rain near 100 percent.
 .TONIGHT...A slight chance of thunderstorms in the evening.
@@ -189,11 +189,11 @@ Lows in the upper 30s.
 
 $$
 
-NCZ109-150215-
+NCZ109-150330-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
@@ -223,12 +223,12 @@ Lows in the mid 30s.
 
 $$
 
-NCZ096-150215-
+NCZ096-150330-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers. Highs in
+.REST OF TODAY...Patchy fog late this morning. Showers. Highs in
 the lower 70s. Southeast winds around 15 mph, becoming south this
 afternoon. Gusts up to 45 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers. Patchy fog. Near steady temperature in the
@@ -250,13 +250,13 @@ Lows in the lower 30s.
 
 $$
 
-NCZ099-150215-
+NCZ099-150330-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers. Highs in
+.REST OF TODAY...Patchy fog late this morning. Showers. Highs in
 the lower 70s. Southeast winds 15 to 20 mph, becoming south this
 afternoon. Gusts up to 45 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers. Patchy fog. Lows in the lower 60s. South
@@ -278,14 +278,14 @@ Lows in the lower 30s.
 
 $$
 
-NCZ087-150215-
+NCZ087-150330-
 Robeson-
 Including the city of Lumberton
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 15 to 20 mph, becoming south 10 to
+.REST OF TODAY...Patchy fog late this morning. Showers late this
+morning, then a chance of showers this afternoon. Highs in the
+lower 70s. Southeast winds 15 to 20 mph, becoming south 10 to
 15 mph this afternoon. Gusts up to 40 mph. Chance of rain near
 100 percent.
 .TONIGHT...Cloudy with a 50 percent chance of showers. Lows in
@@ -307,17 +307,19 @@ Lows in the lower 30s.
 
 $$
 
-SCZ054-150215-
+SCZ054-150330-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
+...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 1 PM EST THIS
+AFTERNOON...
 ...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
-.REST OF TODAY...Showers early this morning, then a chance of
+.REST OF TODAY...Showers late this morning, then a chance of
 showers this afternoon. Patchy fog. Windy with highs in the lower
 70s. Southeast winds 20 to 30 mph with gusts up to 55 mph,
 becoming southwest 15 to 20 mph with gusts up to 35 mph this
@@ -342,19 +344,19 @@ Lows in the upper 30s.
 
 $$
 
-SCZ058-150215-
+SCZ058-150330-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 15 to 20 mph with gusts up to
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+late this morning, then a chance of showers this afternoon. Highs
+in the lower 70s. Southeast winds 15 to 20 mph with gusts up to
 50 mph, becoming southwest 10 to 15 mph with gusts up to 30 mph
-this afternoon. Chance of rain near 100 percent.
+this afternoon. Chance of rain 90 percent.
 .TONIGHT...Showers. Patchy fog. Lows in the lower 60s. Southwest
 winds 5 to 10 mph. Chance of rain 90 percent.
 .TUESDAY...Cloudy with a 50 percent chance of showers. Highs in
@@ -375,16 +377,16 @@ Lows in the mid 30s.
 
 $$
 
-SCZ059-150215-
+SCZ059-150330-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 15 to 20 mph with gusts up to
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+late this morning, then a chance of showers this afternoon. Highs
+in the lower 70s. Southeast winds 15 to 20 mph with gusts up to
 45 mph, becoming southwest 10 to 15 mph with gusts up to 35 mph
-this afternoon. Chance of rain near 100 percent.
+this afternoon. Chance of rain 90 percent.
 .TONIGHT...Showers, mainly in the evening. Patchy fog. Lows in
 the lower 60s. South winds 5 to 10 mph. Chance of rain
 90 percent.
@@ -406,20 +408,22 @@ Lows in the lower 30s.
 
 $$
 
-SCZ056-150215-
+SCZ056-150330-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
+...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 1 PM EST THIS
+AFTERNOON...
 ...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
-.REST OF TODAY...Showers early this morning, then showers likely
-with a slight chance of thunderstorms this afternoon. Patchy fog.
-Breezy with highs in the lower 70s. South winds 20 to 25 mph with
-gusts up to 45 mph, becoming southwest 15 to 20 mph with gusts up
-to 35 mph this afternoon. Chance of rain near 100 percent.
+.REST OF TODAY...Showers likely late this morning, then showers
+likely with a slight chance of thunderstorms this afternoon.
+Patchy fog. Breezy. Near steady temperature in the upper 60s.
+South winds 15 to 25 mph. Gusts up to 45 mph, decreasing to
+35 mph this afternoon. Chance of rain 70 percent.
 .TONIGHT...Showers. Patchy fog. Lows around 60. Southwest winds
 10 to 15 mph. Chance of rain 90 percent.
 .TUESDAY...Cloudy with a 50 percent chance of showers. Highs in
@@ -441,17 +445,18 @@ Lows in the upper 30s. West winds 10 to 15 mph with gusts up to
 
 $$
 
-SCZ055-150215-
+SCZ055-150330-
 Inland Georgetown-
 Including the city of Andrews
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
 ...HIGH WIND WARNING IN EFFECT UNTIL 11 AM EST THIS MORNING...
 ...FLOOD WATCH IN EFFECT UNTIL 3 PM EST THIS AFTERNOON...
 
-.REST OF TODAY...Patchy fog early this morning. Showers. Highs in
-the lower 70s. Southeast winds 10 to 15 mph, becoming southwest
-this afternoon. Gusts up to 40 mph. Chance of rain 90 percent.
+.REST OF TODAY...Patchy fog late this morning. A chance of
+showers late this morning, then showers likely this afternoon.
+Highs in the lower 70s. South winds 10 to 15 mph with gusts up to
+40 mph. Chance of rain 70 percent.
 .TONIGHT...Showers likely. Patchy fog. Lows around 60. Southwest
 winds 5 to 10 mph. Chance of rain 70 percent.
 .TUESDAY...Cloudy with a 50 percent chance of showers. Highs in
@@ -473,16 +478,16 @@ Lows in the mid 30s.
 
 $$
 
-SCZ024-150215-
+SCZ024-150330-
 Dillon-
 Including the city of Dillon
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 15 to 20 mph with gusts up to
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+late this morning, then a chance of showers this afternoon. Highs
+in the lower 70s. Southeast winds 15 to 20 mph with gusts up to
 40 mph, becoming south 10 to 15 mph with gusts up to 30 mph this
-afternoon. Chance of rain near 100 percent.
+afternoon. Chance of rain 90 percent.
 .TONIGHT...Cloudy. Showers likely, mainly in the evening. Patchy
 fog after midnight. Lows in the lower 60s. South winds 5 to
 10 mph. Chance of rain 70 percent.
@@ -503,16 +508,16 @@ Lows in the lower 30s.
 
 $$
 
-SCZ033-150215-
+SCZ033-150330-
 Marion-
 Including the cities of Marion and Mullins
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 10 to 15 mph with gusts up to
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+late this morning, then a chance of showers this afternoon. Highs
+in the lower 70s. Southeast winds 10 to 15 mph with gusts up to
 40 mph, becoming southwest 5 to 10 mph with gusts up to 30 mph
-this afternoon. Chance of rain near 100 percent.
+this afternoon. Chance of rain 90 percent.
 .TONIGHT...Cloudy. Showers likely, mainly in the evening. Patchy
 fog. Lows in the lower 60s. South winds 5 to 10 mph. Chance of
 rain 70 percent.
@@ -533,16 +538,16 @@ Lows in the lower 30s.
 
 $$
 
-SCZ032-150215-
+SCZ032-150330-
 Florence-
 Including the city of Florence
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 10 to 15 mph with gusts up to
-40 mph, becoming southwest with gusts up to 30 mph this
-afternoon. Chance of rain near 100 percent.
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+likely late this morning, then a chance of showers this
+afternoon. Highs in the lower 70s. Southeast winds 10 to 15 mph,
+becoming southwest this afternoon. Gusts up to 35 mph. Chance of
+rain 70 percent.
 .TONIGHT...Cloudy. Showers likely, mainly in the evening. Patchy
 fog after midnight. Lows in the lower 60s. South winds 5 to
 10 mph. Chance of rain 70 percent.
@@ -564,14 +569,15 @@ Lows in the lower 30s.
 
 $$
 
-SCZ039-150215-
+SCZ039-150330-
 Williamsburg-
 Including the city of Kingstree
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers. Highs in
-the lower 70s. Southeast winds 10 to 15 mph, becoming southwest
-this afternoon. Gusts up to 35 mph. Chance of rain 90 percent.
+.REST OF TODAY...Cloudy. Patchy fog late this morning. A chance
+of showers late this morning, then showers likely this afternoon.
+Highs in the lower 70s. South winds 10 to 15 mph with gusts up to
+35 mph. Chance of rain 70 percent.
 .TONIGHT...Cloudy. Showers likely, mainly in the evening. Patchy
 fog after midnight. Lows around 60. South winds around 5 mph.
 Chance of rain 70 percent.
@@ -594,16 +600,16 @@ Lows in the lower 30s.
 
 $$
 
-SCZ017-150215-
+SCZ017-150330-
 Marlboro-
 Including the cities of Bennettsville and McColl
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 10 to 15 mph, becoming south 5 to
-10 mph this afternoon. Gusts up to 35 mph. Chance of rain near
-100 percent.
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+late this morning, then a chance of showers this afternoon. Highs
+in the lower 70s. Southeast winds 10 to 15 mph, becoming south
+5 to 10 mph this afternoon. Gusts up to 35 mph. Chance of rain
+90 percent.
 .TONIGHT...Cloudy with a 50 percent chance of showers. Patchy fog
 after midnight. Lows in the lower 60s. South winds 5 to 10 mph.
 .TUESDAY...Cloudy with a 50 percent chance of showers. Highs in
@@ -622,17 +628,17 @@ Lows around 30.
 
 $$
 
-SCZ023-150215-
+SCZ023-150330-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-815 AM EST Mon Dec 14 2026
+918 AM EST Mon Dec 14 2026
 
-.REST OF TODAY...Patchy fog early this morning. Showers early
-this morning, then a chance of showers this afternoon. Highs in
-the lower 70s. Southeast winds 10 to 15 mph, becoming southwest
-this afternoon. Gusts up to 35 mph. Chance of rain near
-100 percent.
+.REST OF TODAY...Cloudy. Patchy fog late this morning. Showers
+likely late this morning, then a chance of showers this
+afternoon. Highs in the lower 70s. Southeast winds 10 to 15 mph,
+becoming southwest this afternoon. Gusts up to 35 mph. Chance of
+rain 70 percent.
 .TONIGHT...Cloudy with a 50 percent chance of showers. Patchy fog
 after midnight. Lows in the lower 60s. South winds 5 to 10 mph.
 .TUESDAY...Cloudy with a 50 percent chance of showers. Highs in
