@@ -38,10 +38,10 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-14T11:04:13+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-14T11:52:09+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'TODAY... Rain showers and patchy fog. Cloudy, with a high near 69. South wind 12 to 18 mph, with gusts as high as 29 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible. Precip chance 100%.',
-				'TONIGHT... Rain showers and patchy fog. Cloudy, with a low around 60. Southwest wind 6 to 9 mph, with gusts as high as 18 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible. Precip chance 89%.',
+				'TODAY... Rain showers and patchy fog. Cloudy, with a high near 72. South wind 12 to 17 mph, with gusts as high as 28 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible. Precip chance 100%.',
+				'TONIGHT... Rain showers and patchy fog. Cloudy, with a low around 60. Southwest wind 6 to 9 mph, with gusts as high as 17 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible. Precip chance 89%.',
 				'TUESDAY... A chance of rain showers. Cloudy, with a high near 67. Southwest wind 8 to 13 mph, with gusts as high as 18 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible. Precip chance 40%.',
 				'TUESDAY NIGHT... A slight chance of rain showers before 1am. Partly cloudy, with a low around 38. West wind 9 to 13 mph, with gusts as high as 20 mph. Chance of precipitation is 20%. New rainfall amounts less than a tenth of an inch possible. Precip chance 21%.',
 				'WEDNESDAY... Sunny, with a high near 50. Northwest wind 5 to 12 mph, with gusts as high as 18 mph. Precip chance 0%.',
