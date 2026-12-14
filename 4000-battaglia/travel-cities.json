@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T00:01:44-05:00",
+  "generatedAt": "2026-12-14T00:17:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -80,8 +80,8 @@
       "name": "Houston",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 51,
-      "lowF": 36,
+      "highF": 50,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
