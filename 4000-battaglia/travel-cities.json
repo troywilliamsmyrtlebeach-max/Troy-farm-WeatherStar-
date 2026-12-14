@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T12:47:07-05:00",
+  "generatedAt": "2026-12-14T13:02:08-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,80?size=medium",
-      "shortForecast": "Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow,30?size=medium",
+      "shortForecast": "Chance Snow",
       "highF": 38,
       "lowF": 26,
       "isDaytime": true,
@@ -35,8 +35,8 @@
       "name": "Cleveland",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Rain",
-      "highF": 54,
-      "lowF": 35,
+      "highF": 50,
+      "lowF": 36,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 84,
       "lowF": 78,
       "isDaytime": true,
@@ -123,7 +123,7 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Light Rain",
       "highF": 66,
       "lowF": 61,
@@ -213,7 +213,7 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Rain",
       "highF": 63,
       "lowF": 60,
