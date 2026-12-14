@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T08:08:25-05:00",
+  "generatedAt": "2026-12-14T08:23:42-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -56,7 +56,7 @@
       "highF": 39,
       "lowF": 22,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Detroit",
@@ -141,7 +141,7 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70/tsra,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90/tsra,80?size=medium",
       "shortForecast": "Showers And Thunderstorms",
       "highF": 83,
       "lowF": 67,
@@ -170,7 +170,7 @@
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,90?size=medium",
       "shortForecast": "Rain And Snow",
-      "highF": 34,
+      "highF": 35,
       "lowF": 23,
       "isDaytime": true,
       "dayName": "Monday"
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80/tsra,80?size=medium",
+      "shortForecast": "Rain Showers",
       "highF": 83,
       "lowF": 68,
       "isDaytime": true,
