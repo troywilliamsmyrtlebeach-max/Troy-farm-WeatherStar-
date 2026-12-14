@@ -38,9 +38,9 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-13T23:32:07+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-14T03:17:04+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'TONIGHT... Rain showers. Mostly cloudy, with a low around 62. Southeast wind 7 to 14 mph, with gusts as high as 22 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible. Precip chance 90%.',
+				'TONIGHT... Rain showers after 11pm. Cloudy, with a low around 62. Southeast wind 8 to 14 mph, with gusts as high as 22 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible. Precip chance 90%.',
 				'MONDAY... Rain showers before 9am, then showers and thunderstorms. Cloudy, with a high near 72. South wind 15 to 18 mph, with gusts as high as 33 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible. Precip chance 100%.',
 				'MONDAY NIGHT... Rain showers. Cloudy, with a low around 62. Southwest wind 7 to 13 mph, with gusts as high as 22 mph. Chance of precipitation is 80%. New rainfall amounts between a half and three quarters of an inch possible. Precip chance 77%.',
 				'TUESDAY... Rain showers likely. Mostly cloudy, with a high near 68. Southwest wind around 10 mph, with gusts as high as 16 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible. Precip chance 73%.',
