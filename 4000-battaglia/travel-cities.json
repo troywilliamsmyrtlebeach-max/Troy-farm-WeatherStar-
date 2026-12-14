@@ -1,33 +1,33 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T01:47:47-05:00",
+  "generatedAt": "2026-12-14T02:01:56-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70/tsra,30?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60?size=medium",
       "shortForecast": "Showers And Thunderstorms Likely",
       "highF": 68,
-      "lowF": 43,
+      "lowF": 44,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain,30?size=medium",
-      "shortForecast": "Mostly Cloudy then Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain,40?size=medium",
+      "shortForecast": "Cloudy then Chance Light Rain",
       "highF": 63,
-      "lowF": 59,
+      "lowF": 56,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,20?size=medium",
-      "shortForecast": "Slight Chance Snow",
-      "highF": 40,
-      "lowF": 28,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow,30?size=medium",
+      "shortForecast": "Chance Snow",
+      "highF": 39,
+      "lowF": 26,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -42,9 +42,9 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 49,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 50,
       "lowF": 32,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -69,10 +69,10 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,80?size=medium",
-      "shortForecast": "Light Rain",
-      "highF": 63,
-      "lowF": 60,
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_ovc/rain,80?size=medium",
+      "shortForecast": "Cloudy then Light Rain Likely",
+      "highF": 64,
+      "lowF": 57,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
