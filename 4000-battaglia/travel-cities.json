@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T14:02:12-05:00",
+  "generatedAt": "2026-12-14T14:17:29-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,7 +87,7 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_snow,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_snow,80?size=medium",
       "shortForecast": "Light Rain Likely",
       "highF": 39,
       "lowF": 27,
@@ -132,10 +132,10 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,100?size=medium",
-      "shortForecast": "Rain Showers",
-      "highF": 67,
-      "lowF": 62,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "shortForecast": "Rain",
+      "highF": 69,
+      "lowF": 63,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -186,7 +186,7 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/rain,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,40?size=medium",
       "shortForecast": "Chance Light Rain",
       "highF": 53,
       "lowF": 43,
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 61,
       "lowF": 51,
       "isDaytime": true,
