@@ -1,25 +1,10 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T21:47:00-05:00",
-  "updateTime": "2026-12-14T02:47:00.902408+00:00",
+  "generatedAt": "2026-12-13T22:02:01-05:00",
+  "updateTime": "2026-12-14T03:02:01.924126+00:00",
   "source": "Open-Meteo hourly 33.92,-78.57 (same source as Channel/International hourly)",
   "hours": [
-    {
-      "hourLabel": "9 PM",
-      "weekday": "Sun",
-      "tempF": 61,
-      "feelsLikeF": 59,
-      "dewpointF": 55,
-      "relativeHumidity": 79,
-      "shortForecast": "Cloudy",
-      "windDir": "SE",
-      "windSpeedMph": 9,
-      "pop": 5,
-      "isDaytime": false,
-      "iconCode": "ovc",
-      "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
-    },
     {
       "hourLabel": "10 PM",
       "weekday": "Sun",
@@ -45,7 +30,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 18,
-      "pop": 3,
+      "pop": 4,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -60,7 +45,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 15,
-      "pop": 6,
+      "pop": 4,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -75,7 +60,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 14,
-      "pop": 7,
+      "pop": 5,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -90,7 +75,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 14,
-      "pop": 12,
+      "pop": 7,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -105,7 +90,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 14,
-      "pop": 15,
+      "pop": 14,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -120,7 +105,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SE",
       "windSpeedMph": 14,
-      "pop": 24,
+      "pop": 21,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -135,7 +120,7 @@
       "shortForecast": "Light Rain",
       "windDir": "SE",
       "windSpeedMph": 16,
-      "pop": 51,
+      "pop": 68,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -150,7 +135,7 @@
       "shortForecast": "Rain",
       "windDir": "SE",
       "windSpeedMph": 18,
-      "pop": 98,
+      "pop": 97,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -165,7 +150,7 @@
       "shortForecast": "Drizzle",
       "windDir": "SE",
       "windSpeedMph": 22,
-      "pop": 100,
+      "pop": 98,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -210,7 +195,7 @@
       "shortForecast": "Heavy Rain",
       "windDir": "S",
       "windSpeedMph": 18,
-      "pop": 95,
+      "pop": 94,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -225,7 +210,7 @@
       "shortForecast": "Rain",
       "windDir": "SSE",
       "windSpeedMph": 23,
-      "pop": 71,
+      "pop": 78,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -240,7 +225,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SW",
       "windSpeedMph": 18,
-      "pop": 45,
+      "pop": 55,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -255,7 +240,7 @@
       "shortForecast": "Heavy Drizzle",
       "windDir": "SW",
       "windSpeedMph": 18,
-      "pop": 44,
+      "pop": 40,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Shower.gif"
@@ -285,7 +270,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SW",
       "windSpeedMph": 18,
-      "pop": 38,
+      "pop": 37,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -300,7 +285,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SSW",
       "windSpeedMph": 16,
-      "pop": 32,
+      "pop": 29,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -345,7 +330,7 @@
       "shortForecast": "Cloudy",
       "windDir": "SSW",
       "windSpeedMph": 10,
-      "pop": 45,
+      "pop": 44,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -360,10 +345,25 @@
       "shortForecast": "Cloudy",
       "windDir": "S",
       "windSpeedMph": 10,
-      "pop": 51,
+      "pop": 50,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
+    },
+    {
+      "hourLabel": "9 PM",
+      "weekday": "Mon",
+      "tempF": 66,
+      "feelsLikeF": 69,
+      "dewpointF": 63,
+      "relativeHumidity": 90,
+      "shortForecast": "Light Drizzle",
+      "windDir": "SSE",
+      "windSpeedMph": 4,
+      "pop": 55,
+      "isDaytime": false,
+      "iconCode": "light_drizzle",
+      "iconUrl": "https://battaglia.ddns.net/twc/images/r/Scattered-Showers-Night.gif"
     }
   ]
 }
