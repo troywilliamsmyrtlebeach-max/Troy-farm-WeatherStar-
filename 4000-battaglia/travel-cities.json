@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T00:31:58-05:00",
+  "generatedAt": "2026-12-14T00:48:07-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -80,17 +80,17 @@
       "name": "Houston",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 51,
-      "lowF": 36,
+      "highF": 50,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain_snow,90?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 40,
-      "lowF": 29,
+      "highF": 39,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -116,7 +116,7 @@
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 30,
+      "highF": 31,
       "lowF": 12,
       "isDaytime": true,
       "dayName": "Tuesday"
