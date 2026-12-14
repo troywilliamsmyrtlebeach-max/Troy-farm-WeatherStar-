@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-13T19:16:57-05:00",
+  "generatedAt": "2026-12-13T19:37:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -78,12 +78,12 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,100?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
-      "highF": 70,
-      "lowF": 43,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 51,
+      "lowF": 36,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Indianapolis",
@@ -116,14 +116,14 @@
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 29,
-      "lowF": 21,
+      "highF": 30,
+      "lowF": 12,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,90?size=medium",
       "shortForecast": "Rain",
       "highF": 66,
       "lowF": 62,
@@ -168,12 +168,12 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 48,
-      "lowF": 32,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,100/snow,90?size=medium",
+      "shortForecast": "Light Snow",
+      "highF": 36,
+      "lowF": 23,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "San Francisco",
@@ -215,7 +215,7 @@
       "name": "Washington DC",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,90/rain,100?size=medium",
       "shortForecast": "Rain",
-      "highF": 66,
+      "highF": 65,
       "lowF": 61,
       "isDaytime": true,
       "dayName": "Monday"
