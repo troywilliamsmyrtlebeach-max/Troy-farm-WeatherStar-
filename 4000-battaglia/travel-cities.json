@@ -1,15 +1,15 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T13:32:46-05:00",
+  "generatedAt": "2026-12-14T14:02:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60?size=medium",
-      "shortForecast": "Showers And Thunderstorms Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,30?size=medium",
+      "shortForecast": "Slight Chance Showers And Thunderstorms",
       "highF": 68,
-      "lowF": 44,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -26,7 +26,7 @@
       "name": "Chicago",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,80?size=medium",
       "shortForecast": "Snow",
-      "highF": 38,
+      "highF": 35,
       "lowF": 26,
       "isDaytime": true,
       "dayName": "Monday"
@@ -117,7 +117,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 31,
-      "lowF": 11,
+      "lowF": 9,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 60,
-      "lowF": 46,
+      "lowF": 47,
       "isDaytime": true,
       "dayName": "Monday"
     },

@@ -38,22 +38,22 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-14T17:17:17+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-14T19:02:01+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'THIS AFTERNOON... Rain showers likely and patchy fog. Cloudy, with a high near 72. South wind 12 to 18 mph, with gusts as high as 36 mph. Chance of precipitation is 70%. New rainfall amounts between 1 and 2 inches possible. Precip chance 68%.',
-				'TONIGHT... Rain showers and patchy fog. Cloudy, with a low around 60. Southwest wind 6 to 9 mph, with gusts as high as 17 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible. Precip chance 89%.',
-				'TUESDAY... A chance of rain showers. Cloudy, with a high near 67. Southwest wind 8 to 13 mph, with gusts as high as 18 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible. Precip chance 40%.',
-				'TUESDAY NIGHT... A slight chance of rain showers before 1am. Partly cloudy, with a low around 38. West wind 9 to 13 mph, with gusts as high as 20 mph. Chance of precipitation is 20%. New rainfall amounts less than a tenth of an inch possible. Precip chance 21%.',
-				'WEDNESDAY... Sunny, with a high near 50. Northwest wind 5 to 12 mph, with gusts as high as 18 mph. Precip chance 0%.',
-				'WEDNESDAY NIGHT... Clear, with a low around 31. Precip chance 0%.',
-				'THURSDAY... Sunny, with a high near 55. Precip chance 1%.',
-				'THURSDAY NIGHT... A slight chance of rain showers between 7pm and 1am. Mostly clear, with a low around 36. Precip chance 18%.',
-				'FRIDAY... Sunny, with a high near 52. Precip chance 6%.',
-				'FRIDAY NIGHT... Mostly clear, with a low around 33. Precip chance 2%.',
-				'SATURDAY... A slight chance of rain showers between 7am and 1pm. Mostly sunny, with a high near 51. Precip chance 15%.',
-				'SATURDAY NIGHT... A slight chance of rain showers after 7pm. Partly cloudy, with a low around 35. Precip chance 17%.',
-				'SUNDAY... A slight chance of rain showers. Mostly sunny, with a high near 54. Precip chance 17%.',
-				'SUNDAY NIGHT... A slight chance of rain showers. Partly cloudy, with a low around 40. Precip chance 18%.',
+				'THIS AFTERNOON... A chance of showers and thunderstorms. Mostly cloudy, with a high near 72. Southwest wind 10 to 15 mph, with gusts as high as 31 mph. Chance of precipitation is 40%. New rainfall amounts between a tenth and quarter of an inch possible. Precip chance 43%.',
+				'TONIGHT... A chance of rain showers before 7pm, then showers and thunderstorms. Cloudy, with a low around 62. Southwest wind 5 to 8 mph, with gusts as high as 16 mph. Chance of precipitation is 80%. New rainfall amounts between a quarter and half of an inch possible. Precip chance 80%.',
+				'TUESDAY... A chance of rain showers. Mostly cloudy, with a high near 68. Southwest wind 6 to 13 mph, with gusts as high as 24 mph. Chance of precipitation is 50%. New rainfall amounts between a tenth and quarter of an inch possible. Precip chance 50%.',
+				'TUESDAY NIGHT... A chance of rain showers before 10pm. Mostly cloudy, with a low around 35. West wind 9 to 14 mph, with gusts as high as 26 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible. Precip chance 29%.',
+				'WEDNESDAY... Sunny, with a high near 50. Northwest wind 6 to 12 mph, with gusts as high as 18 mph. Precip chance 0%.',
+				'WEDNESDAY NIGHT... Clear, with a low around 29. Precip chance 0%.',
+				'THURSDAY... Sunny, with a high near 56. Precip chance 1%.',
+				'THURSDAY NIGHT... A slight chance of rain showers between 7pm and 1am. Mostly clear, with a low around 34. Precip chance 16%.',
+				'FRIDAY... Sunny, with a high near 53. Precip chance 3%.',
+				'FRIDAY NIGHT... Clear, with a low around 32. Precip chance 2%.',
+				'SATURDAY... A slight chance of rain showers after 7am. Sunny, with a high near 52. Precip chance 15%.',
+				'SATURDAY NIGHT... A slight chance of rain showers. Partly cloudy, with a low around 33. Precip chance 15%.',
+				'SUNDAY... A slight chance of rain showers. Mostly sunny, with a high near 55. Precip chance 17%.',
+				'SUNDAY NIGHT... A slight chance of rain showers before 1am. Partly cloudy, with a low around 37. Precip chance 17%.',
 				];
 		} else {
 			this.screenTexts = conditions.map((condition) => condition.Text);
