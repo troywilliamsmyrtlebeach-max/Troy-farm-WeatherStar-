@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T13:02:08-05:00",
+  "generatedAt": "2026-12-14T13:17:35-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow,30?size=medium",
-      "shortForecast": "Chance Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,80?size=medium",
+      "shortForecast": "Snow",
       "highF": 38,
       "lowF": 26,
       "isDaytime": true,
@@ -35,8 +35,8 @@
       "name": "Cleveland",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Rain",
-      "highF": 50,
-      "lowF": 36,
+      "highF": 54,
+      "lowF": 35,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 84,
       "lowF": 78,
       "isDaytime": true,
@@ -195,7 +195,7 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
       "shortForecast": "Light Rain",
       "highF": 61,
       "lowF": 51,
@@ -204,9 +204,9 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
-      "highF": 83,
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms",
+      "highF": 82,
       "lowF": 68,
       "isDaytime": true,
       "dayName": "Monday"
