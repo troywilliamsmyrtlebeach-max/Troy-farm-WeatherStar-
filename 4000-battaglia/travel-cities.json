@@ -1,13 +1,13 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T14:47:08-05:00",
+  "generatedAt": "2026-12-14T15:02:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
       "iconLink": "https://api.weather.gov/icons/land/day/tsra,30?size=medium",
-      "shortForecast": "Slight Chance Showers And Thunderstorms",
+      "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 68,
       "lowF": 43,
       "isDaytime": true,
@@ -15,10 +15,10 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain,40?size=medium",
-      "shortForecast": "Cloudy then Chance Light Rain",
-      "highF": 63,
-      "lowF": 56,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40?size=medium",
+      "shortForecast": "Chance Light Rain",
+      "highF": 62,
+      "lowF": 57,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -69,10 +69,10 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_ovc/rain,80?size=medium",
-      "shortForecast": "Cloudy then Light Rain Likely",
-      "highF": 64,
-      "lowF": 57,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
+      "shortForecast": "Light Rain Likely",
+      "highF": 62,
+      "lowF": 58,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -105,7 +105,7 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
       "highF": 84,
       "lowF": 78,
@@ -186,7 +186,7 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50?size=medium",
       "shortForecast": "Chance Light Rain",
       "highF": 53,
       "lowF": 43,
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
-      "shortForecast": "Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
+      "shortForecast": "Light Rain",
       "highF": 61,
       "lowF": 51,
       "isDaytime": true,
