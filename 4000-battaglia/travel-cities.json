@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T18:16:55-05:00",
+  "generatedAt": "2026-12-14T18:31:50-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,12 +15,12 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/rain,20?size=medium",
       "shortForecast": "Chance Light Rain",
-      "highF": 62,
-      "lowF": 57,
+      "highF": 66,
+      "lowF": 49,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Chicago",
@@ -87,12 +87,12 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50?size=medium",
-      "shortForecast": "Chance Light Rain",
-      "highF": 39,
-      "lowF": 27,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/snow,20?size=medium",
+      "shortForecast": "Mostly Cloudy then Slight Chance Light Snow",
+      "highF": 36,
+      "lowF": 20,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Los Angeles",
