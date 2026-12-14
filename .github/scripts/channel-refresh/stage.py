@@ -790,8 +790,12 @@ if SKY_WORD in ("Fair", "Partly cloudy", "Clear", "Sunny", "Variably Cloudy", "M
 # the alert-watch's own noteworthy scope (tornado / severe thunderstorm /
 # flash flood / flood / hurricane / tropical storm / storm surge / extreme
 # wind, watches and warnings) AND currently in effect (onset <= now < ends).
-# A noteworthy alert in effect still aborts pre-write (pages hold; parent
-# decides) - the assert's safety role is preserved, not removed.
+# A noteworthy alert in effect used to abort pre-write (pages hold; parent
+# decides). SUPERSEDED Dec 14, 2026: that froze farm conditions for the
+# whole 12-hour Flood Watch - the exact hours fresh readings matter most.
+# Alerts display live client-side (api.weather.gov/alerts/active fetched by
+# currentweatherscroll.mjs / Battaglia twc3.js), so staging fresh farm data
+# never clobbers the red alert screens/ticker. Log loudly and stage on.
 _al = json.load(open(os.path.join(HF, "alerts_run%d.json" % RUN)))
 _SEVERE_WORDS = ("tornado", "severe thunderstorm", "flash flood", "flood",
                  "hurricane", "tropical storm", "storm surge", "extreme wind")
@@ -817,8 +821,10 @@ for _f in _al.get("features", []):
         _blocking.append(_p.get("event"))
     else:
         print("Alerts: noteworthy but NOT yet in effect (onset %s, ends %s) - does not block: %s" % (_p.get("onset"), _p.get("ends"), _p.get("event")))
-print("Alerts: %d features; blocking (noteworthy + in effect): %s" % (len(_al.get("features", [])), _blocking))
-assert not _blocking, "severe alert in effect: %s" % _blocking
+print("Alerts: %d features; noteworthy + in effect: %s" % (len(_al.get("features", [])), _blocking))
+if _blocking:
+    print("ALERT IN EFFECT %s - staging fresh farm conditions anyway (Dec 14, 2026 fix); "
+          "alert screens/ticker fetch alerts live client-side." % _blocking)
 
 # --- lastUpdated from the freshest fetch obs time (run-409 label-bug fix) ---
 LAST_UPDATED = _obs_est.isoformat(timespec="seconds")
