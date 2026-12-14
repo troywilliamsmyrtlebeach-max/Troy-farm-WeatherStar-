@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T10:20:03-05:00",
+  "generatedAt": "2026-12-14T10:34:49-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -60,8 +60,8 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,100?size=medium",
-      "shortForecast": "Rain And Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/snow,100?size=medium",
+      "shortForecast": "Light Rain",
       "highF": 40,
       "lowF": 28,
       "isDaytime": true,
@@ -141,7 +141,7 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70/tsra,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60/tsra,80?size=medium",
       "shortForecast": "Showers And Thunderstorms",
       "highF": 83,
       "lowF": 67,
