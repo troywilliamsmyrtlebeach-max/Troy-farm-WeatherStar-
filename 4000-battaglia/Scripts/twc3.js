@@ -17375,76 +17375,38 @@ var PopulateMusicUrls = function ()
         _MusicUrls.push("https://archive.org/download/jamendo-501749/01-1984171-ArtareaStudio-Jingle%20Bells%20_Instrumental%20Jazz_.mp3");
         return;
     }
-    _MusicUrls.push("Audio/Andrew Korus - Hello There.mp3");
-    _MusicUrls.push("Audio/Ficara - Stormy Weather.mp3");
-    _MusicUrls.push("Audio/Incognito - Larc En Ciel De Miles.mp3");
-    _MusicUrls.push("Audio/Ozzie Ahlers - Fingerpainting.mp3");
-    _MusicUrls.push("Audio/Ray Obiedo - Blue Kiss.mp3");
-    _MusicUrls.push("Audio/Richard Tyznik - Hi Times.mp3");
-    _MusicUrls.push("Audio/Torcuato Mariano - Ocean Way.mp3");
-    _MusicUrls.push("Audio/Gota - All Alone.mp3");
-    _MusicUrls.push("Audio/Ficara - High Tides Of Maui.mp3");
-    _MusicUrls.push("Audio/Chris Camozzi - Swing Shift.mp3");
-    _MusicUrls.push("Audio/Brian Hughes - StringBean.mp3");
-    _MusicUrls.push("Audio/Brian Hughes - Postcard From Brazil.mp3");
-    _MusicUrls.push("Audio/Brian Hughes - One 2 One.mp3");
-    _MusicUrls.push("Audio/Brian Hughes - Here We Go.mp3");
-    _MusicUrls.push("Audio/Brian Hughes - Three Graces.mp3");
-    _MusicUrls.push("Audio/Ficara - Friends Forever.mp3");
-    _MusicUrls.push("Audio/Physical Therapy - What The Flush.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - The Blizzard Song.mp3");
-    _MusicUrls.push("Audio/Terry Coleman - Just Groovin.mp3");
-    _MusicUrls.push("Audio/Terry Coleman - Autumn Dance.mp3");
-    _MusicUrls.push("Audio/Terry Coleman - Amazed.mp3");
-    _MusicUrls.push("Audio/Ray Obiedo - Sienna.mp3");
-    _MusicUrls.push("Audio/Incognito - Sunchild.mp3");
-    _MusicUrls.push("Audio/Ficara - Gliding.mp3");
-    _MusicUrls.push("Audio/Ficara - Craig.mp3");
-    _MusicUrls.push("Audio/Eddie Reasoner - Sea Breeze.mp3");
-    _MusicUrls.push("Audio/Chris Camozzi - My Dancing Heart.mp3");
-    _MusicUrls.push("Audio/Chris Camozzi - Suede.mp3");
-    _MusicUrls.push("Audio/Joe Sample - Rainbow Seeker.mp3");
-    _MusicUrls.push("Audio/Norman Brown - Celebration.mp3");
-    _MusicUrls.push("Audio/Wayne Gerard - Aint She Sweet.mp3");
-    _MusicUrls.push("Audio/Wayman Tisdale - Brazilia.mp3");
-    _MusicUrls.push("Audio/The Rippingtons - In Another Life.mp3");
-    _MusicUrls.push("Audio/The Rippingtons - Life In The Tropics.mp3");
-    _MusicUrls.push("Audio/Chris Camozzi - Hangin Out.mp3");
-    _MusicUrls.push("Audio/Bryan Savage - Two Cool.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - 50 Below.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - After Midnight.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - After The Rain.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - All I Need To Know.mp3");
-    // GIT-33 _MusicUrls.push("Audio/Trammell Starks - All That Jazz.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Autumn Blue.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Better Than Nothing.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Bobbys Theme.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Broken Record.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Crazy Pianos.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Desert Nights.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Here Comes The Rain.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Im So Dizzy.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - If You Only Knew.mp3");
-    // GIT-33 _MusicUrls.push("Audio/Trammell Starks - Island Groove.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Just For The Moment.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Midnight Rain.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Pier 32.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Rainbeat.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Road Trip.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Rollercoaster Ride.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Round And Round.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Season On Edge.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Slightly Blued.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Someday.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Something About You.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - The End.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - The Last Song.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - The Mist.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - The Only One For Me.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Under The Influence.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Ups And Downs.mp3");
-    _MusicUrls.push("Audio/Trammell Starks - Water Colors.mp3");
-    //_MusicUrls.push("Audio/.mp3");
+    // JANUARY MUSIC (Troy approved 2026-12-14): the old 70-track regular
+    // playlist lived only on battaglia.ddns.net, which went down Dec 14 and
+    // blanked this page. Regular playlist is now the same 26-track
+    // archive.org Weatherscan collection playing on Channel/International
+    // (Fair Weather self-hosted at repo root). December Christmas above
+    // unchanged; regular returns automatically Jan 1.
+    _MusicUrls.push("../fair-weather.mp3"); // Trammell Starks - Fair Weather
+    _MusicUrls.push("https://ia802804.us.archive.org/26/items/weatherscancompletecollection/01%20Lazy%20Days.mp3"); // Trammell Starks - Lazy Days
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/02%20Beach%20Frolic.mp3"); // Trammell Starks - Beach Frolic
+    _MusicUrls.push("https://ia802804.us.archive.org/26/items/weatherscancompletecollection/02%20Good%20Ole%20Days.mp3"); // Trammell Starks - Good Ole Days
+    _MusicUrls.push("https://ia802804.us.archive.org/26/items/weatherscancompletecollection/03%20Jumpin_.mp3"); // Trammell Starks - Jumpin'
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/03%20Winter%20Tundra.mp3"); // Trammell Starks - Winter Tundra
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/04%20Life.mp3"); // Trammell Starks - Life
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/04%20Rainy%20Days.mp3"); // Trammell Starks - Rainy Days
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/05%20Easy%20Times.mp3"); // Trammell Starks - Easy Times
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/05%20Midnight%20Cruise.mp3"); // Trammell Starks - Midnight Cruise
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/06%20Evening.mp3"); // Trammell Starks - Evening
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/06%20Tropical%20Breeze.mp3"); // Trammell Starks - Tropical Breeze
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/07%20Going%20Home.mp3"); // Trammell Starks - Going Home
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/07%20Smooth%20Sailing.mp3"); // Trammell Starks - Smooth Sailing
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/08%20A%20New%20Day.mp3"); // Trammell Starks - A New Day
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/08%20Brighter%20Days.mp3"); // Trammell Starks - Brighter Days
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/09%20Reflections%20In%20Time.mp3"); // Trammell Starks - Reflections In Time
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/09%20The%20Setting%20Sun.mp3"); // Trammell Starks - The Setting Sun
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/10%20Do%20You%20Believe.mp3"); // Trammell Starks - Do You Believe?
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/10%20Memories%20Of%20The%20Past.mp3"); // Trammell Starks - Memories Of The Past
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/11%20Jamaican%20Jam.mp3"); // Trammell Starks - Jamaican Jam
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/11%20Late%20Nite%20Cafe.mp3"); // Trammell Starks - Late Nite Cafe
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/12%20Good%20Times.mp3"); // Trammell Starks - Good Times
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/12%20The%20End%20Of%20The%20Journey.mp3"); // Trammell Starks - The End Of The Journey
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/13%20A%20Little%20Jazz.mp3"); // Trammell Starks - A Little Jazz
+    _MusicUrls.push("https://archive.org/download/weatherscancompletecollection/13%20Care%20Free.mp3"); // Trammell Starks - Care Free
 
     _MusicUrlsTemp = _MusicUrls.slice(0);
 };
