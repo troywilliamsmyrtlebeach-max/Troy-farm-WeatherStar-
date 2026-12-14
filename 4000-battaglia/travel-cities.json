@@ -1,15 +1,15 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T02:01:56-05:00",
+  "generatedAt": "2026-12-14T02:16:49-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70/tsra,30?size=medium",
       "shortForecast": "Showers And Thunderstorms Likely",
       "highF": 68,
-      "lowF": 44,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -42,9 +42,9 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 50,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 49,
       "lowF": 32,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -60,19 +60,19 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,90/snow,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,100?size=medium",
       "shortForecast": "Rain And Snow",
       "highF": 40,
-      "lowF": 30,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_ovc/rain,80?size=medium",
-      "shortForecast": "Cloudy then Light Rain Likely",
-      "highF": 64,
-      "lowF": 57,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,80?size=medium",
+      "shortForecast": "Light Rain",
+      "highF": 63,
+      "lowF": 60,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -105,10 +105,10 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,30/wind_bkn?size=medium",
-      "shortForecast": "Chance Showers And Thunderstorms then Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,20/wind_bkn?size=medium",
+      "shortForecast": "Slight Chance Showers And Thunderstorms then Partly Sunny",
       "highF": 84,
-      "lowF": 79,
+      "lowF": 78,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -141,8 +141,8 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/tsra,30?size=medium",
-      "shortForecast": "Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90/tsra,80?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
       "highF": 83,
       "lowF": 67,
       "isDaytime": true,
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 60,
-      "lowF": 47,
+      "lowF": 46,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -204,7 +204,7 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/tsra,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
       "shortForecast": "Showers And Thunderstorms",
       "highF": 83,
       "lowF": 68,
