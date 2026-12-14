@@ -1,39 +1,39 @@
 ﻿@font-face 
 {
     font-family: "Star4000";
-    src: url('https://battaglia.ddns.net/twc/fonts/Star4000.woff') format('woff');
+    src: url('../fonts/Star4000.woff') format('woff');
     /*font-weight: bold;
     font-style: italic;*/
 }
 @font-face 
 {
     font-family: "Star 4 Radar";
-    src: url('https://battaglia.ddns.net/twc/fonts/Star 4 Radar.woff') format('woff');
+    src: url('../fonts/Star 4 Radar.woff') format('woff');
 }
 @font-face 
 {
     font-family: 'Star4000 Extended';
-    src: url('https://battaglia.ddns.net/twc/fonts/Star4000 Extended.woff') format('woff');
+    src: url('../fonts/Star4000 Extended.woff') format('woff');
 }
 @font-face 
 {
     font-family: 'Star4000 Large Compressed Numbers';
-    src: url('https://battaglia.ddns.net/twc/fonts/Star4000 Large Compressed Numbers.woff') format('woff');
+    src: url('../fonts/Star4000 Large Compressed Numbers.woff') format('woff');
 }
 @font-face
  {
     font-family: 'Star4000 Large Compressed';
-    src: url('https://battaglia.ddns.net/twc/fonts/Star4000 Large Compressed.woff') format('woff');
+    src: url('../fonts/Star4000 Large Compressed.woff') format('woff');
 }
 @font-face 
 {
     font-family: 'Star4000 Large';
-    src: url('https://battaglia.ddns.net/twc/fonts/Star4000 Large.woff') format('woff');
+    src: url('../fonts/Star4000 Large.woff') format('woff');
 }
 @font-face
  {
     font-family: 'Star4000 Small';
-    src: url('https://battaglia.ddns.net/twc/fonts/Star4000 Small.woff') format('woff');
+    src: url('../fonts/Star4000 Small.woff') format('woff');
 }
 body
 {

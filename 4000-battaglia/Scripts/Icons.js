@@ -253,7 +253,7 @@ var GetWeatherIconFromSummary = function (WeatherParameters, WeatherSummary, Ove
             return null;
     }
 
-    Icon = "https://battaglia.ddns.net/twc/images/" + Icon;
+    Icon = "images/" + Icon;
     return Icon;
 };
 
@@ -290,7 +290,7 @@ var GetWeatherIconFromIconLink = function (WeatherIconLink, WeatherConditions, W
     {
         return "";
     }
-    else if (WeatherIconLink === 'https://battaglia.ddns.net/twc/images/')
+    else if (WeatherIconLink === 'images/')
     {
         return "";
     }
@@ -1166,7 +1166,7 @@ var GetWeatherIconFromIconLink = function (WeatherIconLink, WeatherConditions, W
 
     }
 
-    Icon = "https://battaglia.ddns.net/twc/images/" + Icon;
+    Icon = "images/" + Icon;
     return Icon;
 };
 
@@ -1213,7 +1213,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
         return Icon;
     }
 
-    WeatherIcon = WeatherIcon.replace("https://battaglia.ddns.net/twc/images/", "");
+    WeatherIcon = WeatherIcon.replace("images/", "");
     WeatherIcon = WeatherIcon.replace("2/", "");
     WeatherIcon = WeatherIcon.toLowerCase();
 
@@ -1423,14 +1423,14 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
     }
 
-    Icon = "https://battaglia.ddns.net/twc/images/r/" + Icon;
+    Icon = "images/r/" + Icon;
     return Icon;
 };
 
 var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, WeatherParameters, OverrideIsDay)
 {
     var WeatherIcon = GetWeatherIconFromIconLink(WeatherIconLink, WeatherConditions, WeatherParameters, OverrideIsDay);
-    WeatherIcon = WeatherIcon.replace("https://battaglia.ddns.net/twc/images/", "").toLowerCase();
+    WeatherIcon = WeatherIcon.replace("images/", "").toLowerCase();
 
     switch (WeatherIcon)
     {
@@ -1555,7 +1555,7 @@ var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, 
 
     if (Icon)
     {
-        Icon = "https://battaglia.ddns.net/twc/images/2/" + Icon;
+        Icon = "images/2/" + Icon;
     }
     return Icon;
 };

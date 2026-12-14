@@ -808,19 +808,19 @@ var TwcCallBack = function (e)
             {
                 _NoSleep.enable();
 
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_1x.png']").attr("title", "Pause");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_1x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_1x.png");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_2x.png']").attr("title", "Pause");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_2x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_2x.png");
+                $("img[src='images/nav/ic_play_arrow_white_24dp_1x.png']").attr("title", "Pause");
+                $("img[src='images/nav/ic_play_arrow_white_24dp_1x.png']").attr("src", "images/nav/ic_pause_white_24dp_1x.png");
+                $("img[src='images/nav/ic_play_arrow_white_24dp_2x.png']").attr("title", "Pause");
+                $("img[src='images/nav/ic_play_arrow_white_24dp_2x.png']").attr("src", "images/nav/ic_pause_white_24dp_2x.png");
             }
             else
             {
                 _NoSleep.disable();
 
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_1x.png']").attr("title", "Play");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_1x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_1x.png");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_2x.png']").attr("title", "Play");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_2x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_2x.png");
+                $("img[src='images/nav/ic_pause_white_24dp_1x.png']").attr("title", "Play");
+                $("img[src='images/nav/ic_pause_white_24dp_1x.png']").attr("src", "images/nav/ic_play_arrow_white_24dp_1x.png");
+                $("img[src='images/nav/ic_pause_white_24dp_2x.png']").attr("title", "Play");
+                $("img[src='images/nav/ic_pause_white_24dp_2x.png']").attr("src", "images/nav/ic_play_arrow_white_24dp_2x.png");
             }
             break;
 
@@ -831,17 +831,17 @@ var TwcCallBack = function (e)
 
             if (_IsAudioPlaying == true)
             {
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_off_white_24dp_1x.png']").attr("title", "Mute");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_off_white_24dp_1x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_volume_up_white_24dp_1x.png");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_off_white_24dp_2x.png']").attr("title", "Mute");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_off_white_24dp_2x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_volume_up_white_24dp_2x.png");
+                $("img[src='images/nav/ic_volume_off_white_24dp_1x.png']").attr("title", "Mute");
+                $("img[src='images/nav/ic_volume_off_white_24dp_1x.png']").attr("src", "images/nav/ic_volume_up_white_24dp_1x.png");
+                $("img[src='images/nav/ic_volume_off_white_24dp_2x.png']").attr("title", "Mute");
+                $("img[src='images/nav/ic_volume_off_white_24dp_2x.png']").attr("src", "images/nav/ic_volume_up_white_24dp_2x.png");
             }
             else
             {
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_up_white_24dp_1x.png']").attr("title", "Unmute");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_up_white_24dp_1x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_volume_off_white_24dp_1x.png");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_up_white_24dp_2x.png']").attr("title", "Unmute");
-                $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_volume_up_white_24dp_2x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_volume_off_white_24dp_2x.png");
+                $("img[src='images/nav/ic_volume_up_white_24dp_1x.png']").attr("title", "Unmute");
+                $("img[src='images/nav/ic_volume_up_white_24dp_1x.png']").attr("src", "images/nav/ic_volume_off_white_24dp_1x.png");
+                $("img[src='images/nav/ic_volume_up_white_24dp_2x.png']").attr("title", "Unmute");
+                $("img[src='images/nav/ic_volume_up_white_24dp_2x.png']").attr("src", "images/nav/ic_volume_off_white_24dp_2x.png");
             }
             break;
 
@@ -1112,19 +1112,19 @@ var btnNavigatePlay_click = function ()
     //{
     //    _NoSleep.enable();
 
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_1x.png']").attr("title", "Pause");
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_1x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_1x.png");
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_2x.png']").attr("title", "Pause");
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_2x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_2x.png");
+    //    $("img[src='images/nav/ic_play_arrow_white_24dp_1x.png']").attr("title", "Pause");
+    //    $("img[src='images/nav/ic_play_arrow_white_24dp_1x.png']").attr("src", "images/nav/ic_pause_white_24dp_1x.png");
+    //    $("img[src='images/nav/ic_play_arrow_white_24dp_2x.png']").attr("title", "Pause");
+    //    $("img[src='images/nav/ic_play_arrow_white_24dp_2x.png']").attr("src", "images/nav/ic_pause_white_24dp_2x.png");
     //}
     //else
     //{
     //    _NoSleep.disable();
 
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_1x.png']").attr("title", "Play");
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_1x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_1x.png");
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_2x.png']").attr("title", "Play");
-    //    $("img[src='https://battaglia.ddns.net/twc/images/nav/ic_pause_white_24dp_2x.png']").attr("src", "https://battaglia.ddns.net/twc/images/nav/ic_play_arrow_white_24dp_2x.png");
+    //    $("img[src='images/nav/ic_pause_white_24dp_1x.png']").attr("title", "Play");
+    //    $("img[src='images/nav/ic_pause_white_24dp_1x.png']").attr("src", "images/nav/ic_play_arrow_white_24dp_1x.png");
+    //    $("img[src='images/nav/ic_pause_white_24dp_2x.png']").attr("title", "Play");
+    //    $("img[src='images/nav/ic_pause_white_24dp_2x.png']").attr("src", "images/nav/ic_play_arrow_white_24dp_2x.png");
     //}
 
     return false;

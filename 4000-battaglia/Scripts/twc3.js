@@ -1,6 +1,27 @@
 /// <reference path="jquery-3.1.0.min.js" />
 /// <reference path="Timer.js" />
 
+// TROY-FARM (2026-12-14): battaglia.ddns.net went down and every
+// hotlinked image (backgrounds, NOAA emblem, icons) became a broken
+// image. drawImage() on a broken image THROWS InvalidStateError, so
+// the canvas tick died every frame and Troy's page went blank/stuck
+// on Loading. Assets are now self-hosted (images/, fonts/), and this
+// guard makes any future dead image a no-op instead of a wedge.
+(function ()
+{
+    var _origDrawImage = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function ()
+    {
+        var img = arguments[0];
+        if (img && img instanceof HTMLImageElement && img.complete && img.naturalWidth === 0)
+        {
+            return;
+        }
+        try { return _origDrawImage.apply(this, arguments); }
+        catch (ex) { return; }
+    };
+})();
+
 //timemachine.config({
 //    dateString: 'February 19, 2017 11:12:59',
 //    tick: true,
@@ -1491,9 +1512,9 @@ var PopulateTideInfo = function (WeatherParameters)
         
         UpdateWeatherCanvas(WeatherParameters, canvasAlmanacTides);
     };
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_" + _Themes.toString() + ".png";
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
+    //BackGroundImage.src = "images/BackGround1_1.png";
+    //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
+    BackGroundImage.src = "images/BackGround1_1.png";
 };
 
 var GetOutlook = function (WeatherParameters)
@@ -1810,8 +1831,8 @@ var PopulateOutlook = function (WeatherParameters)
 
         UpdateWeatherCanvas(WeatherParameters, canvasOutlook);
     };
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_" + _Themes.toString() + ".png";
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
+    //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
+    BackGroundImage.src = "images/BackGround1_1.png";
 };
 
 var GetOutlookDescription = function (OutlookIndicator)
@@ -2395,8 +2416,8 @@ var PopulateMarineForecast = function (WeatherParameters)
 
         UpdateWeatherCanvas(WeatherParameters, canvasMarineForecast);
     };
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround8_1.png";
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround8_" + _Themes.toString() + ".png";
+    BackGroundImage.src = "images/BackGround8_1.png";
+    //BackGroundImage.src = "images/BackGround8_" + _Themes.toString() + ".png";
 
 };
 
@@ -2893,8 +2914,8 @@ var PopulateAirQuality = function (WeatherParameters)
 
         UpdateWeatherCanvas(WeatherParameters, canvasAirQuality);
     };
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround9_1.png";
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround9_" + _Themes.toString() + ".png";
+    BackGroundImage.src = "images/BackGround9_1.png";
+    //BackGroundImage.src = "images/BackGround9_" + _Themes.toString() + ".png";
 
 };
 
@@ -3838,7 +3859,13 @@ setTimeout(() =>
         {
             if (!_Url)
             {
-                return;
+                // TROY-FARM (2026-12-14): the parent's iframe load-event
+                // handshake can miss GetLatLng (double LoadTwcData race),
+                // leaving _Url null and every screen on Loading forever.
+                // This page is Troy's farm page -- default to the farm
+                // instead of wedging. A later parent search reloads the
+                // iframe, so this cannot hijack another location.
+                _Url = "cors/?u=" + encodeURIComponent("https://forecast.weather.gov/MapClick.php?lat=33.92&lon=-78.57");
             }
             window.clearInterval(GetWeatherIntervalId);
 
@@ -7303,8 +7330,8 @@ var PopulateCurrentConditions = function (WeatherParameters)
         BackGroundImage.onload = function () { _p19CurrentConditionsProceed(true); };
         BackGroundImage.onerror = function () { _p19CurrentConditionsProceed(false); };
         window.setTimeout(function () { _p19CurrentConditionsProceed(false); }, 8000);
-        BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
-        //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_" + _Themes.toString() + ".png";
+        BackGroundImage.src = "images/BackGround1_1.png";
+        //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
     };
 
     if (_DontLoadGifs == true || WeatherCurrentConditions.Icon == "")
@@ -7807,8 +7834,8 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
 
             UpdateWeatherCanvas(WeatherParameters, $(canvas));
         };
-        BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround2_1.png";
-        //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround2_" + _Themes.toString() + ".png";
+        BackGroundImage.src = "images/BackGround2_1.png";
+        //BackGroundImage.src = "images/BackGround2_" + _Themes.toString() + ".png";
 
     };
 
@@ -8588,8 +8615,8 @@ var PopulateLocalForecast = function (WeatherParameters)
     BackGroundImage.onload = function () { _p19LocalForecastProceed(true); };
     BackGroundImage.onerror = function () { _p19LocalForecastProceed(false); };
     window.setTimeout(function () { _p19LocalForecastProceed(false); }, 8000);
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_" + _Themes.toString() + ".png";
+    BackGroundImage.src = "images/BackGround1_1.png";
+    //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
 
 };
 
@@ -8881,7 +8908,7 @@ var PopulateHazardConditions = function (WeatherParameters)
 
             UpdateWeatherCanvas(WeatherParameters, canvasHazards);
         };
-        BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround7.png";
+        BackGroundImage.src = "images/BackGround7.png";
     };
 
     var HazardsText = divHazards.html();
@@ -10114,7 +10141,7 @@ var PopulateDailyHistory = function (WeatherParameters)
     BackGroundImage.onload = _p26Draw;
     BackGroundImage.onerror = _p26Draw;
     window.setTimeout(_p26Draw, 8000);
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround3_1.png";
+    BackGroundImage.src = "images/BackGround3_1.png";
 };
 
 // TROY-FARM P28 (2026-11-15): Hourly Forecast screen — Troy's own words,
@@ -10313,7 +10340,7 @@ var _P28DrawSpcOutlook = function (WeatherParameters, unavailable)
     BackGroundImage.onload = _draw;
     BackGroundImage.onerror = _draw;
     window.setTimeout(_draw, 8000);
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
+    BackGroundImage.src = "images/BackGround1_1.png";
 };
 
 var PopulateSpcOutlook = function (WeatherParameters)
@@ -10363,7 +10390,7 @@ var _P28DrawSunsetCam = function ()
     BackGroundImage.onload = _draw;
     BackGroundImage.onerror = _draw;
     window.setTimeout(_draw, 8000);
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
+    BackGroundImage.src = "images/BackGround1_1.png";
 };
 
 // TROY-FARM (2026-11-23): Sunset Beach replaces Wilmington on Latest
@@ -10533,7 +10560,7 @@ var _P28ScrollOffsetForMs = function (subMs)
 // same source Channel's hourly reads; NWS was the source before).
 // Map the staged icon code + that hour's
 // own day/night to the SAME images/r/*.gif file Channel uses for the same
-// condition, served from https://battaglia.ddns.net/twc/images/r/ (the host
+// condition, served from images/r/ (the host
 // this app already loads its hero/LO icons from; every gif below verified
 // live there 2026-11-22). OVC/Cloudy is Cloudy.gif day AND night (Channel's
 // 2026-11-22 Cloudy-icon fix). Unknown codes fall back to Channel's own
@@ -11268,7 +11295,7 @@ var PopulateHourlyForecast = function (WeatherParameters)
     BackGroundImage.onload = _p28Draw;
     BackGroundImage.onerror = _p28Draw;
     window.setTimeout(_p28Draw, 8000);
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround3_1.png";
+    BackGroundImage.src = "images/BackGround3_1.png";
 };
 
 
@@ -11425,34 +11452,34 @@ var PopulateAlmanacInfo = function (WeatherParameters)
             BackGroundImage.onload = _p23DrawAlmanac;
             BackGroundImage.onerror = _p23DrawAlmanac;
             window.setTimeout(_p23DrawAlmanac, 8000);
-            BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround3_1.png";
-            //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround3_" + _Themes.toString() + ".png";
+            BackGroundImage.src = "images/BackGround3_1.png";
+            //BackGroundImage.src = "images/BackGround3_" + _Themes.toString() + ".png";
         }
     }
 
     var FullMoonImage = new Image();
     FullMoonImage.onload = MoonImageLoaded;
     FullMoonImage.onerror = MoonImageLoaded; // TROY-FARM P23: a failed moon image must not wedge the counter at <4.
-    //FullMoonImage.src = "https://battaglia.ddns.net/twc/images/Moon1.gif";
-    FullMoonImage.src = "https://battaglia.ddns.net/twc/images/2/Full-Moon.gif";
+    //FullMoonImage.src = "images/Moon1.gif";
+    FullMoonImage.src = "images/2/Full-Moon.gif";
 
     var LastMoonImage = new Image();
     LastMoonImage.onload = MoonImageLoaded;
     LastMoonImage.onerror = MoonImageLoaded; // TROY-FARM P23: a failed moon image must not wedge the counter at <4.
-    //LastMoonImage.src = "https://battaglia.ddns.net/twc/images/Moon2.gif";
-    LastMoonImage.src = "https://battaglia.ddns.net/twc/images/2/Last-Quarter.gif";
+    //LastMoonImage.src = "images/Moon2.gif";
+    LastMoonImage.src = "images/2/Last-Quarter.gif";
 
     var NewMoonImage = new Image();
     NewMoonImage.onload = MoonImageLoaded;
     NewMoonImage.onerror = MoonImageLoaded; // TROY-FARM P23: a failed moon image must not wedge the counter at <4.
-    //NewMoonImage.src = "https://battaglia.ddns.net/twc/images/Moon3.gif";
-    NewMoonImage.src = "https://battaglia.ddns.net/twc/images/2/New-Moon.gif";
+    //NewMoonImage.src = "images/Moon3.gif";
+    NewMoonImage.src = "images/2/New-Moon.gif";
 
     var FirstMoonImage = new Image();
     FirstMoonImage.onload = MoonImageLoaded;
     FirstMoonImage.onerror = MoonImageLoaded; // TROY-FARM P23: a failed moon image must not wedge the counter at <4.
-    //FirstMoonImage.src = "https://battaglia.ddns.net/twc/images/Moon4.gif";
-    FirstMoonImage.src = "https://battaglia.ddns.net/twc/images/2/First-Quarter.gif";
+    //FirstMoonImage.src = "images/Moon4.gif";
+    FirstMoonImage.src = "images/2/First-Quarter.gif";
 
 };
 
@@ -11840,7 +11867,7 @@ var _TravelNwsCodePng = {
 };
 var _TravelIconFromNwsIconLink = function (IconLink, IsNight)
 {
-    var Bare = "https://battaglia.ddns.net/twc/images/r/";
+    var Bare = "images/r/";
     if (!IconLink)
     {
         return Bare;
@@ -11919,7 +11946,7 @@ var _P29LoadStagedTravelCities = function (WeatherParameters)
                 // Same icon derivation as the live path — one code path:
                 // summary words first, NWS icon-URL codes as fallback.
                 var _icon = GetWeatherRegionalIconFromIconLink(_staged.iconLink, _staged.shortForecast, undefined, _isNight);
-                if (_icon === "https://battaglia.ddns.net/twc/images/r/")
+                if (_icon === "images/r/")
                 {
                     _icon = _TravelIconFromNwsIconLink(_staged.iconLink, _isNight);
                 }
@@ -12055,7 +12082,7 @@ var GetTravelWeather = function (WeatherParameters)
                         // Rain", "Light Rain Likely", ...) match no summary
                         // case and come back as the bare r/ prefix — derive
                         // the icon from the NWS icon-URL codes instead.
-                        if (Icon === "https://battaglia.ddns.net/twc/images/r/")
+                        if (Icon === "images/r/")
                         {
                             Icon = _TravelIconFromNwsIconLink(DayPeriod.icon, IsNight);
                         }
@@ -12237,8 +12264,8 @@ var PopulateTravelCities = function (WeatherParameters)
 
             UpdateWeatherCanvas(WeatherParameters, canvasTravelForecast);
         };
-        BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround6_1.png";
-        //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround6_" + _Themes.toString() + ".png";
+        BackGroundImage.src = "images/BackGround6_1.png";
+        //BackGroundImage.src = "images/BackGround6_" + _Themes.toString() + ".png";
     };
 
     var cnvTravelCitiesScroll;
@@ -12295,7 +12322,7 @@ var PopulateTravelCities = function (WeatherParameters)
             
             DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 80, y, TravelCity.Name, 2);
 
-            if (WeatherTravelForecast && WeatherTravelForecast.Icon != "https://battaglia.ddns.net/twc/images/r/")
+            if (WeatherTravelForecast && WeatherTravelForecast.Icon != "images/r/")
             {
                 var MinimumTemperature;
                 var MaximumTemperature;
@@ -13096,8 +13123,8 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         UpdateWeatherCanvas(WeatherParameters, canvasLatestObservations);
     };
-    BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
-    //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_" + _Themes.toString() + ".png";
+    BackGroundImage.src = "images/BackGround1_1.png";
+    //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
 
 };
 
@@ -13201,8 +13228,8 @@ var _P26BuildCalabashMapEntry = function (farmData, WeatherParameters, maxLat, m
     if (!icon)
     {
         // GetWeatherIconFromSummary has no entry for these two farm words.
-        if (sky == "Thunderstorm") icon = "https://battaglia.ddns.net/twc/images/cc_tstorm.gif";
-        else if (sky == "Heavy Snow") icon = "https://battaglia.ddns.net/twc/images/heavy-snow.gif";
+        if (sky == "Thunderstorm") icon = "images/cc_tstorm.gif";
+        else if (sky == "Heavy Snow") icon = "images/heavy-snow.gif";
         else return null;
     }
     return {
@@ -13559,8 +13586,8 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
                 UpdateWeatherCanvas(WeatherParameters, canvasRegionalMap);
             };
-            BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround5_1.png";
-            //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround5_" + _Themes.toString() + ".png";
+            BackGroundImage.src = "images/BackGround5_1.png";
+            //BackGroundImage.src = "images/BackGround5_" + _Themes.toString() + ".png";
         }
         else
         {
@@ -13653,8 +13680,8 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
                 UpdateWeatherCanvas(WeatherParameters, canvasRegionalObservations);
             };
-            BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround5_1.png";
-            //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround5_" + _Themes.toString() + ".png";
+            BackGroundImage.src = "images/BackGround5_1.png";
+            //BackGroundImage.src = "images/BackGround5_" + _Themes.toString() + ".png";
         }
     };
 
@@ -14290,15 +14317,15 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
     img.onload = RegionalMapOnLoad;
     if (WeatherParameters.State == "HI")
     {
-        img.src = "https://battaglia.ddns.net/twc/images/HawaiiRadarMap4.png";
+        img.src = "images/HawaiiRadarMap4.png";
     }
     else if (WeatherParameters.State == "AK")
     {
-        img.src = "https://battaglia.ddns.net/twc/images/AlaskaRadarMap6.png";
+        img.src = "images/AlaskaRadarMap6.png";
     }
     else
     {
-        img.src = "https://battaglia.ddns.net/twc/images/basemap2.png";
+        img.src = "images/basemap2.png";
     }
 }
 
@@ -14931,8 +14958,8 @@ var ShowDopplerMap = function (WeatherParameters)
                                 WeatherParameters.Progress.DopplerRadar = LoadStatuses.Loaded;
                                 ScheduleDopplerRadarRefresh(WeatherParameters);
                             };
-                            BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround4_1.png";
-                            //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround4_" + _Themes.toString() + ".png";
+                            BackGroundImage.src = "images/BackGround4_1.png";
+                            //BackGroundImage.src = "images/BackGround4_" + _Themes.toString() + ".png";
 
                         }
                     };
@@ -14963,12 +14990,12 @@ var ShowDopplerMap = function (WeatherParameters)
     };
     if (WeatherParameters.State == "HI")
     {
-        img.src = "https://battaglia.ddns.net/twc/images/HawaiiRadarMap2.png";
+        img.src = "images/HawaiiRadarMap2.png";
     }
     else
     {
-        img.src = "https://battaglia.ddns.net/twc/images/4000RadarMap2.jpg";
-        //img.src = "https://battaglia.ddns.net/twc/images/4000RadarMap2.png";
+        img.src = "images/4000RadarMap2.jpg";
+        //img.src = "images/4000RadarMap2.png";
     }
 }
 
@@ -15298,7 +15325,7 @@ var ShowDopplerMap2 = function (WeatherParameters)
                         BackGroundImage.onload = function () { _p19LocalRadarProceed(true); };
                         BackGroundImage.onerror = function () { _p19LocalRadarProceed(false); };
                         window.setTimeout(function () { _p19LocalRadarProceed(false); }, 8000);
-                        BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround4_1.png";
+                        BackGroundImage.src = "images/BackGround4_1.png";
                     }
                 };
                 // TROY-FARM P23 (item 5): same CORS treatment as the base
@@ -15346,11 +15373,11 @@ var ShowDopplerMap2 = function (WeatherParameters)
     };
     if (WeatherParameters.State == "HI")
     {
-        img.src = "https://battaglia.ddns.net/twc/images/HawaiiRadarMap2.png";
+        img.src = "images/HawaiiRadarMap2.png";
     }
     else
     {
-        img.src = "https://battaglia.ddns.net/twc/images/4000RadarMap2.jpg";
+        img.src = "images/4000RadarMap2.jpg";
     }
 }
 
@@ -15975,7 +16002,7 @@ var Progress = function (e)
             {
                 // Conditions Icon
                 gifProgress = new SuperGif({
-                    src: "https://battaglia.ddns.net/twc/images/Progress1.gif",
+                    src: "images/Progress1.gif",
                     loop_delay: 100,
                     auto_play: true,
                     canvas: canvas,
@@ -16041,9 +16068,9 @@ var Progress = function (e)
         BackGroundImage.onload = _bgProceed;
         BackGroundImage.onerror = _bgProceed;
         _bgTimeout = window.setTimeout(_bgProceed, 8000);
-        //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
-        //BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_" + _Themes.toString() + ".png";
-        BackGroundImage.src = "https://battaglia.ddns.net/twc/images/BackGround1_1.png";
+        //BackGroundImage.src = "images/BackGround1_1.png";
+        //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
+        BackGroundImage.src = "images/BackGround1_1.png";
     };
     this.DrawProgress();
 };
@@ -16457,8 +16484,8 @@ var DrawNoaaImage = function (context)
         {
             context.drawImage(_NoaaImage, 356, 39);
         };
-        //_NoaaImage.src = "https://battaglia.ddns.net/twc/images/noaa4.png";
-        _NoaaImage.src = "https://battaglia.ddns.net/twc/images/noaa5.gif";
+        //_NoaaImage.src = "images/noaa4.png";
+        _NoaaImage.src = "images/noaa5.gif";
     }
     else
     {
@@ -17137,7 +17164,7 @@ var AudioPlayToggle = function ()
 
             if (_AudioContext == null && audMusic.attr("src") == "")
             {
-                ////audio.src = "https://battaglia.ddns.net/twc/Audio/Andrew Korus - Hello There.mp3";
+                ////audio.src = "Audio/Andrew Korus - Hello There.mp3";
                 //audio.src = GetNextMusicUrl();
                 //audio.load();
                 LoadAudio(GetNextMusicUrl());
@@ -17348,76 +17375,76 @@ var PopulateMusicUrls = function ()
         _MusicUrls.push("https://archive.org/download/jamendo-501749/01-1984171-ArtareaStudio-Jingle%20Bells%20_Instrumental%20Jazz_.mp3");
         return;
     }
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Andrew Korus - Hello There.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ficara - Stormy Weather.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Incognito - Larc En Ciel De Miles.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ozzie Ahlers - Fingerpainting.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ray Obiedo - Blue Kiss.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Richard Tyznik - Hi Times.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Torcuato Mariano - Ocean Way.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Gota - All Alone.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ficara - High Tides Of Maui.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Chris Camozzi - Swing Shift.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Brian Hughes - StringBean.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Brian Hughes - Postcard From Brazil.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Brian Hughes - One 2 One.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Brian Hughes - Here We Go.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Brian Hughes - Three Graces.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ficara - Friends Forever.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Physical Therapy - What The Flush.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - The Blizzard Song.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Terry Coleman - Just Groovin.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Terry Coleman - Autumn Dance.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Terry Coleman - Amazed.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ray Obiedo - Sienna.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Incognito - Sunchild.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ficara - Gliding.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Ficara - Craig.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Eddie Reasoner - Sea Breeze.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Chris Camozzi - My Dancing Heart.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Chris Camozzi - Suede.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Joe Sample - Rainbow Seeker.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Norman Brown - Celebration.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Wayne Gerard - Aint She Sweet.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Wayman Tisdale - Brazilia.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/The Rippingtons - In Another Life.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/The Rippingtons - Life In The Tropics.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Chris Camozzi - Hangin Out.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Bryan Savage - Two Cool.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - 50 Below.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - After Midnight.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - After The Rain.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - All I Need To Know.mp3");
-    // GIT-33 _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - All That Jazz.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Autumn Blue.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Better Than Nothing.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Bobbys Theme.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Broken Record.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Crazy Pianos.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Desert Nights.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Here Comes The Rain.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Im So Dizzy.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - If You Only Knew.mp3");
-    // GIT-33 _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Island Groove.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Just For The Moment.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Midnight Rain.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Pier 32.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Rainbeat.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Road Trip.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Rollercoaster Ride.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Round And Round.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Season On Edge.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Slightly Blued.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Someday.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Something About You.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - The End.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - The Last Song.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - The Mist.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - The Only One For Me.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Under The Influence.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Ups And Downs.mp3");
-    _MusicUrls.push("https://battaglia.ddns.net/twc/Audio/Trammell Starks - Water Colors.mp3");
-    //_MusicUrls.push("https://battaglia.ddns.net/twc/Audio/.mp3");
+    _MusicUrls.push("Audio/Andrew Korus - Hello There.mp3");
+    _MusicUrls.push("Audio/Ficara - Stormy Weather.mp3");
+    _MusicUrls.push("Audio/Incognito - Larc En Ciel De Miles.mp3");
+    _MusicUrls.push("Audio/Ozzie Ahlers - Fingerpainting.mp3");
+    _MusicUrls.push("Audio/Ray Obiedo - Blue Kiss.mp3");
+    _MusicUrls.push("Audio/Richard Tyznik - Hi Times.mp3");
+    _MusicUrls.push("Audio/Torcuato Mariano - Ocean Way.mp3");
+    _MusicUrls.push("Audio/Gota - All Alone.mp3");
+    _MusicUrls.push("Audio/Ficara - High Tides Of Maui.mp3");
+    _MusicUrls.push("Audio/Chris Camozzi - Swing Shift.mp3");
+    _MusicUrls.push("Audio/Brian Hughes - StringBean.mp3");
+    _MusicUrls.push("Audio/Brian Hughes - Postcard From Brazil.mp3");
+    _MusicUrls.push("Audio/Brian Hughes - One 2 One.mp3");
+    _MusicUrls.push("Audio/Brian Hughes - Here We Go.mp3");
+    _MusicUrls.push("Audio/Brian Hughes - Three Graces.mp3");
+    _MusicUrls.push("Audio/Ficara - Friends Forever.mp3");
+    _MusicUrls.push("Audio/Physical Therapy - What The Flush.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - The Blizzard Song.mp3");
+    _MusicUrls.push("Audio/Terry Coleman - Just Groovin.mp3");
+    _MusicUrls.push("Audio/Terry Coleman - Autumn Dance.mp3");
+    _MusicUrls.push("Audio/Terry Coleman - Amazed.mp3");
+    _MusicUrls.push("Audio/Ray Obiedo - Sienna.mp3");
+    _MusicUrls.push("Audio/Incognito - Sunchild.mp3");
+    _MusicUrls.push("Audio/Ficara - Gliding.mp3");
+    _MusicUrls.push("Audio/Ficara - Craig.mp3");
+    _MusicUrls.push("Audio/Eddie Reasoner - Sea Breeze.mp3");
+    _MusicUrls.push("Audio/Chris Camozzi - My Dancing Heart.mp3");
+    _MusicUrls.push("Audio/Chris Camozzi - Suede.mp3");
+    _MusicUrls.push("Audio/Joe Sample - Rainbow Seeker.mp3");
+    _MusicUrls.push("Audio/Norman Brown - Celebration.mp3");
+    _MusicUrls.push("Audio/Wayne Gerard - Aint She Sweet.mp3");
+    _MusicUrls.push("Audio/Wayman Tisdale - Brazilia.mp3");
+    _MusicUrls.push("Audio/The Rippingtons - In Another Life.mp3");
+    _MusicUrls.push("Audio/The Rippingtons - Life In The Tropics.mp3");
+    _MusicUrls.push("Audio/Chris Camozzi - Hangin Out.mp3");
+    _MusicUrls.push("Audio/Bryan Savage - Two Cool.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - 50 Below.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - After Midnight.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - After The Rain.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - All I Need To Know.mp3");
+    // GIT-33 _MusicUrls.push("Audio/Trammell Starks - All That Jazz.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Autumn Blue.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Better Than Nothing.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Bobbys Theme.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Broken Record.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Crazy Pianos.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Desert Nights.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Here Comes The Rain.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Im So Dizzy.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - If You Only Knew.mp3");
+    // GIT-33 _MusicUrls.push("Audio/Trammell Starks - Island Groove.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Just For The Moment.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Midnight Rain.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Pier 32.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Rainbeat.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Road Trip.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Rollercoaster Ride.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Round And Round.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Season On Edge.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Slightly Blued.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Someday.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Something About You.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - The End.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - The Last Song.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - The Mist.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - The Only One For Me.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Under The Influence.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Ups And Downs.mp3");
+    _MusicUrls.push("Audio/Trammell Starks - Water Colors.mp3");
+    //_MusicUrls.push("Audio/.mp3");
 
     _MusicUrlsTemp = _MusicUrls.slice(0);
 };
@@ -17463,8 +17490,8 @@ var LoadAudio = function(Url)
         _AudioStartTime = 0;
 
         var req = new XMLHttpRequest();
-        //req.open("GET", "https://battaglia.ddns.net/twc/Audio/Trammell Starks - The Blizzard Song.mp3", true);
-        //req.open("GET", "https://battaglia.ddns.net/twc/Audio/Brian Hughes - Here We Go.mp3", true);
+        //req.open("GET", "Audio/Trammell Starks - The Blizzard Song.mp3", true);
+        //req.open("GET", "Audio/Brian Hughes - Here We Go.mp3", true);
         req.open("GET", Url, true);
         req.responseType = "arraybuffer";
         req.onload = function ()
@@ -17870,7 +17897,7 @@ var ScrollHazardText = function (enable)
 
 var LoadBeep = function ()
 {
-    var Url = "https://battaglia.ddns.net/twc/Audio/beep.mp3";
+    var Url = "Audio/beep.mp3";
 
     if (_BeepRefreshIntervalId)
     {
