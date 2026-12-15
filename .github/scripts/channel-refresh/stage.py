@@ -100,7 +100,7 @@ _OVR_TTL_H = 3.0
 _EYE_MAP = {"Fair": ("Fair", 1), "Sunny": ("Sunny", 0), "Clear": ("Clear", 0),
             "Partly cloudy": ("Partly cloudy", 2), "Mostly cloudy": ("Mostly cloudy", 3),
             "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 3), "Variably Cloudy": ("Variably Cloudy", 4),
-            "Cloudy": ("Cloudy", 3), "Fog": ("Fog", 45), "Light Rain": ("Light Rain", 61), "Rain": ("Rain", 63),
+            "Cloudy": ("Cloudy", 3), "Overcast": ("Overcast", 3), "Fog": ("Fog", 45), "Light Rain": ("Light Rain", 61), "Rain": ("Rain", 63),
             "Heavy Rain": ("Heavy Rain", 65), "Light Snow": ("Light Snow", 71),
             "Snow": ("Snow", 73), "Heavy Snow": ("Heavy Snow", 75),
             "Thunderstorm": ("Thunderstorm", 95),
@@ -500,7 +500,7 @@ except Exception as _om_e:
     print("OPEN-METEO farm sky fetch failed (%r) - keeping previously staged sky" % (_om_e,))
 SKY_MAP = {"Clear": ("Clear", 0), "Sunny": ("Sunny", 0), "Fair": ("Fair", 1),
            "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 3), "Variably Cloudy": ("Variably Cloudy", 4),
-           "Cloudy": ("Cloudy", 3)}
+           "Cloudy": ("Cloudy", 3), "Overcast": ("Overcast", 3)}
 # RUN-762 FIX: WunderMap can serve a present-weather title with no
 # cloud-cover mapping (this run: 'Showers in Vicinity', icon
 # mostly-cloudy-night) while every METAR in the region reports CLR, the
