@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T09:42:21-05:00",
+  "generatedAt": "2026-12-15T10:01:01-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -170,7 +170,7 @@
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
-      "highF": 36,
+      "highF": 35,
       "lowF": 19,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -182,7 +182,7 @@
       "highF": 59,
       "lowF": 45,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Seattle",
@@ -213,8 +213,8 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60/tsra,80?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/tsra,100?size=medium",
+      "shortForecast": "Light Rain",
       "highF": 66,
       "lowF": 37,
       "isDaytime": true,
