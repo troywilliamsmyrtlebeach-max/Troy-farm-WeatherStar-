@@ -1,19 +1,17 @@
-Expires:202612151245;;684003
-FPUS52 KILM 142335
+Expires:202612151500;;684003
+FPUS52 KILM 150156
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-NCZ106-151245-
+NCZ106-151500-
 Coastal Pender-
 Including the city of Surf City
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-
-.TONIGHT...Showers. Near steady temperature in the mid 60s.
+.OVERNIGHT...Showers. Near steady temperature in the mid 60s.
 Southwest winds 10 to 15 mph with gusts up to 25 mph. Chance of
 rain 80 percent.
 .TUESDAY...Showers likely. Near steady temperature in the mid
@@ -38,13 +36,13 @@ lower 50s. Lows in the upper 30s.
 
 $$
 
-NCZ105-151245-
+NCZ105-151500-
 Inland Pender-
 Including the city of Burgaw
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. Southwest winds
-5 to 10 mph. Chance of rain 70 percent.
+.OVERNIGHT...Showers likely. Lows in the lower 60s. Southwest
+winds around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy. A chance of showers in the morning,
 then showers likely in the afternoon. Near steady temperature in
 the mid 60s. Southwest winds 5 to 10 mph. Gusts up to 25 mph in
@@ -68,17 +66,14 @@ Highs in the upper 50s.
 
 $$
 
-NCZ108-151245-
+NCZ108-151500-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-
-.TONIGHT...Showers. Near steady temperature in the mid 60s.
-Southwest winds 10 to 15 mph with gusts up to 25 mph. Chance of
-rain 80 percent.
+.OVERNIGHT...Showers. Near steady temperature in the mid 60s.
+Southwest winds 10 to 15 mph. Chance of rain 80 percent.
 .TUESDAY...Showers likely. Near steady temperature in the mid
 60s. Southwest winds 10 to 15 mph with gusts up to 25 mph. Chance
 of rain 60 percent.
@@ -100,13 +95,13 @@ lower 50s. Lows in the upper 30s.
 
 $$
 
-NCZ107-151245-
+NCZ107-151500-
 Inland New Hanover-
 Including the city of Wilmington
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. Southwest winds
-5 to 10 mph. Chance of rain 70 percent.
+.OVERNIGHT...Showers likely. Lows in the lower 60s. Southwest
+winds 5 to 10 mph. Chance of rain 70 percent.
 .TUESDAY...Showers likely. Near steady temperature in the mid
 60s. Southwest winds 10 to 15 mph with gusts up to 25 mph. Chance
 of rain 60 percent.
@@ -130,16 +125,14 @@ mostly clear. Lows in the upper 30s.
 
 $$
 
-NCZ110-151245-
+NCZ110-151500-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-
-.TONIGHT...Showers. Lows in the lower 60s. Southwest winds 10 to
-15 mph with gusts up to 25 mph. Chance of rain 80 percent.
+.OVERNIGHT...Showers. Lows in the lower 60s. Southwest winds
+10 to 15 mph. Chance of rain 80 percent.
 .TUESDAY...Showers likely. Near steady temperature in the mid
 60s. Southwest winds 10 to 15 mph with gusts up to 25 mph. Chance
 of rain 60 percent.
@@ -162,14 +155,14 @@ Lows in the mid 30s.
 
 $$
 
-NCZ109-151245-
+NCZ109-151500-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. Southwest winds
-5 to 10 mph. Chance of rain 70 percent.
+.OVERNIGHT...Showers likely. Lows in the lower 60s. Southwest
+winds 5 to 10 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Near steady temperature in the mid 60s. Southwest winds 5 to
 10 mph with gusts up to 25 mph.
@@ -192,12 +185,12 @@ the lower 30s.
 
 $$
 
-NCZ096-151245-
+NCZ096-151500-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. South winds
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
 around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 5 to 10 mph with gusts up
@@ -222,14 +215,14 @@ Highs in the upper 50s.
 
 $$
 
-NCZ099-151245-
+NCZ099-151500-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. South winds
-5 to 10 mph. Chance of rain 70 percent.
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
+around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 5 to 10 mph with gusts up
 to 25 mph.
@@ -253,12 +246,12 @@ Highs in the upper 50s.
 
 $$
 
-NCZ087-151245-
+NCZ087-151500-
 Robeson-
 Including the city of Lumberton
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. Southwest winds
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
 5 to 10 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy. A chance of showers in the morning,
 then showers likely in the afternoon. Highs in the upper 60s.
@@ -283,16 +276,14 @@ Highs in the upper 50s.
 
 $$
 
-SCZ054-151245-
+SCZ054-151500-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-
-.TONIGHT...Showers. Lows in the lower 60s. Southwest winds 5 to
-10 mph. Chance of rain 90 percent.
+.OVERNIGHT...Showers. Near steady temperature in the mid 60s.
+Southwest winds 5 to 10 mph. Chance of rain 90 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Near steady temperature in the mid 60s. Southwest winds 10 to
 15 mph. Gusts up to 30 mph in the afternoon.
@@ -314,13 +305,13 @@ lower 50s. Lows in the upper 30s.
 
 $$
 
-SCZ058-151245-
+SCZ058-151500-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers. Lows in the lower 60s. South winds around
-5 mph. Chance of rain 90 percent.
+.OVERNIGHT...Showers. Near steady temperature in the mid 60s.
+South winds around 5 mph. Chance of rain 90 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 5 to 10 mph. Gusts up to
 30 mph in the afternoon.
@@ -344,13 +335,13 @@ Highs around 60.
 
 $$
 
-SCZ059-151245-
+SCZ059-151500-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. South winds
-5 to 10 mph. Chance of rain 70 percent.
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
+around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 5 to 10 mph. Gusts up to
 25 mph in the afternoon.
@@ -373,15 +364,13 @@ Highs in the upper 50s.
 
 $$
 
-SCZ056-151245-
+SCZ056-151500-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-...HIGH SURF ADVISORY IN EFFECT UNTIL 1 AM EST TUESDAY...
-
-.TONIGHT...Showers. Lows in the lower 60s. Southwest winds 5 to
-10 mph with gusts up to 20 mph. Chance of rain 90 percent.
+.OVERNIGHT...Showers. Near steady temperature in the mid 60s.
+Southwest winds 5 to 10 mph. Chance of rain 90 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Near steady temperature in the mid 60s. Southwest winds 10 to
 15 mph. Gusts up to 30 mph in the afternoon.
@@ -404,12 +393,12 @@ Highs in the upper 50s.
 
 $$
 
-SCZ055-151245-
+SCZ055-151500-
 Inland Georgetown-
 Including the city of Andrews
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers. Lows in the lower 60s. South winds around
+.OVERNIGHT...Showers. Lows in the lower 60s. South winds around
 5 mph. Chance of rain 90 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Near steady temperature in the mid 60s. Southwest winds 5 to
@@ -434,14 +423,14 @@ Highs in the upper 50s.
 
 $$
 
-SCZ024-151245-
+SCZ024-151500-
 Dillon-
 Including the city of Dillon
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Cloudy. Showers likely, mainly this evening. Lows in
-the lower 60s. Southwest winds 5 to 10 mph. Chance of rain
-70 percent.
+.OVERNIGHT...Cloudy. Showers likely early this evening, then a
+chance of showers. Lows in the lower 60s. South winds around
+5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 10 to 15 mph. Gusts up to
 30 mph in the afternoon.
@@ -464,12 +453,12 @@ Highs in the upper 50s.
 
 $$
 
-SCZ033-151245-
+SCZ033-151500-
 Marion-
 Including the cities of Marion and Mullins
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. South winds
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
 around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 5 to 10 mph. Gusts up to
@@ -493,12 +482,12 @@ Highs in the upper 50s.
 
 $$
 
-SCZ032-151245-
+SCZ032-151500-
 Florence-
 Including the city of Florence
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. South winds
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
 around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the upper 60s. Southwest winds 10 to 15 mph. Gusts up to
@@ -521,12 +510,12 @@ Highs in the upper 50s.
 
 $$
 
-SCZ039-151245-
+SCZ039-151500-
 Williamsburg-
 Including the city of Kingstree
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Showers likely. Lows in the lower 60s. South winds
+.OVERNIGHT...Showers likely. Lows in the lower 60s. South winds
 around 5 mph. Chance of rain 70 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the mid 60s. Southwest winds 5 to 10 mph. Gusts up to
@@ -551,14 +540,14 @@ Highs in the upper 50s.
 
 $$
 
-SCZ017-151245-
+SCZ017-151500-
 Marlboro-
 Including the cities of Bennettsville and McColl
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Cloudy. Showers likely, mainly this evening. Lows in
-the lower 60s. South winds 5 to 10 mph. Chance of rain
-60 percent.
+.OVERNIGHT...Cloudy. Showers likely early this evening, then a
+chance of showers. Lows in the lower 60s. South winds around
+5 mph. Chance of rain 60 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the mid 60s. Southwest winds 10 to 15 mph. Gusts up to
 30 mph in the afternoon.
@@ -580,15 +569,15 @@ Highs in the upper 50s.
 
 $$
 
-SCZ023-151245-
+SCZ023-151500-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-635 PM EST Mon Dec 14 2026
+856 PM EST Mon Dec 14 2026
 
-.TONIGHT...Cloudy. Showers likely, mainly this evening. Lows in
-the lower 60s. Southwest winds 5 to 10 mph. Chance of rain
-60 percent.
+.OVERNIGHT...Cloudy. Showers likely early this evening, then a
+chance of showers. Lows in the lower 60s. South winds around
+5 mph. Chance of rain 60 percent.
 .TUESDAY...Mostly cloudy with a 50 percent chance of showers.
 Highs in the mid 60s. Southwest winds 10 to 15 mph. Gusts up to
 30 mph in the afternoon.
