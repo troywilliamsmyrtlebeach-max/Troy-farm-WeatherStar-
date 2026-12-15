@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T19:01:59-05:00",
+  "generatedAt": "2026-12-14T19:17:18-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,12 +24,12 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
-      "shortForecast": "Chance Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 35,
-      "lowF": 26,
+      "lowF": 21,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Cleveland",
@@ -78,12 +78,12 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 51,
-      "lowF": 37,
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 53,
+      "lowF": 36,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Indianapolis",
@@ -102,6 +102,15 @@
       "lowF": 51,
       "isDaytime": true,
       "dayName": "Monday"
+    },
+    {
+      "name": "Miami",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
+      "highF": 81,
+      "lowF": 62,
+      "isDaytime": true,
+      "dayName": "Tuesday"
     },
     {
       "name": "Minneapolis",
@@ -159,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,50?size=medium",
-      "shortForecast": "Chance Light Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
+      "shortForecast": "Light Snow Likely",
       "highF": 36,
       "lowF": 24,
       "isDaytime": true,
