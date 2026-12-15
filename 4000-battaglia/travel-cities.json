@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T05:47:52-05:00",
+  "generatedAt": "2026-12-15T06:06:18-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -20,7 +20,7 @@
       "highF": 66,
       "lowF": 52,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Chicago",
@@ -110,7 +110,7 @@
       "highF": 82,
       "lowF": 62,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Minneapolis",
@@ -150,7 +150,7 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,80/tsra_sct,70?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,80/tsra_sct,70?size=medium",
       "shortForecast": "Light Rain",
       "highF": 66,
       "lowF": 41,
@@ -209,7 +209,7 @@
       "highF": 72,
       "lowF": 45,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Washington DC",
