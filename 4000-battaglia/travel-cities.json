@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T06:39:57-05:00",
+  "generatedAt": "2026-12-15T06:53:31-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -11,7 +11,7 @@
       "highF": 46,
       "lowF": 31,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Boston",
@@ -38,7 +38,7 @@
       "highF": 38,
       "lowF": 29,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Dallas",
@@ -92,7 +92,7 @@
       "highF": 35,
       "lowF": 18,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Los Angeles",
@@ -146,7 +146,7 @@
       "highF": 70,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Philadelphia",
