@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T00:46:55-05:00",
+  "generatedAt": "2026-12-15T01:02:19-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,10 +33,10 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/snow,80?size=medium",
-      "shortForecast": "Rain And Snow Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,50/snow,80?size=medium",
+      "shortForecast": "Rain And Snow Showers Likely",
       "highF": 38,
-      "lowF": 31,
+      "lowF": 29,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
