@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T13:18:08-05:00",
+  "generatedAt": "2026-12-15T13:26:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,8 +33,8 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/snow,80?size=medium",
-      "shortForecast": "Rain Showers Likely then Rain And Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,80?size=medium",
+      "shortForecast": "Rain And Snow Showers",
       "highF": 38,
       "lowF": 29,
       "isDaytime": true,
@@ -204,17 +204,17 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
-      "shortForecast": "Widespread Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,100?size=medium",
+      "shortForecast": "Rain Showers",
       "highF": 72,
-      "lowF": 45,
+      "lowF": 44,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/tsra,100?size=medium",
-      "shortForecast": "Light Rain Likely then Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
       "highF": 66,
       "lowF": 37,
       "isDaytime": true,
