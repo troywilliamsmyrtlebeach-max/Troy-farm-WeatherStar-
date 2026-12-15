@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-14T18:47:11-05:00",
+  "generatedAt": "2026-12-14T19:01:59-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -78,8 +78,8 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 51,
       "lowF": 37,
       "isDaytime": true,
@@ -100,15 +100,6 @@
       "shortForecast": "Sunny",
       "highF": 74,
       "lowF": 51,
-      "isDaytime": true,
-      "dayName": "Monday"
-    },
-    {
-      "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 84,
-      "lowF": 78,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -168,8 +159,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
-      "shortForecast": "Light Snow Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,50?size=medium",
+      "shortForecast": "Chance Light Snow",
       "highF": 36,
       "lowF": 24,
       "isDaytime": true,
@@ -204,12 +195,12 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60?size=medium",
-      "shortForecast": "Scattered Showers And Thunderstorms",
-      "highF": 82,
-      "lowF": 68,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70/rain_showers,90?size=medium",
+      "shortForecast": "Widespread Rain Showers",
+      "highF": 71,
+      "lowF": 46,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Washington DC",
