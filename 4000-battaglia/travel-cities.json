@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T07:54:36-05:00",
+  "generatedAt": "2026-12-15T08:09:04-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -132,7 +132,7 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40/tsra,30?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/tsra,30?size=medium",
       "shortForecast": "Chance Rain Showers",
       "highF": 71,
       "lowF": 41,
