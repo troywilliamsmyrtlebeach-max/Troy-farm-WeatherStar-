@@ -1,14 +1,14 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T02:02:37-05:00",
+  "generatedAt": "2026-12-15T02:16:57-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 47,
+      "highF": 46,
       "lowF": 31,
       "isDaytime": true,
       "dayName": "Wednesday"
@@ -53,8 +53,8 @@
       "name": "Denver",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 53,
-      "lowF": 27,
+      "highF": 54,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -88,7 +88,7 @@
     {
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn/snow?size=medium",
-      "shortForecast": "Partly Sunny then Scattered Snow Showers",
+      "shortForecast": "Partly Sunny then Chance Snow Showers",
       "highF": 35,
       "lowF": 18,
       "isDaytime": true,
@@ -99,7 +99,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 75,
-      "lowF": 52,
+      "lowF": 53,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
       "highF": 59,
-      "lowF": 46,
+      "lowF": 45,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -213,8 +213,8 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/tsra,80?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,70/rain_showers,80?size=medium",
+      "shortForecast": "Light Rain Likely then Rain Showers",
       "highF": 66,
       "lowF": 37,
       "isDaytime": true,
