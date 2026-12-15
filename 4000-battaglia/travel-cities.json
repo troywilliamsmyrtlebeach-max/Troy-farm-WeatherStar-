@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T11:24:26-05:00",
+  "generatedAt": "2026-12-15T11:42:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -132,8 +132,8 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/tsra,30?size=medium",
-      "shortForecast": "Chance Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40/tsra,30?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 69,
       "lowF": 41,
       "isDaytime": true,
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,40?size=medium",
-      "shortForecast": "Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc/rain,40?size=medium",
+      "shortForecast": "Cloudy then Chance Light Rain",
       "highF": 46,
       "lowF": 27,
       "isDaytime": true,
