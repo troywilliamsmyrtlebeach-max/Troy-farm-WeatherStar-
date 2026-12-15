@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T11:06:30-05:00",
-  "updateTime": "2026-12-15T16:06:30.125947+00:00",
+  "generatedAt": "2026-12-15T11:24:25-05:00",
+  "updateTime": "2026-12-15T16:24:25.767893+00:00",
   "source": "Open-Meteo hourly 33.92,-78.57 (same source as Channel/International hourly)",
   "hours": [
     {
