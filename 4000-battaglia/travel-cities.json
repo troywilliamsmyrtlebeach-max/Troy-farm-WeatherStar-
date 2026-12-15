@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T05:02:39-05:00",
+  "generatedAt": "2026-12-15T05:17:11-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -69,10 +69,10 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,40?size=medium",
-      "shortForecast": "Chance Light Rain then Patchy Fog",
-      "highF": 67,
-      "lowF": 43,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/rain,60?size=medium",
+      "shortForecast": "Light Rain Likely",
+      "highF": 66,
+      "lowF": 45,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -132,7 +132,7 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/tsra,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/tsra,30?size=medium",
       "shortForecast": "Chance Rain Showers",
       "highF": 71,
       "lowF": 41,
