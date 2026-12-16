@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T09:17:30-05:00",
+  "generatedAt": "2026-12-16T09:33:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,10 +15,10 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/rain,60?size=medium",
-      "shortForecast": "Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "shortForecast": "Rain Showers Likely",
       "highF": 57,
-      "lowF": 30,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -69,10 +69,10 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,70/rain,60?size=medium",
-      "shortForecast": "Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "shortForecast": "Rain Showers Likely",
       "highF": 47,
-      "lowF": 27,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -89,7 +89,7 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 35,
+      "highF": 34,
       "lowF": 28,
       "isDaytime": true,
       "dayName": "Wednesday"
@@ -191,12 +191,12 @@
       "highF": 46,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Syracuse",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,80/snow,60?size=medium",
-      "shortForecast": "Rain And Snow Showers",
+      "shortForecast": "Snow Showers",
       "highF": 34,
       "lowF": 27,
       "isDaytime": true,
