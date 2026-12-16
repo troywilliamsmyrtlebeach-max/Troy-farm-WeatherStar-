@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T02:32:31-05:00",
+  "generatedAt": "2026-12-16T02:47:26-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -51,10 +51,10 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 43,
-      "lowF": 23,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 42,
+      "lowF": 24,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -123,10 +123,10 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40/rain_showers,20?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40?size=medium",
       "shortForecast": "Chance Rain Showers",
       "highF": 48,
-      "lowF": 40,
+      "lowF": 39,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -213,10 +213,10 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 44,
-      "lowF": 28,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
+      "shortForecast": "Slight Chance Rain Showers then Partly Sunny",
+      "highF": 45,
+      "lowF": 27,
       "isDaytime": true,
       "dayName": "Thursday"
     }
