@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T18:17:30-05:00",
+  "generatedAt": "2026-12-16T18:32:16-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,12 +15,12 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
-      "shortForecast": "Light Rain",
-      "highF": 55,
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 43,
       "lowF": 32,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Thursday"
     },
     {
       "name": "Chicago",
@@ -51,7 +51,7 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 43,
       "lowF": 24,
@@ -69,12 +69,12 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain",
-      "highF": 47,
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 43,
       "lowF": 30,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Thursday"
     },
     {
       "name": "Houston",
@@ -150,12 +150,12 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 45,
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 42,
       "lowF": 30,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Thursday"
     },
     {
       "name": "Pittsburgh",
