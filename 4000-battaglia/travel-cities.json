@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T01:17:03-05:00",
+  "generatedAt": "2026-12-16T01:32:21-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -105,10 +105,10 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/bkn?size=medium",
-      "shortForecast": "Slight Chance Rain then Mostly Cloudy",
-      "highF": 74,
-      "lowF": 72,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
+      "shortForecast": "Slight Chance Rain Showers then Mostly Cloudy",
+      "highF": 73,
+      "lowF": 70,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -162,7 +162,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/snow,30/snow?size=medium",
       "shortForecast": "Chance Light Snow then Chance Rain And Snow Showers",
       "highF": 37,
-      "lowF": 22,
+      "lowF": 21,
       "isDaytime": true,
       "dayName": "Thursday"
     },
