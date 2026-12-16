@@ -1,28 +1,27 @@
-Expires:202612161930;;684003
-FPUS52 KILM 160622
+Expires:202612170100;;684003
+FPUS52 KILM 161149
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-NCZ106-161930-
+NCZ106-170100-
 Coastal Pender-
 Including the city of Surf City
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly cloudy. Lows in the lower 40s. West
-winds 15 to 20 mph with gusts up to 30 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. Northwest winds 15 to
-20 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the lower 30s. North winds
-around 5 mph.
+.TODAY...Sunny. Highs around 50. Northwest winds 10 to 15 mph
+with gusts up to 25 mph.
+.TONIGHT...Clear. Lows in the lower 30s. North winds around
+5 mph.
 .THURSDAY...Sunny. Highs in the mid 50s. Northeast winds around
 5 mph.
 .THURSDAY NIGHT...Partly cloudy in the evening, then becoming
 mostly clear. Lows in the mid 30s. Northeast winds around 5 mph,
 becoming northwest around 5 mph after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the lower 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
 50s. Lows in the mid 30s.
@@ -34,22 +33,21 @@ in the mid 60s.
 
 $$
 
-NCZ105-161930-
+NCZ105-170100-
 Inland Pender-
 Including the city of Burgaw
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly cloudy. Lows in the upper 30s. West
-winds around 10 mph with gusts up to 20 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. Northwest winds 10 to
-15 mph with gusts up to 25 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs around 50. West winds 5 to 10 mph with
+gusts up to 20 mph.
+.TONIGHT...Clear. Lows in the mid 20s. North winds around 5 mph
+in the evening, becoming light and variable.
 .THURSDAY...Sunny. Highs in the mid 50s. Northeast winds around
 5 mph, becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. North
 winds around 5 mph, becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the upper 20s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
 50s. Lows in the lower 30s.
@@ -60,24 +58,20 @@ Highs in the upper 50s.
 
 $$
 
-NCZ108-161930-
+NCZ108-170100-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Partly cloudy. Lows in the lower 40s. West
-winds 15 to 20 mph with gusts up to 30 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. Northwest winds 15 to
-20 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 30s. North winds 5 to
-10 mph.
+.TODAY...Sunny. Highs around 50. Northwest winds 15 to 20 mph.
+.TONIGHT...Clear. Lows in the mid 30s. North winds 5 to 10 mph.
 .THURSDAY...Sunny. Highs in the mid 50s. Northeast winds 5 to
 10 mph.
 .THURSDAY NIGHT...Partly cloudy in the evening, then becoming
 mostly clear. Lows in the upper 30s. Northeast winds around
 5 mph, becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds 5 to 10 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the mid 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
 50s. Lows in the mid 30s.
@@ -89,22 +83,20 @@ Lows around 40.
 
 $$
 
-NCZ107-161930-
+NCZ107-170100-
 Inland New Hanover-
 Including the city of Wilmington
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Partly cloudy. Lows around 40. West winds
-around 10 mph with gusts up to 20 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. Northwest winds 10 to
-15 mph with gusts up to 25 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the upper 20s. North winds
-around 5 mph.
+.TODAY...Sunny. Highs around 50. Northwest winds 10 to 15 mph.
+.TONIGHT...Clear. Lows in the upper 20s. North winds around
+5 mph.
 .THURSDAY...Sunny. Highs in the upper 50s. Northeast winds around
 5 mph, becoming east around 5 mph in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. Northeast
 winds around 5 mph, becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the lower 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
 50s. Lows in the lower 30s.
@@ -116,24 +108,21 @@ winds around 5 mph, becoming northwest after midnight.
 
 $$
 
-NCZ110-161930-
+NCZ110-170100-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Partly cloudy. Lows around 40. West winds
-15 to 20 mph with gusts up to 30 mph.
-.WEDNESDAY...Sunny. Highs around 50. Northwest winds 10 to 15 mph
-with gusts up to 25 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the lower 30s. North winds
-around 5 mph.
+.TODAY...Sunny. Highs in the lower 50s. Northwest winds 15 to
+20 mph.
+.TONIGHT...Clear. Lows in the lower 30s. North winds 5 to 10 mph.
 .THURSDAY...Sunny. Highs in the upper 50s. Northeast winds 5 to
 10 mph.
 .THURSDAY NIGHT...Partly cloudy in the evening, then becoming
 mostly clear. Lows in the mid 30s. Northeast winds around 5 mph,
 becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds 5 to 10 mph.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the mid 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
@@ -146,23 +135,22 @@ Lows in the upper 30s.
 
 $$
 
-NCZ109-161930-
+NCZ109-170100-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Partly cloudy. Lows in the upper 30s. West
-winds around 10 mph with gusts up to 20 mph.
-.WEDNESDAY...Sunny. Highs around 50. Northwest winds 10 to
-15 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the upper 20s. Light and
-variable winds, becoming northeast around 5 mph after midnight.
+.TODAY...Sunny. Highs in the lower 50s. Northwest winds 5 to
+10 mph with gusts up to 20 mph.
+.TONIGHT...Clear. Lows in the upper 20s. North winds around
+5 mph, becoming northeast after midnight.
 .THURSDAY...Sunny. Highs in the upper 50s. Northeast winds around
 5 mph, becoming east in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. Northeast
 winds around 5 mph, becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the lower 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
 50s. Lows in the lower 30s.
@@ -174,22 +162,20 @@ the upper 30s.
 
 $$
 
-NCZ096-161930-
+NCZ096-170100-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Partly cloudy. Lows in the upper 30s. West
-winds 5 to 10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 10 to
-15 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs around 50. West winds 5 to 10 mph with
+gusts up to 20 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Light and variable winds.
 .THURSDAY...Sunny. Highs in the mid 50s. East winds around 5 mph,
 becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the upper 20s.
 .SATURDAY...Mostly sunny. Highs in the lower 50s.
 .SATURDAY NIGHT...Partly cloudy in the evening, then becoming
@@ -202,23 +188,21 @@ the lower 30s.
 
 $$
 
-NCZ099-161930-
+NCZ099-170100-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly clear. Lows in the upper 30s. West
-winds 5 to 10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. Northwest winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs around 50. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
+5 mph in the evening, becoming light and variable.
 .THURSDAY...Sunny. Highs in the upper 50s. East winds around
 5 mph, becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. Northwest
 winds around 5 mph in the evening, becoming light and variable.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the upper 20s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
 50s. Lows in the lower 30s.
@@ -230,22 +214,19 @@ the mid 30s.
 
 $$
 
-NCZ087-161930-
+NCZ087-170100-
 Robeson-
 Including the city of Lumberton
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly clear. Lows in the upper 30s. West
-winds around 10 mph with gusts up to 20 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 10 to
-15 mph with gusts up to 25 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Northwest winds
-around 5 mph in the evening, becoming light and variable.
+.TODAY...Sunny. Highs in the upper 40s. West winds 10 to 15 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
+5 mph in the evening, becoming light and variable.
 .THURSDAY...Sunny. Highs in the mid 50s. East winds around 5 mph,
 becoming south around 5 mph in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows around 30. Southwest winds
 around 5 mph in the evening, becoming light and variable.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds around 5 mph.
 .FRIDAY NIGHT...Mostly clear. Lows in the upper 20s.
 .SATURDAY...Mostly sunny. Highs around 50.
 .SATURDAY NIGHT...Mostly clear. Lows around 30.
@@ -257,23 +238,22 @@ the lower 30s.
 
 $$
 
-SCZ054-161930-
+SCZ054-170100-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly clear. Lows in the upper 30s. West
-winds 10 to 15 mph with gusts up to 25 mph.
-.WEDNESDAY...Sunny. Highs around 50. Northwest winds 10 to
+.TODAY...Sunny. Highs in the lower 50s. Northwest winds 10 to
 15 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the lower 30s. North winds
-around 5 mph.
+.TONIGHT...Clear. Lows in the lower 30s. North winds around
+5 mph.
 .THURSDAY...Sunny. Highs in the upper 50s. East winds around
 5 mph.
 .THURSDAY NIGHT...Mostly clear. Lows in the mid 30s. Southwest
 winds around 5 mph, becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the mid 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
@@ -285,21 +265,20 @@ upper 30s. Highs in the upper 50s.
 
 $$
 
-SCZ058-161930-
+SCZ058-170100-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly clear. Lows in the upper 30s. West
-winds 5 to 10 mph with gusts up to 20 mph.
-.WEDNESDAY...Sunny. Highs around 50. Northwest winds 5 to 10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the upper 20s. Light and
-variable winds.
+.TODAY...Sunny. Highs in the lower 50s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the upper 20s. Light and variable
+winds.
 .THURSDAY...Sunny. Highs in the upper 50s. Northeast winds around
 5 mph, becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. West winds
 around 5 mph in the evening, becoming light and variable.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Northwest winds around
+5 mph.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the lower 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
@@ -312,22 +291,19 @@ Highs in the upper 50s.
 
 $$
 
-SCZ059-161930-
+SCZ059-170100-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the upper 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs around 50. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Light and variable winds.
 .THURSDAY...Sunny. Highs in the upper 50s. East winds around
 5 mph, becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. Light and
 variable winds.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Light and variable winds,
+becoming northwest around 5 mph in the afternoon.
 .FRIDAY NIGHT...Mostly clear. Lows around 30.
 .SATURDAY...Mostly sunny. Highs in the lower 50s.
 .SATURDAY NIGHT...Partly cloudy in the evening, then becoming
@@ -340,22 +316,20 @@ the mid 30s.
 
 $$
 
-SCZ056-161930-
+SCZ056-170100-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Mostly clear. Lows in the upper 30s. West
-winds 10 to 15 mph with gusts up to 30 mph.
-.WEDNESDAY...Sunny. Highs around 50. Northwest winds 10 to
-15 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the lower 30s. North winds
-around 5 mph.
+.TODAY...Sunny. Highs in the lower 50s. Northwest winds 10 to
+15 mph with gusts up to 25 mph.
+.TONIGHT...Clear. Lows in the lower 30s. North winds around
+5 mph.
 .THURSDAY...Sunny. Highs in the upper 50s. Northeast winds around
 5 mph.
 .THURSDAY NIGHT...Mostly clear. Lows in the mid 30s. West winds
 around 5 mph, becoming northwest after midnight.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds around 5 mph.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the mid 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
@@ -367,21 +341,20 @@ upper 30s. Highs in the upper 50s.
 
 $$
 
-SCZ055-161930-
+SCZ055-170100-
 Inland Georgetown-
 Including the city of Andrews
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the upper 30s. West winds 5 to
-10 mph with gusts up to 20 mph.
-.WEDNESDAY...Sunny. Highs around 50. Northwest winds 5 to 10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the upper 20s. Light and
-variable winds.
+.TODAY...Sunny. Highs in the lower 50s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the upper 20s. Light and variable
+winds.
 .THURSDAY...Sunny. Highs in the upper 50s. Northeast winds around
 5 mph, becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the lower 30s. West winds
 around 5 mph in the evening, becoming light and variable.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Light and variable winds,
+becoming northwest around 5 mph in the afternoon.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the lower 30s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs in the lower
@@ -393,22 +366,19 @@ mid 30s. Highs in the upper 50s.
 
 $$
 
-SCZ024-161930-
+SCZ024-170100-
 Dillon-
 Including the city of Dillon
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the mid 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs in the upper 40s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Light and variable winds.
 .THURSDAY...Sunny. Highs in the mid 50s. East winds around 5 mph,
 becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds around 5 mph,
+becoming northeast in the afternoon.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the upper 20s.
 .SATURDAY AND SATURDAY NIGHT...Partly cloudy. Highs around 50.
@@ -421,22 +391,18 @@ the lower 30s.
 
 $$
 
-SCZ033-161930-
+SCZ033-170100-
 Marion-
 Including the cities of Marion and Mullins
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the mid 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs in the upper 40s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Light and variable winds.
 .THURSDAY...Sunny. Highs in the mid 50s. East winds around 5 mph,
 becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows around 30. Light and
 variable winds.
-.FRIDAY...Sunny. Highs in the mid 50s.
+.FRIDAY...Sunny. Highs in the mid 50s. Light and variable winds.
 .FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
 cloudy. Lows in the upper 20s.
 .SATURDAY...Mostly sunny. Highs in the lower 50s.
@@ -449,23 +415,20 @@ the mid 30s.
 
 $$
 
-SCZ032-161930-
+SCZ032-170100-
 Florence-
 Including the city of Florence
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the mid 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs in the upper 40s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Light and variable winds.
 .THURSDAY...Sunny. Highs in the mid 50s. East winds around 5 mph,
 becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
-.FRIDAY AND FRIDAY NIGHT...Mostly clear. Highs in the mid 50s.
-Lows in the upper 20s.
+.FRIDAY...Sunny. Highs in the mid 50s. Light and variable winds.
+.FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the upper 20s.
 .SATURDAY...Mostly sunny. Highs in the lower 50s.
 .SATURDAY NIGHT...Mostly clear. Lows around 30.
 .SUNDAY AND SUNDAY NIGHT...Clear. Highs in the mid 50s. Lows in
@@ -476,23 +439,21 @@ the lower 30s.
 
 $$
 
-SCZ039-161930-
+SCZ039-170100-
 Williamsburg-
 Including the city of Kingstree
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the mid 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the upper 20s. Light and
-variable winds.
+.TODAY...Sunny. Highs around 50. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the upper 20s. Light and variable
+winds.
 .THURSDAY...Sunny. Highs in the mid 50s. Northeast winds around
 5 mph, becoming southeast in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows around 30. Light and
 variable winds.
-.FRIDAY AND FRIDAY NIGHT...Mostly clear. Highs in the mid 50s.
-Lows in the upper 20s.
+.FRIDAY...Sunny. Highs in the mid 50s. Light and variable winds.
+.FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the upper 20s.
 .SATURDAY...Mostly sunny. Highs in the lower 50s.
 .SATURDAY NIGHT...Partly cloudy in the evening, then becoming
 mostly clear. Lows around 30.
@@ -504,23 +465,22 @@ Highs in the upper 50s.
 
 $$
 
-SCZ017-161930-
+SCZ017-170100-
 Marlboro-
 Including the cities of Bennettsville and McColl
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the mid 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the lower 20s. Light and
-variable winds.
+.TODAY...Sunny. Highs in the upper 40s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the lower 20s. Light and variable
+winds.
 .THURSDAY...Sunny. Highs in the lower 50s. Southeast winds around
 5 mph, becoming south around 5 mph in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
-.FRIDAY AND FRIDAY NIGHT...Mostly clear. Highs in the mid 50s.
-Lows in the upper 20s.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds around 5 mph,
+becoming northeast in the afternoon.
+.FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the upper 20s.
 .SATURDAY...Mostly sunny. Highs around 50.
 .SATURDAY NIGHT...Mostly clear. Lows in the upper 20s.
 .SUNDAY AND SUNDAY NIGHT...Clear. Highs in the lower 50s. Lows in
@@ -531,24 +491,22 @@ the lower 30s.
 
 $$
 
-SCZ023-161930-
+SCZ023-170100-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-122 AM EST Wed Dec 16 2026
+649 AM EST Wed Dec 16 2026
 
-.REST OF TONIGHT...Clear. Lows in the mid 30s. West winds 5 to
-10 mph.
-.WEDNESDAY...Sunny. Highs in the upper 40s. West winds 5 to
-10 mph.
-.WEDNESDAY NIGHT...Clear. Lows in the mid 20s. Light and variable
-winds.
+.TODAY...Sunny. Highs in the upper 40s. West winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the mid 20s. Light and variable winds.
 .THURSDAY...Sunny. Highs in the mid 50s. East winds around 5 mph,
 becoming south around 5 mph in the afternoon.
 .THURSDAY NIGHT...Mostly clear. Lows around 30. Light and
 variable winds.
-.FRIDAY AND FRIDAY NIGHT...Mostly clear. Highs in the mid 50s.
-Lows around 30.
+.FRIDAY...Sunny. Highs in the mid 50s. North winds around 5 mph,
+becoming northeast in the afternoon.
+.FRIDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows around 30.
 .SATURDAY...Mostly sunny. Highs around 50.
 .SATURDAY NIGHT...Mostly clear. Lows around 30.
 .SUNDAY AND SUNDAY NIGHT...Clear. Highs in the mid 50s. Lows in
@@ -558,5 +516,7 @@ the mid 30s.
 .TUESDAY...Sunny. Highs in the mid 60s.
 
 $$
+
+IGB
 
 
