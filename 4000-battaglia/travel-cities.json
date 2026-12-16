@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T09:48:54-05:00",
+  "generatedAt": "2026-12-16T10:03:16-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,8 +33,8 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/sct?size=medium",
-      "shortForecast": "Chance Snow Showers then Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/bkn?size=medium",
+      "shortForecast": "Chance Snow Showers then Partly Sunny",
       "highF": 36,
       "lowF": 23,
       "isDaytime": true,
@@ -51,8 +51,8 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 42,
       "lowF": 24,
       "isDaytime": true,
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow?size=medium",
-      "shortForecast": "Slight Chance Light Snow then Chance Rain And Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/snow?size=medium",
+      "shortForecast": "Chance Light Snow then Chance Rain And Snow Showers",
       "highF": 37,
       "lowF": 21,
       "isDaytime": true,
