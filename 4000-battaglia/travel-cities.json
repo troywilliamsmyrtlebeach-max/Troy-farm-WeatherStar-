@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-15T22:47:22-05:00",
+  "generatedAt": "2026-12-15T23:02:22-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,8 +87,8 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow/few?size=medium",
+      "shortForecast": "Slight Chance Snow Showers then Sunny",
       "highF": 35,
       "lowF": 26,
       "isDaytime": true,
