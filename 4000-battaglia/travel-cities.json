@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T16:17:35-05:00",
+  "generatedAt": "2026-12-16T16:32:22-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50?size=medium",
       "shortForecast": "Chance Light Rain",
       "highF": 47,
       "lowF": 30,
@@ -141,7 +141,7 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 59,
       "lowF": 48,
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,70?size=medium",
-      "shortForecast": "Snow Showers Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,50?size=medium",
+      "shortForecast": "Chance Snow Showers",
       "highF": 34,
       "lowF": 28,
       "isDaytime": true,
@@ -213,8 +213,8 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 46,
       "lowF": 28,
       "isDaytime": true,
