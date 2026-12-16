@@ -869,6 +869,15 @@ else:
     _cc_prev = prev.get("cloudCover")
     CLOUD_COVER = int(_cc_prev) if isinstance(_cc_prev, (int, float)) and 0 <= float(_cc_prev) <= 100 else None
     print("NOTE: Open-Meteo cloud cover unavailable - carrying previous staged cloudCover %s" % (CLOUD_COVER,))
+# Troy 2026-12-15: displayed cloud-cover % must always match the staged sky word
+# (Partly Cloudy is never 100%). Clamp the model % into the word's range.
+_CC_RANGE = {0:(0,10),1:(11,25),2:(26,50),3:(51,87),30:(88,100),45:(88,100),61:(88,100),63:(88,100),65:(88,100),71:(88,100),73:(88,100),75:(88,100),95:(88,100)}
+if CLOUD_COVER is not None and CONDITION_TEXT in _CC_RANGE:
+    _lo,_hi=_CC_RANGE[CONDITION_TEXT]
+    _clamped=max(_lo,min(_hi,CLOUD_COVER))
+    if _clamped!=CLOUD_COVER:
+        print("CLOUD COVER clamped %s%% -> %s%% to match sky %s" % (CLOUD_COVER,_clamped,SKY_WORD))
+    CLOUD_COVER=_clamped
 assert CLOUD_COVER is None or (isinstance(CLOUD_COVER, int) and 0 <= CLOUD_COVER <= 100), CLOUD_COVER
 print("CLOUD COVER: %s%% (Open-Meteo total at farm point)" % (CLOUD_COVER,))
 
