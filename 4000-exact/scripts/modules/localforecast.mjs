@@ -39,14 +39,13 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-16T10:51:28+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-16T11:07:37+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'OVERNIGHT... Clear, with a low around 38. West wind around 8 mph. Precip chance 0%.',
-				'WEDNESDAY... Sunny, with a high near 50. Northwest wind 3 to 12 mph, with gusts as high as 18 mph. Precip chance 0%.',
-				'WEDNESDAY NIGHT... Clear, with a low around 29. Northeast wind around 2 mph. Precip chance 0%.',
+				'TODAY... Sunny, with a high near 50. Northwest wind 3 to 12 mph, with gusts as high as 18 mph. Precip chance 0%.',
+				'TONIGHT... Clear, with a low around 29. Northeast wind around 2 mph. Precip chance 0%.',
 				'THURSDAY... Sunny, with a high near 58. East wind around 5 mph. Precip chance 0%.',
 				'THURSDAY NIGHT... Mostly clear, with a low around 33. North wind around 3 mph. Precip chance 0%.',
-				'FRIDAY... Sunny, with a high near 55. Precip chance 0%.',
+				'FRIDAY... Sunny, with a high near 55. West wind around 2 mph. Precip chance 0%.',
 				'FRIDAY NIGHT... Mostly clear, with a low around 31. Precip chance 0%.',
 				'SATURDAY... Mostly sunny, with a high near 52. Precip chance 7%.',
 				'SATURDAY NIGHT... Partly cloudy, with a low around 32. Precip chance 11%.',
@@ -55,6 +54,7 @@ class LocalForecast extends WeatherDisplay {
 				'MONDAY... Sunny, with a high near 59. Precip chance 1%.',
 				'MONDAY NIGHT... Clear, with a low around 38. Precip chance 1%.',
 				'TUESDAY... Sunny, with a high near 67. Precip chance 5%.',
+				'TUESDAY NIGHT... A chance of rain showers after 7pm. Partly cloudy, with a low around 55. Precip chance 36%.',
 				];
 		} else {
 			this.screenTexts = conditions.map((condition) => condition.Text);
