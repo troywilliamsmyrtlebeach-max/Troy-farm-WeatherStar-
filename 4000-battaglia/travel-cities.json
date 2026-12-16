@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T07:47:37-05:00",
+  "generatedAt": "2026-12-16T08:03:55-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -83,7 +83,7 @@
       "highF": 64,
       "lowF": 47,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Indianapolis",
