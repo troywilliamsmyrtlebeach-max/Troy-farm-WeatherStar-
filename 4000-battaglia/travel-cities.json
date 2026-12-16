@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T09:33:02-05:00",
+  "generatedAt": "2026-12-16T09:48:54-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,8 +33,8 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/bkn?size=medium",
-      "shortForecast": "Chance Snow Showers then Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/sct?size=medium",
+      "shortForecast": "Chance Snow Showers then Mostly Sunny",
       "highF": 36,
       "lowF": 23,
       "isDaytime": true,
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
-      "shortForecast": "Slight Chance Rain Showers then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 73,
       "lowF": 70,
       "isDaytime": true,
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/snow?size=medium",
-      "shortForecast": "Chance Light Snow then Chance Rain And Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow?size=medium",
+      "shortForecast": "Slight Chance Light Snow then Chance Rain And Snow Showers",
       "highF": 37,
       "lowF": 21,
       "isDaytime": true,
@@ -182,7 +182,7 @@
       "highF": 59,
       "lowF": 45,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Seattle",
@@ -196,7 +196,7 @@
     {
       "name": "Syracuse",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,80/snow,60?size=medium",
-      "shortForecast": "Snow Showers",
+      "shortForecast": "Rain And Snow Showers",
       "highF": 34,
       "lowF": 27,
       "isDaytime": true,
@@ -215,7 +215,7 @@
       "name": "Washington DC",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 45,
+      "highF": 46,
       "lowF": 27,
       "isDaytime": true,
       "dayName": "Wednesday"
