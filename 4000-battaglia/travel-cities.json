@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T13:33:15-05:00",
+  "generatedAt": "2026-12-16T13:47:27-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,10 +24,10 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 34,
-      "lowF": 28,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 33,
+      "lowF": 27,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -51,8 +51,8 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 42,
       "lowF": 24,
       "isDaytime": true,
@@ -80,8 +80,8 @@
       "name": "Houston",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 64,
-      "lowF": 47,
+      "highF": 66,
+      "lowF": 46,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -114,7 +114,7 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,100?size=medium",
       "shortForecast": "Light Snow",
       "highF": 30,
       "lowF": 27,
@@ -144,7 +144,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 59,
-      "lowF": 46,
+      "lowF": 48,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
       "highF": 59,
-      "lowF": 45,
+      "lowF": 46,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -206,8 +206,8 @@
       "name": "Tampa",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 60,
-      "lowF": 47,
+      "highF": 59,
+      "lowF": 49,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
