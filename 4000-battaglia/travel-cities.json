@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T01:32:21-05:00",
+  "generatedAt": "2026-12-16T01:43:17-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,10 +33,10 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/bkn?size=medium",
-      "shortForecast": "Light Snow Likely then Partly Sunny",
-      "highF": 37,
-      "lowF": 25,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/bkn?size=medium",
+      "shortForecast": "Chance Snow Showers then Partly Sunny",
+      "highF": 36,
+      "lowF": 23,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -87,10 +87,10 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow/few?size=medium",
-      "shortForecast": "Slight Chance Snow Showers then Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 35,
-      "lowF": 26,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -105,10 +105,10 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
-      "shortForecast": "Slight Chance Rain Showers then Mostly Cloudy",
-      "highF": 73,
-      "lowF": 70,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/bkn?size=medium",
+      "shortForecast": "Slight Chance Rain then Mostly Cloudy",
+      "highF": 74,
+      "lowF": 72,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -150,9 +150,9 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
-      "shortForecast": "Slight Chance Rain Showers",
-      "highF": 43,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/snow,20?size=medium",
+      "shortForecast": "Chance Rain Showers then Slight Chance Rain And Snow Showers",
+      "highF": 45,
       "lowF": 30,
       "isDaytime": true,
       "dayName": "Thursday"
@@ -195,10 +195,10 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,80/snow,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,80/snow,60?size=medium",
       "shortForecast": "Rain And Snow Showers",
       "highF": 34,
-      "lowF": 28,
+      "lowF": 27,
       "isDaytime": true,
       "dayName": "Thursday"
     },
