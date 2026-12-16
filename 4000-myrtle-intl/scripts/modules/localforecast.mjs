@@ -38,9 +38,9 @@ class LocalForecast extends WeatherDisplay {
 		if (!conditions.length) {
 			this.screenTexts = [
 				// FRESH FORECAST 2026-11-18 ~4:19 AM EST (NWS ILM gridpoint 68,59 for the farm,
-				// generated 2026-12-16T18:32:58+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
+				// generated 2026-12-16T19:02:54+00:00 forecast through Wednesday, verified this run). Written in the screenshot format (generator
 				// style) with precip chance on every period, like the live path.
-				'THIS AFTERNOON... Sunny. High near 52, with temperatures falling to around 46 in the afternoon. Northwest wind 5 to 10 mph, with gusts as high as 17 mph. Precip chance 0%.',
+				'THIS AFTERNOON... Sunny. High near 52, with temperatures falling to around 46 in the afternoon. Northwest wind 5 to 9 mph, with gusts as high as 16 mph. Precip chance 0%.',
 				'TONIGHT... Clear, with a low around 30. North wind around 2 mph. Precip chance 0%.',
 				'THURSDAY... Sunny, with a high near 58. East wind 1 to 5 mph. Precip chance 0%.',
 				'THURSDAY NIGHT... Mostly clear, with a low around 35. West wind around 2 mph. Precip chance 0%.',
