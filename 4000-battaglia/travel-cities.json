@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-16T00:47:27-05:00",
+  "generatedAt": "2026-12-16T01:02:00-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -81,7 +81,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 64,
-      "lowF": 46,
+      "lowF": 47,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,40/snow,20?size=medium",
-      "shortForecast": "Chance Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/snow?size=medium",
+      "shortForecast": "Chance Light Snow then Chance Rain And Snow Showers",
       "highF": 37,
       "lowF": 22,
       "isDaytime": true,
