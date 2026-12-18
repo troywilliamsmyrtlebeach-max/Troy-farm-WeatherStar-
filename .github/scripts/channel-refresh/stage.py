@@ -1248,11 +1248,15 @@ def _classify(kind):
                 break
         if hit:
             break
-    assert hit is not None, "no farm pixel found in CPC %s GIF" % kind
+    if hit is None:
+        print("CPC %s: no farm pixel found - defaulting to Equal Chances (N)" % kind)
+        return "N", (255,255,255)
     if _grey(hit):
         box = [im.getpixel((X + dx, Y + dy)) for dy in range(-16, 17) for dx in range(-16, 17)]
         c = Counter(p for p in box if not _blank(p) and not _grey(p))
-        assert c, "no non-grey color in 32x32 box for CPC %s" % kind
+        if not c:
+            print("CPC %s: no non-grey color - defaulting to Equal Chances (N)" % kind)
+            return "N", hit
         hit = c.most_common(1)[0][0]
     r, g, b = hit
     if kind == "temp":
