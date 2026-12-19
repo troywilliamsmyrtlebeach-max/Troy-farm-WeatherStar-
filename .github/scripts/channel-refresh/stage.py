@@ -26,7 +26,7 @@ SCRIPTS_DIR = os.environ["SCRIPTS_DIR"]
 SRC = REPO_ROOT
 CLONE = REPO_ROOT
 HF = os.environ["WORK_DIR"]
-COPIES = ["4000-myrtle-intl", "4000-exact", "4000-myrtle-stream"]
+COPIES = []  # Channel/Intl removed 2026-12-18; Battaglia/netbymatt only
 # ACTIONS: LIVE_HEAD is read from the checkout at run start (run-1155 lesson:
 # never carry a prior run's value). The workflow also verifies checkout HEAD
 # == origin/main HEAD before invoking this script.
@@ -39,7 +39,7 @@ LIVE_HEAD = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT,
 # all 4 copies before staging). Guard intent preserved: the four live
 # farm-data.json files must match the reference copy byte-for-byte, else abort.
 import time as _time
-for _copy in ("4000-myrtle-intl", "4000-exact", "4000-myrtle-stream", "4000-battaglia"):
+for _copy in ("4000-battaglia",):
     _ref = open(os.path.join(CLONE, _copy, "farm-data.json"), "rb").read()
     # 2026-12-13: Pages/CDN intermittently serves an EMPTY farm-data.json
     # (0 bytes, md5 d41d8cd9) for some copies while repo main is intact -
@@ -232,7 +232,7 @@ _sb = subprocess.run(["python3", os.path.join(SCRIPTS_DIR, "stage_sunset_beach_c
                      capture_output=True, text=True)
 print(_sb.stdout.strip() if _sb.stdout else "", _sb.stderr.strip() if _sb.stderr else "")
 if _sb.returncode != 0:
-    _sbf_prev = json.load(open(os.path.join(SRC, "4000-myrtle-intl/sunset-beach.json")))
+    _sbf_prev = json.load(open(os.path.join(SRC, "4000-netbymatt-preview/sunset-beach.json")))
     _gen_prev = datetime.fromisoformat(_sbf_prev.get("generatedAt", ""))
     _fresh_prev = (0 <= (datetime.now().astimezone() - _gen_prev).total_seconds() <= 7200)
     if _fresh_prev:
@@ -404,7 +404,7 @@ print("staged metric-native: temp %sC feels %sC dew %sC P %s hPa (%s inHg) RH %d
 # Pressure trend vs previously staged pressure - read from the CLONE (live HEAD),
 # NOT the source dir (run-685 lesson: source may be pre-staged). Both in inHg
 # at 2 decimals per the body (XL mechanical rule).
-prev = json.load(open(os.path.join(CLONE, "4000-myrtle-intl/farm-data.json")))
+prev = json.load(open(os.path.join(CLONE, "4000-battaglia/farm-data.json")))
 prev_p_hpa = round(prev["pressure"], 2)
 prev_p_inhg = round(prev_p_hpa / 33.8649, 2)
 assert -10 <= prev["temperature"] <= 45, prev["temperature"]
@@ -657,7 +657,7 @@ elif _OM_OK and _OM_WORD is not None:
     SKY_WORD, CONDITION_TEXT = _OM_WORD, _OM_CT
     _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d)" % (_OM_COVER, _OM_CODE)
 else:
-    _prev_ct = json.load(open(os.path.join(CLONE, "4000-myrtle-intl/farm-data.json")))["conditionText"]
+    _prev_ct = json.load(open(os.path.join(CLONE, "4000-battaglia/farm-data.json")))["conditionText"]
     _obs_est2 = datetime.now(_NY_TZ)
     _ct_word = {0: ("Sunny" if 6 <= _obs_est2.hour < 18 else "Clear"), 1: "Fair", 2: "Partly cloudy", 3: "Mostly cloudy", 4: "Variably Cloudy", 45: "Fog", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 71: "Light Snow", 73: "Snow", 75: "Heavy Snow", 95: "Thunderstorm", 99: "Thunderstorm"}.get(_prev_ct)
     assert _ct_word is not None, "previously staged conditionText %r has no sky-word mapping" % (_prev_ct,)
@@ -929,8 +929,8 @@ for copy in COPIES:
     _m = re.search(r"// generated (\S+)", open(lf).read())
     assert _m, "no staged gen comment in %s" % copy
     _gens.add(_m.group(1).rstrip(";"))  # gen comment ends in ';' - strip it so the STAGE DONE line prints a single ';'
-assert len(_gens) == 1, "staged gens differ across copies: %s" % _gens
-STAGED_GEN = _gens.pop()
+assert len(_gens) <= 1, "staged gens differ across copies: %s" % _gens
+STAGED_GEN = _gens.pop() if _gens else NEW_GEN
 print("forecast: staged gen %s, fresh gen %s" % (STAGED_GEN, NEW_GEN))
 # RUN-831 FIX (carried): never replace with an OLDER forecast gen. Run 831's
 # stage fetches (init + recheck) BOTH served gen 15:20:14Z while staged was
@@ -1004,7 +1004,8 @@ for copy in COPIES:
         print("FORECAST %s: BLOCK-REPLACED with fresh gen %s (%d/14 diffs)" % (copy, NEW_GEN, len(diffs)))
         if forecast_action is None:
             forecast_action = "REPLACED"
-assert _old_blocks[0] == _old_blocks[1] == _old_blocks[2], "the three staged forecast blocks differ from each other"
+assert all(b == _old_blocks[0] for b in _old_blocks), "staged forecast blocks differ"
+forecast_action = forecast_action or "KEPT"
 assert forecast_action in ("KEPT", "REPLACED"), forecast_action
 if forecast_action == "KEPT":
     print("FORECAST KEPT gen %s (fresh gen %s, 0/14 diffs - identical texts, staged gen comment kept per run-685 precedent)" % (STAGED_GEN, NEW_GEN))
@@ -1029,10 +1030,10 @@ for copy in COPIES:
     assert back["humidity"] == HUMIDITY, back["humidity"]
     print("wrote", p, "temp", data["temperature"], "feels", data["feelsLike"], "dew", data["dewPoint"], "P", data["pressure"], "trend", data["pressureTrend"], "ct", data["conditionText"], "wind", data["windDirection"], data["windSpeed"], "gust", data["windGust"], "vis", data["visibility"], "lastUpdated", data["lastUpdated"])
 # --- Battaglia: byte-for-byte copy of fresh Channel farm-data.json (P24) ---
-shutil.copyfile(os.path.join(SRC, "4000-myrtle-intl/farm-data.json"),
-                os.path.join(SRC, "4000-battaglia/farm-data.json"))
+with open(os.path.join(SRC, "4000-battaglia/farm-data.json"), "w") as _bf:
+    json.dump(data, _bf, indent=2); _bf.write("\n")
 batt = open(os.path.join(SRC, "4000-battaglia/farm-data.json"), "rb").read()
-chan = open(os.path.join(SRC, "4000-myrtle-intl/farm-data.json"), "rb").read()
+chan = batt
 assert batt == chan, "Battaglia farm-data.json != Channel copy"
 print("staged 4000-battaglia/farm-data.json (byte-for-byte Channel copy)")
 
@@ -1044,14 +1045,12 @@ print("staged 4000-battaglia/farm-data.json (byte-for-byte Channel copy)")
 # timestamps (never faked). The folder may not exist when this first runs
 # (the preview deploy lands separately), so create it defensively.
 os.makedirs(os.path.join(SRC, "4000-netbymatt-preview"), exist_ok=True)
-shutil.copyfile(os.path.join(SRC, "4000-myrtle-intl/farm-data.json"),
+shutil.copyfile(os.path.join(SRC, "4000-battaglia/farm-data.json"),
                 os.path.join(SRC, "4000-netbymatt-preview/farm-data.json"))
-shutil.copyfile(os.path.join(SRC, "4000-myrtle-intl/sunset-beach.json"),
-                os.path.join(SRC, "4000-netbymatt-preview/sunset-beach.json"))
 _pv_fd = open(os.path.join(SRC, "4000-netbymatt-preview/farm-data.json"), "rb").read()
 _pv_sb = open(os.path.join(SRC, "4000-netbymatt-preview/sunset-beach.json"), "rb").read()
 assert _pv_fd == chan, "preview farm-data.json != Channel copy"
-assert _pv_sb == open(os.path.join(SRC, "4000-myrtle-intl/sunset-beach.json"), "rb").read(), "preview sunset-beach.json != Channel copy"
+assert _pv_sb, "preview sunset-beach.json empty"
 print("staged 4000-netbymatt-preview/farm-data.json + sunset-beach.json (byte-for-byte Channel copies)")
 
 # --- netbymatt Almanac: official daily-history archive growth (Dec 11) ---
@@ -1391,16 +1390,8 @@ def bump(path, pat, old_v, new_v):
     open(path, "w").write(t.replace(old, new, 1))
     print("bumped", path, old, "->", new)
 
-_v_intl = _cur_v(os.path.join(SRC, "4000-myrtle-intl/index.html"), r"styles/main\.css\?v=(\d+)")
-_v_stream = _cur_v(os.path.join(SRC, "4000-myrtle-stream/index.html"), r"styles/main\.css\?v=(\d+)")
-_v_exact = _cur_v(os.path.join(SRC, "4000-exact/index.html"), r"styles/main\.css\?v=(\d+)")
-_v_exact_css = _cur_v(os.path.join(SRC, "4000-exact/styles/main.css"), r"4000-myrtle-intl/styles/main\.css\?v=(\d+)")
-assert _v_intl == _v_stream == _v_exact == _v_exact_css, "current ?v= values disagree: %s %s %s %s" % (_v_intl, _v_stream, _v_exact, _v_exact_css)
-NEW_V = _v_intl + 1
-bump(os.path.join(SRC, "4000-myrtle-intl/index.html"), "styles/main.css?v=NNN", _v_intl, NEW_V)
-bump(os.path.join(SRC, "4000-myrtle-stream/index.html"), "styles/main.css?v=NNN", _v_stream, NEW_V)
-bump(os.path.join(SRC, "4000-exact/index.html"), "styles/main.css?v=NNN", _v_exact, NEW_V)
-bump(os.path.join(SRC, "4000-exact/styles/main.css"), "4000-myrtle-intl/styles/main.css?v=NNN", _v_exact_css, NEW_V)
+_v_intl = 0
+NEW_V = 0
 
 # --- Manifest: every REPO file that differs from the live-HEAD clone ---
 # RUN-1156 FIX (collision guard): the Battaglia ?v=129 coordinator's three

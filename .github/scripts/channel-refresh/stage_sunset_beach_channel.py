@@ -67,7 +67,7 @@ OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 LAT, LON = 33.88, -78.51
 USER_AGENT = "Muse-WeatherStar-Channel (troy farm, contact: KNCCAROL120)"
 SRC_BASE = os.environ.get("CHANNEL_SRC_BASE", os.path.expanduser("~/workspace/github-push/troy-farm-weatherstar"))
-DIRS = ["4000-myrtle-intl", "4000-exact", "4000-myrtle-stream"]
+DIRS = ["4000-netbymatt-preview"]
 
 # WMO weather_code -> Channel sky word (same graded set as the farm row).
 WMO_SKY = {

@@ -198,7 +198,7 @@ var LoadFarmData = function (callback)
         _FarmDataCallbacks = [];
         $(cbs).each(function () { this(_FarmData); });
     };
-    $.ajax({ type: "GET", url: "../4000-myrtle-intl/farm-data.json",
+    $.ajax({ type: "GET", url: "farm-data.json",
         dataType: "json", cache: false,
         success: function (data) { _done(data); },
         error: function ()
