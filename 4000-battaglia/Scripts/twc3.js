@@ -12368,6 +12368,7 @@ var PopulateTravelCities = function (WeatherParameters)
                 //var MaximumTemperature = WeatherTravelForecast.MaximumTemperature.toString();
                 DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 540, y, MaximumTemperature, 2, "center");
 
+                _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 28, icon: WeatherTravelForecast.Icon });
                 if (_DontLoadGifs == true)
                 {
                     Counter++;
@@ -12378,7 +12379,6 @@ var PopulateTravelCities = function (WeatherParameters)
                 }
                 else
                 {
-                    _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 28, icon: WeatherTravelForecast.Icon });
                     // TROY 2026-12-18: DOM animated GIF icons
                     // (original netbymatt way), no canvas SuperGif
                     // blink/overlap.
