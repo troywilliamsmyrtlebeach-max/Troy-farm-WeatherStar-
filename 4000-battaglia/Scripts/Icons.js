@@ -347,7 +347,7 @@ var GetWeatherIconFromIconLink = function (WeatherIconLink, WeatherConditions, W
         case "few90.png":
         case "few100.png":
         case "m_few.png":
-            Icon = "Mostly-Sunny.gif";
+            Icon = "Sunny.gif";
             break;
 
         case "hot.png":
@@ -383,7 +383,7 @@ var GetWeatherIconFromIconLink = function (WeatherIconLink, WeatherConditions, W
         case "nfew80.png":
         case "nfew90.png":
         case "nfew100.png":
-            Icon = "Mostly-Clear2.gif";
+            Icon = "Partly-Clear-1994.gif";
             break;
 
         case "bkn.png":
@@ -1231,12 +1231,12 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "cc_mostlycloudy1.gif":
         case "mostly-cloudy.gif":
-            Icon = "Mostly-Cloudy-1994-2.gif";
+            Icon = "Mostly-Cloudy-1994.gif";
             break;
 
         case "cc_mostlycloudy0.gif":
         case "partly-clear.gif":
-            Icon = "Partly-Clear-1994-2.gif";
+            Icon = "Partly-Clear-1994.gif";
             break;
 
         case "cc_partlycloudy1.gif":
@@ -1246,7 +1246,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "cc_partlycloudy0.gif":
         case "mostly-clear.gif":
-            Icon = "Mostly-Clear.gif";
+            Icon = "Partly-Clear-1994.gif";
             break;
 
         case "cc_cloudy.gif":
@@ -1267,18 +1267,18 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
         case "scattered-showers.gif":
             if (IsNightTime)
             {
-                Icon = "Scattered-Showers-Night-1994-2.gif";
+                Icon = "Scattered-Showers-Night-1994.gif";
             }
             else
             {
-                Icon = "Scattered-Showers-1994-2.gif";
+                Icon = "Scattered-Showers-1994.gif";
             }
             break;
 
         case "CC_Showers.gif":
         case "cc_showers.gif":
         case "shower.gif":
-            Icon = "Shower.gif";
+            Icon = "Rain-1992.gif";
             break;
 
         case "CC_Rain.gif":
@@ -1294,12 +1294,12 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "cc_snowshowers.gif":
             //case "heavy-snow.gif":
-            Icon = "AM-Snow-1994.gif";
+            Icon = "Light-Snow.gif";
             break;
 
         case "cc_snow.gif":
         case "heavy-snow.gif":
-            Icon = "Heavy-Snow-1994-2.gif";
+            Icon = "Heavy-Snow-1994.gif";
             break;
 
         case "cc_rainsnow.gif":
@@ -1307,7 +1307,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
             break;
 
         case "freezing-rain-snow.gif":
-            Icon = "Freezing-Rain-Snow-1992.gif";
+            Icon = "Freezing-Rain-Snow-1994.gif";
             break;
 
         case "cc_freezingrain.gif":
@@ -1317,11 +1317,11 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "cc_mix.gif":
         case "wintry-mix.gif":
-            Icon = "Wintry-Mix-1992.gif";
+            Icon = "Freezing-Rain-Snow-1994.gif";
             break;
 
         case "freezing-rain-sleet.gif":
-            Icon = "Freezing-Rain-Sleet-1992.gif";
+            Icon = "Rain-Sleet.gif";
             break;
 
         case "snow-sleet.gif":
@@ -1332,11 +1332,11 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
         case "scattered-tstorms.gif":
             if (IsNightTime)
             {
-                Icon = "Scattered-Tstorms-Night-1994-2.gif";
+                Icon = "Scattered-Tstorms-Night-1994.gif";
             }
             else
             {
-                Icon = "Scattered-Tstorms-1994-2.gif";
+                Icon = "Scattered-Tstorms-1994.gif";
             }
             break;
 
@@ -1358,17 +1358,17 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
             break;
 
         case "blowing-snow.gif":
-            Icon = "Blowing Snow.gif";
+            Icon = "Blowing-Snow.gif";
             break;
 
         case "ef_scatsnowshowers.gif":
             if (IsNightTime)
             {
-                Icon = "Scattered-Snow-Showers-Night-1994-2.gif";
+                Icon = "Light-Snow.gif";
             }
             else
             {
-                Icon = "Scattered-Snow-Showers-1994-2.gif";
+                Icon = "Light-Snow.gif";
             }
             break;
 
@@ -1377,43 +1377,43 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
             break;
 
         case "cc_hot.gif":
-            Icon = "hot.gif";
+            Icon = "Hot.gif";
             break;
 
         case "cc_cold.gif":
-            Icon = "cold.gif";
+            Icon = "Cold.gif";
             break;
 
         case "cc_smoke.gif":
-            Icon = "smoke.gif";
+            Icon = "Smoke.gif";
             break;
 
         case "cc_haze.gif":
-            Icon = "haze.gif";
+            Icon = "Haze.gif";
             break;
 
         case "cc_partly_cloudy_windy.gif":
-            Icon = "partly-cloudy-wind.gif";
+            Icon = "Partly-Cloudy.gif";
             break;
 
         case "cc_mostly_cloudy_windy.gif":
-            Icon = "mostly-cloudy-wind.gif";
+            Icon = "Mostly-Cloudy-1994.gif";
             break;
 
         case "cc_mostly_clear_windy.gif":
-            Icon = "mostly-clear-wind.gif";
+            Icon = "Partly-Clear-1994.gif";
             break;
 
         case "cc_partly_clear_windy.gif":
-            Icon = "partly-clear-wind.gif";
+            Icon = "Partly-Clear-1994.gif";
             break;
 
         case "mostly-clear2.gif":
-            Icon = "Mostly-Clear2.gif";
+            Icon = "Partly-Clear-1994.gif";
             break;
 
         case "mostly-sunny.gif":
-            Icon = "Mostly-Sunny.gif";
+            Icon = "Sunny.gif";
             break;
 
         default:
@@ -1423,7 +1423,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
     }
 
-    Icon = "images/r/" + Icon;
+    Icon = "../4000-netbymatt-preview/images/icons/regional-maps/" + Icon; // TROY 2026-12-19: new netbymatt icon set everywhere
     return Icon;
 };
 
@@ -1445,11 +1445,11 @@ var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, 
             break;
 
         case "cc_mostlycloudy1.gif":
-            Icon = "Mostly-Cloudy.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/regional-maps/Mostly-Cloudy-1994.gif";
             break;
 
         case "cc_mostlycloudy0.gif":
-            Icon = "Partly-Clear.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/regional-maps/Partly-Clear-1994.gif";
             break;
 
         case "cc_partlycloudy1.gif":
@@ -1475,7 +1475,7 @@ var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, 
             break;
 
         case "ef_scatshowers.gif":
-            Icon = "Scattered-Showers.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/regional-maps/Scattered-Showers-1994.gif";
             break;
 
         case "cc_showers.gif":
@@ -1510,11 +1510,11 @@ var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, 
             break;
 
         case "cc_mix.gif":
-            Icon = "Wintry-Mix.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/current-conditions/Freezing-Rain-Snow.gif";
             break;
 
         case "freezing-rain-sleet.gif":
-            Icon = "Freezing-Rain-Sleet.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/current-conditions/Rain-Sleet.gif";
             break;
 
         case "snow-sleet.gif":
@@ -1522,11 +1522,11 @@ var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, 
             break;
 
         case "ef_scattstorms.gif":
-            Icon = "Scattered-Tstorms.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/current-conditions/Scattered-Thunderstorms-Day.gif";
             break;
 
         case "ef_scatsnowshowers.gif":
-            Icon = "Scattered-Snow-Showers.gif";
+            Icon = "../4000-netbymatt-preview/images/icons/current-conditions/Light-Snow.gif";
             break;
 
         case "cc_tstorm.gif":
@@ -1555,7 +1555,7 @@ var GetWeatherIcon2FromIconLink = function (WeatherIconLink, WeatherConditions, 
 
     if (Icon)
     {
-        Icon = "images/2/" + Icon;
+        if (Icon.indexOf("../") !== 0) Icon = "../4000-netbymatt-preview/images/icons/current-conditions/" + Icon; // TROY 2026-12-19: new netbymatt icons on main/Extended/Local
     }
     return Icon;
 };

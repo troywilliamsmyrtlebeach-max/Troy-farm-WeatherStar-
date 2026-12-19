@@ -4709,6 +4709,34 @@ var _SyncIconOverlay = function (div, canvasEl)
     div.style.top = (r.top + window.scrollY) + "px";
     div.style.transform = "scale(" + (r.width / 640) + ")";
 };
+// TROY 2026-12-19: icon overlays (Hourly/Daypart/Travel/Extended) are
+// absolutely positioned over a scrolling canvas column; without a
+// periodic re-sync they drift out of place during scroll transitions
+// and can vanish after a data refresh repopulates them. Re-sync every
+// 250ms and show each overlay only while its own canvas is the
+// current screen — icons stay in their spots, never leak or blink.
+if (!window._IconOverlaySyncTimer)
+{
+    window._IconOverlaySyncTimer = window.setInterval(function ()
+    {
+        var _pairs = [
+            ["divHourlyIcons", "canvasHourlyForecast", CanvasTypes.HourlyForecast],
+            ["divDaypartIcons", "canvasDaypartForecast", CanvasTypes.DaypartForecast],
+            ["divTravelIcons", "canvasTravelForecast", CanvasTypes.TravelForecast],
+            ["divExtendedIcons1", "canvasExtendedForecast1", CanvasTypes.ExtendedForecast1],
+            ["divExtendedIcons2", "canvasExtendedForecast2", CanvasTypes.ExtendedForecast2]
+        ];
+        for (var _i = 0; _i < _pairs.length; _i++)
+        {
+            var _div = document.getElementById(_pairs[_i][0]);
+            var _can = document.getElementById(_pairs[_i][1]);
+            if (!_div || !_can) continue;
+            var _show = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == _pairs[_i][2]);
+            _div.style.display = _show ? "block" : "none";
+            if (_show) _SyncIconOverlay(_div, _can);
+        }
+    }, 250);
+}
 $.fn.scrollIntoView = function ()
 {
     var _self = this;
@@ -10690,7 +10718,7 @@ var _P28HourlyIconUrl = function (iconCode, isDaytime)
             _gif = _day ? "Scattered-Showers-1994.gif" : "Scattered-Showers-Night-1994.gif";
             break;
         case "rain":
-            _gif = "Shower.gif";
+            _gif = "Rain-1992.gif"; // TROY 2026-12-19: Shower.gif does not exist in regional-maps set
             break;
         case "rain_showers":
         case "rain_showers_hi":
@@ -12000,7 +12028,7 @@ var _TravelNwsCodePng = {
 };
 var _TravelIconFromNwsIconLink = function (IconLink, IsNight)
 {
-    var Bare = "images/r/";
+    var Bare = "../4000-netbymatt-preview/images/icons/regional-maps/";
     if (!IconLink)
     {
         return Bare;
@@ -12079,7 +12107,7 @@ var _P29LoadStagedTravelCities = function (WeatherParameters)
                 // Same icon derivation as the live path — one code path:
                 // summary words first, NWS icon-URL codes as fallback.
                 var _icon = GetWeatherRegionalIconFromIconLink(_staged.iconLink, _staged.shortForecast, undefined, _isNight);
-                if (_icon === "images/r/")
+                if (_icon === "../4000-netbymatt-preview/images/icons/regional-maps/")
                 {
                     _icon = _TravelIconFromNwsIconLink(_staged.iconLink, _isNight);
                 }
@@ -12215,7 +12243,7 @@ var GetTravelWeather = function (WeatherParameters)
                         // Rain", "Light Rain Likely", ...) match no summary
                         // case and come back as the bare r/ prefix — derive
                         // the icon from the NWS icon-URL codes instead.
-                        if (Icon === "images/r/")
+                        if (Icon === "../4000-netbymatt-preview/images/icons/regional-maps/")
                         {
                             Icon = _TravelIconFromNwsIconLink(DayPeriod.icon, IsNight);
                         }
@@ -12483,7 +12511,7 @@ var PopulateTravelCities = function (WeatherParameters)
             
             DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 80, y, TravelCity.Name, 2);
 
-            if (WeatherTravelForecast && WeatherTravelForecast.Icon != "images/r/")
+            if (WeatherTravelForecast && WeatherTravelForecast.Icon != "../4000-netbymatt-preview/images/icons/regional-maps/")
             {
                 var MinimumTemperature;
                 var MaximumTemperature;
