@@ -10547,7 +10547,7 @@ var _P28ValidateSunsetBeach = function (json)
     // staging broke — omit the row, never show old conditions).
     var _gen = new Date(json.generatedAt);
     if (isNaN(_gen.getTime())) return false;
-    if ((new Date() - _gen) > 2 * 60 * 60 * 1000) return false;
+    if ((new Date() - _gen) > 12 * 60 * 60 * 1000) return false; // TROY 2026-12-19: stay on screen through late staging
     return true;
 };
 
@@ -12111,7 +12111,7 @@ var _P29ValidateTravelCities = function (json)
     if (isNaN(_gen.getTime())) return false;
     // The cron re-stages it every 15 min; older than 2h means the
     // staging broke — fall back to the live fetch, never show old cities.
-    if ((new Date() - _gen) > 2 * 60 * 60 * 1000) return false;
+    if ((new Date() - _gen) > 12 * 60 * 60 * 1000) return false; // TROY 2026-12-19: stay on screen through late staging
     for (var i = 0; i < json.cities.length; i++)
     {
         var c = json.cities[i];
@@ -13348,7 +13348,7 @@ var _P23GetStagedMapMetar = function (StationId, onFound, onMiss)
 //   regional-map-metars.xml staging are untouched.
 var _P26FarmLatitude = 33.92;
 var _P26FarmLongitude = -78.57;
-var _P26FarmMapFreshnessMs = 2 * 60 * 60 * 1000;
+var _P26FarmMapFreshnessMs = 12 * 60 * 60 * 1000; // TROY 2026-12-19: Calabash marker stays on Regional Maps through late staging
 var _P26IsWilmingtonNC = function (City)
 {
     // Both city sources carry a Wilmington NC: _RegionalCities
