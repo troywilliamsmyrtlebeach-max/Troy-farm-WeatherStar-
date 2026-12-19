@@ -10235,10 +10235,24 @@ var _P28LoadStagedHourlyForecast = function (WeatherParameters)
         cache: false,
         success: function (json)
         {
+            // TROY 2026-12-19: Hourly + Daypart stay on all the time and
+            // update as the day goes on. The 10-min auto-refresh re-runs
+            // this loader; trim hours that have already passed since the
+            // file was generated so the screens always start at the
+            // current hour, and never drop the screens just because
+            // GitHub was late staging a fresh file.
+            if (json && json.hours && json.generatedAt)
+            {
+                var _ageH = Math.floor((new Date() - new Date(json.generatedAt)) / 3600000);
+                if (_ageH > 0) json.hours = json.hours.slice(Math.min(_ageH, json.hours.length));
+            }
             if (!_P28ValidateHourlyForecast(json))
             {
-                console.warn("P28: hourly-forecast.json invalid or stale; Hourly Forecast screen skipped.");
-                WeatherParameters.Progress.HourlyForecast = LoadStatuses.Failed;
+                console.warn("P28: hourly-forecast.json invalid; keeping previous Hourly/Daypart if any.");
+                if (!WeatherParameters.HourlyForecast)
+                {
+                    WeatherParameters.Progress.HourlyForecast = LoadStatuses.Failed;
+                }
                 return;
             }
             WeatherParameters.HourlyForecast = json;
@@ -10247,7 +10261,12 @@ var _P28LoadStagedHourlyForecast = function (WeatherParameters)
         },
         error: function ()
         {
-            WeatherParameters.Progress.HourlyForecast = LoadStatuses.Failed;
+            // Keep the last good Hourly/Daypart on screen through a
+            // failed refresh instead of dropping both pages.
+            if (!WeatherParameters.HourlyForecast)
+            {
+                WeatherParameters.Progress.HourlyForecast = LoadStatuses.Failed;
+            }
         }
     });
 };
@@ -10256,13 +10275,12 @@ var _P28ValidateHourlyForecast = function (json)
 {
     if (!json || json.station !== "KNCCAROL120") return false;
     // Channel/International hourly shows 24 rows in 6 pages of 4.
-    if (!json.hours || json.hours.length !== 24) return false;
-    // The app ignores a file whose generatedAt is older than 2 hours
-    // (the cron re-stages it every 15 min, so a stale file means the
-    // staging broke — fail soft and skip the screen, never show old hours).
+    // TROY 2026-12-19: elapsed hours are trimmed by the loader, so
+    // accept any remaining upcoming hours (at least one full page).
+    if (!json.hours || json.hours.length < 4) return false;
     var _gen = new Date(json.generatedAt);
     if (isNaN(_gen.getTime())) return false;
-    if ((new Date() - _gen) > 2 * 60 * 60 * 1000) return false;
+    if ((new Date() - _gen) > 20 * 60 * 60 * 1000) return false;
     for (var i = 0; i < json.hours.length; i++)
     {
         var h = json.hours[i];
