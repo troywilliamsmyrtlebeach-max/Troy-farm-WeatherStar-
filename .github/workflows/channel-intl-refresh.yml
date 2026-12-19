@@ -57,12 +57,9 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "31 * * * *"
-    - cron: "41 * * * *"
-
+    - cron: "31,36,41,46,51,56 * * * *"
 permissions:
   contents: write
-
 concurrency:
   group: channel-intl-refresh
   cancel-in-progress: false
