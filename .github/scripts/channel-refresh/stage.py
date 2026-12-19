@@ -1081,35 +1081,43 @@ except Exception as _e:
 
 # --- Battaglia: zone-forecast.txt (KEEP if body identical; re-stage otherwise,
 # preserving the staged Expires-line suffix from the live file) ---
-_zraw = open(os.path.join(HF, "zfp_run%d.html" % RUN), "rb").read()
-if _zraw[:2] == b"\x1f\x8b":  # forecast.weather.gov may serve gzip (2026-12-18)
-    import gzip as _gzip
-    _zraw = _gzip.decompress(_zraw)
-zhtml = _zraw.decode("utf-8", "replace")
-zm = re.search(r'<pre[^>]*>(.*?)</pre>', zhtml, re.S)
-assert zm, "no <pre> block in fresh ZFP fetch"
-zlines = zm.group(1).split("\n")
-assert zlines[0] == "" and re.match(r'^\d+$', zlines[1]), "unexpected ZFP pre-block head: %r" % zlines[:3]
-zbody = "\n".join(zlines[2:])
-ncz = re.search(r'NCZ109-(\d{6})-', zbody)
-assert ncz, "NCZ109 section missing from fresh ZFP fetch"
-staged_zfp = open(os.path.join(SRC, "4000-battaglia/zone-forecast.txt")).read()
-assert "NCZ109" in staged_zfp, "NCZ109 section missing from staged ZFP"
-staged_body = "\n".join(staged_zfp.split("\n")[1:])
-_staged_first = staged_zfp.split("\n")[0]
-_suf_m = re.match(r'^Expires:\d{12}(;;\d+)$', _staged_first)
-assert _suf_m, "unexpected staged ZFP first line: %r" % _staged_first
-zfp_suffix = _suf_m.group(1)
-if zbody.rstrip() == staged_body.rstrip():
-    print("zone-forecast.txt KEPT (same issuance, NCZ109-%s-, %s; fresh body identical to staged)" % (ncz.group(1), _staged_first))
+# Dec 18, 2026 FIX: forecast.weather.gov ZFP endpoint returned HTTP 500
+# gzip error pages, crashing the whole refresh after farm staging.
+# Body rule: on zone fetch/parse failure keep the previous staged
+# zone-forecast.txt and continue - never abort, never push broken.
+try:
+    _zraw = open(os.path.join(HF, "zfp_run%d.html" % RUN), "rb").read()
+    if _zraw[:2] == b"\x1f\x8b":  # forecast.weather.gov may serve gzip (2026-12-18)
+        import gzip as _gzip
+        _zraw = _gzip.decompress(_zraw)
+    zhtml = _zraw.decode("utf-8", "replace")
+    zm = re.search(r'<pre[^>]*>(.*?)</pre>', zhtml, re.S)
+    assert zm, "no <pre> block in fresh ZFP fetch"
+    zlines = zm.group(1).split("\n")
+    assert zlines[0] == "" and re.match(r'^\d+$', zlines[1]), "unexpected ZFP pre-block head: %r" % zlines[:3]
+    zbody = "\n".join(zlines[2:])
+    ncz = re.search(r'NCZ109-(\d{6})-', zbody)
+    assert ncz, "NCZ109 section missing from fresh ZFP fetch"
+    staged_zfp = open(os.path.join(SRC, "4000-battaglia/zone-forecast.txt")).read()
+    assert "NCZ109" in staged_zfp, "NCZ109 section missing from staged ZFP"
+    staged_body = "\n".join(staged_zfp.split("\n")[1:])
+    _staged_first = staged_zfp.split("\n")[0]
+    _suf_m = re.match(r'^Expires:\d{12}(;;\d+)$', _staged_first)
+    assert _suf_m, "unexpected staged ZFP first line: %r" % _staged_first
+    zfp_suffix = _suf_m.group(1)
+    if zbody.rstrip() == staged_body.rstrip():
+        print("zone-forecast.txt KEPT (same issuance, NCZ109-%s-, %s; fresh body identical to staged)" % (ncz.group(1), _staged_first))
+        zfp_changed = False
+    else:
+        _zfp_ym = datetime.now(_NY_TZ).strftime("%Y%m")
+        new_zfp = "Expires:" + _zfp_ym + ncz.group(1) + zfp_suffix + "\n" + zbody
+        assert new_zfp.startswith("Expires:" + _zfp_ym + ncz.group(1) + zfp_suffix + "\nFPUS52 KILM "), new_zfp[:60]
+        open(os.path.join(SRC, "4000-battaglia/zone-forecast.txt"), "w").write(new_zfp)
+        print("zone-forecast.txt RE-STAGED (new issuance, NCZ109-%s-, Expires %s%s%s)" % (ncz.group(1), _zfp_ym, ncz.group(1), zfp_suffix))
+        zfp_changed = True
+except Exception as _ze:
+    print("zone-forecast.txt KEPT (fresh ZFP fetch/parse failed: %s - previous staged file kept per body)" % _ze)
     zfp_changed = False
-else:
-    _zfp_ym = datetime.now(_NY_TZ).strftime("%Y%m")
-    new_zfp = "Expires:" + _zfp_ym + ncz.group(1) + zfp_suffix + "\n" + zbody
-    assert new_zfp.startswith("Expires:" + _zfp_ym + ncz.group(1) + zfp_suffix + "\nFPUS52 KILM "), new_zfp[:60]
-    open(os.path.join(SRC, "4000-battaglia/zone-forecast.txt"), "w").write(new_zfp)
-    print("zone-forecast.txt RE-STAGED (new issuance, NCZ109-%s-, Expires %s%s%s)" % (ncz.group(1), _zfp_ym, ncz.group(1), zfp_suffix))
-    zfp_changed = True
 
 # --- Battaglia: re-stage regional-metars.xml + regional-map-metars.xml ---
 # RUN-1003 FIX: the 6-station fetch failed all 3 urllib tries this run
