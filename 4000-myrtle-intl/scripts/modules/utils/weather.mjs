@@ -3,14 +3,34 @@ import { json } from './fetch.mjs';
 const openMeteoAdditionalForecastParameters = '&daily=temperature_2m_max,uv_index_max,temperature_2m_min&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,weather_code,pressure_msl,surface_pressure,cloud_cover,visibility,evapotranspiration,et0_fao_evapotranspiration,vapour_pressure_deficit,uv_index,uv_index_clear_sky,is_day,sunshine_duration,wet_bulb_temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=best_match&timezone=auto';
 const openMeteoAdditionalForecastParametersMarine = '&hourly=wave_height,wind_wave_direction,swell_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period&timezone=auto&forecast_days=1';
 
+// Troy 2026-12-18: pages would not load when Open-Meteo rate-limited (429).
+// Cache + dedupe point fetches, retry once, fall back to last good data.
+const _pointCache = new Map();
 const getPoint = async (lat, lon) => {
-	try {
-		return await json(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}${openMeteoAdditionalForecastParameters}`);
-	} catch (error) {
+	const key = `${lat},${lon}`;
+	if (_pointCache.has(key)) return _pointCache.get(key);
+	const p = (async () => {
+		const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}${openMeteoAdditionalForecastParameters}`;
+		for (let attempt = 0; attempt < 3; attempt++) {
+			try {
+				const data = await json(url);
+				try { localStorage.setItem(`om-point-${key}`, JSON.stringify({ t: Date.now(), data })); } catch (e) { /* ignore */ }
+				return data;
+			} catch (error) {
+				if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+			}
+		}
+		try {
+			const cached = JSON.parse(localStorage.getItem(`om-point-${key}`));
+			if (cached && cached.data) return cached.data;
+		} catch (e) { /* ignore */ }
 		console.log(`Unable to get point ${lat}, ${lon}`);
-		console.error(error);
 		return false;
-	}
+	})();
+	_pointCache.set(key, p);
+	const result = await p;
+	if (!result) _pointCache.delete(key);
+	return result;
 };
 
 const getMarineDataModels = () => {
