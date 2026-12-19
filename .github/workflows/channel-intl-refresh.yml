@@ -58,6 +58,7 @@ on:
         type: boolean
   schedule:
     - cron: "31 * * * *"
+    - cron: "41 * * * *"
 
 permissions:
   contents: write
