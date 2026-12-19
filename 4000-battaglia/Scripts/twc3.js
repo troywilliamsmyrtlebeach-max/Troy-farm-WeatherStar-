@@ -90,6 +90,7 @@ var divHi3;
 var canvasExtendedForecast1;
 var canvasExtendedForecast2;
 var canvasSpcOutlook;
+var canvasDaypartForecast;
 var canvasSunsetCam;
 
 var tblLocalForecast;
@@ -359,14 +360,15 @@ var CanvasTypes = {
     CurrentWeather: 1,
     LatestObservations: 2,
     HourlyForecast: 3,
-    TravelForecast: 4,
-    RegionalForecast1: 5,
-    RegionalForecast2: 6,
-    RegionalObservations: 7,
-    LocalForecast: 8,
-    MarineForecast: 9,
-    ExtendedForecast1: 10,
-    ExtendedForecast2: 11,
+    DaypartForecast: 4,
+    TravelForecast: 5,
+    RegionalForecast1: 6,
+    RegionalForecast2: 7,
+    RegionalObservations: 8,
+    LocalForecast: 9,
+    MarineForecast: 10,
+    ExtendedForecast1: 11,
+    ExtendedForecast2: 12,
     // TROY-FARM SPC outlook screen (2026-11-23): inserted here, between
     // ExtendedForecast2 and Almanac, so manual PREV/NEXT stepping visits
     // it in the same order the auto-play cycle does (cycle slot sits
@@ -378,18 +380,18 @@ var CanvasTypes = {
     // Regional2 6, RegionalObs 7, Local 8, Marine 9, Ext1 10, Ext2 11,
     // SPC 12, Almanac 13, AlmanacTides 14, AirQuality 15, Outlook 16,
     // DailyHistory 17, LocalRadar 18, Hazards 19.
-    SpcOutlook: 12,
-    Almanac: 13,
-    AlmanacTides: 14,
-    AirQuality: 15,
-    Outlook: 16,
-    DailyHistory: 17,
-    LocalRadar: 18,
+    SpcOutlook: 13,
+    Almanac: 14,
+    AlmanacTides: 15,
+    AirQuality: 16,
+    Outlook: 17,
+    DailyHistory: 18,
+    LocalRadar: 19,
     // TROY-FARM Sunset Beach cam (2026-12-12): its own page in the
     // cycle, after Local Radar, so the whole emulator stays full
     // size. Hazards shifts to 20; references are symbolic.
-    SunsetCam: 19,
-    Hazards: 20,
+    SunsetCam: 20,
+    Hazards: 21,
 };
 var _FirstCanvasType = CanvasTypes.Progress;
 var _LastCanvasType = CanvasTypes.Hazards;
@@ -3748,6 +3750,7 @@ setTimeout(() =>
         canvasExtendedForecast1 = $("#canvasExtendedForecast1");
         canvasExtendedForecast2 = $("#canvasExtendedForecast2");
         canvasSpcOutlook = $("#canvasSpcOutlook");
+        canvasDaypartForecast = $("#canvasDaypartForecast");
         canvasSunsetCam = $("#canvasSunsetCam");
 
         tblLocalForecast = $("#tblLocalForecast");
@@ -3821,6 +3824,7 @@ setTimeout(() =>
         WeatherCanvases.push(canvasCurrentWeather);
         WeatherCanvases.push(canvasLatestObservations);
         WeatherCanvases.push(canvasHourlyForecast);
+        WeatherCanvases.push(canvasDaypartForecast);
         WeatherCanvases.push(canvasTravelForecast);
         WeatherCanvases.push(canvasRegionalForecast1);
         WeatherCanvases.push(canvasRegionalForecast2);
@@ -4444,6 +4448,13 @@ var Navigate = function (Offset)
             //window.location.hash = "aHourlyForecast";
             canvasHourlyForecast.scrollIntoView();
             break;
+        case CanvasTypes.DaypartForecast:
+            if (_WeatherParameters.Progress.HourlyForecast != LoadStatuses.Loaded)
+            {
+                if (Offset) { Navigate(Offset); } return;
+            }
+            canvasDaypartForecast.scrollIntoView();
+            break;
         case CanvasTypes.TravelForecast:
             if (_WeatherParameters.Progress.TravelForecast != LoadStatuses.Loaded)
             {
@@ -4634,6 +4645,8 @@ $.fn.scrollIntoView = function ()
     // on first visit and then keeps playing.
     var _hIcons = document.getElementById("divHourlyIcons");
     if (_hIcons) { _hIcons.style.display = (_self[0] && _self[0].id == "canvasHourlyForecast") ? "block" : "none"; _SyncIconOverlay(_hIcons, document.getElementById("canvasHourlyForecast")); }
+    var _dIcons = document.getElementById("divDaypartIcons");
+    if (_dIcons) { _dIcons.style.display = (_self[0] && _self[0].id == "canvasDaypartForecast") ? "block" : "none"; _SyncIconOverlay(_dIcons, document.getElementById("canvasDaypartForecast")); }
     var _tIcons = document.getElementById("divTravelIcons");
     if (_tIcons) { _tIcons.style.display = (_self[0] && _self[0].id == "canvasTravelForecast") ? "block" : "none"; _SyncIconOverlay(_tIcons, document.getElementById("canvasTravelForecast")); }
     var _camOverlay = document.getElementById("divSunsetCam");
@@ -4750,6 +4763,10 @@ var _PlayMsOffsets = {
     HourlyForecast_End: 0,
     HourlyForecast_Length: 34600,
     HourlyForecast_Loaded: false,
+    DaypartForecast_Start: 0,
+    DaypartForecast_End: 0,
+    DaypartForecast_Length: 13000,
+    DaypartForecast_Loaded: false,
     TravelForecast_Start: 0,
     TravelForecast_End: 0,
     // TROY-FARM (2026-11-23): 60s, not 8s — the restored scroll (3s wait,
@@ -4874,8 +4891,13 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     }
     _PlayMsOffsets.HourlyForecast_End = _PlayMsOffsets.HourlyForecast_Start + _PlayMsOffsets.HourlyForecast_Length;
 
+    //DaypartForecast (Troy 2026-12-18, like netbymatt, after Hourly)
+    _PlayMsOffsets.DaypartForecast_Start = _PlayMsOffsets.HourlyForecast_End;
+    _PlayMsOffsets.DaypartForecast_Length = (Progress.HourlyForecast == LoadStatuses.Loaded) ? 13000 : 0;
+    _PlayMsOffsets.DaypartForecast_End = _PlayMsOffsets.DaypartForecast_Start + _PlayMsOffsets.DaypartForecast_Length;
+
     //TravelForecast
-    _PlayMsOffsets.TravelForecast_Start = _PlayMsOffsets.HourlyForecast_End;
+    _PlayMsOffsets.TravelForecast_Start = _PlayMsOffsets.DaypartForecast_End;
     if (Progress.TravelForecast == LoadStatuses.Loaded)
     {
         // TROY-FARM (2026-11-23): 60s so the full 24-city scroll fits
@@ -5288,6 +5310,9 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
             case CanvasTypes.HourlyForecast:
                 _PlayMs = _PlayMsOffsets.HourlyForecast_Start;
                 break;
+            case CanvasTypes.DaypartForecast:
+                _PlayMs = _PlayMsOffsets.DaypartForecast_Start;
+                break;
             case CanvasTypes.TravelForecast:
                 _PlayMs = _PlayMsOffsets.TravelForecast_Start;
                 break;
@@ -5389,6 +5414,11 @@ var UpdatePlayPosition = function ()
         // with the offset for this SubMs, so the rows crawl instead of
         // jumping between pages. The draw is idempotent and cheap.
         _P28DrawHourly(_WeatherParameters, SubMs);
+    }
+    else if (_PlayMs >= _PlayMsOffsets.DaypartForecast_Start && _PlayMs < _PlayMsOffsets.DaypartForecast_End)
+    {
+        _CurrentCanvasType = CanvasTypes.DaypartForecast;
+        _CurrentPosition = _CurrentCanvasType;
     }
     else if (_PlayMs >= _PlayMsOffsets.TravelForecast_Start && _PlayMs < _PlayMsOffsets.TravelForecast_End)
     {
@@ -10183,6 +10213,7 @@ var _P28LoadStagedHourlyForecast = function (WeatherParameters)
             }
             WeatherParameters.HourlyForecast = json;
             PopulateHourlyForecast(WeatherParameters);
+            PopulateDaypartForecast(WeatherParameters);
         },
         error: function ()
         {
@@ -11298,6 +11329,58 @@ var PopulateHourlyForecast = function (WeatherParameters)
     BackGroundImage.onerror = _p28Draw;
     window.setTimeout(_p28Draw, 8000);
     BackGroundImage.src = "images/BackGround3_1.png";
+};
+
+
+// TROY 2026-12-18: Daypart Forecast like netbymatt - next four
+// Morning/Afternoon/Evening/Overnight panels from staged farm hourly.
+var PopulateDaypartForecast = function (WeatherParameters)
+{
+    if (!WeatherParameters || !WeatherParameters.HourlyForecast) return;
+    var hours = WeatherParameters.HourlyForecast.hours;
+    var bg = new Image(); var done=false;
+    var draw=function(){
+        if(done) return; done=true;
+        var canvas=canvasDaypartForecast[0]; if(!canvas) return;
+        var ctx=canvas.getContext("2d",{willReadFrequently:true});
+        try{ctx.drawImage(bg,0,0);}catch(e){}
+        DrawHorizontalGradientSingle(ctx,0,30,500,90,_TopColor1,_TopColor2);
+        DrawTriangle(ctx,"rgb(28, 10, 87)",500,30,450,90,500,90);
+        DrawTitleText(ctx,"Daypart","Forecast");
+        var grad=ctx.createLinearGradient(0,110,0,400);
+        grad.addColorStop(0,"#001040");grad.addColorStop(0.4,"#102080");grad.addColorStop(1,"#001040");
+        ctx.fillStyle=grad;ctx.fillRect(0,110,640,290);
+        // ET now
+        var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit'}).formatToParts(new Date()).reduce(function(a,p){a[p.type]=p.value;return a;},{});
+        var now=new Date(+parts.year,+parts.month-1,+parts.day,+parts.hour);
+        var dps=[{name:"MORNING",hour:9},{name:"AFTERNOON",hour:15},{name:"EVENING",hour:20},{name:"OVERNIGHT",hour:2}];
+        var cand=[];
+        for(var d=0;d<=2;d++) dps.forEach(function(dp){cand.push({name:dp.name,hour:dp.hour,when:new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,dp.hour)});});
+        cand.sort(function(a,b){return a.when-b.when;});
+        var next=cand.filter(function(c){return c.when.getTime()>=now.getTime()-30*60000;}).slice(0,4);
+        var div=document.getElementById("divDaypartIcons");
+        if(div){div.innerHTML="";div.style.display=(typeof _CurrentCanvasType!=="undefined"&&_CurrentCanvasType==CanvasTypes.DaypartForecast)?"block":"none";_SyncIconOverlay(div,canvas);}
+        next.forEach(function(dp,i){
+            var idx=Math.round((dp.when-now)/3600000);
+            var row=hours[Math.max(0,Math.min(idx,hours.length-1))];
+            var x=80+i*160;
+            if(dp.when.getDate()!==now.getDate()) DrawText(ctx,"Star4000","20px","#FFFFFF",x,140,dp.when.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase(),2,"center");
+            DrawText(ctx,"Star4000","22px","#FFFF00",x,168,dp.name,2,"center");
+            DrawText(ctx,"Star4000 Large","44px","#FFFF00",x,300,Math.round(row.tempF)+"\u00B0",3,"center");
+            var cond=(row.shortForecast||"").replace("Partly Cloudy","P Cloudy").replace("Mostly Cloudy","M Cloudy");
+            DrawText(ctx,"Star4000","20px","#FFFFFF",x,335,cond,2,"center");
+            if(row.pop>=20) DrawText(ctx,"Star4000","20px","#00FFFF",x,365,"RAIN "+Math.round(row.pop)+"%",2,"center");
+            if(div){
+                var img=document.createElement("img");
+                img.src=_P28HourlyIconUrl(row.iconCode,row.isDaytime);
+                img.style.cssText="position:absolute;left:"+x+"px;top:225px;width:90px;height:80px;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;";
+                div.appendChild(img);
+            }
+        });
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,402,640,3);
+        UpdateWeatherCanvas(WeatherParameters,canvasDaypartForecast);
+    };
+    bg.onload=draw;bg.onerror=draw;window.setTimeout(draw,8000);bg.src="images/BackGround3_1.png";
 };
 
 
@@ -14287,6 +14370,30 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                 },
                 error: function (xhr, error, errorThrown)
                 {
+                    // TROY 2026-12-18: forecast.weather.gov DWML has no CORS,
+                    // so every regional city was dropped and maps were blank.
+                    // Fall back to Open-Meteo (CORS) for this city.
+                    var _omUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + RegionalCity.Latitude + "&longitude=" + RegionalCity.Longitude + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=3";
+                    $.ajax({ type:"GET", url:_omUrl, dataType:"json", cache:false,
+                        success:function(j){
+                            try{
+                                var code=j.current.weather_code, day=j.current.is_day==1;
+                                var ic = code==0?"skc":code==1?"few":code==2?"sct":code==3?"ovc":(code==45||code==48)?"fog":(code>=51&&code<=57)?"light_drizzle":(code>=61&&code<=67)?"rain":(code>=71&&code<=77)?"snow":(code>=80&&code<=82)?"rain_showers":(code==85||code==86)?"snow_showers":code>=95?"tsra":"sct";
+                                var icon=_P28HourlyIconUrl(ic,day);
+                                var CityXY=GetXYForCity(RegionalCity,maxLat,minLon);
+                                if(TomorrowForecast1==true||TomorrowForecast2==true){
+                                    var di=(TomorrowForecast2==true&&new Date().getHours()>=12)?1:0;
+                                    RegionalForecastCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherTravelForecast:{Icon:icon,Conditions:ic,MaximumTemperature:Math.round(j.daily.temperature_2m_max[di]),MinimumTemperature:Math.round(j.daily.temperature_2m_min[di]),MaximumTemperatureC:(j.daily.temperature_2m_max[di]-32)*5/9,MinimumTemperatureC:(j.daily.temperature_2m_min[di]-32)*5/9}});
+                                } else {
+                                    if(!WeatherParameters.RegionalObservationsCities) WeatherParameters.RegionalObservationsCities=[];
+                                    WeatherParameters.RegionalObservationsCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherCurrentConditions:{Icon:icon,Conditions:ic,Temperature:Math.round(j.current.temperature_2m),TemperatureC:(j.current.temperature_2m-32)*5/9}});
+                                }
+                                Count++; if(Count==Total) PopulateRegionalMap();
+                            }catch(e){ Total--; if(Count==Total) PopulateRegionalMap(); }
+                        },
+                        error:function(){ Total--; if(Count==Total) PopulateRegionalMap(); }
+                    });
+                    return;
                     console.error("GetRegionalMapCity DWML failed: " + errorThrown + " (" + Url + ")");
 
                     for (var RegionalCityIndex = 0; RegionalCityIndex < RegionalCities.length; RegionalCityIndex++)

@@ -14,7 +14,7 @@
     <script type="text/javascript" src="Scripts/Timer.js?v=86"></script>
     <script type="text/javascript" src="Scripts/metars.js"></script>
     <!--<script type="text/javascript" src="Scripts/timemachine.min.js"></script>-->
-    <script type="text/javascript" src="Scripts/twc3.js?v=147"></script>
+    <script type="text/javascript" src="Scripts/twc3.js?v=148"></script>
 </head>
 <body>
 
@@ -37,6 +37,7 @@
     <a name="aCurrentWeather"><canvas id="canvasCurrentWeather" width="640" height="480"></canvas></a>
     <a name="aLatestObservations"><canvas id="canvasLatestObservations" width="640" height="480"></canvas></a>
     <a name="aHourlyForecast"><canvas id="canvasHourlyForecast" width="640" height="480"></canvas></a>
+    <a name="aDaypartForecast"><canvas id="canvasDaypartForecast" width="640" height="480"></canvas></a>
     <a name="aTravelForecast"><canvas id="canvasTravelForecast" width="640" height="480"></canvas></a>
     <a name="aRegionalForecast1"><canvas id="canvasRegionalForecast1" width="640" height="480"></canvas></a>
     <a name="aRegionalForecast2"><canvas id="canvasRegionalForecast2" width="640" height="480"></canvas></a>
@@ -54,7 +55,7 @@
     <a name="aAirQuality"><canvas id="canvasAirQuality" width="640" height="480"></canvas></a>
     <a name="aLocalRadar"><canvas id="canvasLocalRadar" width="640" height="480"></canvas></a>
     <a name="aSunsetCam"><canvas id="canvasSunsetCam" width="640" height="480"></canvas></a>
-    <div id="divHourlyIcons" style="display:none;position:absolute;left:0;top:0;width:640px;height:480px;overflow:hidden;clip-path:inset(110px 0 80px 0);z-index:10001;transform-origin:0 0;pointer-events:none;"></div><div id="divTravelIcons" style="display:none;position:absolute;left:0;top:0;width:640px;height:480px;overflow:hidden;clip-path:inset(110px 0 81px 0);z-index:10001;transform-origin:0 0;pointer-events:none;"></div><div id="divSunsetCam"><img id="imgSunsetCamStill" alt="Sunset Beach Waterway and Bridge Webcam live still" style="display:none;width:100%;height:100%;object-fit:contain"><iframe id="iframeSunsetCam" title="Sunset Beach Waterway and Bridge Webcam" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div id="divHourlyIcons" style="display:none;position:absolute;left:0;top:0;width:640px;height:480px;overflow:hidden;clip-path:inset(110px 0 80px 0);z-index:10001;transform-origin:0 0;pointer-events:none;"></div><div id="divDaypartIcons" style="display:none;position:absolute;left:0;top:0;width:640px;height:480px;overflow:hidden;z-index:10001;transform-origin:0 0;pointer-events:none;"></div><div id="divTravelIcons" style="display:none;position:absolute;left:0;top:0;width:640px;height:480px;overflow:hidden;clip-path:inset(110px 0 81px 0);z-index:10001;transform-origin:0 0;pointer-events:none;"></div><div id="divSunsetCam"><img id="imgSunsetCamStill" alt="Sunset Beach Waterway and Bridge Webcam live still" style="display:none;width:100%;height:100%;object-fit:contain"><iframe id="iframeSunsetCam" title="Sunset Beach Waterway and Bridge Webcam" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     <a name="aHazards"><canvas id="canvasHazards" width="640" height="480"></canvas></a>
 
     <audio id="audMusic" type="audio/mp3" src=""></audio>
