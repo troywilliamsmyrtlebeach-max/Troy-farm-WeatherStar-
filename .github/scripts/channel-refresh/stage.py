@@ -100,8 +100,8 @@ print("source farm-data.json files match live HEAD (or adopted manual vis/ceilin
 _OVR_PATH = os.path.join(REPO_ROOT, ".github", "sky_override.json")
 _OVR_TTL_H = 3.0
 _EYE_MAP = {"Fair": ("Fair", 1), "Sunny": ("Sunny", 0), "Clear": ("Clear", 0),
-            "Partly cloudy": ("Partly cloudy", 2), "Mostly cloudy": ("Mostly cloudy", 3),
-            "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 3), "Variably Cloudy": ("Variably Cloudy", 4),
+            "Partly cloudy": ("Partly cloudy", 2), "Mostly cloudy": ("Mostly cloudy", 5),
+            "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 5), "Variably Cloudy": ("Variably Cloudy", 4),
             "Cloudy": ("Cloudy", 3), "Overcast": ("Overcast", 30), "Fog": ("Fog", 45), "Light Rain": ("Light Rain", 61), "Rain": ("Rain", 63),
             "Heavy Rain": ("Heavy Rain", 65), "Light Snow": ("Light Snow", 71),
             "Snow": ("Snow", 73), "Heavy Snow": ("Heavy Snow", 75),
@@ -434,7 +434,7 @@ WM_WORD, WM_CT = None, None
 _WM_MAP = {"clear": ("Clear", 0), "sunny": ("Sunny", 0), "fair": ("Fair", 1),
            "mostly clear": ("Fair", 1), "a few clouds": ("Fair", 1),
            "partly cloudy": ("Partly cloudy", 2),
-           "mostly cloudy": ("Mostly cloudy", 3),
+           "mostly cloudy": ("Mostly cloudy", 5),
            "variably cloudy": ("Variably Cloudy", 4),
            "cloudy": ("Cloudy", 3), "overcast": ("Overcast", 30),
            "fog": ("Fog", 45), "fog and mist": ("Fog", 45), "mist": ("Fog", 45)}
@@ -473,7 +473,7 @@ def _om_cover_word(_cover, _low=None, _mid=None, _high=None):
     if _cover >= 88:
         _w, _ct = ("Cloudy", 3)
     elif _cover >= 51:
-        _w, _ct = ("Mostly cloudy", 3)
+        _w, _ct = ("Mostly cloudy", 5)
     elif _cover >= 26:
         _w, _ct = ("Partly cloudy", 2)
     elif _cover >= 11:
@@ -533,7 +533,7 @@ try:
 except Exception as _om_e:
     print("OPEN-METEO farm sky fetch failed (%r) - keeping previously staged sky" % (_om_e,))
 SKY_MAP = {"Clear": ("Clear", 0), "Sunny": ("Sunny", 0), "Fair": ("Fair", 1),
-           "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 3), "Variably Cloudy": ("Variably Cloudy", 4),
+           "Partly Cloudy": ("Partly cloudy", 2), "Mostly Cloudy": ("Mostly cloudy", 5), "Variably Cloudy": ("Variably Cloudy", 4),
            "Cloudy": ("Cloudy", 3), "Overcast": ("Overcast", 30)}
 # RUN-762 FIX: WunderMap can serve a present-weather title with no
 # cloud-cover mapping (this run: 'Showers in Vicinity', icon
@@ -699,7 +699,7 @@ elif _OM_OK and _OM_WORD is not None:
 else:
     _prev_ct = json.load(open(os.path.join(CLONE, "4000-battaglia/farm-data.json")))["conditionText"]
     _obs_est2 = datetime.now(_NY_TZ)
-    _ct_word = {0: ("Sunny" if 6 <= _obs_est2.hour < 18 else "Clear"), 1: "Fair", 2: "Partly cloudy", 3: "Mostly cloudy", 4: "Variably Cloudy", 45: "Fog", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 71: "Light Snow", 73: "Snow", 75: "Heavy Snow", 95: "Thunderstorm", 99: "Thunderstorm"}.get(_prev_ct)
+    _ct_word = {0: ("Sunny" if 6 <= _obs_est2.hour < 18 else "Clear"), 1: "Fair", 2: "Partly cloudy", 3: "Cloudy", 5: "Mostly cloudy", 4: "Variably Cloudy", 45: "Fog", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 71: "Light Snow", 73: "Snow", 75: "Heavy Snow", 95: "Thunderstorm", 99: "Thunderstorm"}.get(_prev_ct)
     assert _ct_word is not None, "previously staged conditionText %r has no sky-word mapping" % (_prev_ct,)
     SKY_WORD, CONDITION_TEXT = _ct_word, _prev_ct
     _SKY_SRC = "previously staged sky kept (Open-Meteo unavailable; no airport/town substitution)"
@@ -911,7 +911,7 @@ else:
     print("NOTE: Open-Meteo cloud cover unavailable - carrying previous staged cloudCover %s" % (CLOUD_COVER,))
 # Troy 2026-12-15: displayed cloud-cover % must always match the staged sky word
 # (Partly Cloudy is never 100%). Clamp the model % into the word's range.
-_CC_RANGE = {0:(0,10),1:(11,25),2:(26,50),3:(51,87),30:(88,100),45:(88,100),61:(88,100),63:(88,100),65:(88,100),71:(88,100),73:(88,100),75:(88,100),95:(88,100)}
+_CC_RANGE = {0:(0,10),1:(11,25),2:(26,50),5:(51,87),3:(88,100),30:(88,100),45:(88,100),61:(88,100),63:(88,100),65:(88,100),71:(88,100),73:(88,100),75:(88,100),95:(88,100)}
 if CLOUD_COVER is not None and CONDITION_TEXT in _CC_RANGE:
     _lo,_hi=_CC_RANGE[CONDITION_TEXT]
     _clamped=max(_lo,min(_hi,CLOUD_COVER))
