@@ -4623,6 +4623,10 @@ $.fn.scrollIntoView = function ()
     // TROY-FARM Sunset Beach cam overlay: the YouTube iframe sits over
     // the cam canvas only while that page is showing; src loads lazily
     // on first visit and then keeps playing.
+    var _hIcons = document.getElementById("divHourlyIcons");
+    if (_hIcons) _hIcons.style.display = (_self[0] && _self[0].id == "canvasHourlyForecast") ? "block" : "none";
+    var _tIcons = document.getElementById("divTravelIcons");
+    if (_tIcons) _tIcons.style.display = (_self[0] && _self[0].id == "canvasTravelForecast") ? "block" : "none";
     var _camOverlay = document.getElementById("divSunsetCam");
     if (_camOverlay)
     {
@@ -11221,47 +11225,23 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         DrawText(context, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
 
         var _hourlyIconUrl = _P28HourlyIconUrl(_row.iconCode, _row.isDaytime);
-        if (_hourlyIconUrl)
+        // TROY 2026-12-18: original netbymatt animation - real
+        // animated GIF <img> in its own 70px spot, browser animates
+        // it smooth, no canvas redraw blink, no overlay overlap.
+        var _hDiv = document.getElementById("divHourlyIcons");
+        if (_hDiv && _hourlyIconUrl)
         {
-            (function (_iconUrl, _iconTop, _iconRow, _iconIndex)
+            _hDiv.style.display = "block";
+            while (_hDiv.children.length <= i)
             {
-                // TROY 2026-12-18: original netbymatt animation -
-                // play the GIF's own frames via SuperGif on an
-                // offscreen canvas (cached per icon), no custom
-                // motion overlay drawn on top (it overlapped).
-                var _gif = _P28IconCache[_iconUrl];
-                if (!_gif)
-                {
-                    var _off = document.createElement("canvas");
-                    _off.width = 70; _off.height = 64;
-                    _gif = new SuperGif({ src: _iconUrl, loop_delay: 100, auto_play: true, canvas: _off, x: 0, y: 0, max_width: 70, max_height: 64 });
-                    _P28IconCache[_iconUrl] = _gif;
-                    _gif.load(function () { _P28DrawHourly(WeatherParameters, _P28LastSubMs); });
-                }
-                var _img = (typeof _gif.get_canvas === "function") ? _gif.get_canvas() : null;
-                if (_img && _img.width > 0)
-                {
-                    _img.naturalWidth = _img.width; _img.naturalHeight = _img.height;
-                    // Natural size, hard-confined to the original
-                    // 70px icon box (x255..325): scale down only if
-                    // a file is wider/taller, so it can never reach
-                    // the hour text (ends <=x198) or TEMP (x355).
-                    var _scale = Math.min(1, 70 / _img.naturalWidth, 64 / _img.naturalHeight);
-                    var _dw = Math.round(_img.naturalWidth * _scale);
-                    var _dh = Math.round(_img.naturalHeight * _scale);
-                    var _dx = 290 - Math.floor(_dw / 2);
-                    var _dy = _iconTop + 20 - Math.floor(_dh / 2);
-                    context.drawImage(_img, _dx, _dy, _dw, _dh);
-                    // TROY-FARM 2026-12-12 (Troy: sun shine across
-                    // like Travel Forecast, rain moving): canvas
-                    // drawImage only paints a GIF's first frame, so
-                    // draw the motion on top, clipped to the 70px
-                    // icon box — sun shine sweep + turning rays,
-                    // rain falling under the cloud, snow, lightning,
-                    // cloud drift. Header redrawn last, no overlap.
-                    // No overlay: original GIF animation only.
-                }
-            })(_hourlyIconUrl, _top, _row, i);
+                var _nImg = document.createElement("img");
+                _nImg.style.cssText = "position:absolute;left:290px;max-width:70px;max-height:64px;transform:translate(-50%,-50%);pointer-events:none;";
+                _hDiv.appendChild(_nImg);
+            }
+            var _hImg = _hDiv.children[i];
+            if (_hImg.getAttribute("src") !== _hourlyIconUrl) _hImg.src = _hourlyIconUrl;
+            _hImg.style.top = (_top + 20) + "px";
+            _hImg.style.display = "block";
         }
     }
     context.restore();
@@ -12256,6 +12236,23 @@ var PopulateTravelCities = function (WeatherParameters)
                 }
 
                 context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY, 640, 289, 0, 110, 640, 289);
+                var _tDiv = document.getElementById("divTravelIcons");
+                if (_tDiv)
+                {
+                    _tDiv.style.display = "block";
+                    for (var _ti2 = 0; _ti2 < _TravelIconMotion.length; _ti2++)
+                    {
+                        var _tImg = _tDiv.children[_ti2];
+                        if (!_tImg)
+                        {
+                            _tImg = document.createElement("img");
+                            _tImg.style.cssText = "position:absolute;left:353px;max-width:47px;max-height:40px;transform:translate(-50%,-50%);pointer-events:none;";
+                            _tDiv.appendChild(_tImg);
+                        }
+                        if (_tImg.getAttribute("src") !== _TravelIconMotion[_ti2].icon) _tImg.src = _TravelIconMotion[_ti2].icon;
+                        _tImg.style.top = (110 + _TravelIconMotion[_ti2].y + 20 - _UpdateTravelCitiesY) + "px";
+                    }
+                }
                 // TROY-FARM 2026-12-12: sun shine / rain motion on
                 // Travel icons too, clipped to each icon box; the
                 // copy above repaints first so motion never smears.
@@ -12363,25 +12360,12 @@ var PopulateTravelCities = function (WeatherParameters)
                 }
                 else
                 {
-                    _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 28 });
-                    var gifIcon = new SuperGif({
-                        src: WeatherTravelForecast.Icon,
-                        loop_delay: 100,
-                        auto_play: true,
-                        canvas: cnvTravelCitiesScroll[0],
-                        x: 330,
-                        y: y - 28,
-                        max_width: 47,
-                    });
-
-                    gifIcon.load(function ()
-                    {
-                        Counter++;
-                        if (Counter == MaxIcons)
-                        {
-                            DrawTravelCities();
-                        };
-                    });
+                    _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 28, icon: WeatherTravelForecast.Icon });
+                    // TROY 2026-12-18: DOM animated GIF icons
+                    // (original netbymatt way), no canvas SuperGif
+                    // blink/overlap.
+                    Counter++;
+                    if (Counter == MaxIcons) DrawTravelCities();
                 }
             }
             else
