@@ -1,18 +1,18 @@
-Expires:202612200045;;684003
-FPUS52 KILM 191140
+Expires:202612200300;;684003
+FPUS52 KILM 191351
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-NCZ106-200045-
+NCZ106-200300-
 Coastal Pender-
 Including the city of Surf City
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Partly sunny this morning, then clearing. Highs in the
-lower 50s. North winds 10 to 15 mph.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. North
+winds 10 to 15 mph.
 .TONIGHT...Clear. Lows in the lower 30s. North winds 5 to 10 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. Northwest winds around
 5 mph.
@@ -38,13 +38,13 @@ partly sunny. A 50 percent chance of showers. Highs in the upper
 
 $$
 
-NCZ105-200045-
+NCZ105-200300-
 Inland Pender-
 Including the city of Burgaw
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Partly sunny this morning, then clearing. Highs in the
-lower 50s. North winds 5 to 10 mph.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. North
+winds 5 to 10 mph.
 .TONIGHT...Clear. Lows in the upper 20s. Northwest winds around
 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. Northwest winds around
@@ -70,14 +70,14 @@ partly sunny. A 50 percent chance of showers. Highs in the upper
 
 $$
 
-NCZ108-200045-
+NCZ108-200300-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds 10 to
-15 mph.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. North
+winds 10 to 15 mph.
 .TONIGHT...Clear. Lows in the lower 30s. North winds 10 to
 15 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. Northwest winds 5 to
@@ -103,15 +103,15 @@ showers. Near steady temperature in the lower 50s.
 
 $$
 
-NCZ107-200045-
+NCZ107-200300-
 Inland New Hanover-
 Including the city of Wilmington
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds 5 to
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. North
+winds 5 to 10 mph.
+.TONIGHT...Clear. Lows in the upper 20s. Northwest winds 5 to
 10 mph.
-.TONIGHT...Clear. Lows in the upper 20s. Northwest winds around
-5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. Northwest winds around
 5 mph.
 .SUNDAY NIGHT...Clear. Lows in the mid 30s. Southwest winds
@@ -136,14 +136,16 @@ temperature in the lower 50s.
 
 $$
 
-NCZ110-200045-
+NCZ110-200300-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Sunny. Highs in the mid 50s. North winds 10 to 15 mph.
-.TONIGHT...Clear. Lows in the lower 30s. North winds 5 to 10 mph.
+.REST OF TODAY...Mostly sunny. Highs in the mid 50s. North winds
+10 to 15 mph.
+.TONIGHT...Clear. Lows in the lower 30s. North winds 10 to
+15 mph.
 .SUNDAY...Sunny. Highs in the mid 50s. Northwest winds 5 to
 10 mph, becoming west in the afternoon.
 .SUNDAY NIGHT...Mostly clear. Lows around 40. West winds 5 to
@@ -168,14 +170,14 @@ showers. Near steady temperature in the lower 50s.
 
 $$
 
-NCZ109-200045-
+NCZ109-200300-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the mid 50s. North winds 5 to
-10 mph.
+.REST OF TODAY...Mostly sunny. Highs in the mid 50s. Northeast
+winds around 5 mph, becoming northwest this afternoon.
 .TONIGHT...Clear. Lows in the upper 20s. North winds around
 5 mph.
 .SUNDAY...Sunny. Highs in the mid 50s. Northwest winds around
@@ -204,13 +206,13 @@ temperature in the lower 50s.
 
 $$
 
-NCZ096-200045-
+NCZ096-200300-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. North
+winds 5 to 10 mph.
 .TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
 5 mph.
 .SUNDAY...Sunny. Highs in the mid 50s. Northwest winds around
@@ -237,14 +239,14 @@ temperature around 50.
 
 $$
 
-NCZ099-200045-
+NCZ099-200300-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Partly sunny this morning, then clearing. Highs in the
-lower 50s. North winds 5 to 10 mph.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. Northeast
+winds around 5 mph, becoming northwest this afternoon.
 .TONIGHT...Clear. Lows in the upper 20s. Northwest winds around
 5 mph.
 .SUNDAY...Sunny. Highs in the mid 50s. Northwest winds around
@@ -269,13 +271,13 @@ temperature in the lower 50s.
 
 $$
 
-NCZ087-200045-
+NCZ087-200300-
 Robeson-
 Including the city of Lumberton
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Partly sunny. Highs in the upper 40s. North winds 5 to
-10 mph.
+.REST OF TODAY...Mostly sunny. Highs in the upper 40s. North
+winds 5 to 10 mph.
 .TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. Northwest winds around
@@ -303,13 +305,14 @@ temperature around 50.
 
 $$
 
-SCZ054-200045-
+SCZ054-200300-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Sunny. Highs in the mid 50s. North winds 5 to 10 mph.
+.REST OF TODAY...Sunny. Highs in the mid 50s. North winds 5 to
+10 mph.
 .TONIGHT...Clear. Lows in the lower 30s. North winds 5 to 10 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. Northwest winds around
 5 mph, becoming west in the afternoon.
@@ -334,13 +337,13 @@ temperature in the lower 50s.
 
 $$
 
-SCZ058-200045-
+SCZ058-200300-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph, becoming northwest this afternoon.
+.REST OF TODAY...Sunny. Highs in the lower 50s. North winds
+around 5 mph, becoming northwest this afternoon.
 .TONIGHT...Clear. Lows in the upper 20s. Northwest winds around
 5 mph.
 .SUNDAY...Sunny. Highs in the mid 50s. Northwest winds around
@@ -368,13 +371,13 @@ temperature in the lower 50s.
 
 $$
 
-SCZ059-200045-
+SCZ059-200300-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. Northeast winds
-around 5 mph, becoming northwest this afternoon.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. Northeast
+winds around 5 mph, becoming northwest this afternoon.
 .TONIGHT...Clear. Lows in the upper 20s. North winds around 5 mph
 in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the mid 50s. Northwest winds around
@@ -402,12 +405,13 @@ temperature in the lower 50s.
 
 $$
 
-SCZ056-200045-
+SCZ056-200300-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Sunny. Highs in the mid 50s. North winds 5 to 10 mph.
+.REST OF TODAY...Sunny. Highs in the mid 50s. North winds 5 to
+10 mph.
 .TONIGHT...Clear. Lows in the lower 30s. North winds 5 to 10 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds around
 5 mph, becoming west in the afternoon.
@@ -435,12 +439,12 @@ temperature in the lower 50s.
 
 $$
 
-SCZ055-200045-
+SCZ055-200300-
 Inland Georgetown-
 Including the city of Andrews
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds 5 to
+.REST OF TODAY...Sunny. Highs in the lower 50s. North winds 5 to
 10 mph.
 .TONIGHT...Clear. Lows in the upper 20s. North winds around 5 mph
 in the evening, becoming light and variable.
@@ -469,13 +473,13 @@ temperature in the lower 50s.
 
 $$
 
-SCZ024-200045-
+SCZ024-200300-
 Dillon-
 Including the city of Dillon
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Partly sunny. Highs in the upper 40s. Northeast winds
-around 5 mph, becoming north this afternoon.
+.REST OF TODAY...Mostly sunny. Highs in the upper 40s. Northeast
+winds around 5 mph, becoming north this afternoon.
 .TONIGHT...Clear. Lows in the mid 20s. North winds around 5 mph
 in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the lower 50s. West winds around 5 mph,
@@ -503,15 +507,15 @@ temperature in the upper 40s.
 
 $$
 
-SCZ033-200045-
+SCZ033-200300-
 Marion-
 Including the cities of Marion and Mullins
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs around 50. Northeast winds around
-5 mph, becoming northwest this afternoon.
-.TONIGHT...Clear. Lows in the mid 20s. North winds around 5 mph
-in the evening, becoming light and variable.
+.REST OF TODAY...Mostly sunny. Highs around 50. North winds
+around 5 mph, becoming northwest this afternoon.
+.TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
+5 mph in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the mid 50s. Light and variable winds,
 becoming southwest around 5 mph in the afternoon.
 .SUNDAY NIGHT...Mostly clear. Lows in the lower 30s. Southwest
@@ -537,13 +541,13 @@ temperature around 50.
 
 $$
 
-SCZ032-200045-
+SCZ032-200300-
 Florence-
 Including the city of Florence
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs around 50. Northeast winds around
-5 mph, becoming northwest this afternoon.
+.REST OF TODAY...Mostly sunny. Highs around 50. North winds 5 to
+10 mph.
 .TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
 5 mph in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the mid 50s. Light and variable winds,
@@ -571,13 +575,13 @@ temperature around 50.
 
 $$
 
-SCZ039-200045-
+SCZ039-200300-
 Williamsburg-
 Including the city of Kingstree
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph, becoming northwest around 5 mph this afternoon.
+.REST OF TODAY...Mostly sunny. Highs in the lower 50s. North
+winds 5 to 10 mph.
 .TONIGHT...Clear. Lows in the upper 20s. North winds around 5 mph
 in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the mid 50s. Light and variable winds.
@@ -604,13 +608,14 @@ temperature around 50.
 
 $$
 
-SCZ017-200045-
+SCZ017-200300-
 Marlboro-
 Including the cities of Bennettsville and McColl
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly cloudy this morning, then becoming mostly sunny.
-Highs in the upper 40s. North winds 5 to 10 mph.
+.REST OF TODAY...Mostly cloudy early this morning, then clearing.
+A slight chance of rain showers early this morning. Highs in the
+upper 40s. North winds 5 to 10 mph. Chance of rain 20 percent.
 .TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
 5 mph in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the mid 50s. West winds around 5 mph.
@@ -635,14 +640,14 @@ temperature in the upper 40s.
 
 $$
 
-SCZ023-200045-
+SCZ023-200300-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-640 AM EST Sat Dec 19 2026
+851 AM EST Sat Dec 19 2026
 
-.TODAY...Mostly cloudy this morning, then becoming mostly sunny.
-Highs in the upper 40s. North winds 5 to 10 mph.
+.REST OF TODAY...Mostly sunny. Highs in the upper 40s. North
+winds 5 to 10 mph.
 .TONIGHT...Clear. Lows in the mid 20s. Northwest winds around
 5 mph in the evening, becoming light and variable.
 .SUNDAY...Sunny. Highs in the mid 50s. Southwest winds around
