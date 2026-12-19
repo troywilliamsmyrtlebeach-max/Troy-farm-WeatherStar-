@@ -7487,9 +7487,28 @@ var PopulateCurrentConditions = function (WeatherParameters)
         //BackGroundImage.src = "images/BackGround1_" + _Themes.toString() + ".png";
     };
 
+    // TROY 2026-12-19 (hero blink): every data refresh created a NEW
+    // SuperGif hero player without stopping the old one. Both kept
+    // drawing to the same canvas box, so when the sky changed
+    // (Sunny -> Partly Cloudy) the old sun and new sun/cloud took
+    // turns painting — the icon blinked on Troy's TV. Stop the
+    // previous player and ignore stale load callbacks so exactly
+    // one hero player ever draws.
+    window._HeroGifGeneration = (window._HeroGifGeneration || 0) + 1;
+    var _heroGen = window._HeroGifGeneration;
+    if (window._HeroGifIcon && window._HeroGifIcon.pause)
+    {
+        try { window._HeroGifIcon.pause(); } catch (e) { }
+    }
+    window._HeroGifIcon = null;
+    var _DrawCurrentConditionsOnce = function ()
+    {
+        if (_heroGen !== window._HeroGifGeneration) return;
+        DrawCurrentConditions();
+    };
     if (_DontLoadGifs == true || WeatherCurrentConditions.Icon == "")
     {
-        DrawCurrentConditions();
+        _DrawCurrentConditionsOnce();
     }
     else
     {
@@ -7503,7 +7522,8 @@ var PopulateCurrentConditions = function (WeatherParameters)
             max_width: 126,
             target_width: 126,
         });
-        gifIcon.load(DrawCurrentConditions);
+        window._HeroGifIcon = gifIcon;
+        gifIcon.load(_DrawCurrentConditionsOnce);
     }
 };
 
