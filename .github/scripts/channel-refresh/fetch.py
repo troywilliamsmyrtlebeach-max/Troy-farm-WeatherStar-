@@ -29,7 +29,7 @@ UA = "Muse-WeatherStar-Channel (Troy farm CALABASH-FARM AT BRUNSWICK; public NWS
 def fetch(url, path, tries=3, min_bytes=1000, accept=None):
     last = ""
     for i in range(tries):
-        cmd = ["curl", "-sS", "--max-time", "120", "-A", UA, "-o", path]
+        cmd = ["curl", "-sS", "--compressed", "--max-time", "120", "-A", UA, "-o", path]
         if accept:
             cmd += ["-H", f"Accept: {accept}"]
         cmd.append(url)
@@ -110,7 +110,7 @@ fetch("https://aviationweather.gov/api/data/metar?ids=KHYW,KLBT,KMYR,KSUT,KCRE,K
       os.path.join(HF, "regional-metars_run%d.xml" % RUN))
 _map_url = "https://aviationweather.gov/api/data/metar?format=xml&hours=1&bbox=31.8004,-84.3151,36.0396,-73.8249"
 _map_path = os.path.join(HF, "regional-map-metars_run%d.xml" % RUN)
-_r = subprocess.run(["curl", "-sS", "--max-time", "120", "--retry", "3", "--retry-all-errors",
+_r = subprocess.run(["curl", "-sS", "--compressed", "--max-time", "120", "--retry", "3", "--retry-all-errors",
                      "-A", UA, "-o", _map_path, _map_url], capture_output=True, text=True)
 if _r.returncode == 0 and os.path.exists(_map_path) and os.path.getsize(_map_path) > 100000:
     print("OK curl bbox -> %s %d bytes" % (os.path.basename(_map_path), os.path.getsize(_map_path)), flush=True)

@@ -1081,7 +1081,11 @@ except Exception as _e:
 
 # --- Battaglia: zone-forecast.txt (KEEP if body identical; re-stage otherwise,
 # preserving the staged Expires-line suffix from the live file) ---
-zhtml = open(os.path.join(HF, "zfp_run%d.html" % RUN)).read()
+_zraw = open(os.path.join(HF, "zfp_run%d.html" % RUN), "rb").read()
+if _zraw[:2] == b"\x1f\x8b":  # forecast.weather.gov may serve gzip (2026-12-18)
+    import gzip as _gzip
+    _zraw = _gzip.decompress(_zraw)
+zhtml = _zraw.decode("utf-8", "replace")
 zm = re.search(r'<pre[^>]*>(.*?)</pre>', zhtml, re.S)
 assert zm, "no <pre> block in fresh ZFP fetch"
 zlines = zm.group(1).split("\n")
