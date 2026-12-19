@@ -3,9 +3,11 @@
 Troy's Dec 11, 2026 source decision: current farm conditions come from the
 NWS OSOILM exact CALABASH-FARM AT BRUNSWICK row, scheduled hourly at :31
 (after the station posts around :26), with manual workflow dispatch retained
-as backup. Weather Underground is not fetched for current conditions. Sky
-remains Troy's 3-hour eye override first, otherwise farm-point Open-Meteo
-cloud cover with the thin-cirrus cap and the existing GOES freshness cross-
+as backup. Weather Underground is not fetched for current conditions numbers. Sky
+remains Troy's 3-hour eye override first, otherwise (Dec 19, 2026, Troy's
+word) his WunderMap current sky condition for KNCCAROL120, falling back to
+farm-point Open-Meteo cloud cover if WunderMap cannot be read, with the
+existing GOES freshness cross-
 check; visibility/ceiling retain the existing KCRE exception. A partial/MM
 or >3-hour-old OSOILM row aborts before farm-data is written, leaving the
 latest staged readings up rather than substituting another station.
@@ -419,12 +421,44 @@ assert (CUR_INHG == prev_p_inhg) == (TREND == "steady"), (CUR_INHG, prev_p_inhg,
 print("PRESSURE TREND: prev %.2f inHg -> now %.2f inHg = %s (prev from clone live HEAD)" % (prev_p_inhg, CUR_INHG, TREND))
 
 # --- Sky derivation (OSOILM has no sky word) ---
-# Weather Underground/WunderMap is no longer fetched. These sentinels keep
-# downstream log wording explicit without letting a WU title decide sky or
-# precipitation. Automated sky is farm-point cloud cover below; if that
-# fails, the previously staged sky is kept.
+# Dec 19, 2026 (Troy's word): automated sky is his WunderMap current sky
+# condition for KNCCAROL120 ALL the time, unless he reports sky with his
+# own eyes (3-hour eye override below still wins). The public station page
+# server-renders <span class="cc-phrase">Partly Cloudy</span> plus an icon
+# span title; parse the phrase first, icon title as cross-check. No API
+# key/credentials. Any fetch/parse failure falls back to Open-Meteo below;
+# sky is never blank. Precip phrases never stage alone (farm gate below);
+# "Showers in Vicinity" is not a sky word and falls through to Open-Meteo.
 WM_ICON, WM_TITLE = "unavailable", "Unavailable"
-print("WunderMap not fetched (OSOILM-first source decision)")
+WM_WORD, WM_CT = None, None
+_WM_MAP = {"clear": ("Clear", 0), "sunny": ("Sunny", 0), "fair": ("Fair", 1),
+           "mostly clear": ("Fair", 1), "a few clouds": ("Fair", 1),
+           "partly cloudy": ("Partly cloudy", 2),
+           "mostly cloudy": ("Mostly cloudy", 3),
+           "variably cloudy": ("Variably Cloudy", 4),
+           "cloudy": ("Cloudy", 3), "overcast": ("Overcast", 30),
+           "fog": ("Fog", 45), "fog and mist": ("Fog", 45), "mist": ("Fog", 45)}
+try:
+    _wm_req = urllib.request.Request(
+        "https://www.wunderground.com/weather/us/nc/carolina-shores/KNCCAROL120",
+        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+                 "Accept-Language": "en-US,en;q=0.9"})
+    with urllib.request.urlopen(_wm_req, timeout=45) as _wm_r:
+        _wm_html = _wm_r.read().decode("utf-8", "ignore")
+    _wm_m = re.search(r'class="cc-phrase">\s*([^<]+?)\s*<', _wm_html)
+    _wm_i = re.search(r'class="icon ([a-z0-9-]+)" title="([^"]+)"', _wm_html)
+    if _wm_i:
+        WM_ICON = _wm_i.group(1)
+    if _wm_m:
+        WM_TITLE = _wm_m.group(1).strip()
+    elif _wm_i:
+        WM_TITLE = _wm_i.group(2).strip()
+    _wm_key = WM_TITLE.lower()
+    if _wm_key in _WM_MAP:
+        WM_WORD, WM_CT = _WM_MAP[_wm_key]
+    print("WUNDERMAP farm sky: phrase %r icon %r -> automated word %s (ct %s)" % (WM_TITLE, WM_ICON, WM_WORD, WM_CT))
+except Exception as _wm_e:
+    print("WUNDERMAP farm sky fetch failed (%r) - falling back to Open-Meteo" % (_wm_e,))
 # RUN-1218: Open-Meteo farm-point sky derivation (see header note). _OM_OK
 # False on any failure -> previously staged sky is kept. Never aborts.
 # RUN-1219 CIRRUS RULE (Troy's eyes, Nov 24 ~4:30 PM EST): a percentage alone
@@ -543,7 +577,10 @@ _PRECIP_TITLES = {"Rain", "Light Rain", "Heavy Rain", "Rain Shower",
                   "Sleet", "Drizzle", "Light Drizzle"}
 _PRECIP_ICONS = {"rain", "showers", "thunderstorm", "snow", "sleet",
                  "freezing-rain", "drizzle", "rain-shower"}
-_p_title_hit = (_OM_PRECIP_TYPE is not None)
+_p_title_hit = (_OM_PRECIP_TYPE is not None or WM_TITLE in _PRECIP_TITLES or WM_ICON in _PRECIP_ICONS)
+if _OM_PRECIP_TYPE is None and (WM_TITLE in _PRECIP_TITLES or WM_ICON in _PRECIP_ICONS):
+    _wm_low = (WM_TITLE + " " + WM_ICON).lower()
+    _OM_PRECIP_TYPE = "thunderstorm" if "thunder" in _wm_low else ("snow" if "snow" in _wm_low else ("sleet" if ("sleet" in _wm_low or "freezing" in _wm_low) else "rain"))
 _p_rate = _oso_obs["rain_1h_in"]
 print("PRECIP farm evidence: OSOILM 1-hour rain %.2f in; daily %.2f in" % (_p_rate, RAIN_IN))
 # KCRE read for the log ONLY (Troy 2026-11-21): North Myrtle Beach airport
@@ -644,7 +681,7 @@ if _p_gate:
     print("SKY PRECIP gate PASSED: %s (conditionText %d) - Open-Meteo type %s, farm 1-hour rain %s in, radar farm-box last %d px" % (SKY_WORD, CONDITION_TEXT, _p_type, _p_rate, _p_radar_last))
 elif _p_title_hit:
     print("SKY PRECIP gate FAILED (Open-Meteo WMO %s type %s farm1h %s radar last %s falling %s) - falling through to cloud-cover sky" % (_OM_CODE_STR, _p_type, _p_rate, _p_radar_last, _p_farm_falling))
-# RUN-1218: automated sky is the Open-Meteo cloud-cover word when the OM
+# Dec 19 2026: automated sky is WunderMap word; Open-Meteo is fallback. RUN-1218: OM word when the OM
 # fetch succeeded (Fog 45 when WMO is 45/48; a precip WMO code with a
 # FAILED gate falls through to the cloud-cover word - no precip stages
 # without radar+farm-rain confirmation). When OM fails, the previously
@@ -653,9 +690,12 @@ _SKY_SRC = None
 if _precip_staged:
     _SKY_SRC = "precip gate (Open-Meteo WMO %s, KLTX farm echo + OSOILM farm rain confirmed)" % (_OM_CODE_STR,)
     print("SKY PRECIP staged %s (conditionText %d) - radar+OSOILM farm-rain confirmed" % (SKY_WORD, CONDITION_TEXT))
+elif WM_WORD is not None:
+    SKY_WORD, CONDITION_TEXT = WM_WORD, WM_CT
+    _SKY_SRC = "WunderMap KNCCAROL120 current sky %r (icon %s); Troy Dec 19 2026" % (WM_TITLE, WM_ICON)
 elif _OM_OK and _OM_WORD is not None:
     SKY_WORD, CONDITION_TEXT = _OM_WORD, _OM_CT
-    _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d)" % (_OM_COVER, _OM_CODE)
+    _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d) fallback (WunderMap %r unavailable/unmapped)" % (_OM_COVER, _OM_CODE, WM_TITLE)
 else:
     _prev_ct = json.load(open(os.path.join(CLONE, "4000-battaglia/farm-data.json")))["conditionText"]
     _obs_est2 = datetime.now(_NY_TZ)
