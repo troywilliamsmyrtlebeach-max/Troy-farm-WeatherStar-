@@ -11281,12 +11281,12 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
             while (_hDiv.children.length <= i)
             {
                 var _nImg = document.createElement("img");
-                _nImg.style.cssText = "position:absolute;left:290px;max-width:70px;max-height:64px;transform:translate(-50%,-50%);pointer-events:none;";
+                _nImg.style.cssText = "position:absolute;left:255px;width:70px;height:64px;object-fit:contain;pointer-events:none;";
                 _hDiv.appendChild(_nImg);
             }
             var _hImg = _hDiv.children[i];
             if (_hImg.getAttribute("src") !== _hourlyIconUrl) _hImg.src = _hourlyIconUrl;
-            _hImg.style.top = (_top + 20) + "px";
+            _hImg.style.top = (_top - 12) + "px";
             _hImg.style.display = "block";
         }
     }
@@ -12323,37 +12323,47 @@ var PopulateTravelCities = function (WeatherParameters)
 
             //}, _UpdateTravelCitiesInterval);
 
-            window.setInterval(function ()
+            // TROY 2026-12-18: icons bouncing - fixed-size icon boxes
+            // (GIF frames vary in size; translate(-50%) shifted them)
+            // + rAF-smoothed scroll so canvas rows and icons move
+            // together steadily instead of 6px/100ms steps.
+            if (!window._travelRafStarted)
             {
-                // TROY-FARM perf (2026-12-12): rect check instead of
-                // a forced hit-test every 100ms forever.
-                var _r = canvas.getBoundingClientRect();
-                if (_r.bottom < 0 || _r.top > window.innerHeight)
-                {
-                    return;
-                }
-
-                context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY, 640, 289, 0, 110, 640, 289);
+            window._travelRafStarted = true;
+            var _travelTick = function ()
+            {
+                requestAnimationFrame(_travelTick);
                 var _tDiv = document.getElementById("divTravelIcons");
+                var _tShow = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.TravelForecast);
+                if (!_tShow) { if (_tDiv) _tDiv.style.display = "none"; window._travelDispY = undefined; return; }
+                if (window._travelDispY === undefined || Math.abs(_UpdateTravelCitiesY - window._travelDispY) > 60) window._travelDispY = _UpdateTravelCitiesY;
+                window._travelDispY += (_UpdateTravelCitiesY - window._travelDispY) * 0.18;
+                if (Math.abs(_UpdateTravelCitiesY - window._travelDispY) < 0.05) window._travelDispY = _UpdateTravelCitiesY;
+                var _dy = window._travelDispY;
+                context.drawImage(cnvTravelCitiesScroll[0], 0, _dy, 640, 289, 0, 110, 640, 289);
                 if (_tDiv)
                 {
-                    var _tShow = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.TravelForecast);
-                    _tDiv.style.display = _tShow ? "block" : "none";
+                    _tDiv.style.display = "block";
                     _SyncIconOverlay(_tDiv, document.getElementById("canvasTravelForecast"));
-                    if (!_tShow) return;
                     for (var _ti2 = 0; _ti2 < _TravelIconMotion.length; _ti2++)
                     {
                         var _tImg = _tDiv.children[_ti2];
                         if (!_tImg)
                         {
                             _tImg = document.createElement("img");
-                            _tImg.style.cssText = "position:absolute;left:353px;max-width:47px;max-height:40px;transform:translate(-50%,-50%);pointer-events:none;";
+                            _tImg.style.cssText = "position:absolute;left:330px;width:47px;height:40px;object-fit:contain;pointer-events:none;";
                             _tDiv.appendChild(_tImg);
                         }
                         if (_tImg.getAttribute("src") !== _TravelIconMotion[_ti2].icon) _tImg.src = _TravelIconMotion[_ti2].icon;
-                        _tImg.style.top = (110 + _TravelIconMotion[_ti2].y + 20 - _UpdateTravelCitiesY) + "px";
+                        _tImg.style.top = (110 + _TravelIconMotion[_ti2].y + 20 - 20 - _dy) + "px";
                     }
+                    for (var _tx = _TravelIconMotion.length; _tx < _tDiv.children.length; _tx++) _tDiv.children[_tx].style.display = "none";
                 }
+            };
+            requestAnimationFrame(_travelTick);
+            }
+            if (false) window.setInterval(function ()
+            {
                 // TROY-FARM 2026-12-12: sun shine / rain motion on
                 // Travel icons too, clipped to each icon box; the
                 // copy above repaints first so motion never smears.
@@ -13314,7 +13324,8 @@ var _P26BuildCalabashMapEntry = function (farmData, WeatherParameters, maxLat, m
     var tempC = parseFloat(farmData.temperature);
     if (isNaN(tempC)) return null;
     var sky = _P23FarmSkyWord(farmData);
-    var icon = GetWeatherIconFromSummary(WeatherParameters, sky, (IsNightTime != true));
+    var _isDay = (IsNightTime == true || IsNightTime == false) ? (IsNightTime != true) : (new Date().getHours() >= 6 && new Date().getHours() < 18);
+    var icon = GetWeatherIconFromSummary(WeatherParameters, sky, _isDay);
     if (!icon)
     {
         // GetWeatherIconFromSummary has no entry for these two farm words.
@@ -14095,12 +14106,22 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                 },
                 error: function (xhr, error, errorThrown)
                 {
-                    console.error("GetRegionalMapCity DWML failed: " + errorThrown + " (" + _p30Url + ")");
-                    Total--;
-                    if (Count == Total)
-                    {
-                        PopulateRegionalMap();
-                    }
+                    // TROY 2026-12-18: DWML has no CORS, so Calabash
+                    // never plotted on forecast maps. Open-Meteo
+                    // fallback at farm point, same as other cities.
+                    var _omUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + _P26FarmLatitude + "&longitude=" + _P26FarmLongitude + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=3";
+                    $.ajax({ type:"GET", url:_omUrl, dataType:"json", cache:false,
+                        success:function(j){
+                            try{
+                                var code=j.current.weather_code, day=j.current.is_day==1;
+                                var ic = code==0?"skc":code==1?"few":code==2?"sct":code==3?"ovc":(code==45||code==48)?"fog":(code>=51&&code<=57)?"light_drizzle":(code>=61&&code<=67)?"rain":(code>=71&&code<=77)?"snow":(code>=80&&code<=82)?"rain_showers":(code==85||code==86)?"snow_showers":code>=95?"tsra":"sct";
+                                var di=(TomorrowForecast2==true&&new Date().getHours()>=12)?1:0;
+                                RegionalForecastCities.push({RegionalCity:_p30CalabashCity,CityXY:GetXYForCity(_p30CalabashCity,maxLat,minLon),weatherTravelForecast:{Icon:_P28HourlyIconUrl(ic,day),Conditions:ic,MaximumTemperature:Math.round(j.daily.temperature_2m_max[di]),MinimumTemperature:Math.round(j.daily.temperature_2m_min[di]),MaximumTemperatureC:(j.daily.temperature_2m_max[di]-32)*5/9,MinimumTemperatureC:(j.daily.temperature_2m_min[di]-32)*5/9}});
+                                Count++; if(Count==Total) PopulateRegionalMap();
+                            }catch(e){ Total--; if(Count==Total) PopulateRegionalMap(); }
+                        },
+                        error:function(){ Total--; if(Count==Total) PopulateRegionalMap(); }
+                    });
                     return;
                 }
             });

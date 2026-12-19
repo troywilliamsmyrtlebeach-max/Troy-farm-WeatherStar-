@@ -89,6 +89,7 @@ var _canvasIds = [
     "canvasCurrentWeather",
     "canvasLatestObservations",
     "canvasHourlyForecast",
+    "canvasDaypartForecast", // TROY 2026-12-18: missing here = small screen on TV
     // TROY-FARM P29 (2026-11-24): canvasTravelForecast was missing
     // from this list — FullScreenResize() sizes ONLY the canvases
     // listed here, so in fullscreen every other screen filled the
