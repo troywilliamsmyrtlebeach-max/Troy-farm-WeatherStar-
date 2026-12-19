@@ -10382,8 +10382,8 @@ var _P28DrawSunsetCam = function ()
         DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
         DrawHorizontalGradientSingle(context, 0, 90, 52, 399, _SideColor1, _SideColor2);
         DrawHorizontalGradientSingle(context, 584, 90, 640, 399, _SideColor1, _SideColor2);
-        DrawTitleText(context, "Sunset Beach", "Cam");
-        DrawText(context, "Star4000", "20pt", "#FFFF00", 320, 108, "SUNSET BEACH CAM - FACING CALABASH", 2, "center");
+        DrawTitleText(context, "Sunset Beach", "Sky Cam");
+        DrawText(context, "Star4000", "20pt", "#FFFF00", 320, 108, "SUNSET BEACH SKY CAM", 2, "center");
         DrawBox(context, "#000000", 40, 126, 560, 244);
         DrawText(context, "Star4000", "18pt", "#FFFFFF", 320, 398, "SKY CHECK ONLY", 2, "center");
     };
@@ -11225,16 +11225,23 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         {
             (function (_iconUrl, _iconTop, _iconRow, _iconIndex)
             {
-                var _img = _P28IconCache[_iconUrl];
-                if (!_img)
+                // TROY 2026-12-18: original netbymatt animation -
+                // play the GIF's own frames via SuperGif on an
+                // offscreen canvas (cached per icon), no custom
+                // motion overlay drawn on top (it overlapped).
+                var _gif = _P28IconCache[_iconUrl];
+                if (!_gif)
                 {
-                    _img = new Image();
-                    _P28IconCache[_iconUrl] = _img;
-                    _img.onload = function () { _P28DrawHourly(WeatherParameters, _P28LastSubMs); };
-                    _img.src = _iconUrl;
+                    var _off = document.createElement("canvas");
+                    _off.width = 70; _off.height = 64;
+                    _gif = new SuperGif({ src: _iconUrl, loop_delay: 100, auto_play: true, canvas: _off, x: 0, y: 0, max_width: 70, max_height: 64 });
+                    _P28IconCache[_iconUrl] = _gif;
+                    _gif.load(function () { _P28DrawHourly(WeatherParameters, _P28LastSubMs); });
                 }
-                if (_img.complete && _img.naturalWidth > 0)
+                var _img = (typeof _gif.get_canvas === "function") ? _gif.get_canvas() : null;
+                if (_img && _img.width > 0)
                 {
+                    _img.naturalWidth = _img.width; _img.naturalHeight = _img.height;
                     // Natural size, hard-confined to the original
                     // 70px icon box (x255..325): scale down only if
                     // a file is wider/taller, so it can never reach
@@ -11252,7 +11259,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                     // icon box — sun shine sweep + turning rays,
                     // rain falling under the cloud, snow, lightning,
                     // cloud drift. Header redrawn last, no overlap.
-                    _P28DrawHourlyIconMotion(context, _iconRow.iconCode, _iconRow.isDaytime, 255, _dy, 70, _dh, subMs, _iconIndex);
+                    // No overlay: original GIF animation only.
                 }
             })(_hourlyIconUrl, _top, _row, i);
         }
@@ -12252,12 +12259,10 @@ var PopulateTravelCities = function (WeatherParameters)
                 // TROY-FARM 2026-12-12: sun shine / rain motion on
                 // Travel icons too, clipped to each icon box; the
                 // copy above repaints first so motion never smears.
-                for (var _ti = 0; _ti < _TravelIconMotion.length; _ti++)
-                {
-                    var _ty = 110 + _TravelIconMotion[_ti].y - _UpdateTravelCitiesY;
-                    if (_ty < 110 || _ty > 399) continue;
-                    _DrawStillIconMotion(context, _TravelIconMotion[_ti].kind, 330, _ty, 47, 40, _PlayMs);
-                }
+                // TROY 2026-12-18: original animation only - the
+                // custom motion overlay overlapped the animated
+                // GIF icons. SuperGif already animates them like
+                // netbymatt; draw nothing on top.
             }, 100);
 
             WeatherParameters.Progress.TravelForecast = LoadStatuses.Loaded;
