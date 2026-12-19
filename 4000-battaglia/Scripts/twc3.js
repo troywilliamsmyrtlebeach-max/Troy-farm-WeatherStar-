@@ -4616,6 +4616,15 @@ var Navigate = function (Offset)
 
 };
 
+var _SyncIconOverlay = function (div, canvasEl)
+{
+    if (!div || !canvasEl) return;
+    var r = canvasEl.getBoundingClientRect();
+    if (!r.width) return;
+    div.style.left = (r.left + window.scrollX) + "px";
+    div.style.top = (r.top + window.scrollY) + "px";
+    div.style.transform = "scale(" + (r.width / 640) + ")";
+};
 $.fn.scrollIntoView = function ()
 {
     var _self = this;
@@ -4624,9 +4633,9 @@ $.fn.scrollIntoView = function ()
     // the cam canvas only while that page is showing; src loads lazily
     // on first visit and then keeps playing.
     var _hIcons = document.getElementById("divHourlyIcons");
-    if (_hIcons) _hIcons.style.display = (_self[0] && _self[0].id == "canvasHourlyForecast") ? "block" : "none";
+    if (_hIcons) { _hIcons.style.display = (_self[0] && _self[0].id == "canvasHourlyForecast") ? "block" : "none"; _SyncIconOverlay(_hIcons, document.getElementById("canvasHourlyForecast")); }
     var _tIcons = document.getElementById("divTravelIcons");
-    if (_tIcons) _tIcons.style.display = (_self[0] && _self[0].id == "canvasTravelForecast") ? "block" : "none";
+    if (_tIcons) { _tIcons.style.display = (_self[0] && _self[0].id == "canvasTravelForecast") ? "block" : "none"; _SyncIconOverlay(_tIcons, document.getElementById("canvasTravelForecast")); }
     var _camOverlay = document.getElementById("divSunsetCam");
     if (_camOverlay)
     {
@@ -11200,6 +11209,13 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         context.fillRect(0, _bandY, 640, 338);
     }
 
+    var _hDiv0 = document.getElementById("divHourlyIcons");
+    if (_hDiv0)
+    {
+        _hDiv0.style.display = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.HourlyForecast) ? "block" : "none";
+        _SyncIconOverlay(_hDiv0, document.getElementById("canvasHourlyForecast"));
+        for (var _hi0 = 0; _hi0 < _hDiv0.children.length; _hi0++) _hDiv0.children[_hi0].style.display = "none";
+    }
     for (var i = 0; i < 24; i++)
     {
         var _row = HourlyForecast.hours[i];
@@ -11231,7 +11247,6 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         var _hDiv = document.getElementById("divHourlyIcons");
         if (_hDiv && _hourlyIconUrl)
         {
-            _hDiv.style.display = "block";
             while (_hDiv.children.length <= i)
             {
                 var _nImg = document.createElement("img");
@@ -12239,7 +12254,10 @@ var PopulateTravelCities = function (WeatherParameters)
                 var _tDiv = document.getElementById("divTravelIcons");
                 if (_tDiv)
                 {
-                    _tDiv.style.display = "block";
+                    var _tShow = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.TravelForecast);
+                    _tDiv.style.display = _tShow ? "block" : "none";
+                    _SyncIconOverlay(_tDiv, document.getElementById("canvasTravelForecast"));
+                    if (!_tShow) return;
                     for (var _ti2 = 0; _ti2 < _TravelIconMotion.length; _ti2++)
                     {
                         var _tImg = _tDiv.children[_ti2];
