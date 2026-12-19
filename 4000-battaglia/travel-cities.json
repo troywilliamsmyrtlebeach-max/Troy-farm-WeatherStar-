@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-19T13:03:58-05:00",
+  "generatedAt": "2026-12-19T13:12:40-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -89,7 +89,7 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 39,
+      "highF": 41,
       "lowF": 33,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -115,7 +115,7 @@
     {
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "shortForecast": "Mostly Cloudy",
       "highF": 42,
       "lowF": 30,
       "isDaytime": true,
@@ -141,8 +141,8 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 65,
       "lowF": 45,
       "isDaytime": true,
@@ -195,10 +195,10 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,30?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,20?size=medium",
       "shortForecast": "Chance Snow Showers",
       "highF": 34,
-      "lowF": 26,
+      "lowF": 25,
       "isDaytime": true,
       "dayName": "Saturday"
     },
