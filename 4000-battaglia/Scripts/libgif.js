@@ -1054,7 +1054,13 @@
         var get_canvas_scale = function ()
         {
             var scale;
-            if (options.max_width && hdr && hdr.width > options.max_width)
+            if (options.target_width && hdr && hdr.width)
+            {
+                // TROY 2026-12-19: upscale small regional-set hero icon
+                // to its hero box width (max_width only scales down).
+                scale = options.target_width / hdr.width;
+            }
+            else if (options.max_width && hdr && hdr.width > options.max_width)
             {
                 scale = options.max_width / hdr.width;
             }

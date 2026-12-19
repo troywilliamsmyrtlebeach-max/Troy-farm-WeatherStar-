@@ -7501,6 +7501,7 @@ var PopulateCurrentConditions = function (WeatherParameters)
             x: 140,
             y: 175,
             max_width: 126,
+            target_width: 126,
         });
         gifIcon.load(DrawCurrentConditions);
     }
