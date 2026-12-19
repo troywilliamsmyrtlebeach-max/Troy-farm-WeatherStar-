@@ -475,6 +475,82 @@ var getParameterByName = function (name, url)
     return decodeURIComponent(results[2].replace(/\+/g, " "));
 };
 
+// TROY 2026-12-18: Extended Forecast was Failed/skipped because the
+// DWML feed (forecast.weather.gov) has no CORS on static hosting.
+// Fall back to Open-Meteo daily at the farm point (33.92,-78.57),
+// same route that fixed Regional Maps. Builds the same Day[] shape
+// PopulateExtendedForecast draws: 6 days, screens 1-2 = 3 + 3.
+var GetExtendedForecastOpenMeteo = function (WeatherParameters)
+{
+    var Url = "https://api.open-meteo.com/v1/forecast?latitude=33.92&longitude=-78.57"
+        + "&daily=weather_code,temperature_2m_max,temperature_2m_min"
+        + "&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=7";
+    $.ajax({ type: "GET", url: Url, dataType: "json", cache: false,
+        success: function (j)
+        {
+            try
+            {
+                var days = [];
+                for (var i = 0; i < 6 && i < j.daily.time.length; i++)
+                {
+                    var code = j.daily.weather_code[i];
+                    var word, ic;
+                    if (code == 0) { word = "Sunny"; ic = "skc"; }
+                    else if (code == 1) { word = "Mostly Sunny"; ic = "few"; }
+                    else if (code == 2) { word = "Partly Cloudy"; ic = "sct"; }
+                    else if (code == 3) { word = "Cloudy"; ic = "ovc"; }
+                    else if (code == 45 || code == 48) { word = "Fog"; ic = "fog"; }
+                    else if (code >= 51 && code <= 55) { word = "Light Drizzle"; ic = "light_drizzle"; }
+                    else if (code == 56 || code == 57) { word = "Freezing Drizzle"; ic = "fzra"; }
+                    else if (code == 61) { word = "Light Rain"; ic = "rain"; }
+                    else if (code == 63) { word = "Rain"; ic = "rain"; }
+                    else if (code == 65) { word = "Heavy Rain"; ic = "rain_showers"; }
+                    else if (code == 66 || code == 67) { word = "Freezing Rain"; ic = "fzra"; }
+                    else if (code == 71) { word = "Light Snow"; ic = "light_snow"; }
+                    else if (code == 73 || code == 77) { word = "Snow"; ic = "snow"; }
+                    else if (code == 75) { word = "Heavy Snow"; ic = "snow"; }
+                    else if (code == 80) { word = "Light Showers"; ic = "rain_showers"; }
+                    else if (code == 81) { word = "Showers"; ic = "rain_showers"; }
+                    else if (code == 82) { word = "Heavy Showers"; ic = "rain_showers"; }
+                    else if (code == 85 || code == 86) { word = "Snow Showers"; ic = "snow_showers"; }
+                    else if (code >= 95) { word = "Thunderstorm"; ic = "tsra"; }
+                    else { word = "Partly Cloudy"; ic = "sct"; }
+                    var p = j.daily.time[i].split("-");
+                    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+                    var parts = word.split(" ");
+                    days.push({
+                        Date: j.daily.time[i],
+                        DayName: d.getDayName(),
+                        DayShortName: d.getDayShortName(),
+                        MaximumTemperature: Math.round(j.daily.temperature_2m_max[i]),
+                        MaximumTemperatureC: (j.daily.temperature_2m_max[i] - 32) * 5 / 9,
+                        MinimumTemperature: Math.round(j.daily.temperature_2m_min[i]),
+                        MinimumTemperatureC: (j.daily.temperature_2m_min[i] - 32) * 5 / 9,
+                        Conditions: word,
+                        Conditions1: parts[0],
+                        Conditions2: parts.slice(1).join(" "),
+                        Icon: _P28HourlyIconUrl(ic, true)
+                    });
+                }
+                if (days.length < 6) { throw "short daily"; }
+                WeatherParameters.WeatherExtendedForecast = { Day: days };
+                PopulateExtendedForecast(WeatherParameters, 1);
+                PopulateExtendedForecast(WeatherParameters, 2);
+            }
+            catch (e)
+            {
+                console.error("Extended Open-Meteo parse failed: " + e);
+                WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+            }
+        },
+        error: function ()
+        {
+            console.error("Extended Open-Meteo failed");
+            WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+        }
+    });
+};
+
 var GetCurrentWeather = function(WeatherParameters)
 {
     var Url = "https://forecast.weather.gov/MapClick.php?FcstType=dwml";
@@ -546,7 +622,7 @@ var GetCurrentWeather = function(WeatherParameters)
             }
 
             console.error("GetCurrentWeather failed: " + errorThrown);
-            WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+            GetExtendedForecastOpenMeteo(WeatherParameters);
             // TROY-FARM P15 (2026-11-12): the DWML fetch can hang/fail on
             // static hosting, and the farm PWS readings in farm-data.json
             // are enough to render Current Conditions on their own. The
@@ -721,10 +797,7 @@ var GetClosestCurrentWeather = function (WeatherParameters, Distance)
                     //throw "GetClosestCurrentWeather unable to find weather upto 100 miles";
                     console.error("GetClosestCurrentWeather unable to find weather upto 100 miles");
 
-                    WeatherParameters.WeatherExtendedForecast = new WeatherExtendedForecast(WeatherParameters.WeatherDwmlParser);
-                    console.log(WeatherParameters.WeatherExtendedForecast);
-                    PopulateExtendedForecast(WeatherParameters, 1);
-                    PopulateExtendedForecast(WeatherParameters, 2);
+                    GetExtendedForecastOpenMeteo(WeatherParameters);
 
                     GetWeatherMetar(WeatherParameters);
                     return;
@@ -4649,6 +4722,10 @@ $.fn.scrollIntoView = function ()
     if (_dIcons) { _dIcons.style.display = (_self[0] && _self[0].id == "canvasDaypartForecast") ? "block" : "none"; _SyncIconOverlay(_dIcons, document.getElementById("canvasDaypartForecast")); }
     var _tIcons = document.getElementById("divTravelIcons");
     if (_tIcons) { _tIcons.style.display = (_self[0] && _self[0].id == "canvasTravelForecast") ? "block" : "none"; _SyncIconOverlay(_tIcons, document.getElementById("canvasTravelForecast")); }
+    var _e1Icons = document.getElementById("divExtendedIcons1");
+    if (_e1Icons) { _e1Icons.style.display = (_self[0] && _self[0].id == "canvasExtendedForecast1") ? "block" : "none"; _SyncIconOverlay(_e1Icons, document.getElementById("canvasExtendedForecast1")); }
+    var _e2Icons = document.getElementById("divExtendedIcons2");
+    if (_e2Icons) { _e2Icons.style.display = (_self[0] && _self[0].id == "canvasExtendedForecast2") ? "block" : "none"; _SyncIconOverlay(_e2Icons, document.getElementById("canvasExtendedForecast2")); }
     var _camOverlay = document.getElementById("divSunsetCam");
     if (_camOverlay)
     {
@@ -7830,34 +7907,28 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
                 x += 195;
             });
 
-            var x = 46;
-            $(gifIcons).each(function ()
+            // TROY 2026-12-18: animated GIF <img> icons in fixed-size
+            // DOM overlay boxes (Hourly/Travel/Daypart pattern) —
+            // steady in their own column, no SuperGif canvas repaint
+            // blink, shown only on this screen.
+            var _eDiv = document.getElementById("divExtendedIcons" + ScreenIndex);
+            if (_eDiv)
             {
-                // Max Width = 158px
-                var gifIcon = this;
-                gifIcon.setX(x + (158 / 2) - (gifIcon.get_canvas().width / 2));
-                gifIcon.setFirstTime();
-                x += 195;
-            });
-
-            // TROY-FARM 2026-11-23 (icons in motion): as the hero —
-            // a 1-frame day icon (Clear/Cloudy/Fog/snow) never repaints,
-            // so it sits still. Same ticker: every 100ms while this
-            // screen shows, repaint each 1-frame day's box from the
-            // photo + its own frame, then draw that kind's motion.
-            // Multi-frame days are untouched (SuperGif moves them).
-            var _extDays = [];
-            var _extX = 46;
-            $(gifIcons).each(function ()
-            {
-                var _g = this;
-                _extDays.push({ gif: _g, x: _extX + (158 / 2) - (_g.get_canvas().width / 2), kind: (_g._stillKind || "cloud") });
-                _extX += 195;
-            });
-            _ExtMotionState[ScreenIndex] = { canvas: canvas, context: context, bgImage: BackGroundImage, days: _extDays };
-            if (_ExtMotionInterval[ScreenIndex] === null)
-            {
-                _ExtMotionInterval[ScreenIndex] = window.setInterval(function () { _ExtMotionTick(ScreenIndex); }, 100);
+                _eDiv.innerHTML = "";
+                var _eShow = (typeof _CurrentCanvasType !== "undefined" &&
+                    _CurrentCanvasType == (ScreenIndex == 1 ? CanvasTypes.ExtendedForecast1 : CanvasTypes.ExtendedForecast2));
+                _eDiv.style.display = _eShow ? "block" : "none";
+                _SyncIconOverlay(_eDiv, canvas);
+                var _eX = 125;
+                $(WeatherExtendedForecast.Day).each(function (Index)
+                {
+                    if (Index < LBound || Index > UBound) return true;
+                    var img = document.createElement("img");
+                    img.src = this.Icon;
+                    img.style.cssText = "position:absolute;left:" + (_eX - 55) + "px;top:150px;width:110px;height:85px;object-fit:contain;pointer-events:none;";
+                    _eDiv.appendChild(img);
+                    _eX += 194;
+                });
             }
 
             if (ScreenIndex == 1)
@@ -7882,48 +7953,7 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
 
     };
 
-    var x = 70;
-
-    if (_DontLoadGifs == true)
-    {
-        DrawExtendedForecast();
-    }
-    else
-    {
-        $(WeatherExtendedForecast.Day).each(function (Index)
-        {
-            if (Index < LBound || Index > UBound) return true;
-
-            var Day = this;
-            var Icon = Day.Icon;
-
-            var gifIcon = new SuperGif({
-                src: Icon,
-                loop_delay: 100,
-                auto_play: true,
-                canvas: canvas,
-                x: x,
-                y: 150,
-                //max_width: 126,
-                max_height: 75,
-            });
-
-            gifIcon._stillKind = _StillIconKindFromIconUrl(Icon);
-            gifIcons.push(gifIcon);
-
-            x += 195;
-
-            gifIcon.load(function ()
-            {
-                Counter++;
-                if (Counter == MaxIcons)
-                {
-                    DrawExtendedForecast();
-                };
-            });
-
-        });
-    }
+    DrawExtendedForecast();
 };
 
 
