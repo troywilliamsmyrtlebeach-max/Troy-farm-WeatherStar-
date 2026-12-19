@@ -1,25 +1,10 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-19T12:45:50-05:00",
-  "updateTime": "2026-12-19T17:45:50.658858+00:00",
+  "generatedAt": "2026-12-19T13:03:56-05:00",
+  "updateTime": "2026-12-19T18:03:56.811266+00:00",
   "source": "Open-Meteo hourly 33.92,-78.57 (same source as Channel/International hourly)",
   "hours": [
-    {
-      "hourLabel": "12 PM",
-      "weekday": "Sat",
-      "tempF": 51,
-      "feelsLikeF": 46,
-      "dewpointF": 42,
-      "relativeHumidity": 72,
-      "shortForecast": "Clear",
-      "windDir": "NNW",
-      "windSpeedMph": 7,
-      "pop": 0,
-      "isDaytime": true,
-      "iconCode": "skc",
-      "iconUrl": "https://battaglia.ddns.net/twc/images/r/Sunny.gif"
-    },
     {
       "hourLabel": "1 PM",
       "weekday": "Sat",
@@ -30,7 +15,7 @@
       "shortForecast": "Mostly Clear",
       "windDir": "NNW",
       "windSpeedMph": 8,
-      "pop": 2,
+      "pop": 1,
       "isDaytime": true,
       "iconCode": "few",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Sunny.gif"
@@ -45,7 +30,7 @@
       "shortForecast": "Cloudy",
       "windDir": "NNW",
       "windSpeedMph": 7,
-      "pop": 5,
+      "pop": 2,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif"
@@ -60,7 +45,7 @@
       "shortForecast": "Clear",
       "windDir": "NNW",
       "windSpeedMph": 9,
-      "pop": 1,
+      "pop": 0,
       "isDaytime": true,
       "iconCode": "skc",
       "iconUrl": "https://battaglia.ddns.net/twc/images/r/Sunny.gif"
@@ -360,6 +345,21 @@
       "shortForecast": "Clear",
       "windDir": "NW",
       "windSpeedMph": 4,
+      "pop": 0,
+      "isDaytime": true,
+      "iconCode": "skc",
+      "iconUrl": "https://battaglia.ddns.net/twc/images/r/Sunny.gif"
+    },
+    {
+      "hourLabel": "12 PM",
+      "weekday": "Sun",
+      "tempF": 48,
+      "feelsLikeF": 41,
+      "dewpointF": 30,
+      "relativeHumidity": 50,
+      "shortForecast": "Clear",
+      "windDir": "NW",
+      "windSpeedMph": 5,
       "pop": 0,
       "isDaytime": true,
       "iconCode": "skc",
