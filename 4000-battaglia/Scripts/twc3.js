@@ -13400,7 +13400,7 @@ var _P26BuildCalabashMapEntry = function (farmData, WeatherParameters, maxLat, m
     var tempC = parseFloat(farmData.temperature);
     if (isNaN(tempC)) return null;
     var sky = _P23FarmSkyWord(farmData);
-    var _isDay = (IsNightTime == true || IsNightTime == false) ? (IsNightTime != true) : (new Date().getHours() >= 6 && new Date().getHours() < 18);
+    var _isDay = (new Date().getHours() >= 6 && new Date().getHours() < 18); // TROY 2026-12-19: observations marker uses actual time (sun day/moon night), never the forecast-map night flag
     var icon = GetWeatherIconFromSummary(WeatherParameters, sky, _isDay);
     if (!icon)
     {
