@@ -11373,7 +11373,7 @@ var PopulateDaypartForecast = function (WeatherParameters)
             if(div){
                 var img=document.createElement("img");
                 img.src=_P28HourlyIconUrl(row.iconCode,row.isDaytime);
-                img.style.cssText="position:absolute;left:"+x+"px;top:225px;width:90px;height:80px;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;";
+                img.style.cssText="position:absolute;left:"+x+"px;top:212px;width:84px;height:72px;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;";
                 div.appendChild(img);
             }
         });
@@ -14386,7 +14386,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                                     RegionalForecastCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherTravelForecast:{Icon:icon,Conditions:ic,MaximumTemperature:Math.round(j.daily.temperature_2m_max[di]),MinimumTemperature:Math.round(j.daily.temperature_2m_min[di]),MaximumTemperatureC:(j.daily.temperature_2m_max[di]-32)*5/9,MinimumTemperatureC:(j.daily.temperature_2m_min[di]-32)*5/9}});
                                 } else {
                                     if(!WeatherParameters.RegionalObservationsCities) WeatherParameters.RegionalObservationsCities=[];
-                                    WeatherParameters.RegionalObservationsCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherCurrentConditions:{Icon:icon,Conditions:ic,Temperature:Math.round(j.current.temperature_2m),TemperatureC:(j.current.temperature_2m-32)*5/9}});
+                                    if(!WeatherParameters.RegionalObservationsCities.some(function(c){return c.RegionalCity.Name==RegionalCity.Name;})) WeatherParameters.RegionalObservationsCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherCurrentConditions:{Icon:icon,Conditions:ic,Temperature:Math.round(j.current.temperature_2m),TemperatureC:(j.current.temperature_2m-32)*5/9}});
                                 }
                                 Count++; if(Count==Total) PopulateRegionalMap();
                             }catch(e){ Total--; if(Count==Total) PopulateRegionalMap(); }
