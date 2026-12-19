@@ -1216,6 +1216,9 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
     WeatherIcon = WeatherIcon.replace("images/", "");
     WeatherIcon = WeatherIcon.replace("2/", "");
     WeatherIcon = WeatherIcon.toLowerCase();
+    // TROY 2026-12-19: hero icon now comes from this regional set, so
+    // repeated refreshes feed its own path back in — match on basename.
+    WeatherIcon = WeatherIcon.split("/").pop();
 
     switch (WeatherIcon)
     {
@@ -1226,16 +1229,19 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "cc_clear0.gif":
         case "clear.gif":
+        case "clear-1992.gif":
             Icon = "Clear-1992.gif";
             break;
 
         case "cc_mostlycloudy1.gif":
         case "mostly-cloudy.gif":
+        case "mostly-cloudy-1994.gif":
             Icon = "Mostly-Cloudy-1994.gif";
             break;
 
         case "cc_mostlycloudy0.gif":
         case "partly-clear.gif":
+        case "partly-clear-1994.gif":
             Icon = "Partly-Clear-1994.gif";
             break;
 
@@ -1265,6 +1271,8 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "ef_scatshowers.gif":
         case "scattered-showers.gif":
+        case "scattered-showers-1994.gif":
+        case "scattered-showers-night-1994.gif":
             if (IsNightTime)
             {
                 Icon = "Scattered-Showers-Night-1994.gif";
@@ -1284,6 +1292,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
         case "CC_Rain.gif":
         case "cc_rain.gif":
         case "rain.gif":
+        case "rain-1992.gif":
             Icon = "Rain-1992.gif";
             break;
 
@@ -1294,6 +1303,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "cc_snowshowers.gif":
             //case "heavy-snow.gif":
+        case "heavy-snow-1994.gif":
             Icon = "Light-Snow.gif";
             break;
 
@@ -1303,15 +1313,19 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
             break;
 
         case "cc_rainsnow.gif":
+        case "rain-snow-1992.gif":
+        case "rain-snow.gif":
             Icon = "Rain-Snow-1992.gif";
             break;
 
         case "freezing-rain-snow.gif":
+        case "freezing-rain-snow-1994.gif":
             Icon = "Freezing-Rain-Snow-1994.gif";
             break;
 
         case "cc_freezingrain.gif":
         case "freezing-rain.gif":
+        case "freezing-rain-1992.gif":
             Icon = "Freezing-Rain-1992.gif";
             break;
 
@@ -1330,6 +1344,8 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
 
         case "ef_scattstorms.gif":
         case "scattered-tstorms.gif":
+        case "scattered-tstorms-1994.gif":
+        case "scattered-tstorms-night-1994.gif":
             if (IsNightTime)
             {
                 Icon = "Scattered-Tstorms-Night-1994.gif";
@@ -1346,6 +1362,7 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
             break;
 
         case "windy.gif":
+        case "wind.gif":
             Icon = "Wind.gif";
             break;
 

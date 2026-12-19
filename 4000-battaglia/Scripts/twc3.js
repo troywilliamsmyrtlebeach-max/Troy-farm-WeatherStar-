@@ -301,7 +301,12 @@ var ApplyFarmConditions = function (WeatherParameters)
     cc.WindChillC = "";
     cc.Conditions = word;
     cc.ShortConditions = word.replaceAll("Partly", "P").replaceAll("Mostly", "M").replaceAll("Few", "F").replaceAll("Thunderstorm", "T'storm").replaceAll(" in ", "").replaceAll("Vicinity", "").replaceAll(" and ", " ").replaceAll("Freezing Rain", "Frz Rn").replaceAll("Freezing", "Frz").replaceAll("Unknown Precip", "").replaceAll("L Snow Fog", "L Snw/Fog").replaceAll(" with ", "/");
-    cc.Icon = GetWeatherIcon2FromIconLink(dwmlIcon, cc.Conditions, WeatherParameters, isDay);
+    // TROY 2026-12-19: main hero icon matches Extended/Daypart new
+    // sky icons (netbymatt regional-maps set), not the flat
+    // current-conditions large set. Only the hero changes.
+    // On refresh cc.Icon is already a regional .gif path; pass "" so
+    // the current sky word (not the old icon) decides the new icon.
+    cc.Icon = GetWeatherRegionalIconFromIconLink(dwmlIcon.indexOf(".gif") >= 0 ? "" : dwmlIcon, cc.Conditions, WeatherParameters, !isDay);
 };
 
 
