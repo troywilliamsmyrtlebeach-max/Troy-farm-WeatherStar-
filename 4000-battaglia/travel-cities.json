@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-20T06:43:56-05:00",
+  "generatedAt": "2026-12-20T07:44:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -26,10 +26,10 @@
       "name": "Chicago",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
-      "highF": 45,
-      "lowF": 28,
+      "highF": 46,
+      "lowF": 29,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Cleveland",
@@ -47,7 +47,7 @@
       "highF": 67,
       "lowF": 53,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Denver",
@@ -83,7 +83,7 @@
       "highF": 63,
       "lowF": 57,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "Indianapolis",
@@ -119,7 +119,7 @@
       "highF": 41,
       "lowF": 23,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Sunday"
     },
     {
       "name": "New York",
