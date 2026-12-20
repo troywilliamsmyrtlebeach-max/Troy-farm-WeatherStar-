@@ -82,6 +82,12 @@ def rhu(x):
     return int(math.floor(x + 0.5))
 
 
+def pop10(x):
+    """Rain chance Troy style (Dec 20 6:37 PM: 88->90, 98->100,
+    32->30): nearest 10%, whole, clamped 0-100, always shown."""
+    return max(0, min(100, rhu((x or 0) / 10.0) * 10))
+
+
 def cover_rank(cover):
     if cover <= 10: return 0
     if cover <= 30: return 1
@@ -315,9 +321,9 @@ def main():
         if pop >= 20 and word not in ("Thunderstorm",):
             kind = ("thunderstorms" if codes & THUNDER else
                     "snow" if codes & SNOW else "rain")
-            parts.append("Chance of %s %d percent." % (kind, rhu(pop / 10.0) * 10))
+            parts.append("Chance of %s %d percent." % (kind, pop10(pop)))
         elif pop >= 20:
-            parts.append("Chance of rain %d percent." % (rhu(pop / 10.0) * 10))
+            parts.append("Chance of rain %d percent." % pop10(pop))
         # fog: saturated + light wind overnight/morning
         if (not is_day and max(x["rh"] or 0 for x in ph) >= 95
                 and max(x["wind"] or 0 for x in ph) <= 5 and pop < 30
@@ -333,7 +339,7 @@ def main():
                 parts.append("Farm pressure falling.")
         periods.append({
             "name": name, "text": " ".join(parts), "sky": word, "icon": icon,
-            "tempF": temp, "isDay": is_day, "precipChance": rhu(pop),
+            "tempF": temp, "isDay": is_day, "precipChance": pop10(pop),
             "start": start.isoformat(), "end": end.isoformat(),
         })
 
@@ -372,7 +378,7 @@ def main():
             "conditions": word, "icon": icon,
             "highF": rhu(high),
             "lowF": rhu(low),
-            "precipChance": rhu(pop),
+            "precipChance": pop10(pop),
         })
 
     out = {

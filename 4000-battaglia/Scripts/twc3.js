@@ -3657,7 +3657,7 @@ var _LoadFarmForecast = function (WeatherParameters, done)
                     // TROY 2026-12-20 6:25 PM: Extended ALWAYS shows
                     // chance of rain, whole % 0-100, every day incl.
                     // Sunny/Fair (Sunny 0%, never blank).
-                    var _pct = Math.max(0, Math.min(100, Math.round(d.precipChance || 0)));
+                    var _pct = Math.max(0, Math.min(100, Math.round((d.precipChance || 0) / 10) * 10)); // Troy Dec 20 6:37 PM: nearest 10% (90/100/30)
                     c2 = (c2 ? c2 + " " : "") + _pct + "%";
                     return {
                         Date: d.date, DayName: d.dayName, DayShortName: d.dayShortName,
@@ -11580,7 +11580,7 @@ var PopulateDaypartForecast = function (WeatherParameters)
             // based (rows come from farm-corrected hourly-forecast.json:
             // station temp bias, sheltered wind, WunderMap sky anchor),
             // rain chance ALWAYS whole % 0-100, wind farm-scaled.
-            DrawText(ctx,"Star4000","20px","#00FFFF",x,363,"RAIN "+Math.max(0,Math.min(100,Math.round(row.pop||0)))+"%",2,"center");
+            DrawText(ctx,"Star4000","20px","#00FFFF",x,363,"RAIN "+Math.max(0,Math.min(100,Math.round((row.pop||0)/10)*10))+"%",2,"center");
             DrawText(ctx,"Star4000","18px","#FFFFFF",x,390,(row.windSpeedMph>0?((row.windDir||"")+" "+Math.round(row.windSpeedMph)+" MPH"):"Calm"),2,"center");
             if(div){
                 var img=document.createElement("img");

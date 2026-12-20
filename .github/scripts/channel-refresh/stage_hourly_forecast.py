@@ -403,7 +403,7 @@ def build(data, now, farm=None):
             "shortForecast": words,
             "windDir": wind_dir,
             "windSpeedMph": speed_mph,
-            "pop": pop_val,
+            "pop": (max(0, min(100, rhu(pop_val / 10.0) * 10)) if pop_val is not None else None),  # Troy Dec 20: rain chance nearest 10%
             "isDaytime": bool(is_day),
             "iconCode": icon_code,
             "iconUrl": gif_for(icon_code, bool(is_day)),
