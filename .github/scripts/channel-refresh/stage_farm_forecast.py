@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Troy's Farm Forecast generator (Dec 20, 2026, Troy approved).
+
+Writes 4000-battaglia/farm-forecast.json: Local Forecast periods +
+6-day Extended Forecast for CALABASH-FARM AT BRUNSWICK.
+
+Honest design (explained to Troy): his station alone cannot forecast
+extended days, so model guidance for the exact farm point (33.92,-78.57,
+Open-Meteo hourly+daily, no API key) underlies it, corrected every
+hourly run by his own station readings:
+  * temperature bias = farm temp - model current-hour temp, clamped
+    +/-5F, full strength rest of today, half tomorrow, none after;
+  * today's sky word is capped by the actual farm sky (Sunny/Fair at
+    the farm must not render Cloudy today -- the Dec 20 failure, when
+    the raw model word said Cloudy on a sunny/clear day);
+  * sky words come from hourly cloud cover (not the raw weather_code,
+    which said Cloudy that day), precip words only when probability /
+    amount genuinely support them;
+  * pressure-trend wording only when it agrees with the sky/precip
+    picture, never inventing precip.
+Fail-safe: any fetch/parse failure exits non-zero and leaves the
+previous farm-forecast.json untouched; stage.py keeps the last good
+file and hourly farm-data staging never breaks because of forecast.
+"""
+import argparse, json, math, os, sys, urllib.request
+from datetime import datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+    NY = ZoneInfo("America/New_York")
+except Exception:
+    NY = timezone(timedelta(hours=-5))
+
+LAT, LON = 33.92, -78.57
+URL = ("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s"
+       "&hourly=temperature_2m,dew_point_2m,relative_humidity_2m,"
+       "precipitation_probability,precipitation,weather_code,cloud_cover,"
+       "wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day"
+       "&daily=weather_code,temperature_2m_max,temperature_2m_min,"
+       "precipitation_probability_max,precipitation_sum"
+       "&timezone=America%%2FNew_York&temperature_unit=fahrenheit"
+       "&wind_speed_unit=mph&precipitation_unit=inch&forecast_days=7") % (LAT, LON)
+
+DIRS = ["north", "northeast", "east", "southeast",
+        "south", "southwest", "west", "northwest"]
+# sky rank: 0 Sunny/Clear, 1 Fair, 2 Partly Cloudy, 3 Mostly Cloudy,
+# 4 Cloudy, 5 Overcast
+RANK_WORD_DAY = ["Sunny", "Fair", "Partly Cloudy", "Mostly Cloudy", "Cloudy", "Overcast"]
+RANK_WORD_NIGHT = ["Clear", "Fair", "Partly Cloudy", "Mostly Cloudy", "Cloudy", "Overcast"]
+RANK_ICON = ["skc", "few", "sct", "bkn", "ovc", "ovc"]
+CT_RANK = {0: 0, 1: 1, 2: 2, 4: 2, 5: 3, 3: 4, 30: 5}
+THUNDER = {95, 96, 99}
+SNOW = {71, 73, 75, 77, 85, 86}
+FREEZING = {56, 57, 66, 67}
+RAIN = {51, 53, 55, 61, 63, 65, 80, 81, 82}
+FOG = {45, 48}
+
+
+def rhu(x):
+    """Round half-up (Troy display rule), whole numbers."""
+    return int(math.floor(x + 0.5))
+
+
+def cover_rank(cover):
+    if cover <= 10: return 0
+    if cover <= 30: return 1
+    if cover <= 55: return 2
+    if cover <= 80: return 3
+    if cover <= 95: return 4
+    return 5
+
+
+def precip_word(codes, total_in, temp_f):
+    if codes & THUNDER: return "Thunderstorm", "tsra"
+    if codes & FREEZING: return "Freezing Rain", "fzra"
+    if codes & SNOW:
+        if total_in >= 0.25: return "Heavy Snow", "snow"
+        if total_in < 0.05: return "Light Snow", "light_snow"
+        return "Snow", "snow"
+    if total_in >= 0.50 or 65 in codes or 82 in codes:
+        return "Heavy Rain", "rain_showers"
+    if total_in < 0.05:
+        return "Light Rain", "rain"
+    return "Rain", "rain"
+
+
+def sky_for(hours, is_day, farm_rank=None, cap_today=False):
+    """Return (word, icon, phrase_extra, pop, precip_total).
+    hours: list of hourly dicts for the period/daytime."""
+    covers = [h["cover"] for h in hours if h["cover"] is not None]
+    avg_cover = sum(covers) / len(covers) if covers else 50
+    codes = set(h["code"] for h in hours if h["code"] is not None)
+    pops = [h["pop"] for h in hours if h["pop"] is not None]
+    pop = max(pops) if pops else 0
+    total = sum(h["precip"] or 0 for h in hours)
+    temp = max(h["temp"] for h in hours)
+    rank = cover_rank(avg_cover)
+    extra = ""
+    # cover trend inside the period (clouds increasing / clearing)
+    if len(covers) >= 4:
+        half = len(covers) // 2
+        first = sum(covers[:half]) / half
+        second = sum(covers[half:]) / (len(covers) - half)
+        if second - first >= 40 and rank <= 2:
+            extra = "clouds increasing late"
+        elif first - second >= 40 and rank >= 2:
+            extra = "clearing late" if is_day else "clearing overnight"
+    precip_likely = pop >= 50 or (pop >= 40 and total >= 0.10) or total >= 0.25
+    if precip_likely and codes & (THUNDER | SNOW | FREEZING | RAIN):
+        word, icon = precip_word(codes, total, temp)
+        return word, icon, extra, pop, total
+    if codes & FOG and avg_cover >= 60 and pop < 30:
+        return "Fog", "fog", extra, pop, total
+    # Farm-sky correction for today: actual farm sky caps the word.
+    if cap_today and farm_rank is not None and pop < 30:
+        cap = farm_rank + 1
+        if rank > cap:
+            rank = cap
+            if covers and max(covers[len(covers)//2:]) >= 70 and not extra:
+                extra = "clouds increasing late"
+    word = (RANK_WORD_DAY if is_day else RANK_WORD_NIGHT)[rank]
+    return word, RANK_ICON[rank], extra, pop, total
+
+
+def wind_phrase(hours):
+    """Troy wind rule: gust <16 -> higher of sustained/gust, one number,
+    no gust wording; gust >=16 -> sustained + gusts."""
+    def _p75(vals):
+        vals = sorted(vals); return vals[min(len(vals) - 1, int(0.75 * len(vals)))]
+    sust = _p75([h["wind"] or 0 for h in hours])
+    gust = _p75([h["gust"] or 0 for h in hours])
+    # direction from the hour of max sustained wind
+    top = max(hours, key=lambda h: h["wind"] or 0)
+    d = DIRS[int(((top["wdir"] or 0) + 22.5) // 45) % 8]
+    if max(sust, gust) < 3:
+        return "Calm winds."
+    if gust >= 16:
+        return "%s winds %d mph with gusts to %d mph." % (
+            d.capitalize(), rhu(sust), rhu(gust))
+    return "%s winds around %d mph." % (d.capitalize(), rhu(max(sust, gust)))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True, help="4000-battaglia dir")
+    ap.add_argument("--farm-data", default=None)
+    args = ap.parse_args()
+    farm_path = args.farm_data or os.path.join(args.out, "farm-data.json")
+    with open(farm_path, encoding="utf-8") as f:
+        farm = json.load(f)
+    req = urllib.request.Request(URL, headers={"User-Agent": "TroyFarmForecast/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        model = json.load(r)
+    H = model["hourly"]; D = model["daily"]
+    hours = []
+    for i, t in enumerate(H["time"]):
+        hours.append({
+            "dt": datetime.fromisoformat(t).replace(tzinfo=NY),
+            "temp": H["temperature_2m"][i], "dew": H["dew_point_2m"][i],
+            "rh": H["relative_humidity_2m"][i],
+            "pop": H["precipitation_probability"][i],
+            "precip": H["precipitation"][i], "code": H["weather_code"][i],
+            "cover": H["cloud_cover"][i], "wind": H["wind_speed_10m"][i],
+            "wdir": H["wind_direction_10m"][i], "gust": H["wind_gusts_10m"][i],
+            "is_day": bool(H["is_day"][i]),
+        })
+    now = datetime.now(NY)
+    today = now.date()
+    # --- station bias correction ---
+    farm_temp_f = float(farm["temperature"]) * 9 / 5 + 32
+    obs_dt = datetime.fromisoformat(str(farm["lastUpdated"]))
+    if obs_dt.tzinfo is None:
+        obs_dt = obs_dt.replace(tzinfo=NY)
+    bias = 0.0
+    if abs((now - obs_dt).total_seconds()) <= 3 * 3600:
+        # Compare against the model hour CONTAINING the obs (floor), not
+        # the nearest hour: at sunset the model drops ~5F in one hour, so
+        # nearest-hour comparison invented a +5F bias on Dec 20 evening
+        # (farm 52F at 4:41 PM vs model 46.9F at 5 PM; model 4 PM was
+        # 52.1F -- the farm was tracking the model almost exactly).
+        containing = [h for h in hours if h["dt"] <= obs_dt]
+        near = containing[-1] if containing else hours[0]
+        bias = max(-5.0, min(5.0, farm_temp_f - near["temp"]))
+    farm_rank = CT_RANK.get(int(farm.get("conditionText", -1)))
+    trend = str(farm.get("pressureTrend", "")).lower()
+
+    def bias_for(date):
+        off = (date - today).days
+        if off <= 0: return bias
+        if off == 1: return bias / 2.0
+        return 0.0
+
+    def hours_between(start, end):
+        return [h for h in hours if start <= h["dt"] < end] or \
+               [min(hours, key=lambda h: abs((h["dt"] - start).total_seconds()))]
+
+    # --- Local periods (classic WS4000, time-aware) ---
+    bounds = []  # (name, start, end, is_day)
+    h = now.hour
+    day0 = datetime(today.year, today.month, today.day, tzinfo=NY)
+    if h < 5:
+        bounds.append(("Overnight", now, day0 + timedelta(hours=6), False))
+        cur = day0 + timedelta(hours=6)
+    elif h < 12:
+        bounds.append(("Today", now, day0 + timedelta(hours=18), True))
+        cur = day0 + timedelta(hours=18)
+    elif h < 17:
+        bounds.append(("This Afternoon", now, day0 + timedelta(hours=18), True))
+        cur = day0 + timedelta(hours=18)
+    elif h < 21:
+        bounds.append(("This Evening", now, day0 + timedelta(days=1), False))
+        cur = day0 + timedelta(days=1)
+    else:
+        bounds.append(("Tonight", now, day0 + timedelta(days=1, hours=6), False))
+        cur = day0 + timedelta(days=1, hours=6)
+    while len(bounds) < 6:
+        d = cur.date()
+        if cur.hour == 18 or (cur.hour == 0):
+            # night period 18->06 (or 00->06 after This Evening)
+            end = (datetime(d.year, d.month, d.day, 6, tzinfo=NY)
+                   + timedelta(days=1 if cur.hour == 18 else 0))
+            if d == today:
+                name = "Tonight"
+            elif (d - today).days == 1 and cur.hour == 18:
+                name = "Tomorrow Night"
+            elif cur.hour == 0:
+                name = "Overnight"
+            else:
+                name = d.strftime("%A") + " Night"
+            bounds.append((name, cur, end, False)); cur = end
+        else:  # 06->18 day period
+            end = datetime(d.year, d.month, d.day, 18, tzinfo=NY)
+            if d == today:
+                name = "Today"
+            elif (d - today).days == 1:
+                name = "Tomorrow"
+            else:
+                name = d.strftime("%A")
+            bounds.append((name, cur, end, True)); cur = end
+
+    periods = []
+    for idx, (name, start, end, is_day) in enumerate(bounds[:6]):
+        ph = hours_between(start, end)
+        cap = (idx == 0 and is_day) or (name in ("Today", "This Afternoon"))
+        word, icon, extra, pop, total = sky_for(ph, is_day, farm_rank, cap)
+        b = bias_for(start.date() if is_day else
+                     (start.date() if start.hour >= 12 else start.date() - timedelta(days=1)))
+        if is_day:
+            temp = rhu(max(x["temp"] for x in ph) + b)
+            temp_txt = "High around %d." % temp
+        else:
+            temp = rhu(min(x["temp"] for x in ph) + b)
+            temp_txt = "Low around %d." % temp
+        sky_txt = word + (", " + extra if extra else "") + "."
+        parts = [sky_txt, temp_txt, wind_phrase(ph)]
+        codes = set(x["code"] for x in ph if x["code"] is not None)
+        if pop >= 20 and word not in ("Thunderstorm",):
+            kind = ("thunderstorms" if codes & THUNDER else
+                    "snow" if codes & SNOW else "rain")
+            parts.append("Chance of %s %d percent." % (kind, rhu(pop / 10.0) * 10))
+        elif pop >= 20:
+            parts.append("Chance of rain %d percent." % (rhu(pop / 10.0) * 10))
+        # fog: saturated + light wind overnight/morning
+        if (not is_day and max(x["rh"] or 0 for x in ph) >= 95
+                and max(x["wind"] or 0 for x in ph) <= 5 and pop < 30
+                and word in ("Clear", "Fair", "Partly Cloudy")):
+            parts.append("Patchy fog possible.")
+        if not is_day and temp <= 32:
+            parts.append("Freezing at the farm.")
+        # pressure trend, only when it agrees with the picture
+        if idx <= 1:
+            if trend == "rising" and word in ("Sunny", "Clear", "Fair", "Partly Cloudy") and pop < 30:
+                parts.append("Farm pressure rising.")
+            elif trend == "falling" and (pop >= 30 or word in ("Mostly Cloudy", "Cloudy", "Overcast")):
+                parts.append("Farm pressure falling.")
+        periods.append({
+            "name": name, "text": " ".join(parts), "sky": word, "icon": icon,
+            "tempF": temp, "isDay": is_day, "precipChance": rhu(pop),
+            "start": start.isoformat(), "end": end.isoformat(),
+        })
+
+    # --- Extended 6 days ---
+    days = []
+    for i in range(min(6, len(D["time"]))):
+        date = datetime.fromisoformat(D["time"][i]).date()
+        d0 = datetime(date.year, date.month, date.day, tzinfo=NY)
+        daytime = hours_between(d0 + timedelta(hours=7), d0 + timedelta(hours=19))
+        word, icon, extra, pop_h, total_h = sky_for(
+            daytime, True, farm_rank, cap_today=(i == 0))
+        # Chance shown must match the daytime word: daily prob max can be
+        # an overnight value (Fri Dec 25: Fair day, 57% daily from the
+        # night) -- use the daytime probability instead.
+        pop = pop_h
+        total = D["precipitation_sum"][i] or 0
+        # daily precip word only if daytime logic missed a wet day
+        if word in RANK_WORD_DAY and pop >= 60 and total >= 0.10:
+            codes = {D["weather_code"][i]}
+            if codes & (THUNDER | SNOW | FREEZING | RAIN):
+                word, icon = precip_word(codes, total, D["temperature_2m_max"][i])
+        b = bias_for(date)
+        # Lo = the coming night's low (18:00->06:00 hourly), not the
+        # calendar-day minimum, which by afternoon is this morning's
+        # already-observed low. Hi today never below the farm's actual
+        # current temperature.
+        night = hours_between(d0 + timedelta(hours=18),
+                              d0 + timedelta(days=1, hours=6))
+        low = min(x["temp"] for x in night) + bias_for(date + timedelta(days=1))
+        high = D["temperature_2m_max"][i] + b
+        if i == 0:
+            high = max(high, farm_temp_f)
+        days.append({
+            "date": D["time"][i],
+            "dayName": date.strftime("%A"), "dayShortName": date.strftime("%a"),
+            "conditions": word, "icon": icon,
+            "highF": rhu(high),
+            "lowF": rhu(low),
+            "precipChance": rhu(pop),
+        })
+
+    out = {
+        "station": "KNCCAROL120",
+        "location": "CALABASH-FARM AT BRUNSWICK",
+        "title": "TROY'S FARM FORECAST",
+        "generatedAt": now.isoformat(),
+        "source": "farm station-corrected model guidance (farm-point model, "
+                  "corrected hourly by KNCCAROL120 readings)",
+        "biasF": round(bias, 1),
+        "farmTempF": rhu(farm_temp_f),
+        "farmSkyConditionText": farm.get("conditionText"),
+        "pressureTrend": trend or None,
+        "periods": periods,
+        "days": days,
+    }
+    path = os.path.join(args.out, "farm-forecast.json")
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+    print("farm-forecast.json staged: bias %+.1fF, periods %s, days %s" % (
+        bias, [(p["name"], p["sky"], p["tempF"]) for p in periods],
+        [(d["dayShortName"], d["conditions"], d["highF"], d["lowF"]) for d in days]))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print("stage_farm_forecast failed: %r (previous file kept)" % (e,),
+              file=sys.stderr)
+        sys.exit(1)

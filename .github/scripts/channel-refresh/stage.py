@@ -1093,6 +1093,22 @@ assert _pv_fd == chan, "preview farm-data.json != Channel copy"
 assert _pv_sb, "preview sunset-beach.json empty"
 print("staged 4000-netbymatt-preview/farm-data.json + sunset-beach.json (byte-for-byte Channel copies)")
 
+# --- Troy's Farm Forecast (Dec 20, 2026, Troy approved) ---
+# Local + Extended Forecast for CALABASH-FARM AT BRUNSWICK from farm-point
+# model guidance corrected by this run's staged farm readings (bias +
+# farm-sky cap; see stage_farm_forecast.py). Invoked HERE, after
+# farm-data.json is staged, so the correction uses the fresh obs.
+# Fail-safe: on any generator failure keep the previous
+# farm-forecast.json (the page holds last good, then falls back to the
+# NWS zone text / raw model word only if the file is missing) -- hourly
+# farm-data staging must never break because of forecast.
+_ff = subprocess.run(["python3", os.path.join(SCRIPTS_DIR, "stage_farm_forecast.py"),
+                      "--out", os.path.join(SRC, "4000-battaglia")],
+                     capture_output=True, text=True)
+print(_ff.stdout.strip() if _ff.stdout else "", _ff.stderr.strip() if _ff.stderr else "")
+if _ff.returncode != 0:
+    print("farm-forecast.json KEPT (generator failed rc=%s; previous file / page fallback stands)" % _ff.returncode)
+
 # --- netbymatt Almanac: official daily-history archive growth (Dec 11) ---
 # Troy: official daily weather history updates at 11:55 PM nightly (the
 # Muse nightly job appends + pushes then). This hourly stage is the
@@ -1476,6 +1492,7 @@ allowed = {
     "4000-netbymatt-preview/daily-history-archive.json",
     "4000-battaglia/regional-metars.xml", "4000-battaglia/regional-map-metars.xml",
     "4000-battaglia/outlook.json", "4000-battaglia/hourly-forecast.json",
+    "4000-battaglia/farm-forecast.json",
     "4000-battaglia/monthly-precip.json",
     # RUN-1148 FIX: Battaglia SPC outlook + Battaglia Sunset Beach (P29) -
     # refreshed every run by the generators above; without these entries the

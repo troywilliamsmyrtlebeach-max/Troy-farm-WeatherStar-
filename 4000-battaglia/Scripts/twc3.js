@@ -539,6 +539,7 @@ var GetExtendedForecastOpenMeteo = function (WeatherParameters)
                     });
                 }
                 if (days.length < 6) { throw "short daily"; }
+                if (WeatherParameters._FarmForecastActive) { return; }
                 WeatherParameters.WeatherExtendedForecast = { Day: days };
                 PopulateExtendedForecast(WeatherParameters, 1);
                 PopulateExtendedForecast(WeatherParameters, 2);
@@ -587,11 +588,14 @@ var GetCurrentWeather = function(WeatherParameters)
         //console.log(wco);
         //PopulateCurrentConditions(wco);
 
-        WeatherParameters.WeatherExtendedForecast = new WeatherExtendedForecast(WeatherParameters.WeatherDwmlParser);
-        console.log(WeatherParameters.WeatherExtendedForecast);
-        //PopulateExtendedForecast(WeatherParameters);
-        PopulateExtendedForecast(WeatherParameters, 1);
-        PopulateExtendedForecast(WeatherParameters, 2);
+        if (!WeatherParameters._FarmForecastActive)
+        {
+            WeatherParameters.WeatherExtendedForecast = new WeatherExtendedForecast(WeatherParameters.WeatherDwmlParser);
+            console.log(WeatherParameters.WeatherExtendedForecast);
+            //PopulateExtendedForecast(WeatherParameters);
+            PopulateExtendedForecast(WeatherParameters, 1);
+            PopulateExtendedForecast(WeatherParameters, 2);
+        }
 
         //WeatherParameters.Progress.FourDayForecast = LoadStatuses.Loaded;
 
@@ -3608,8 +3612,95 @@ var GetWeatherMetar = function (WeatherParameters)
     });
 };
 
+
+// TROY'S FARM FORECAST (Dec 20, 2026, Troy approved): Local + Extended
+// Forecast written for CALABASH-FARM AT BRUNSWICK from farm-point model
+// guidance corrected hourly by his own station (stage_farm_forecast.py
+// stages farm-forecast.json each hourly run). Loaded FIRST; the NWS
+// zone text / raw model word below are fallback only if the staged
+// file is missing or unparseable. A failed refresh keeps the last
+// good farm forecast on screen -- pages never vanish on stale data.
+var _LoadFarmForecast = function (WeatherParameters, done)
+{
+    $.ajaxCORS({ type: "GET", url: "farm-forecast.json", dataType: "json",
+        crossDomain: true, cache: false,
+        success: function (json)
+        {
+            try
+            {
+                if (!json || json.station !== "KNCCAROL120" ||
+                    !json.periods || json.periods.length < 4 ||
+                    !json.days || json.days.length < 6) { throw "shape"; }
+                var gen = new Date(json.generatedAt);
+                if (isNaN(gen.getTime())) { throw "generatedAt"; }
+                if (!WeatherParameters._FarmForecastActive &&
+                    (new Date() - gen) > 48 * 3600 * 1000) { throw "stale48h"; }
+                if (WeatherParameters._FarmForecastGen === json.generatedAt)
+                {
+                    if (done) done(true);
+                    return;
+                }
+                WeatherParameters._FarmForecastGen = json.generatedAt;
+                WeatherParameters._FarmForecastActive = true;
+                WeatherParameters.WeatherLocalForecast = {
+                    Alerts: "", AlertsC: "",
+                    Conditions: json.periods.map(function (per)
+                    {
+                        return { DayName: per.name, Text: per.text,
+                                 TextC: ConvertConditionsToMetric(per.text) };
+                    })
+                };
+                WeatherParameters.WeatherExtendedForecast = { Day: json.days.map(function (d)
+                {
+                    var parts = d.conditions.split(" ");
+                    var c2 = parts.slice(1).join(" ");
+                    if (!c2 && d.precipChance >= 20) { c2 = d.precipChance + "%"; }
+                    return {
+                        Date: d.date, DayName: d.dayName, DayShortName: d.dayShortName,
+                        MaximumTemperature: d.highF,
+                        MaximumTemperatureC: (d.highF - 32) * 5 / 9,
+                        MinimumTemperature: d.lowF,
+                        MinimumTemperatureC: (d.lowF - 32) * 5 / 9,
+                        Conditions: d.conditions, Conditions1: parts[0],
+                        Conditions2: c2, Icon: _P28HourlyIconUrl(d.icon, true)
+                    };
+                }) };
+                PopulateLocalForecast(WeatherParameters);
+                PopulateExtendedForecast(WeatherParameters, 1);
+                PopulateExtendedForecast(WeatherParameters, 2);
+                if (!WeatherParameters._FarmForecastTimer)
+                {
+                    WeatherParameters._FarmForecastTimer = window.setInterval(function ()
+                    {
+                        _LoadFarmForecast(WeatherParameters, null);
+                    }, 10 * 60 * 1000);
+                }
+                if (done) done(true);
+            }
+            catch (ex)
+            {
+                console.error("Farm forecast parse failed: " + ex);
+                if (done) done(!!WeatherParameters._FarmForecastActive);
+            }
+        },
+        error: function ()
+        {
+            if (done) done(!!WeatherParameters._FarmForecastActive);
+        } });
+};
+
 var GetWeatherForecast = function (WeatherParameters)
 {
+    if (WeatherParameters._FarmForecastActive) { return; }
+    if (!WeatherParameters._FarmForecastTried)
+    {
+        WeatherParameters._FarmForecastTried = true;
+        _LoadFarmForecast(WeatherParameters, function (ok)
+        {
+            if (!ok) { GetWeatherForecast(WeatherParameters); }
+        });
+        return;
+    }
     // TROY-FARM: staged zone text first (NCZ109, Inland Brunswick) —
     // tgftp sends no CORS headers, so the live fetch fails on static
     // hosting. If the staged file is missing, fetch the live ZFP product
@@ -8571,7 +8662,7 @@ var PopulateLocalForecast = function (WeatherParameters)
         DrawHorizontalGradientSingle(context, 0, 90, 52, 399, _SideColor1, _SideColor2);
         DrawHorizontalGradientSingle(context, 584, 90, 640, 399, _SideColor1, _SideColor2);
 
-        DrawTitleText(context, "Local ", "Forecast");
+        DrawTitleText(context, WeatherParameters._FarmForecastActive ? "Farm " : "Local ", "Forecast");
 
         // Max: 7 rows, 32 columns
 
