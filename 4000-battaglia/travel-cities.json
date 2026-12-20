@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-20T11:44:33-05:00",
+  "generatedAt": "2026-12-20T12:44:01-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -132,10 +132,10 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 51,
-      "lowF": 38,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 50,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -177,8 +177,8 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_ovc/rain,100?size=medium",
-      "shortForecast": "Cloudy then Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,100?size=medium",
+      "shortForecast": "Light Rain",
       "highF": 61,
       "lowF": 45,
       "isDaytime": true,
