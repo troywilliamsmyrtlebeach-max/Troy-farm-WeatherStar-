@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-20T02:44:15-05:00",
+  "generatedAt": "2026-12-20T03:30:35-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -116,7 +116,7 @@
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,20/bkn?size=medium",
       "shortForecast": "Slight Chance Light Snow then Partly Sunny",
-      "highF": 39,
+      "highF": 41,
       "lowF": 23,
       "isDaytime": true,
       "dayName": "Monday"
