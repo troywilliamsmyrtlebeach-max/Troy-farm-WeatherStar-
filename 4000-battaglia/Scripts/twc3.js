@@ -547,13 +547,26 @@ var GetExtendedForecastOpenMeteo = function (WeatherParameters)
             catch (e)
             {
                 console.error("Extended Open-Meteo parse failed: " + e);
-                WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+                // TROY 2026-12-20 6:53 PM: a failed FALLBACK must never
+                // clobber a loaded (farm) Extended Forecast -- that left
+                // FourDayForecast=Failed, Navigate refused to show the
+                // Extended canvas, the last Farm Forecast page stayed
+                // up, and the Extended icons overlaid it (overlap).
+                if (!WeatherParameters._FarmForecastActive &&
+                    WeatherParameters.Progress.FourDayForecast != LoadStatuses.Loaded)
+                {
+                    WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+                }
             }
         },
         error: function ()
         {
             console.error("Extended Open-Meteo failed");
-            WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+            if (!WeatherParameters._FarmForecastActive &&
+                WeatherParameters.Progress.FourDayForecast != LoadStatuses.Loaded)
+            {
+                WeatherParameters.Progress.FourDayForecast = LoadStatuses.Failed;
+            }
         }
     });
 };
@@ -3672,6 +3685,10 @@ var _LoadFarmForecast = function (WeatherParameters, done)
                 PopulateLocalForecast(WeatherParameters);
                 PopulateExtendedForecast(WeatherParameters, 1);
                 PopulateExtendedForecast(WeatherParameters, 2);
+                // Farm Extended data is in hand now; do not let a
+                // slow/failed background image or fallback race leave
+                // FourDayForecast un-Loaded and the page unshowable.
+                WeatherParameters.Progress.FourDayForecast = LoadStatuses.Loaded;
                 if (!WeatherParameters._FarmForecastTimer)
                 {
                     WeatherParameters._FarmForecastTimer = window.setInterval(function ()
@@ -4700,7 +4717,7 @@ var Navigate = function (Offset)
             canvasAirQuality.scrollIntoView();
             break;
         case CanvasTypes.ExtendedForecast1:
-            if (_WeatherParameters.Progress.FourDayForecast != LoadStatuses.Loaded)
+            if (_WeatherParameters.Progress.FourDayForecast != LoadStatuses.Loaded && !_WeatherParameters._FarmForecastActive)
             {
                 if (Offset) { Navigate(Offset); } return;
             }
@@ -4708,7 +4725,7 @@ var Navigate = function (Offset)
             canvasExtendedForecast1.scrollIntoView();
             break;
         case CanvasTypes.ExtendedForecast2:
-            if (_WeatherParameters.Progress.FourDayForecast != LoadStatuses.Loaded)
+            if (_WeatherParameters.Progress.FourDayForecast != LoadStatuses.Loaded && !_WeatherParameters._FarmForecastActive)
             {
                 if (Offset) { Navigate(Offset); } return;
             }
@@ -4832,7 +4849,8 @@ if (!window._IconOverlaySyncTimer)
             var _div = document.getElementById(_pairs[_i][0]);
             var _can = document.getElementById(_pairs[_i][1]);
             if (!_div || !_can) continue;
-            var _show = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == _pairs[_i][2]);
+            var _show = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == _pairs[_i][2] &&
+                _can.style.display != "none" && window.getComputedStyle(_can).display != "none");
             _div.style.display = _show ? "block" : "none";
             if (_show) _SyncIconOverlay(_div, _can);
         }
@@ -7925,15 +7943,19 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
     var DrawExtendedForecast = function ()
     {
         var BackGroundImage = new Image();
-        BackGroundImage.onload = function ()
+        var _extBgDone = false;
+        var _extBgProceed = function ()
         {
-            context.drawImage(BackGroundImage, 0, 0);
+            if (_extBgDone) return; _extBgDone = true;
+            if (BackGroundImage.complete && BackGroundImage.naturalWidth) { context.drawImage(BackGroundImage, 0, 0); } else { DrawBox(context, "rgb(33, 40, 90)", 0, 0, 640, 480); }
             DrawHorizontalGradientSingle(context, 0, 30, 500, 90, _TopColor1, _TopColor2);
             DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
             DrawHorizontalGradientSingle(context, 0, 90, 640, 399, _SideColor1, _SideColor2);
+            if (BackGroundImage.complete && BackGroundImage.naturalWidth) {
             context.drawImage(BackGroundImage, 38, 100, 174, 297, 38, 100, 174, 297);
             context.drawImage(BackGroundImage, 232, 100, 174, 297, 232, 100, 174, 297);
             context.drawImage(BackGroundImage, 426, 100, 174, 297, 426, 100, 174, 297);
+            }
 
             DrawTitleText(context, "Extended", "Forecast");
 
@@ -8098,6 +8120,9 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
 
             UpdateWeatherCanvas(WeatherParameters, $(canvas));
         };
+        BackGroundImage.onload = _extBgProceed;
+        BackGroundImage.onerror = _extBgProceed;
+        window.setTimeout(_extBgProceed, 8000);
         BackGroundImage.src = "images/BackGround2_1.png";
         //BackGroundImage.src = "images/BackGround2_" + _Themes.toString() + ".png";
 
