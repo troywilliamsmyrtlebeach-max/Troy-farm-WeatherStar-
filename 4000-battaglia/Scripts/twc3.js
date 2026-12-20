@@ -16748,13 +16748,7 @@ var DrawLogoImage = function (context)
     }
     if (_TroysEmblemImage.complete && _TroysEmblemImage.naturalWidth > 0)
     {
-        context.save();
-        context.shadowColor = "rgba(0,0,0,0.55)";
-        context.shadowBlur = 6;
-        context.shadowOffsetX = 3;
-        context.shadowOffsetY = 4;
         context.drawImage(_TroysEmblemImage, 38, 24, 96, 74);
-        context.restore();
     }
 };
 
