@@ -37,7 +37,7 @@ FILE (24 hourly rows, next 24 hours from the current hour):
                  "shortForecast": "Cloudy", "windDir": null, "windSpeedMph": 0,
                  "pop": 1, "isDaytime": false,
                  "iconCode": "ovc",
-                 "iconUrl": "https://battaglia.ddns.net/twc/images/r/Cloudy.gif" }, ... ] }
+                 "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif" }, ... ] }
 
 WMO weather_code -> staged iconCode (the codes _P28HourlyIconUrl in
 twc3.js understands) -> the images/r/*.gif the Channel hourly shows
@@ -100,7 +100,10 @@ USER_AGENT = "Muse-WeatherStar-Battaglia (troy farm, contact: KNCCAROL120)"
 SRC_DIR = os.environ.get("BATTAGLIA_SRC_DIR",
                          os.path.expanduser("~/workspace/github-push/troy-farm-weatherstar/4000-battaglia"))
 N_HOURS = 24
-GIF_BASE = "https://battaglia.ddns.net/twc/images/r/"
+# TROY 2026-12-20: battaglia.ddns.net is dead (down since Dec 14);
+# staged iconUrl must point at Troy's own self-hosted regional-maps
+# icon set on GitHub Pages, same files _P28HourlyIconUrl draws.
+GIF_BASE = "../4000-netbymatt-preview/images/icons/regional-maps/"
 
 # WMO weather_code -> (staged iconCode, shortForecast words).
 WMO_MAP = {
@@ -142,34 +145,32 @@ def gif_for(icon_code, is_daytime):
     if icon_code in ("skc", "cold", "hot"):
         gif = "Sunny.gif" if day else "Clear-1992.gif"
     elif icon_code == "few":
-        gif = "Sunny.gif" if day else "Mostly-Clear.gif"
+        gif = "Sunny.gif" if day else "Partly-Cloudy-Night.gif"
     elif icon_code == "sct":
-        gif = "Partly-Cloudy.gif" if day else "Mostly-Clear.gif"
+        gif = "Partly-Cloudy.gif" if day else "Partly-Clear-1994.gif"
     elif icon_code == "bkn":
-        gif = "Mostly-Cloudy.gif" if day else "Mostly-Clear.gif"
+        gif = "Mostly-Cloudy-1994.gif" if day else "Partly-Clear-1994.gif"
     elif icon_code == "ovc":
         gif = "Cloudy.gif"
     elif icon_code == "fog":
         gif = "Fog.gif"
     elif icon_code == "light_drizzle":
-        gif = ("Scattered-Showers-1994-2.gif" if day
-               else "Scattered-Showers-Night.gif")
+        gif = ("Scattered-Showers-1994.gif" if day
+               else "Scattered-Showers-Night-1994.gif")
     elif icon_code == "rain":
-        gif = "Shower.gif"
+        gif = "Rain-1992.gif"
     elif icon_code in ("rain_showers", "rain_showers_hi"):
         gif = "Rain-1992.gif"
     elif icon_code in ("rain_sleet", "snow_sleet", "sleet"):
         gif = "Sleet.gif"
     elif icon_code in ("snow", "blizzard"):
-        gif = "Heavy-Snow.gif"
+        gif = "Heavy-Snow-1994.gif"
     elif icon_code == "light_snow":
         gif = "Light-Snow.gif"
     elif icon_code == "snow_showers":
-        gif = ("Scattered-Snow-Showers-1994-2.gif" if day
-               else "Heavy-Snow.gif")
+        gif = "Light-Snow.gif"
     elif icon_code == "snow_showers_lt":
-        gif = ("Scattered-Snow-Showers-1994-2.gif" if day
-               else "Light-Snow.gif")
+        gif = "Light-Snow.gif"
     elif icon_code in ("tsra", "tsra_sct", "tsra_hi"):
         gif = "Thunderstorm.gif"
     elif icon_code == "tsra_hail":
@@ -177,7 +178,7 @@ def gif_for(icon_code, is_daytime):
     elif icon_code in ("fzra", "mix"):
         gif = "Freezing-Rain-1992.gif"
     else:
-        gif = "Partly-Cloudy.gif" if day else "Mostly-Clear.gif"
+        gif = "Partly-Cloudy.gif" if day else "Partly-Clear-1994.gif"
     return GIF_BASE + gif
 
 

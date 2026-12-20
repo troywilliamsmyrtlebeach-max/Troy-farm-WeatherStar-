@@ -11405,10 +11405,19 @@ var _P28DrawHourlyHeader = function (context)
 var _P28DrawHourly = function (WeatherParameters, subMs)
 {
     var HourlyForecast = WeatherParameters.HourlyForecast;
-    if (!HourlyForecast || !HourlyForecast.hours || HourlyForecast.hours.length !== 24) return;
     var canvas = canvasHourlyForecast[0];
     var context = canvas.getContext("2d", { willReadFrequently: true });
     _P28LastSubMs = subMs;
+    // TROY 2026-12-20 BLACK HOURLY FIX: the loader trims elapsed
+    // hours (Dec 19), so a file staged over an hour ago legitimately
+    // carries 23, 22... rows — but this draw used to demand exactly
+    // 24 and return without painting anything, leaving the Hourly
+    // screen solid black whenever GitHub staging ran late. Draw
+    // whatever upcoming rows remain (validator already requires
+    // >= 4), adapt the scroll range to the row count, and even with
+    // no rows paint background + header so the screen is never black.
+    var _rows = (HourlyForecast && HourlyForecast.hours) ? HourlyForecast.hours : [];
+    _P28ScrollMaxOffset = Math.max(0, _rows.length * 72 - 300);
     var _offset = _P28ScrollOffsetForMs(subMs);
 
     if (_P28HourlyBg && _P28HourlyBg.complete && _P28HourlyBg.naturalWidth > 0)
@@ -11441,9 +11450,9 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         _SyncIconOverlay(_hDiv0, document.getElementById("canvasHourlyForecast"));
         for (var _hi0 = 0; _hi0 < _hDiv0.children.length; _hi0++) _hDiv0.children[_hi0].style.display = "none";
     }
-    for (var i = 0; i < 24; i++)
+    for (var i = 0; i < _rows.length; i++)
     {
-        var _row = HourlyForecast.hours[i];
+        var _row = _rows[i];
         var _top = 120 + i * 72 - _offset;
         if (_top + 72 < 110 || _top > 400) continue;
         // Text top-anchored 8px below row top, 32px Star4000 Large:
