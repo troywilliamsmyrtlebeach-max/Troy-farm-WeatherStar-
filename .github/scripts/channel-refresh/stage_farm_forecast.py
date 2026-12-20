@@ -17,7 +17,14 @@ hourly run by his own station readings:
     which said Cloudy that day), precip words only when probability /
     amount genuinely support them;
   * pressure-trend wording only when it agrees with the sky/precip
-    picture, never inventing precip.
+    picture, never inventing precip;
+  * wind ratio = farm observed wind vs model current-hour wind
+    (Dec 20 6:03 PM Troy: "My winds seem to be less than that
+    forecast though" -- farm calm/gust 3 mph while forecast said
+    gusts 17-22). Damped ratio clamped 0.4-1.0, full strength next
+    12 hours, half correction 12-24h, none after, so one calm
+    reading never zeroes tomorrow. Troy gust rule applies AFTER
+    correction (gust wording only at corrected gust >=16 mph).
 Fail-safe: any fetch/parse failure exits non-zero and leaves the
 previous farm-forecast.json untouched; stage.py keeps the last good
 file and hourly farm-data staging never breaks because of forecast.
@@ -121,13 +128,13 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
     return word, RANK_ICON[rank], extra, pop, total
 
 
-def wind_phrase(hours):
+def wind_phrase(hours, factor=1.0):
     """Troy wind rule: gust <16 -> higher of sustained/gust, one number,
     no gust wording; gust >=16 -> sustained + gusts."""
     def _p75(vals):
         vals = sorted(vals); return vals[min(len(vals) - 1, int(0.75 * len(vals)))]
-    sust = _p75([h["wind"] or 0 for h in hours])
-    gust = _p75([h["gust"] or 0 for h in hours])
+    sust = _p75([h["wind"] or 0 for h in hours]) * factor
+    gust = _p75([h["gust"] or 0 for h in hours]) * factor
     # direction from the hour of max sustained wind
     top = max(hours, key=lambda h: h["wind"] or 0)
     d = DIRS[int(((top["wdir"] or 0) + 22.5) // 45) % 8]
@@ -180,6 +187,26 @@ def main():
         containing = [h for h in hours if h["dt"] <= obs_dt]
         near = containing[-1] if containing else hours[0]
         bias = max(-5.0, min(5.0, farm_temp_f - near["temp"]))
+    # --- wind correction (farm sheltered vs model) ---
+    # farm-data wind is metric-native km/h; convert to mph.
+    farm_wind_mph = float(farm.get("windSpeed") or 0) * 0.621371
+    farm_gust_mph = float(farm.get("windGust") or 0) * 0.621371
+    wind_ratio = 1.0
+    if abs((now - obs_dt).total_seconds()) <= 3 * 3600:
+        containing = [h for h in hours if h["dt"] <= obs_dt]
+        near = containing[-1] if containing else hours[0]
+        model_eff = max(near["wind"] or 0, near["gust"] or 0)
+        farm_eff = max(farm_wind_mph, farm_gust_mph)
+        if model_eff >= 3:
+            raw = farm_eff / model_eff
+            # damp halfway toward 1.0, clamp 0.4-1.0 (never inflate
+            # forecast wind above model from one gusty reading)
+            wind_ratio = max(0.4, min(1.0, 1.0 - (1.0 - raw) * 0.75))
+    def wind_factor_for(start, end):
+        mid_h = ((start + (end - start) / 2) - now).total_seconds() / 3600.0
+        if mid_h <= 12: return wind_ratio
+        if mid_h <= 24: return 1.0 - (1.0 - wind_ratio) / 2.0
+        return 1.0
     farm_rank = CT_RANK.get(int(farm.get("conditionText", -1)))
     trend = str(farm.get("pressureTrend", "")).lower()
 
@@ -251,7 +278,7 @@ def main():
             temp = rhu(min(x["temp"] for x in ph) + b)
             temp_txt = "Low around %d." % temp
         sky_txt = word + (", " + extra if extra else "") + "."
-        parts = [sky_txt, temp_txt, wind_phrase(ph)]
+        parts = [sky_txt, temp_txt, wind_phrase(ph, wind_factor_for(start, end))]
         codes = set(x["code"] for x in ph if x["code"] is not None)
         if pop >= 20 and word not in ("Thunderstorm",):
             kind = ("thunderstorms" if codes & THUNDER else
@@ -324,6 +351,9 @@ def main():
         "source": "farm station-corrected model guidance (farm-point model, "
                   "corrected hourly by KNCCAROL120 readings)",
         "biasF": round(bias, 1),
+        "windRatio": round(wind_ratio, 2),
+        "farmWindMph": rhu(farm_wind_mph),
+        "farmGustMph": rhu(farm_gust_mph),
         "farmTempF": rhu(farm_temp_f),
         "farmSkyConditionText": farm.get("conditionText"),
         "pressureTrend": trend or None,
