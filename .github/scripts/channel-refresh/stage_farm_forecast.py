@@ -22,9 +22,24 @@ hourly run by his own station readings:
     (Dec 20 6:03 PM Troy: "My winds seem to be less than that
     forecast though" -- farm calm/gust 3 mph while forecast said
     gusts 17-22). Damped ratio clamped 0.4-1.0, full strength next
-    12 hours, half correction 12-24h, none after, so one calm
+    12 hours, half correction 12-24h, light after, so one calm
     reading never zeroes tomorrow. Troy gust rule applies AFTER
     correction (gust wording only at corrected gust >=16 mph).
+  * sheltered-farm wind scaling + gust gate (Dec 20 6:12 PM Troy:
+    "usually when I really get a true Gust is when there's a storm
+    or front coming through" -- farm max wind/gust 8 mph, avg
+    1 mph that day, calm that evening, yet forecast still said
+    gusts 17). Model 10m wind overstates his sheltered property,
+    so on fair periods sustained is scaled 0.45x and gust 0.35x
+    on top of the observed ratio (Troy Dec 20 6:16 PM calibration:
+    "Tonight wind probably only about 5 mph forecast"); with a
+    storm/front signal the scaling relaxes (0.55x / 0.6x) so a
+    true front gust can still show. Gust wording (>=16 mph) is allowed ONLY with
+    a storm/front signal in that period: precip chance >=50%,
+    rain/thunderstorm wording, or farm pressure falling with
+    precip chance >=30% (near periods; farm-data carries trend
+    direction, not a fall rate). Fair/calm periods cap displayed
+    wind at 12 mph, below gust-wording threshold.
 Fail-safe: any fetch/parse failure exits non-zero and leaves the
 previous farm-forecast.json untouched; stage.py keeps the last good
 file and hourly farm-data staging never breaks because of forecast.
@@ -128,22 +143,34 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
     return word, RANK_ICON[rank], extra, pop, total
 
 
-def wind_phrase(hours, factor=1.0):
+PRECIP_WORDS = {"Thunderstorm", "Rain", "Light Rain", "Heavy Rain",
+                "Snow", "Light Snow", "Heavy Snow", "Freezing Rain"}
+
+
+def wind_phrase(hours, factor=1.0, storm_signal=False):
     """Troy wind rule: gust <16 -> higher of sustained/gust, one number,
-    no gust wording; gust >=16 -> sustained + gusts."""
+    no gust wording; gust >=16 -> sustained + gusts, but ONLY with a
+    storm/front signal (Troy Dec 20: true gusts at his sheltered farm
+    come with a storm or front). Fair periods cap at 12 mph."""
     def _p75(vals):
         vals = sorted(vals); return vals[min(len(vals) - 1, int(0.75 * len(vals)))]
-    sust = _p75([h["wind"] or 0 for h in hours]) * factor
-    gust = _p75([h["gust"] or 0 for h in hours]) * factor
+    # Sheltered property: model 10m wind overstates farm wind.
+    # Fair: hard scaling toward farm-observed levels (~5 mph tonight).
+    # Storm/front: relaxed, so a true gust can still reach wording.
+    sust = _p75([h["wind"] or 0 for h in hours]) * factor * (0.55 if storm_signal else 0.45)
+    gust = _p75([h["gust"] or 0 for h in hours]) * factor * (0.6 if storm_signal else 0.35)
     # direction from the hour of max sustained wind
     top = max(hours, key=lambda h: h["wind"] or 0)
     d = DIRS[int(((top["wdir"] or 0) + 22.5) // 45) % 8]
     if max(sust, gust) < 3:
         return "Calm winds."
-    if gust >= 16:
+    if storm_signal and gust >= 16:
         return "%s winds %d mph with gusts to %d mph." % (
-            d.capitalize(), rhu(sust), rhu(gust))
-    return "%s winds around %d mph." % (d.capitalize(), rhu(max(sust, gust)))
+            d.capitalize(), max(1, rhu(sust)), rhu(min(gust, 45)))
+    shown = max(sust, gust)
+    if not storm_signal:
+        shown = min(shown, 12)
+    return "%s winds around %d mph." % (d.capitalize(), max(1, rhu(shown)))
 
 
 def main():
@@ -206,7 +233,7 @@ def main():
         mid_h = ((start + (end - start) / 2) - now).total_seconds() / 3600.0
         if mid_h <= 12: return wind_ratio
         if mid_h <= 24: return 1.0 - (1.0 - wind_ratio) / 2.0
-        return 1.0
+        return 0.85  # sheltered property stays below model wind
     farm_rank = CT_RANK.get(int(farm.get("conditionText", -1)))
     trend = str(farm.get("pressureTrend", "")).lower()
 
@@ -278,8 +305,13 @@ def main():
             temp = rhu(min(x["temp"] for x in ph) + b)
             temp_txt = "Low around %d." % temp
         sky_txt = word + (", " + extra if extra else "") + "."
-        parts = [sky_txt, temp_txt, wind_phrase(ph, wind_factor_for(start, end))]
         codes = set(x["code"] for x in ph if x["code"] is not None)
+        # Storm/front signal gates gust wording (Troy Dec 20 6:12 PM).
+        storm_signal = (
+            pop >= 50 or word in PRECIP_WORDS or bool(codes & THUNDER)
+            or (idx <= 1 and trend == "falling" and pop >= 30))
+        parts = [sky_txt, temp_txt,
+                 wind_phrase(ph, wind_factor_for(start, end), storm_signal)]
         if pop >= 20 and word not in ("Thunderstorm",):
             kind = ("thunderstorms" if codes & THUNDER else
                     "snow" if codes & SNOW else "rain")

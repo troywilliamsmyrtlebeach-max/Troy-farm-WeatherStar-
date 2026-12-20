@@ -92,7 +92,7 @@ Usage: python3 stage_hourly_forecast.py [--out DIR]
   default out = the Battaglia source dir (4000-battaglia/) under
   ~/workspace/github-push/troy-farm-weatherstar.
 """
-import argparse, datetime, json, os, sys, urllib.parse, urllib.request
+import argparse, datetime, json, math, os, re, sys, urllib.parse, urllib.request
 
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 LAT, LON = 33.92, -78.57
@@ -204,8 +204,9 @@ def fetch_open_meteo():
         "latitude": LAT, "longitude": LON,
         "hourly": ("temperature_2m,apparent_temperature,"
                    "relative_humidity_2m,dew_point_2m,"
-                   "precipitation_probability,weather_code,"
-                   "wind_speed_10m,wind_direction_10m"),
+                   "precipitation_probability,precipitation,weather_code,"
+                   "cloud_cover,wind_speed_10m,wind_direction_10m,"
+                   "wind_gusts_10m"),
         "daily": "sunrise,sunset",
         "temperature_unit": "fahrenheit",
         "wind_speed_unit": "mph",
@@ -219,7 +220,30 @@ def fetch_open_meteo():
         return json.loads(r.read())
 
 
-def build(data, now):
+def rhu(x):
+    return int(math.floor(float(x) + 0.5))
+
+
+# Farm Forecast sky ranks (stage_farm_forecast.py): cloud cover decides
+# the word, precip words only when probability/amount support them.
+RANK_WORD_DAY = ["Sunny", "Fair", "Partly Cloudy", "Mostly Cloudy", "Cloudy", "Overcast"]
+RANK_WORD_NIGHT = ["Clear", "Fair", "Partly Cloudy", "Mostly Cloudy", "Cloudy", "Overcast"]
+RANK_ICON = ["skc", "few", "sct", "bkn", "ovc", "ovc"]
+CT_RANK = {0: 0, 1: 1, 2: 2, 4: 2, 5: 3, 3: 4, 30: 5}
+PRECIP_CODES = {51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77,
+                80, 81, 82, 85, 86, 95, 96, 99}
+
+
+def cover_rank(cover):
+    if cover <= 10: return 0
+    if cover <= 30: return 1
+    if cover <= 55: return 2
+    if cover <= 80: return 3
+    if cover <= 95: return 4
+    return 5
+
+
+def build(data, now, farm=None):
     hourly = data.get("hourly", {})
     times = hourly.get("time", [])
     if not times:
@@ -252,8 +276,59 @@ def build(data, now):
     cols = {k: hourly.get(k, []) for k in
             ("temperature_2m", "apparent_temperature",
              "relative_humidity_2m", "dew_point_2m",
-             "precipitation_probability", "weather_code",
-             "wind_speed_10m", "wind_direction_10m")}
+             "precipitation_probability", "precipitation",
+             "weather_code", "cloud_cover",
+             "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m")}
+    # --- Troy's Farm Hourly correction (Dec 20, 2026 6:14 PM Troy:
+    # hourly "based on my property and neighborhood instead of the
+    # national weather service forecast or open meto"). Honest design,
+    # same as Farm Forecast: farm-point model guidance underneath,
+    # corrected hourly by KNCCAROL120 -- temp bias (decay 24h),
+    # sheltered wind scaling + true-gust-only-storm/front rule
+    # (Troy 6:12/6:16 PM: true gusts come with a storm/front;
+    # tonight ~5 mph), sky from farm-point cloud cover capped by
+    # actual farm sky for the first hours. Station alone cannot
+    # forecast; it corrects the guidance to his property.
+    bias = 0.0
+    wind_ratio = 1.0
+    farm_rank = None
+    trend = ""
+    if farm:
+        try:
+            farm_rank = farm.get("_anchor_rank",
+                                 CT_RANK.get(int(farm.get("conditionText", -1))))
+            trend = str(farm.get("pressureTrend", "")).lower()
+            obs = datetime.datetime.fromisoformat(str(farm["lastUpdated"]))
+            obs_naive = obs.replace(tzinfo=None)
+            age_h = abs((now.replace(tzinfo=None) - obs_naive).total_seconds()) / 3600.0
+            if age_h <= 3:
+                # model hour containing the obs (floor, sunset-safe)
+                oi = max([j for j in range(n)
+                          if datetime.datetime.fromisoformat(times[j]) <= obs_naive],
+                         default=start_idx)
+                farm_temp_f = float(farm["temperature"]) * 9 / 5 + 32
+                if cols["temperature_2m"][oi] is not None:
+                    bias = max(-5.0, min(5.0, farm_temp_f - float(cols["temperature_2m"][oi])))
+                farm_eff = max(float(farm.get("windSpeed") or 0),
+                               float(farm.get("windGust") or 0)) * 0.621371
+                model_eff = max(float(cols["wind_speed_10m"][oi] or 0),
+                                float(cols["wind_gusts_10m"][oi] or 0))
+                if model_eff >= 3:
+                    raw = farm_eff / model_eff
+                    wind_ratio = max(0.4, min(1.0, 1.0 - (1.0 - raw) * 0.75))
+        except Exception:
+            bias, wind_ratio = 0.0, 1.0
+
+    def bias_for(hours_ahead):
+        if hours_ahead <= 6: return bias
+        if hours_ahead >= 24: return 0.0
+        return bias * (24 - hours_ahead) / 18.0
+
+    def wind_factor_for(hours_ahead):
+        if hours_ahead <= 12: return wind_ratio
+        if hours_ahead <= 24: return 1.0 - (1.0 - wind_ratio) / 2.0
+        return 0.85
+
     hours = []
     for i in range(start_idx, min(start_idx + N_HOURS, n)):
         try:
@@ -263,22 +338,51 @@ def build(data, now):
         temp = cols["temperature_2m"][i]
         if temp is None:
             continue
-        temp_f = int(round(float(temp)))
+        ahead = i - start_idx
+        b = bias_for(ahead)
+        temp_f = rhu(float(temp) + b)
         feels = cols["apparent_temperature"][i]
-        feels_f = (int(round(float(feels))) if feels is not None else temp_f)
+        feels_f = (rhu(float(feels) + b) if feels is not None else temp_f)
         dew = cols["dew_point_2m"][i]
-        dew_f = (int(round(float(dew))) if dew is not None else None)
+        dew_f = (rhu(float(dew)) if dew is not None else None)
         rh = cols["relative_humidity_2m"][i]
-        rh_val = (int(round(float(rh))) if rh is not None else None)
+        rh_val = (rhu(float(rh)) if rh is not None else None)
         pop = cols["precipitation_probability"][i]
-        pop_val = (int(round(float(pop))) if pop is not None else None)
-        speed = cols["wind_speed_10m"][i]
-        speed_mph = (int(round(float(speed))) if speed is not None else 0)
-        # Calm reads no direction (Troy's rule — the app renders "Calm").
-        wind_dir = deg_to_compass(cols["wind_direction_10m"][i]) if speed_mph > 0 else None
+        pop_val = (rhu(float(pop)) if pop is not None else None)
         code_raw = cols["weather_code"][i]
         code_int = (int(code_raw) if code_raw is not None else None)
-        icon_code, words = WMO_MAP.get(code_int, ("sct", "Partly Cloudy"))
+        # Sheltered-farm wind: single displayed number = higher of
+        # corrected sustained/gust (Troy rule below 16). Fair hours
+        # hard-scaled + capped 12; storm/front hours relaxed.
+        precip_amt = float(cols["precipitation"][i] or 0)
+        storm = ((pop_val or 0) >= 50 or code_int in (95, 96, 99)
+                 or (code_int in PRECIP_CODES and (pop_val or 0) >= 40)
+                 or (ahead <= 6 and trend == "falling" and (pop_val or 0) >= 30))
+        factor = wind_factor_for(ahead)
+        sust = float(cols["wind_speed_10m"][i] or 0) * factor * (0.55 if storm else 0.45)
+        gust = float(cols["wind_gusts_10m"][i] or 0) * factor * (0.6 if storm else 0.35)
+        shown = max(sust, gust)
+        shown = min(shown, 35 if storm else 12)
+        speed_mph = rhu(shown)
+        # Calm reads no direction (Troy's rule — the app renders "Calm").
+        wind_dir = deg_to_compass(cols["wind_direction_10m"][i]) if speed_mph > 0 else None
+        # Sky from farm-point cloud cover; precip words only when
+        # probability/amount support them; first hours capped by the
+        # WunderMap/eye sky anchor at the farm right now.
+        cover = cols["cloud_cover"][i]
+        if code_int in PRECIP_CODES and ((pop_val or 0) >= 50
+                                         or ((pop_val or 0) >= 40 and precip_amt >= 0.02)):
+            icon_code, words = WMO_MAP.get(code_int, ("rain", "Rain"))
+        elif code_int in (45, 48) and (cover or 0) >= 60:
+            icon_code, words = "fog", "Fog"
+        elif cover is not None:
+            rank = cover_rank(float(cover))
+            if ahead <= 3 and farm_rank is not None and (pop_val or 0) < 30:
+                rank = min(rank, farm_rank + 1)
+            # is_day resolved below; placeholder replaced after
+            icon_code, words = RANK_ICON[rank], ("__RANK_%d__" % rank)
+        else:
+            icon_code, words = WMO_MAP.get(code_int, ("sct", "Partly Cloudy"))
         # Daytime from the farm's own sunrise/sunset for that date
         # (both naive farm-local, like ht).
         daypart = sun.get(ht.date().isoformat())
@@ -286,6 +390,9 @@ def build(data, now):
             is_day = daypart[0] <= ht < daypart[1]
         else:
             is_day = 6 <= ht.hour < 19
+        if words.startswith("__RANK_"):
+            rank = int(words.split("_")[3])
+            words = (RANK_WORD_DAY if is_day else RANK_WORD_NIGHT)[rank]
         hours.append({
             "hourLabel": fmt_hour_12(ht.hour),
             "weekday": ht.strftime("%a"),
@@ -310,7 +417,10 @@ def build(data, now):
         "location": "CALABASH-FARM AT BRUNSWICK",
         "generatedAt": now.isoformat(timespec="seconds"),
         "updateTime": fetched_utc,
-        "source": "Open-Meteo hourly 33.92,-78.57 (same source as Channel/International hourly)",
+        "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
+        "biasF": round(bias, 1),
+        "windRatio": round(wind_ratio, 2),
+        "skyAnchor": (farm or {}).get("_anchor_source"),
         "hours": hours,
     }
 
@@ -319,6 +429,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=SRC_DIR,
                     help="directory to write hourly-forecast.json into")
+    ap.add_argument("--farm-data", default=None,
+                    help="farm-data.json for station correction")
     args = ap.parse_args()
     try:
         from zoneinfo import ZoneInfo
@@ -326,7 +438,62 @@ def main():
     except Exception:
         now = datetime.datetime.now(
             datetime.timezone(datetime.timedelta(hours=-5)))
-    data = build(fetch_open_meteo(), now)
+    # Station correction inputs: farm-data.json (previous run's staged
+    # file in Actions; fresh obs lands minutes later in the same run).
+    farm = None
+    farm_path = args.farm_data or os.path.join(args.out, "farm-data.json")
+    try:
+        with open(farm_path, encoding="utf-8") as f:
+            farm = json.load(f)
+    except Exception:
+        farm = None
+    if farm is not None:
+        # Current sky anchor (Troy Dec 19 + Dec 20 6:17 PM): WunderMap
+        # MAIN-PICTURE phrase/icon for KNCCAROL120, never the
+        # additional-conditions line, never blank. A live eye override
+        # (<3h, .github/sky_override.json) wins over WunderMap; the
+        # staged farm-data conditionText already carries it.
+        eye_live = False
+        for cand in (os.path.join(os.path.dirname(os.path.dirname(
+                os.path.dirname(os.path.abspath(__file__)))), "sky_override.json"),
+                     os.path.join(args.out, "..", ".github", "sky_override.json")):
+            try:
+                with open(cand, encoding="utf-8") as f:
+                    rec = json.load(f)
+                rep = datetime.datetime.fromisoformat(str(rec["reportedAt"]))
+                if rep.tzinfo is None:
+                    rep = rep.replace(tzinfo=datetime.timezone.utc)
+                eye_live = (datetime.datetime.now(datetime.timezone.utc)
+                            - rep).total_seconds() < 3 * 3600
+                break
+            except Exception:
+                continue
+        if eye_live:
+            farm["_anchor_source"] = "Troy eye override (farm-data conditionText)"
+        else:
+            wm_map = {"clear": 0, "sunny": 0, "fair": 1, "mostly clear": 1,
+                      "a few clouds": 1, "partly cloudy": 2,
+                      "mostly cloudy": 3, "variably cloudy": 2,
+                      "cloudy": 4, "overcast": 5}
+            try:
+                req = urllib.request.Request(
+                    "https://www.wunderground.com/weather/us/nc/carolina-shores/KNCCAROL120",
+                    headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+                             "Accept-Language": "en-US,en;q=0.9"})
+                with urllib.request.urlopen(req, timeout=45) as r:
+                    html = r.read().decode("utf-8", "ignore")
+                m = re.search(r'class="cc-phrase">\s*([^<]+?)\s*<', html)
+                phrase = m.group(1).strip() if m else ""
+                if phrase.lower() in wm_map:
+                    farm["_anchor_rank"] = wm_map[phrase.lower()]
+                    farm["_anchor_source"] = "WunderMap main picture %r" % phrase
+                    print("WUNDERMAP sky anchor: %r rank %d" % (phrase, farm["_anchor_rank"]))
+                else:
+                    farm["_anchor_source"] = "farm-data conditionText (WunderMap %r unmapped)" % phrase
+            except Exception as e:
+                farm["_anchor_source"] = "farm-data conditionText (WunderMap fetch failed)"
+                print("WUNDERMAP anchor fetch failed (%r) - farm-data sky stands" % (e,))
+    data = build(fetch_open_meteo(), now, farm)
     path = os.path.join(args.out, "hourly-forecast.json")
     tmp = path + ".tmp"
     text = json.dumps(data, indent=2)
