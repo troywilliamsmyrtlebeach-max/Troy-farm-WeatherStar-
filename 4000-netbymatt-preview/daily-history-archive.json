@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "label": "CALABASH-FARM AT BRUNSWICK",
-  "updated": "2026-12-18T23:55:41-05:00",
+  "updated": "2026-12-19T23:55:41-05:00",
   "source": "WU dashboard history for KNCCAROL120 \u2014 official nightly daily-history records (11:55 PM America/New_York); no day invented.",
   "days": [
     {
@@ -525,6 +525,33 @@
       "sunset": "5:07 PM",
       "sourceKind": "all",
       "asOf": "2026-12-18T23:55:41-05:00",
+      "asOfLabel": "11:55 PM",
+      "source": "WU history all KNCCAROL120"
+    },
+    {
+      "station": "KNCCAROL120",
+      "date": "2026-12-19",
+      "dateLabel": "SATURDAY, DECEMBER 19, 2026",
+      "dateShort": "SAT DEC 19, 2026",
+      "highF": 53,
+      "highTime": "11 AM",
+      "lowF": 34,
+      "lowTime": "12 AM",
+      "avgTempF": 41,
+      "humidityHigh": 99,
+      "humidityLow": 71,
+      "dewHigh": 46,
+      "dewLow": 33,
+      "peakWindMph": 9,
+      "peakGustMph": 9,
+      "peakGustDir": "N",
+      "pressureMax": 29.93,
+      "pressureMin": 29.79,
+      "rainIn": 0.0,
+      "sunrise": "7:14 AM",
+      "sunset": "5:08 PM",
+      "sourceKind": "all",
+      "asOf": "2026-12-19T23:55:41-05:00",
       "asOfLabel": "11:55 PM",
       "source": "WU history all KNCCAROL120"
     }
