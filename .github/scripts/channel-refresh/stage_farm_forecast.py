@@ -9,7 +9,16 @@ extended days, so model guidance for the exact farm point (33.92,-78.57,
 Open-Meteo hourly+daily, no API key) underlies it, corrected every
 hourly run by his own station readings:
   * temperature bias = farm temp - model current-hour temp, clamped
-    +/-5F, full strength rest of today, half tomorrow, none after;
+    +/-3F and decayed exponentially by lead time (tau 6h) on the
+    corrected hourly curve -- Dec 20 11:30 PM: evening radiational
+    drop gave bias -3.7F, and full-strength application plunged
+    tonight to 32F / tomorrow to 56F while farm was 36F Clear,
+    dewpoint 35F, netbymatt/NWS 35 tonight and 62 tomorrow. A fast
+    evening drop is timing, not a persistent cold bias; by the
+    overnight low (~7h lead) only ~1/3 remains, by tomorrow's high
+    almost none. First-night low also floored near the farm
+    dewpoint when saturated (radiational cooling stalls at dew/
+    frost point, it does not plunge through it);
   * today's sky word is capped by the actual farm sky (Sunny/Fair at
     the farm must not render Cloudy today -- the Dec 20 failure, when
     the raw model word said Cloudy on a sunny/clear day);
@@ -138,13 +147,19 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
         return word, icon, extra, pop, total
     if codes & FOG and avg_cover >= 60 and pop < 30:
         return "Fog", "fog", extra, pop, total
-    # Farm-sky correction for today: actual farm sky caps the word.
-    if cap_today and farm_rank is not None and pop < 30:
-        cap = farm_rank + 1
-        if rank > cap:
-            rank = cap
-            if covers and max(covers[len(covers)//2:]) >= 70 and not extra:
-                extra = "clouds increasing late"
+    # Farm-sky correction for the first period: WunderMap is the
+    # CURRENT sky only (Troy Dec 20 11:31 PM clarification) -- it
+    # anchors how the period starts, it does not force Clear all
+    # night. If model cover builds later, say so: "Clear early,
+    # becoming mostly cloudy late" distinguishes current Clear from
+    # the later change instead of a flat Mostly Cloudy tonight.
+    if cap_today and farm_rank is not None and pop < 30 and rank > farm_rank:
+        late = covers[len(covers)//2:] if len(covers) >= 4 else covers
+        late_rank = cover_rank(sum(late) / len(late)) if late else rank
+        words = RANK_WORD_DAY if is_day else RANK_WORD_NIGHT
+        if late_rank > farm_rank:
+            extra = "early, becoming %s late" % words[late_rank].lower()
+        rank = farm_rank
     word = (RANK_WORD_DAY if is_day else RANK_WORD_NIGHT)[rank]
     return word, RANK_ICON[rank], extra, pop, total
 
@@ -219,7 +234,7 @@ def main():
         # 52.1F -- the farm was tracking the model almost exactly).
         containing = [h for h in hours if h["dt"] <= obs_dt]
         near = containing[-1] if containing else hours[0]
-        bias = max(-5.0, min(5.0, farm_temp_f - near["temp"]))
+        bias = max(-3.0, min(3.0, farm_temp_f - near["temp"]))
     # --- wind correction (farm sheltered vs model) ---
     # farm-data wind is metric-native km/h; convert to mph.
     farm_wind_mph = float(farm.get("windSpeed") or 0) * 0.621371
@@ -243,11 +258,12 @@ def main():
     farm_rank = CT_RANK.get(int(farm.get("conditionText", -1)))
     trend = str(farm.get("pressureTrend", "")).lower()
 
-    def bias_for(date):
-        off = (date - today).days
-        if off <= 0: return bias
-        if off == 1: return bias / 2.0
-        return 0.0
+    def corrected_temp(x):
+        lead_h = max(0.0, (x["dt"] - obs_dt).total_seconds() / 3600.0)
+        return x["temp"] + bias * math.exp(-lead_h / 6.0)
+
+    farm_dew_f = float(farm["dewPoint"]) * 9 / 5 + 32 if farm.get("dewPoint") is not None else None
+    farm_rh = float(farm.get("humidity") or 0)
 
     def hours_between(start, end):
         return [h for h in hours if start <= h["dt"] < end] or \
@@ -300,17 +316,21 @@ def main():
     periods = []
     for idx, (name, start, end, is_day) in enumerate(bounds[:6]):
         ph = hours_between(start, end)
-        cap = (idx == 0 and is_day) or (name in ("Today", "This Afternoon"))
+        cap = idx == 0
         word, icon, extra, pop, total = sky_for(ph, is_day, farm_rank, cap)
-        b = bias_for(start.date() if is_day else
-                     (start.date() if start.hour >= 12 else start.date() - timedelta(days=1)))
         if is_day:
-            temp = rhu(max(x["temp"] for x in ph) + b)
+            temp = rhu(max(corrected_temp(x) for x in ph))
+            if idx == 0:
+                temp = max(temp, rhu(farm_temp_f))
             temp_txt = "High around %d." % temp
         else:
-            temp = rhu(min(x["temp"] for x in ph) + b)
+            temp = rhu(min(corrected_temp(x) for x in ph))
+            if idx == 0 and farm_dew_f is not None and farm_rh >= 90:
+                # Saturated clear/calm night: low stalls near dewpoint.
+                temp = max(temp, rhu(farm_dew_f - 2))
+                temp = min(temp, rhu(farm_temp_f))
             temp_txt = "Low around %d." % temp
-        sky_txt = word + (", " + extra if extra else "") + "."
+        sky_txt = word + ((" " if extra.startswith("early") else ", ") + extra if extra else "") + "."
         codes = set(x["code"] for x in ph if x["code"] is not None)
         # Storm/front signal gates gust wording (Troy Dec 20 6:12 PM).
         storm_signal = (
@@ -335,7 +355,7 @@ def main():
         if idx <= 1:
             if trend == "rising" and word in ("Sunny", "Clear", "Fair", "Partly Cloudy") and pop < 30:
                 parts.append("Farm pressure rising.")
-            elif trend == "falling" and (pop >= 30 or word in ("Mostly Cloudy", "Cloudy", "Overcast")):
+            elif trend == "falling" and pop >= 30:
                 parts.append("Farm pressure falling.")
         periods.append({
             "name": name, "text": " ".join(parts), "sky": word, "icon": icon,
@@ -361,17 +381,20 @@ def main():
             codes = {D["weather_code"][i]}
             if codes & (THUNDER | SNOW | FREEZING | RAIN):
                 word, icon = precip_word(codes, total, D["temperature_2m_max"][i])
-        b = bias_for(date)
         # Lo = the coming night's low (18:00->06:00 hourly), not the
         # calendar-day minimum, which by afternoon is this morning's
         # already-observed low. Hi today never below the farm's actual
         # current temperature.
         night = hours_between(d0 + timedelta(hours=18),
                               d0 + timedelta(days=1, hours=6))
-        low = min(x["temp"] for x in night) + bias_for(date + timedelta(days=1))
-        high = D["temperature_2m_max"][i] + b
+        low = min(corrected_temp(x) for x in night)
+        high = max(corrected_temp(x) for x in daytime)
         if i == 0:
-            high = max(high, farm_temp_f)
+            # Today is mostly observed by evening; a current-hour bias
+            # must not drag today's high down (Sun 49F at 10:32 PM).
+            high = max(high, farm_temp_f, D["temperature_2m_max"][i] or 0)
+            if farm_dew_f is not None and farm_rh >= 90 and now.hour >= 17:
+                low = max(low, farm_dew_f - 2)
         days.append({
             "date": D["time"][i],
             "dayName": date.strftime("%A"), "dayShortName": date.strftime("%a"),

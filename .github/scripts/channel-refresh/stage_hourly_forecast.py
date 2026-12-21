@@ -308,7 +308,7 @@ def build(data, now, farm=None):
                          default=start_idx)
                 farm_temp_f = float(farm["temperature"]) * 9 / 5 + 32
                 if cols["temperature_2m"][oi] is not None:
-                    bias = max(-5.0, min(5.0, farm_temp_f - float(cols["temperature_2m"][oi])))
+                    bias = max(-3.0, min(3.0, farm_temp_f - float(cols["temperature_2m"][oi])))
                 farm_eff = max(float(farm.get("windSpeed") or 0),
                                float(farm.get("windGust") or 0)) * 0.621371
                 model_eff = max(float(cols["wind_speed_10m"][oi] or 0),
@@ -320,9 +320,10 @@ def build(data, now, farm=None):
             bias, wind_ratio = 0.0, 1.0
 
     def bias_for(hours_ahead):
-        if hours_ahead <= 6: return bias
-        if hours_ahead >= 24: return 0.0
-        return bias * (24 - hours_ahead) / 18.0
+        # Dec 20 11:30 PM calibration, same as Farm Forecast: evening
+        # radiational-drop bias decays exponentially (tau 6h), never
+        # full strength for 6 hours -- that plunged tonight to 33F.
+        return bias * math.exp(-max(0, hours_ahead) / 6.0)
 
     def wind_factor_for(hours_ahead):
         if hours_ahead <= 12: return wind_ratio
@@ -378,7 +379,7 @@ def build(data, now, farm=None):
         elif cover is not None:
             rank = cover_rank(float(cover))
             if ahead <= 3 and farm_rank is not None and (pop_val or 0) < 30:
-                rank = min(rank, farm_rank + 1)
+                rank = min(rank, farm_rank if ahead <= 2 else farm_rank + 1)
             # is_day resolved below; placeholder replaced after
             icon_code, words = RANK_ICON[rank], ("__RANK_%d__" % rank)
         else:
