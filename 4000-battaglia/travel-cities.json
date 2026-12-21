@@ -1,12 +1,12 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-21T00:04:15-05:00",
+  "generatedAt": "2026-12-21T00:32:37-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 59,
       "lowF": 37,
@@ -78,10 +78,10 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/rain_showers,40?size=medium",
-      "shortForecast": "Areas Of Fog then Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/rain_showers,20?size=medium",
+      "shortForecast": "Areas Of Fog then Slight Chance Rain Showers",
       "highF": 68,
-      "lowF": 63,
+      "lowF": 62,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -161,8 +161,8 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 48,
-      "lowF": 31,
+      "highF": 49,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Tuesday"
     },

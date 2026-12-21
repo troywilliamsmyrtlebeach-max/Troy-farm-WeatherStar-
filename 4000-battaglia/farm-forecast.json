@@ -2,25 +2,25 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-21T00:04:26.748254-05:00",
+ "generatedAt": "2026-12-21T00:32:47.977136-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": 2.5,
- "windRatio": 0.45,
- "farmWindMph": 2,
+ "biasF": 2.3,
+ "windRatio": 0.43,
+ "farmWindMph": 1,
  "farmGustMph": 4,
- "farmTempF": 39,
+ "farmTempF": 40,
  "farmSkyConditionText": 0,
  "pressureTrend": "steady",
  "periods": [
   {
    "name": "Overnight",
-   "text": "Clear early, becoming fair late. Low around 37. Southwest winds around 3 mph.",
+   "text": "Clear, clearing overnight. Low around 37. West winds around 3 mph.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 37,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-21T00:04:26.748254-05:00",
+   "start": "2026-12-21T00:32:47.977136-05:00",
    "end": "2026-12-21T06:00:00-05:00"
   },
   {
@@ -58,9 +58,9 @@
   },
   {
    "name": "Tomorrow Night",
-   "text": "Partly Cloudy, clouds increasing late. Low around 54. Southeast winds around 8 mph. Chance of rain 20 percent.",
-   "sky": "Partly Cloudy",
-   "icon": "sct",
+   "text": "Clear. Low around 54. Southeast winds around 8 mph. Chance of rain 20 percent.",
+   "sky": "Clear",
+   "icon": "skc",
    "tempF": 54,
    "isDay": false,
    "precipChance": 20,
@@ -117,7 +117,7 @@
    "conditions": "Heavy Rain",
    "icon": "rain_showers",
    "highF": 69,
-   "lowF": 47,
+   "lowF": 43,
    "precipChance": 100
   },
   {
@@ -126,7 +126,7 @@
    "dayShortName": "Fri",
    "conditions": "Fair",
    "icon": "few",
-   "highF": 48,
+   "highF": 47,
    "lowF": 37,
    "precipChance": 40
   },
@@ -134,10 +134,10 @@
    "date": "2026-12-26",
    "dayName": "Saturday",
    "dayShortName": "Sat",
-   "conditions": "Fair",
-   "icon": "few",
-   "highF": 57,
-   "lowF": 51,
+   "conditions": "Mostly Cloudy",
+   "icon": "bkn",
+   "highF": 55,
+   "lowF": 49,
    "precipChance": 0
   }
  ]
