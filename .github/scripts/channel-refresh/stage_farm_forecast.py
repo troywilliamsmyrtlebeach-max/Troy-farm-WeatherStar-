@@ -106,6 +106,32 @@ def cover_rank(cover):
     return 5
 
 
+# Troy Dec 21 3:04 PM Extended sky words (daytime, by cloud cover):
+# Sunny, Mostly Sunny, Partly Sunny, Partly Cloudy, Variably Cloudy,
+# Mostly Cloudy, Overcast -- no Fair/Cloudy on Extended. Variably
+# Cloudy = cover swings widely through the day (mixed sun/clouds).
+EXTENDED_DAY_WORDS = {"Sunny", "Mostly Sunny", "Partly Sunny",
+                      "Partly Cloudy", "Variably Cloudy",
+                      "Mostly Cloudy", "Overcast"}
+
+
+def extended_day_word(avg_cover, covers):
+    if covers and max(covers) - min(covers) >= 50 \
+            and 25 <= avg_cover <= 80:
+        return "Variably Cloudy", "sct"
+    if avg_cover <= 10:
+        return "Sunny", "skc"
+    if avg_cover <= 30:
+        return "Mostly Sunny", "few"
+    if avg_cover <= 45:
+        return "Partly Sunny", "sct"
+    if avg_cover <= 60:
+        return "Partly Cloudy", "sct"
+    if avg_cover <= 80:
+        return "Mostly Cloudy", "bkn"
+    return "Overcast", "ovc"
+
+
 def precip_word(codes, total_in, temp_f):
     if codes & THUNDER: return "Thunderstorm", "tsra"
     if codes & FREEZING: return "Freezing Rain", "fzra"
@@ -120,7 +146,7 @@ def precip_word(codes, total_in, temp_f):
     return "Rain", "rain"
 
 
-def sky_for(hours, is_day, farm_rank=None, cap_today=False):
+def sky_for(hours, is_day, farm_rank=None, cap_today=False, extended=False):
     """Return (word, icon, phrase_extra, pop, precip_total).
     hours: list of hourly dicts for the period/daytime."""
     covers = [h["cover"] for h in hours if h["cover"] is not None]
@@ -171,6 +197,8 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
         return "Showers", "rain_showers", extra, pop, total
     if shown_pop >= 20 and not cap_today and rank < 3:
         rank = 3  # Mostly Cloudy
+        if extended and is_day:
+            return "Mostly Cloudy", "bkn", extra, pop, total
     if codes & FOG and avg_cover >= 60 and pop < 30:
         return "Fog", "fog", extra, pop, total
     # Farm-sky correction for the first period: WunderMap is the
@@ -184,8 +212,18 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
         late_rank = cover_rank(sum(late) / len(late)) if late else rank
         words = RANK_WORD_DAY if is_day else RANK_WORD_NIGHT
         if late_rank > farm_rank:
-            extra = "early, becoming %s late" % words[late_rank].lower()
+            late_word = (extended_day_word(sum(late) / len(late), late)[0]
+                         if extended and is_day and late else words[late_rank])
+            extra = "early, becoming %s late" % late_word.lower()
         rank = farm_rank
+        if extended and is_day:
+            # farm Sunny/Fair anchors today as Sunny/Mostly Sunny
+            return (("Sunny", "skc") if farm_rank == 0 else
+                    ("Mostly Sunny", "few") if farm_rank == 1 else
+                    extended_day_word(avg_cover, covers)) + (extra, pop, total)
+    if extended and is_day:
+        word, icon = extended_day_word(avg_cover, covers)
+        return word, icon, extra, pop, total
     word = (RANK_WORD_DAY if is_day else RANK_WORD_NIGHT)[rank]
     return word, RANK_ICON[rank], extra, pop, total
 
@@ -449,14 +487,14 @@ def main():
         d0 = datetime(date.year, date.month, date.day, tzinfo=NY)
         daytime = hours_between(d0 + timedelta(hours=7), d0 + timedelta(hours=19))
         word, icon, extra, pop_h, total_h = sky_for(
-            daytime, True, farm_rank, cap_today=(i == 0))
+            daytime, True, farm_rank, cap_today=(i == 0), extended=True)
         # Chance shown must match the daytime word: daily prob max can be
         # an overnight value (Fri Dec 25: Fair day, 57% daily from the
         # night) -- use the daytime probability instead.
         pop = pop_h
         total = D["precipitation_sum"][i] or 0
         # daily precip word only if daytime logic missed a wet day
-        if word in RANK_WORD_DAY and pop >= 60 and total >= 0.10:
+        if word in EXTENDED_DAY_WORDS and pop >= 60 and total >= 0.10:
             codes = {D["weather_code"][i]}
             if codes & (THUNDER | SNOW | FREEZING | RAIN):
                 word, icon = precip_word(codes, total, D["temperature_2m_max"][i])
