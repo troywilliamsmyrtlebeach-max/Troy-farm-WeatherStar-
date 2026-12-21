@@ -4926,22 +4926,14 @@ $.fn.scrollIntoView = function ()
         {
             if (WeatherCanvas.css("display") != "none")
             {
-                WeatherCanvas.css("z-index", "9999");
-                if (OkToFadeOut == false)
-                {
-                    WeatherCanvas.hide();
-                }
-                else
-                {
-                    //WeatherCanvas.fadeOut();
-                    WeatherCanvas.fadeOut({
-                        progress: function ()
-                        {
-                            UpdateWeatherCanvas(_WeatherParameters, WeatherCanvas);
-                            UpdateWeatherCanvas(_WeatherParameters, $(_self));
-                        },
-                    });
-                }
+                // TROY 2026-12-20 6:53 PM: hard cut, no fade. The
+                // fadeOut left the previous page (last Farm Forecast
+                // page) ghosting over the next (Extended) -- Troy
+                // saw them overlapped. Previous page hides instantly.
+                WeatherCanvas.stop(true, false);
+                WeatherCanvas.css("z-index", "");
+                WeatherCanvas.css("opacity", "");
+                WeatherCanvas.hide();
             }
         }
         else
