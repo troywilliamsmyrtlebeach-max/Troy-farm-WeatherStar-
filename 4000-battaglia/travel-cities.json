@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-21T14:32:48-05:00",
+  "generatedAt": "2026-12-21T16:35:06-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,10 +15,10 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 47,
-      "lowF": 29,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -27,7 +27,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
       "highF": 45,
-      "lowF": 38,
+      "lowF": 40,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -60,8 +60,8 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 41,
       "lowF": 31,
       "isDaytime": true,
@@ -134,15 +134,15 @@
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 60,
+      "highF": 62,
       "lowF": 41,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
-      "shortForecast": "Slight Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 68,
       "lowF": 61,
       "isDaytime": true,
@@ -150,10 +150,10 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 52,
-      "lowF": 31,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 55,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -177,8 +177,8 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/sct?size=medium",
-      "shortForecast": "Chance Light Rain then Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 54,
       "lowF": 43,
       "isDaytime": true,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40?size=medium",
-      "shortForecast": "Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+      "shortForecast": "Slight Chance Rain Showers",
       "highF": 68,
       "lowF": 62,
       "isDaytime": true,
