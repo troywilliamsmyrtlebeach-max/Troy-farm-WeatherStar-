@@ -438,27 +438,47 @@ _WM_MAP = {"clear": ("Clear", 0), "sunny": ("Sunny", 0), "fair": ("Fair", 1),
            "variably cloudy": ("Variably Cloudy", 4),
            "cloudy": ("Cloudy", 3), "overcast": ("Overcast", 30),
            "fog": ("Fog", 45), "fog and mist": ("Fog", 45), "mist": ("Fog", 45)}
-try:
-    _wm_req = urllib.request.Request(
-        "https://www.wunderground.com/weather/us/nc/carolina-shores/KNCCAROL120",
-        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-                 "Accept-Language": "en-US,en;q=0.9"})
-    with urllib.request.urlopen(_wm_req, timeout=45) as _wm_r:
-        _wm_html = _wm_r.read().decode("utf-8", "ignore")
-    _wm_m = re.search(r'class="cc-phrase">\s*([^<]+?)\s*<', _wm_html)
-    _wm_i = re.search(r'class="icon ([a-z0-9-]+)" title="([^"]+)"', _wm_html)
-    if _wm_i:
-        WM_ICON = _wm_i.group(1)
-    if _wm_m:
-        WM_TITLE = _wm_m.group(1).strip()
-    elif _wm_i:
-        WM_TITLE = _wm_i.group(2).strip()
-    _wm_key = WM_TITLE.lower()
-    if _wm_key in _WM_MAP:
-        WM_WORD, WM_CT = _WM_MAP[_wm_key]
-    print("WUNDERMAP farm sky: phrase %r icon %r -> automated word %s (ct %s)" % (WM_TITLE, WM_ICON, WM_WORD, WM_CT))
-except Exception as _wm_e:
-    print("WUNDERMAP farm sky fetch failed (%r) - falling back to Open-Meteo" % (_wm_e,))
+# Dec 20, 2026 loop fix: GitHub Actions runners can get a WU page with no
+# cc-phrase (bot-shaped response) while the same URL reads Clear locally;
+# staged sky fell back to Open-Meteo Fair and sky-change-watch re-dispatched
+# every 15 min. Harden: retry URL variants with full browser headers, parse
+# cc-phrase, then icon title, then icon class (clear-night -> Clear).
+_WM_ICON_MAP = {"clear": ("Clear", 0), "sunny": ("Sunny", 0), "fair": ("Fair", 1),
+                "mostly-clear": ("Fair", 1), "partly-cloudy": ("Partly cloudy", 2),
+                "mostly-cloudy": ("Mostly cloudy", 5), "cloudy": ("Cloudy", 3),
+                "overcast": ("Overcast", 30), "fog": ("Fog", 45)}
+for _wm_url in ("https://www.wunderground.com/weather/us/nc/carolina-shores/KNCCAROL120",
+                "https://www.wunderground.com/weather/us/nc/calabash/KNCCAROL120",
+                "https://www.wunderground.com/weather/us/nc/carolina-shores/KNCCAROL120?cm_ven=localwx_today"):
+    try:
+        _wm_req = urllib.request.Request(_wm_url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://www.wunderground.com/"})
+        with urllib.request.urlopen(_wm_req, timeout=45) as _wm_r:
+            _wm_html = _wm_r.read().decode("utf-8", "ignore")
+        _wm_m = re.search(r'class="cc-phrase">\s*([^<]+?)\s*<', _wm_html)
+        _wm_i = re.search(r'class="icon ([a-z0-9-]+)" title="([^"]+)"', _wm_html)
+        if _wm_i:
+            WM_ICON = _wm_i.group(1)
+        if _wm_m:
+            WM_TITLE = _wm_m.group(1).strip()
+        elif _wm_i:
+            WM_TITLE = _wm_i.group(2).strip()
+        _wm_key = WM_TITLE.lower()
+        if _wm_key in _WM_MAP:
+            WM_WORD, WM_CT = _WM_MAP[_wm_key]
+        elif WM_ICON != "unavailable":
+            _wm_base = re.sub(r"-(day|night)$", "", WM_ICON)
+            if _wm_base in _WM_ICON_MAP:
+                WM_WORD, WM_CT = _WM_ICON_MAP[_wm_base]
+                WM_TITLE = WM_WORD
+        print("WUNDERMAP farm sky: %s phrase %r icon %r -> automated word %s (ct %s)" % (_wm_url, WM_TITLE, WM_ICON, WM_WORD, WM_CT))
+        if WM_WORD is not None:
+            break
+    except Exception as _wm_e:
+        print("WUNDERMAP farm sky fetch failed %s (%r) - trying next variant" % (_wm_url, _wm_e,))
 # RUN-1218: Open-Meteo farm-point sky derivation (see header note). _OM_OK
 # False on any failure -> previously staged sky is kept. Never aborts.
 # RUN-1219 CIRRUS RULE (Troy's eyes, Nov 24 ~4:30 PM EST): a percentage alone
@@ -695,6 +715,16 @@ elif WM_WORD is not None:
     _SKY_SRC = "WunderMap KNCCAROL120 current sky %r (icon %s); Troy Dec 19 2026" % (WM_TITLE, WM_ICON)
 elif _OM_OK and _OM_WORD is not None:
     SKY_WORD, CONDITION_TEXT = _OM_WORD, _OM_CT
+    # Dec 20, 2026 night equivalence (loop breaker): when WunderMap cannot
+    # be read from the runner, an Open-Meteo "Fair" (11-25% cover) at night
+    # stages Clear (ct 0), matching WunderMap's night word for a mostly
+    # clear sky - otherwise sky-change-watch (WunderMap Clear vs staged
+    # Fair) re-dispatches every 15 min forever. Daytime Fair is untouched;
+    # a readable WunderMap Fair/Mostly Clear still stages Fair above.
+    _om_hour = datetime.now(_NY_TZ).hour
+    if SKY_WORD == "Fair" and not (6 <= _om_hour < 18):
+        print("SKY night equivalence: Open-Meteo fallback Fair at night -> Clear (ct 0), WunderMap unreadable")
+        SKY_WORD, CONDITION_TEXT = "Clear", 0
     _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d) fallback (WunderMap %r unavailable/unmapped)" % (_OM_COVER, _OM_CODE, WM_TITLE)
 else:
     _prev_ct = json.load(open(os.path.join(CLONE, "4000-battaglia/farm-data.json")))["conditionText"]
