@@ -415,13 +415,13 @@ def build(data, now, farm=None):
             shown = max(shown, 5.0)
         shown = min(shown, 35 if storm else 12)
         speed_mph = rhu(shown)
-        # Troy Dec 20 11:37/11:38 PM: Hourly wind can show "Calm" --
-        # calm all evening at his station, so light/variable corrected
-        # wind anchored by a calm farm reading reads Calm, not
-        # direction + 2-3 mph. Render already shows Calm at 0.
+        # Troy Dec 20 11:37/11:38 PM: light/variable corrected wind
+        # anchored by a calm farm reading reads no direction + speed.
+        # Dec 21 3:01 PM wording: forecast rows render "Light" at 0
+        # (twc3.js), never "Calm" -- calm is current conditions only.
         if not daytime_floor and (speed_mph <= 2 or (ahead <= 6 and farm_eff_mph == 0 and shown <= 3.5)):
             speed_mph = 0
-        # Calm reads no direction (Troy's rule — the app renders "Calm").
+        # Light/variable reads no direction (app renders "Light" at 0).
         wind_dir = deg_to_compass(cols["wind_direction_10m"][i]) if speed_mph > 0 else None
         # Sky from farm-point cloud cover; precip words only when
         # probability/amount support them; first hours capped by the

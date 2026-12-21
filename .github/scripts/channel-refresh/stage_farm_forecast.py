@@ -247,7 +247,9 @@ def wind_phrase(hours, factor=1.0, storm_signal=False):
     # a fair day (station SSW 2 gust 5, day max 5) even though the
     # double shelter-scaling crushed it to Calm. Daytime floor ~5
     # when model wind supports it; never inflate past that floor.
-    # Night keeps the calm rule (light/variable + calm station).
+    # Night keeps light/variable rule. Troy Dec 21 3:01 PM: forecast
+    # wording "Light and variable winds", never "Calm winds" (calm is
+    # only for actual measured current conditions).
     is_day_period = sum(1 for h in hours if h.get("is_day")) >= len(hours) / 2
     if not storm_signal and is_day_period and (model_sust >= 6 or model_gust >= 10):
         sust = max(sust, 5.0)
@@ -255,7 +257,7 @@ def wind_phrase(hours, factor=1.0, storm_signal=False):
     top = max(hours, key=lambda h: h["wind"] or 0)
     d = DIRS[int(((top["wdir"] or 0) + 22.5) // 45) % 8]
     if max(sust, gust) < 3:
-        return "Calm winds."
+        return "Light and variable winds."
     if storm_signal and gust >= 16:
         return "%s winds %d mph with gusts to %d mph." % (
             d.capitalize(), max(1, rhu(sust)), rhu(min(gust, 45)))

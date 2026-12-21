@@ -11509,7 +11509,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         // Star4000 Large is wider than netbymatt's rendered face,
         // so netbymatt's padded "ESE   4" (135px) overlapped LIKE
         // (ends x483); "ESE 4" is 96px, starts x509, clear gap.
-        var _wind = (_row.windSpeedMph === 0) ? "Calm" : (_row.windDir + " " + _row.windSpeedMph);
+        var _wind = (_row.windSpeedMph === 0) ? "Light" : (_row.windDir + " " + _row.windSpeedMph); // Troy Dec 21: forecast "Light", calm is current only
         DrawText(context, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
 
         var _hourlyIconUrl = _P28HourlyIconUrl(_row.iconCode, _row.isDaytime);
@@ -11615,7 +11615,7 @@ var PopulateDaypartForecast = function (WeatherParameters)
             // station temp bias, sheltered wind, WunderMap sky anchor),
             // rain chance ALWAYS whole % 0-100, wind farm-scaled.
             DrawText(ctx,"Star4000","20px","#00FFFF",x,363,"RAIN "+Math.max(0,Math.min(100,Math.round((row.pop||0)/10)*10))+"%",2,"center");
-            DrawText(ctx,"Star4000","18px","#FFFFFF",x,390,(row.windSpeedMph>0?((row.windDir||"")+" "+Math.round(row.windSpeedMph)+" MPH"):"Calm"),2,"center");
+            DrawText(ctx,"Star4000","18px","#FFFFFF",x,390,(row.windSpeedMph>0?((row.windDir||"")+" "+Math.round(row.windSpeedMph)+" MPH"):"Light"),2,"center");
             if(div){
                 var img=document.createElement("img");
                 img.src=_P28HourlyIconUrl(row.iconCode,row.isDaytime);
