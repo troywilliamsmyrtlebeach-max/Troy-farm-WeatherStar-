@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-21T13:33:01-05:00",
+  "generatedAt": "2026-12-21T14:32:48-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,10 +33,10 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 43,
-      "lowF": 32,
+      "lowF": 33,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -44,17 +44,17 @@
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
-      "highF": 67,
+      "highF": 69,
       "lowF": 60,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 63,
-      "lowF": 27,
+      "highF": 65,
+      "lowF": 26,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -62,8 +62,8 @@
       "name": "Detroit",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 42,
-      "lowF": 30,
+      "highF": 41,
+      "lowF": 31,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -72,23 +72,23 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 47,
-      "lowF": 27,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/rain_showers,20?size=medium",
-      "shortForecast": "Areas Of Fog then Slight Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 68,
-      "lowF": 62,
+      "lowF": 63,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 53,
       "lowF": 41,
       "isDaytime": true,
@@ -96,8 +96,8 @@
     },
     {
       "name": "Los Angeles",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/bkn?size=medium",
-      "shortForecast": "Chance Light Rain then Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 63,
       "lowF": 45,
       "isDaytime": true,
@@ -125,8 +125,8 @@
       "name": "New York",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 51,
-      "lowF": 39,
+      "highF": 52,
+      "lowF": 40,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -141,10 +141,10 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
-      "shortForecast": "Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+      "shortForecast": "Slight Chance Rain Showers",
       "highF": 68,
-      "lowF": 59,
+      "lowF": 61,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -161,7 +161,7 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 48,
+      "highF": 51,
       "lowF": 30,
       "isDaytime": true,
       "dayName": "Monday"
@@ -177,8 +177,8 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
-      "shortForecast": "Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/sct?size=medium",
+      "shortForecast": "Chance Light Rain then Mostly Sunny",
       "highF": 54,
       "lowF": 43,
       "isDaytime": true,
@@ -186,19 +186,19 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 40,
-      "lowF": 29,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40/snow,40?size=medium",
-      "shortForecast": "Chance Rain Showers then Chance Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
+      "shortForecast": "Chance Rain And Snow Showers",
       "highF": 40,
-      "lowF": 29,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -207,7 +207,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40?size=medium",
       "shortForecast": "Chance Rain Showers",
       "highF": 68,
-      "lowF": 61,
+      "lowF": 62,
       "isDaytime": true,
       "dayName": "Monday"
     },
