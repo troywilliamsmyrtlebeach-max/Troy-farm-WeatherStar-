@@ -713,19 +713,27 @@ if _precip_staged:
 elif WM_WORD is not None:
     SKY_WORD, CONDITION_TEXT = WM_WORD, WM_CT
     _SKY_SRC = "WunderMap KNCCAROL120 current sky %r (icon %s); Troy Dec 19 2026" % (WM_TITLE, WM_ICON)
+elif prev.get("conditionText") not in (61, 63, 65, 71, 73, 75, 95, 99):
+    # Dec 20, 2026 (run #680): WunderMap unreadable from the runner and the
+    # Open-Meteo cloud% fallback staged Cloudy 98% while WunderMap said
+    # Clear - actively wrong, and sky-change-watch re-dispatched every
+    # 15 min. Troy's rule is WunderMap word all the time; a model cloud%
+    # guess must never override it. When WunderMap cannot be read, HOLD
+    # the last good staged sky (never blank); sky-change-watch, which can
+    # read WunderMap, dispatches on a real change and this hold then
+    # preserves the corrected word. Precip still stages only via the
+    # farm-proven gate above; a held precip word is excluded here so
+    # ended rain can clear via the branch below.
+    _prev_ct = prev["conditionText"]
+    _obs_est2 = datetime.now(_NY_TZ)
+    _ct_word = {0: ("Sunny" if 6 <= _obs_est2.hour < 18 else "Clear"), 1: "Fair", 2: "Partly cloudy", 3: "Cloudy", 5: "Mostly cloudy", 4: "Variably Cloudy", 45: "Fog"}.get(_prev_ct)
+    assert _ct_word is not None, "previously staged conditionText %r has no sky-word mapping" % (_prev_ct,)
+    SKY_WORD, CONDITION_TEXT = _ct_word, _prev_ct
+    _SKY_SRC = "last good sky held (WunderMap %r unavailable from runner; Open-Meteo cloud%% not staged over WunderMap rule)" % (WM_TITLE,)
+    print("SKY hold-last-good: KEEP %s (conditionText %d); WunderMap unavailable, Open-Meteo word %s/%s%% NOT staged" % (SKY_WORD, CONDITION_TEXT, _OM_WORD, _OM_COVER))
 elif _OM_OK and _OM_WORD is not None:
     SKY_WORD, CONDITION_TEXT = _OM_WORD, _OM_CT
-    # Dec 20, 2026 night equivalence (loop breaker): when WunderMap cannot
-    # be read from the runner, an Open-Meteo "Fair" (11-25% cover) at night
-    # stages Clear (ct 0), matching WunderMap's night word for a mostly
-    # clear sky - otherwise sky-change-watch (WunderMap Clear vs staged
-    # Fair) re-dispatches every 15 min forever. Daytime Fair is untouched;
-    # a readable WunderMap Fair/Mostly Clear still stages Fair above.
-    _om_hour = datetime.now(_NY_TZ).hour
-    if SKY_WORD == "Fair" and not (6 <= _om_hour < 18):
-        print("SKY night equivalence: Open-Meteo fallback Fair at night -> Clear (ct 0), WunderMap unreadable")
-        SKY_WORD, CONDITION_TEXT = "Clear", 0
-    _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d) fallback (WunderMap %r unavailable/unmapped)" % (_OM_COVER, _OM_CODE, WM_TITLE)
+    _SKY_SRC = "Open-Meteo cloud_cover %s%% (WMO %d) fallback clearing held precip (WunderMap %r unavailable/unmapped)" % (_OM_COVER, _OM_CODE, WM_TITLE)
 else:
     _prev_ct = json.load(open(os.path.join(CLONE, "4000-battaglia/farm-data.json")))["conditionText"]
     _obs_est2 = datetime.now(_NY_TZ)
@@ -933,7 +941,13 @@ if _EYE is not None:
 # Same OM call that drives the sky word, so the % and the word always agree.
 # When OM fails, carry the previous staged value forward (<=15 min old by
 # construction); None only when no previous value exists.
-if _OM_OK and _OM_COVER is not None:
+if WM_WORD is None and not _precip_staged:
+    # Dec 20, 2026: held sky keeps its held cloudCover too - the model %
+    # that staged Cloudy 98% under a Clear WunderMap must not display.
+    _cc_prev = prev.get("cloudCover")
+    CLOUD_COVER = int(_cc_prev) if isinstance(_cc_prev, (int, float)) and 0 <= float(_cc_prev) <= 100 else None
+    print("NOTE: WunderMap unavailable - holding previous staged cloudCover %s with held sky" % (CLOUD_COVER,))
+elif _OM_OK and _OM_COVER is not None:
     CLOUD_COVER = int(round(float(_OM_COVER)))
 else:
     _cc_prev = prev.get("cloudCover")
