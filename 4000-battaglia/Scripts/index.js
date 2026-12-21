@@ -202,7 +202,7 @@ var FullScreenResize = function (AutoRefresh)
             divTwcLeft.attr("style", "width:" + LeftWidth + "px; height:100%; border:none; margin:0; padding:0; overflow:hidden; z-index:999999;");
             divTwcLeft.css("visibility", "visible");
             divTwcLeft.css("opacity", "1");
-            if (AutoRefresh === true)
+            if (AutoRefresh === true || /[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-20: kiosk/stream never shows nav dials
             {
                 divTwcLeft.css("opacity", "0");
                 divTwcLeft.css("visibility", "hidden");
@@ -220,7 +220,7 @@ var FullScreenResize = function (AutoRefresh)
             divTwcRight.attr("style", "width:" + RightWidth + "px; height:100%; border:none; margin:0; padding:0; overflow:hidden; z-index:999999;");
             divTwcRight.css("visibility", "visible");
             divTwcRight.css("opacity", "1");
-            if (AutoRefresh === true)
+            if (AutoRefresh === true || /[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-20: kiosk/stream never shows nav dials
             {
                 divTwcRight.css("opacity", "0");
                 divTwcRight.css("visibility", "hidden");
@@ -265,7 +265,7 @@ var FullScreenResize = function (AutoRefresh)
             divTwcBottom.attr("style", "width:100%; height:" + BottomHeight + "px; border:none; margin:0; padding:0; overflow:hidden; z-index:999999;");
             divTwcBottom.css("visibility", "visible");
             divTwcBottom.css("opacity", "1");
-            if (AutoRefresh === true)
+            if (AutoRefresh === true || /[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-20: kiosk/stream never shows nav dials
             {
                 divTwcBottom.css("opacity", "0");
                 divTwcBottom.css("visibility", "hidden");
@@ -292,7 +292,7 @@ var FullScreenResize = function (AutoRefresh)
             divTwcLeft.attr("style", "width:" + LeftWidth + "px; height:" + IFrameHeight + "px; border:none; margin:0; padding:0; overflow:hidden; z-index:1000000;");
             divTwcLeft.css("visibility", "visible");
             divTwcLeft.css("opacity", "1");
-            if (AutoRefresh === true)
+            if (AutoRefresh === true || /[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-20: kiosk/stream never shows nav dials
             {
                 divTwcLeft.css("opacity", "0");
                 divTwcLeft.css("visibility", "hidden");
@@ -310,7 +310,7 @@ var FullScreenResize = function (AutoRefresh)
             divTwcRight.attr("style", "width:" + RightWidth + "px; height:" + IFrameHeight + "px; border:none; margin:0; padding:0; overflow:hidden; z-index:1000000;");
             divTwcRight.css("visibility", "visible");
             divTwcRight.css("opacity", "1");
-            if (AutoRefresh === true)
+            if (AutoRefresh === true || /[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-20: kiosk/stream never shows nav dials
             {
                 divTwcRight.css("opacity", "0");
                 divTwcRight.css("visibility", "hidden");
