@@ -291,6 +291,7 @@ def build(data, now, farm=None):
     # forecast; it corrects the guidance to his property.
     bias = 0.0
     wind_ratio = 1.0
+    farm_eff_mph = None
     farm_rank = None
     trend = ""
     if farm:
@@ -311,6 +312,7 @@ def build(data, now, farm=None):
                     bias = max(-3.0, min(3.0, farm_temp_f - float(cols["temperature_2m"][oi])))
                 farm_eff = max(float(farm.get("windSpeed") or 0),
                                float(farm.get("windGust") or 0)) * 0.621371
+                farm_eff_mph = farm_eff
                 model_eff = max(float(cols["wind_speed_10m"][oi] or 0),
                                 float(cols["wind_gusts_10m"][oi] or 0))
                 if model_eff >= 3:
@@ -365,6 +367,12 @@ def build(data, now, farm=None):
         shown = max(sust, gust)
         shown = min(shown, 35 if storm else 12)
         speed_mph = rhu(shown)
+        # Troy Dec 20 11:37/11:38 PM: Hourly wind can show "Calm" --
+        # calm all evening at his station, so light/variable corrected
+        # wind anchored by a calm farm reading reads Calm, not
+        # direction + 2-3 mph. Render already shows Calm at 0.
+        if speed_mph <= 2 or (ahead <= 6 and farm_eff_mph == 0 and shown <= 3.5):
+            speed_mph = 0
         # Calm reads no direction (Troy's rule — the app renders "Calm").
         wind_dir = deg_to_compass(cols["wind_direction_10m"][i]) if speed_mph > 0 else None
         # Sky from farm-point cloud cover; precip words only when
