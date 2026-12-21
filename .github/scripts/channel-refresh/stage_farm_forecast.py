@@ -178,8 +178,19 @@ def wind_phrase(hours, factor=1.0, storm_signal=False):
     # Sheltered property: model 10m wind overstates farm wind.
     # Fair: hard scaling toward farm-observed levels (~5 mph tonight).
     # Storm/front: relaxed, so a true gust can still reach wording.
-    sust = _p75([h["wind"] or 0 for h in hours]) * factor * (0.55 if storm_signal else 0.45)
-    gust = _p75([h["gust"] or 0 for h in hours]) * factor * (0.6 if storm_signal else 0.35)
+    model_sust = _p75([h["wind"] or 0 for h in hours])
+    model_gust = _p75([h["gust"] or 0 for h in hours])
+    sust = model_sust * factor * (0.55 if storm_signal else 0.45)
+    gust = model_gust * factor * (0.6 if storm_signal else 0.35)
+    # Dec 21 11:14 AM Troy: "my wind forecast today is around 5 mph...
+    # not completely calm". Daytime mixing at the farm runs ~5 mph on
+    # a fair day (station SSW 2 gust 5, day max 5) even though the
+    # double shelter-scaling crushed it to Calm. Daytime floor ~5
+    # when model wind supports it; never inflate past that floor.
+    # Night keeps the calm rule (light/variable + calm station).
+    is_day_period = sum(1 for h in hours if h.get("is_day")) >= len(hours) / 2
+    if not storm_signal and is_day_period and (model_sust >= 6 or model_gust >= 10):
+        sust = max(sust, 5.0)
     # direction from the hour of max sustained wind
     top = max(hours, key=lambda h: h["wind"] or 0)
     d = DIRS[int(((top["wdir"] or 0) + 22.5) // 45) % 8]

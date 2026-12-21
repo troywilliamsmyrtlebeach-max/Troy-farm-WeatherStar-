@@ -365,13 +365,22 @@ def build(data, now, farm=None):
         sust = float(cols["wind_speed_10m"][i] or 0) * factor * (0.55 if storm else 0.45)
         gust = float(cols["wind_gusts_10m"][i] or 0) * factor * (0.6 if storm else 0.35)
         shown = max(sust, gust)
+        # Dec 21 11:14 AM Troy: today wind "around 5 mph...not
+        # completely calm" (station SSW 2 gust 5). Daytime floor ~5
+        # when model wind supports it; night keeps calm rule below.
+        model_sust = float(cols["wind_speed_10m"][i] or 0)
+        model_gust = float(cols["wind_gusts_10m"][i] or 0)
+        daytime_floor = (not storm and 8 <= ht.hour < 17
+                         and (model_sust >= 6 or model_gust >= 10))
+        if daytime_floor:
+            shown = max(shown, 5.0)
         shown = min(shown, 35 if storm else 12)
         speed_mph = rhu(shown)
         # Troy Dec 20 11:37/11:38 PM: Hourly wind can show "Calm" --
         # calm all evening at his station, so light/variable corrected
         # wind anchored by a calm farm reading reads Calm, not
         # direction + 2-3 mph. Render already shows Calm at 0.
-        if speed_mph <= 2 or (ahead <= 6 and farm_eff_mph == 0 and shown <= 3.5):
+        if not daytime_floor and (speed_mph <= 2 or (ahead <= 6 and farm_eff_mph == 0 and shown <= 3.5)):
             speed_mph = 0
         # Calm reads no direction (Troy's rule — the app renders "Calm").
         wind_dir = deg_to_compass(cols["wind_direction_10m"][i]) if speed_mph > 0 else None
