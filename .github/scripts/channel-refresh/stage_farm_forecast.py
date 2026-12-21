@@ -167,18 +167,29 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False, extended=False):
             extra = "clouds increasing late"
         elif first - second >= 40 and rank >= 2:
             extra = "clearing late" if is_day else "clearing overnight"
+    # Troy Dec 21 3:05 PM rain wording ladder (by displayed chance):
+    # 30-40% A Few Showers, 50-60% Showers, 70%+ Rain, Heavy Rain
+    # on high amount. Thunder/snow/freezing keep their own words.
+    shown_pop = pop10(pop)
     precip_likely = pop >= 50 or (pop >= 40 and total >= 0.10) or total >= 0.25
-    if precip_likely and codes & (THUNDER | SNOW | FREEZING | RAIN):
+    if precip_likely and codes & (THUNDER | SNOW | FREEZING):
         word, icon = precip_word(codes, total, temp)
         return word, icon, extra, pop, total
+    if precip_likely and codes & RAIN:
+        if total >= 0.50 or 65 in codes or 82 in codes:
+            return "Heavy Rain", "rain_showers", extra, pop, total
+        if shown_pop >= 70:
+            return ("Light Rain" if total < 0.05 else "Rain"), "rain", extra, pop, total
+        if shown_pop >= 50:
+            return "Showers", "rain_showers", extra, pop, total
+        return "A Few Showers", "rain_showers", extra, pop, total
     # Word/icon must agree with the rain chance Troy sees (nearest
     # 10%, always shown). Dec 21 11:19 AM: Extended read "Fair"
     # beside 50% -- daytime pop ~46% rounded to 50 but no rain code
     # /amount, so the cloud-cover word won. Gate on the DISPLAYED
-    # chance: 40-60% is Showers, 70%+ is Rain/Heavy Rain by amount,
-    # 20-30% never plain Sunny/Fair/Clear (at least Mostly Cloudy;
-    # period text still adds "Chance of rain 20/30 percent").
-    shown_pop = pop10(pop)
+    # chance: 30-40% A Few Showers, 50-60% Showers, 70%+ Rain/
+    # Heavy Rain by amount, 20% never plain Sunny/Fair/Clear (at
+    # least Mostly Cloudy; text adds "Chance of rain 20 percent").
     if shown_pop >= 70:
         if codes & (THUNDER | SNOW | FREEZING):
             word, icon = precip_word(codes, total, temp)
@@ -189,12 +200,18 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False, extended=False):
         else:
             word, icon = "Rain", "rain"
         return word, icon, extra, pop, total
-    if shown_pop >= 40:
+    if shown_pop >= 50:
         if codes & THUNDER:
             return "Chance Thunderstorms", "tsra", extra, pop, total
         if codes & SNOW:
             return "Snow Showers", "snow_showers", extra, pop, total
         return "Showers", "rain_showers", extra, pop, total
+    if shown_pop >= 30 and not cap_today:
+        if codes & THUNDER:
+            return "Chance Thunderstorms", "tsra", extra, pop, total
+        if codes & SNOW:
+            return "Snow Showers", "snow_showers", extra, pop, total
+        return "A Few Showers", "rain_showers", extra, pop, total
     if shown_pop >= 20 and not cap_today and rank < 3:
         rank = 3  # Mostly Cloudy
         if extended and is_day:
@@ -261,7 +278,7 @@ def sky_temp_adj(cover, pop, hour, is_day):
 
 
 PRECIP_WORDS = {"Thunderstorm", "Chance Thunderstorms", "Rain",
-                "Light Rain", "Heavy Rain", "Showers",
+                "Light Rain", "Heavy Rain", "Showers", "A Few Showers",
                 "Snow", "Light Snow", "Heavy Snow", "Snow Showers",
                 "Freezing Rain"}
 
