@@ -4955,6 +4955,23 @@ $.fn.scrollIntoView = function ()
         }
     });
 
+    // Re-sync icon overlays now the target canvas is visible: the
+    // sync at the top ran while it was still display:none (rect
+    // width 0), leaving icons misplaced for the first ~250ms.
+    [["divHourlyIcons", "canvasHourlyForecast"],
+     ["divDaypartIcons", "canvasDaypartForecast"],
+     ["divTravelIcons", "canvasTravelForecast"],
+     ["divExtendedIcons1", "canvasExtendedForecast1"],
+     ["divExtendedIcons2", "canvasExtendedForecast2"]].forEach(function (_pr)
+    {
+        var _d = document.getElementById(_pr[0]);
+        if (_d && _self[0] && _self[0].id == _pr[1])
+        {
+            _d.style.display = "block";
+            _SyncIconOverlay(_d, document.getElementById(_pr[1]));
+        }
+    });
+
     _RefreshGifs = true;
     window.setTimeout(function () { _RefreshGifs = false; }, 200);
 
