@@ -145,6 +145,32 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
     if precip_likely and codes & (THUNDER | SNOW | FREEZING | RAIN):
         word, icon = precip_word(codes, total, temp)
         return word, icon, extra, pop, total
+    # Word/icon must agree with the rain chance Troy sees (nearest
+    # 10%, always shown). Dec 21 11:19 AM: Extended read "Fair"
+    # beside 50% -- daytime pop ~46% rounded to 50 but no rain code
+    # /amount, so the cloud-cover word won. Gate on the DISPLAYED
+    # chance: 40-60% is Showers, 70%+ is Rain/Heavy Rain by amount,
+    # 20-30% never plain Sunny/Fair/Clear (at least Mostly Cloudy;
+    # period text still adds "Chance of rain 20/30 percent").
+    shown_pop = pop10(pop)
+    if shown_pop >= 70:
+        if codes & (THUNDER | SNOW | FREEZING):
+            word, icon = precip_word(codes, total, temp)
+        elif total >= 0.50:
+            word, icon = "Heavy Rain", "rain_showers"
+        elif total < 0.05:
+            word, icon = "Light Rain", "rain"
+        else:
+            word, icon = "Rain", "rain"
+        return word, icon, extra, pop, total
+    if shown_pop >= 40:
+        if codes & THUNDER:
+            return "Chance Thunderstorms", "tsra", extra, pop, total
+        if codes & SNOW:
+            return "Snow Showers", "snow_showers", extra, pop, total
+        return "Showers", "rain_showers", extra, pop, total
+    if shown_pop >= 20 and not cap_today and rank < 3:
+        rank = 3  # Mostly Cloudy
     if codes & FOG and avg_cover >= 60 and pop < 30:
         return "Fog", "fog", extra, pop, total
     # Farm-sky correction for the first period: WunderMap is the
@@ -164,8 +190,10 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
     return word, RANK_ICON[rank], extra, pop, total
 
 
-PRECIP_WORDS = {"Thunderstorm", "Rain", "Light Rain", "Heavy Rain",
-                "Snow", "Light Snow", "Heavy Snow", "Freezing Rain"}
+PRECIP_WORDS = {"Thunderstorm", "Chance Thunderstorms", "Rain",
+                "Light Rain", "Heavy Rain", "Showers",
+                "Snow", "Light Snow", "Heavy Snow", "Snow Showers",
+                "Freezing Rain"}
 
 
 def wind_phrase(hours, factor=1.0, storm_signal=False):
