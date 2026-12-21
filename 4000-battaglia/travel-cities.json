@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-20T19:36:22-05:00",
+  "generatedAt": "2026-12-20T20:25:29-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -51,12 +51,12 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 64,
-      "lowF": 37,
+      "lowF": 27,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Detroit",
@@ -78,12 +78,12 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50?size=medium",
-      "shortForecast": "Chance Rain Showers",
-      "highF": 63,
-      "lowF": 59,
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/rain_showers,40?size=medium",
+      "shortForecast": "Areas Of Fog then Chance Rain Showers",
+      "highF": 68,
+      "lowF": 63,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Indianapolis",
@@ -114,12 +114,12 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 42,
-      "lowF": 24,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 39,
+      "lowF": 34,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "New York",
