@@ -14247,6 +14247,55 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
         //    return;
         //}
 
+
+        // TROY 2026-12-20: Regional Forecast tonight showed Calabash 30
+        // (this MORNING's calendar-day minimum) instead of tonight's low
+        // ~35. Open-Meteo daily min/max is calendar-day; tonight/tomorrow
+        // must come from the actual forecast window hours.
+        var _RegionalWindowForecast = function (j)
+        {
+            var now = new Date();
+            var start, end, night = (GetTonightsForecast == true);
+            if (night)
+            {
+                start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0, 0);
+                end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 6, 0, 0);
+            }
+            else if (GetTomorrowsForecast == true)
+            {
+                start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 6, 0, 0);
+                end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 18, 0, 0);
+            }
+            else
+            {
+                start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0);
+                end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0, 0);
+            }
+            var best = null, bestCode = null;
+            for (var i = 0; i < j.hourly.time.length; i++)
+            {
+                var t = new Date(j.hourly.time[i]);
+                if (t < start || t >= end) continue;
+                var temp = j.hourly.temperature_2m[i];
+                if (best == null || (night ? temp < best : temp > best))
+                {
+                    best = temp; bestCode = j.hourly.weather_code[i];
+                }
+            }
+            if (best == null) return null;
+            var code = bestCode;
+            var ic = code==0?"skc":code==1?"few":code==2?"sct":code==3?"ovc":(code==45||code==48)?"fog":(code>=51&&code<=57)?"light_drizzle":(code>=61&&code<=67)?"rain":(code>=71&&code<=77)?"snow":(code>=80&&code<=82)?"rain_showers":(code==85||code==86)?"snow_showers":code>=95?"tsra":"sct";
+            var rounded = Math.round(best);
+            return { Icon: _P28HourlyIconUrl(ic, !night), Conditions: ic,
+                     MaximumTemperature: rounded, MinimumTemperature: rounded,
+                     MaximumTemperatureC: (rounded - 32) * 5 / 9,
+                     MinimumTemperatureC: (rounded - 32) * 5 / 9 };
+        };
+        var _RegionalOmUrl = function (lat, lon)
+        {
+            return "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=3";
+        };
+
         // TROY-FARM P26 (2026-11-23): Regional Observations map only —
         // Calabash marker from live farm-data.json (see _P26BuildCalabash-
         // MapEntry). Counted in Total exactly once per ShowRegionalMap
@@ -14307,70 +14356,73 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
             if (TomorrowForecast2 == true) _P30CalabashForecast2Handled = true;
             Total++;
             var _p30CalabashCity = { Name: "Calabash", Latitude: _P26FarmLatitude, Longitude: _P26FarmLongitude };
-            var _p30Url = "https://forecast.weather.gov/MapClick.php?FcstType=dwml";
-            _p30Url += "&lat=" + _P26FarmLatitude.toString();
-            _p30Url += "&lon=" + _P26FarmLongitude.toString();
-            $.ajaxCORS({
-                type: "GET",
-                url: _p30Url,
-                dataType: "xml",
-                crossDomain: true,
-                cache: false,
-                success: function (xml)
-                {
-                    var $xml = $(xml);
-                    var weatherDwmlParser = new WeatherDwmlParser($xml);
-                    var weatherTravelForecast = new WeatherTravelForecast(weatherDwmlParser, GetTodaysForecast, GetTonightsForecast, GetTomorrowsForecast);
-                    if (weatherTravelForecast.Conditions == "")
+            var _p30Push = function (forecast)
+            {
+                RegionalForecastCities.push({ RegionalCity: _p30CalabashCity, CityXY: GetXYForCity(_p30CalabashCity, maxLat, minLon), weatherTravelForecast: forecast });
+                Count++; if (Count == Total) PopulateRegionalMap();
+            };
+            var _p30Fail = function ()
+            {
+                // Fallback: farm-point hourly window (never calendar-day min)
+                $.ajax({ type: "GET", url: _RegionalOmUrl(_P26FarmLatitude, _P26FarmLongitude), dataType: "json", cache: false,
+                    success: function (j2)
                     {
-                        console.error("No forecast data for 'Calabash'");
-                        Total--;
-                        if (Count == Total)
+                        var f = null;
+                        try { f = _RegionalWindowForecast(j2); } catch (e) { f = null; }
+                        if (f) { _p30Push(f); }
+                        else { Total--; if (Count == Total) PopulateRegionalMap(); }
+                    },
+                    error: function () { Total--; if (Count == Total) PopulateRegionalMap(); }
+                });
+            };
+            // TROY 2026-12-20: Calabash regional forecast = Troy's Farm
+            // Forecast (station-corrected), tonight low / tomorrow high
+            // from its periods, matching Local/Extended pages.
+            $.ajax({ type: "GET", url: "farm-forecast.json?cb=" + Date.now(), dataType: "json", cache: false,
+                success: function (ff)
+                {
+                    try
+                    {
+                        var now = new Date();
+                        var night = (GetTonightsForecast == true);
+                        var start, end;
+                        if (night)
                         {
-                            PopulateRegionalMap();
+                            start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0, 0);
+                            end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 6, 0, 0);
                         }
-                        return;
+                        else if (GetTomorrowsForecast == true)
+                        {
+                            start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 6, 0, 0);
+                            end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 18, 0, 0);
+                        }
+                        else
+                        {
+                            start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0);
+                            end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0, 0);
+                        }
+                        var best = null, bestPeriod = null;
+                        $(ff.periods).each(function ()
+                        {
+                            var ps = new Date(this.start), pe = new Date(this.end);
+                            if (pe <= start || ps >= end) return;
+                            if (night && this.isDay) return;
+                            if (!night && !this.isDay) return;
+                            if (best == null || (night ? this.tempF < best : this.tempF > best))
+                            {
+                                best = this.tempF; bestPeriod = this;
+                            }
+                        });
+                        if (bestPeriod == null) { _p30Fail(); return; }
+                        var rounded = Math.round(best);
+                        _p30Push({ Icon: _P28HourlyIconUrl(bestPeriod.icon, !night), Conditions: bestPeriod.icon,
+                                   MaximumTemperature: rounded, MinimumTemperature: rounded,
+                                   MaximumTemperatureC: (rounded - 32) * 5 / 9,
+                                   MinimumTemperatureC: (rounded - 32) * 5 / 9 });
                     }
-                    var CityXY;
-                    if (WeatherParameters.State == "HI")
-                    {
-                        CityXY = GetXYForCityHI(_p30CalabashCity, maxLat, minLon);
-                    }
-                    else if (WeatherParameters.State == "AK")
-                    {
-                        CityXY = GetXYForCityAK(_p30CalabashCity, maxLat, minLon);
-                    }
-                    else
-                    {
-                        CityXY = GetXYForCity(_p30CalabashCity, maxLat, minLon);
-                    }
-                    RegionalForecastCities.push({ RegionalCity: _p30CalabashCity, CityXY: CityXY, weatherTravelForecast: weatherTravelForecast });
-                    Count++;
-                    if (Count == Total)
-                    {
-                        PopulateRegionalMap();
-                    }
+                    catch (e) { _p30Fail(); }
                 },
-                error: function (xhr, error, errorThrown)
-                {
-                    // TROY 2026-12-18: DWML has no CORS, so Calabash
-                    // never plotted on forecast maps. Open-Meteo
-                    // fallback at farm point, same as other cities.
-                    var _omUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + _P26FarmLatitude + "&longitude=" + _P26FarmLongitude + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=3";
-                    $.ajax({ type:"GET", url:_omUrl, dataType:"json", cache:false,
-                        success:function(j){
-                            try{
-                                var code=j.current.weather_code, day=j.current.is_day==1;
-                                var ic = code==0?"skc":code==1?"few":code==2?"sct":code==3?"ovc":(code==45||code==48)?"fog":(code>=51&&code<=57)?"light_drizzle":(code>=61&&code<=67)?"rain":(code>=71&&code<=77)?"snow":(code>=80&&code<=82)?"rain_showers":(code==85||code==86)?"snow_showers":code>=95?"tsra":"sct";
-                                var di=(TomorrowForecast2==true&&new Date().getHours()>=12)?1:0;
-                                RegionalForecastCities.push({RegionalCity:_p30CalabashCity,CityXY:GetXYForCity(_p30CalabashCity,maxLat,minLon),weatherTravelForecast:{Icon:_P28HourlyIconUrl(ic,day),Conditions:ic,MaximumTemperature:Math.round(j.daily.temperature_2m_max[di]),MinimumTemperature:Math.round(j.daily.temperature_2m_min[di]),MaximumTemperatureC:(j.daily.temperature_2m_max[di]-32)*5/9,MinimumTemperatureC:(j.daily.temperature_2m_min[di]-32)*5/9}});
-                                Count++; if(Count==Total) PopulateRegionalMap();
-                            }catch(e){ Total--; if(Count==Total) PopulateRegionalMap(); }
-                        },
-                        error:function(){ Total--; if(Count==Total) PopulateRegionalMap(); }
-                    });
-                    return;
-                }
+                error: function () { _p30Fail(); }
             });
         }
 
@@ -14641,7 +14693,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                     // TROY 2026-12-18: forecast.weather.gov DWML has no CORS,
                     // so every regional city was dropped and maps were blank.
                     // Fall back to Open-Meteo (CORS) for this city.
-                    var _omUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + RegionalCity.Latitude + "&longitude=" + RegionalCity.Longitude + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=3";
+                    var _omUrl = _RegionalOmUrl(RegionalCity.Latitude, RegionalCity.Longitude);
                     $.ajax({ type:"GET", url:_omUrl, dataType:"json", cache:false,
                         success:function(j){
                             try{
@@ -14650,8 +14702,9 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                                 var icon=_P28HourlyIconUrl(ic,day);
                                 var CityXY=GetXYForCity(RegionalCity,maxLat,minLon);
                                 if(TomorrowForecast1==true||TomorrowForecast2==true){
-                                    var di=(TomorrowForecast2==true&&new Date().getHours()>=12)?1:0;
-                                    RegionalForecastCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherTravelForecast:{Icon:icon,Conditions:ic,MaximumTemperature:Math.round(j.daily.temperature_2m_max[di]),MinimumTemperature:Math.round(j.daily.temperature_2m_min[di]),MaximumTemperatureC:(j.daily.temperature_2m_max[di]-32)*5/9,MinimumTemperatureC:(j.daily.temperature_2m_min[di]-32)*5/9}});
+                                    var _wf=_RegionalWindowForecast(j);
+                                    if(!_wf) throw "no window forecast";
+                                    RegionalForecastCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherTravelForecast:_wf});
                                 } else {
                                     if(!WeatherParameters.RegionalObservationsCities) WeatherParameters.RegionalObservationsCities=[];
                                     if(!WeatherParameters.RegionalObservationsCities.some(function(c){return c.RegionalCity.Name==RegionalCity.Name;})) WeatherParameters.RegionalObservationsCities.push({RegionalCity:RegionalCity,CityXY:CityXY,weatherCurrentConditions:{Icon:icon,Conditions:ic,Temperature:Math.round(j.current.temperature_2m),TemperatureC:(j.current.temperature_2m-32)*5/9}});
