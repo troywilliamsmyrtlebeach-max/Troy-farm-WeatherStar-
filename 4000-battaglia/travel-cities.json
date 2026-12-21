@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-21T05:35:47-05:00",
+  "generatedAt": "2026-12-21T06:32:38-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -11,7 +11,7 @@
       "highF": 59,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Boston",
@@ -38,7 +38,7 @@
       "highF": 43,
       "lowF": 32,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Dallas",
@@ -65,7 +65,7 @@
       "highF": 42,
       "lowF": 30,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Hartford",
@@ -74,7 +74,7 @@
       "highF": 47,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Houston",
@@ -87,12 +87,12 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/few?size=medium",
+      "shortForecast": "Patchy Fog then Sunny",
       "highF": 52,
       "lowF": 42,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Los Angeles",
@@ -110,7 +110,7 @@
       "highF": 77,
       "lowF": 74,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Minneapolis",
@@ -128,7 +128,7 @@
       "highF": 51,
       "lowF": 39,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Norfolk",
@@ -137,7 +137,7 @@
       "highF": 60,
       "lowF": 40,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Orlando",
@@ -146,7 +146,7 @@
       "highF": 68,
       "lowF": 59,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Philadelphia",
@@ -209,7 +209,7 @@
       "highF": 68,
       "lowF": 61,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Washington DC",
@@ -218,7 +218,7 @@
       "highF": 55,
       "lowF": 34,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     }
   ]
 }
