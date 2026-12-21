@@ -190,6 +190,38 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False):
     return word, RANK_ICON[rank], extra, pop, total
 
 
+def sky_temp_adj(cover, pop, hour, is_day):
+    """Troy Dec 21 2:30 PM insight, after station hit 64F sunny vs
+    farm forecast 58-60F: "On the completely sunny days [warmer] on
+    the completely cloudy days it might be cooler." Smooth daytime
+    correction by cloud cover: completely sunny ~+2.5F, fair ~+1.5F,
+    half-cloudy ~0, completely cloudy/overcast ~-2F. Solar-weighted
+    (full late morning/afternoon, ramp morning/evening, ZERO at
+    night so lows are unchanged). Rain chance damps it (rain cooling
+    is already in the model; a sunny word with high pop is not a
+    completely sunny day). Caller caps bias+adj total so this can
+    never stack into a plunge/overshoot."""
+    if cover is None or not is_day:
+        return 0.0
+    solar = {7: 0.2, 8: 0.5, 9: 0.85, 16: 0.8, 17: 0.45}
+    if hour < 7 or hour >= 18:
+        return 0.0
+    weight = solar.get(hour, 1.0)
+    pts = [(0, 2.5), (20, 1.8), (40, 0.8), (55, 0.0), (75, -1.0), (100, -2.0)]
+    c = max(0.0, min(100.0, float(cover)))
+    adj = pts[-1][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if c <= x1:
+            adj = y0 + (y1 - y0) * (c - x0) / (x1 - x0)
+            break
+    pop = pop or 0
+    if adj > 0 and pop > 20:
+        adj *= max(0.0, 1.0 - (pop - 20) / 60.0)
+    elif adj < 0 and pop >= 50:
+        adj *= 0.5
+    return adj * weight
+
+
 PRECIP_WORDS = {"Thunderstorm", "Chance Thunderstorms", "Rain",
                 "Light Rain", "Heavy Rain", "Showers",
                 "Snow", "Light Snow", "Heavy Snow", "Snow Showers",
@@ -299,7 +331,13 @@ def main():
 
     def corrected_temp(x):
         lead_h = max(0.0, (x["dt"] - obs_dt).total_seconds() / 3600.0)
-        return x["temp"] + bias * math.exp(-lead_h / 6.0)
+        # Station bias + Troy sky correction, total capped +/-3.5F:
+        # on a sunny day the warm bias IS partly the sunny warming,
+        # so they must not stack to +5.5F; likewise a cold bias on a
+        # cloudy day must not plunge (Dec 20 32F lesson).
+        total = bias * math.exp(-lead_h / 6.0) + sky_temp_adj(
+            x.get("cover"), x.get("pop"), x["dt"].hour, x.get("is_day"))
+        return x["temp"] + max(-3.5, min(3.5, total))
 
     farm_dew_f = float(farm["dewPoint"]) * 9 / 5 + 32 if farm.get("dewPoint") is not None else None
     farm_rh = float(farm.get("humidity") or 0)

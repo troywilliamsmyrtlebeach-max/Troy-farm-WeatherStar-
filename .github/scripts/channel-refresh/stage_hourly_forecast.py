@@ -243,6 +243,38 @@ def cover_rank(cover):
     return 5
 
 
+def sky_temp_adj(cover, pop, hour, is_day):
+    """Troy Dec 21 2:30 PM insight, after station hit 64F sunny vs
+    farm forecast 58-60F: "On the completely sunny days [warmer] on
+    the completely cloudy days it might be cooler." Smooth daytime
+    correction by cloud cover: completely sunny ~+2.5F, fair ~+1.5F,
+    half-cloudy ~0, completely cloudy/overcast ~-2F. Solar-weighted
+    (full late morning/afternoon, ramp morning/evening, ZERO at
+    night so lows are unchanged). Rain chance damps it (rain cooling
+    is already in the model; a sunny word with high pop is not a
+    completely sunny day). Caller caps bias+adj total so this can
+    never stack into a plunge/overshoot."""
+    if cover is None or not is_day:
+        return 0.0
+    solar = {7: 0.2, 8: 0.5, 9: 0.85, 16: 0.8, 17: 0.45}
+    if hour < 7 or hour >= 18:
+        return 0.0
+    weight = solar.get(hour, 1.0)
+    pts = [(0, 2.5), (20, 1.8), (40, 0.8), (55, 0.0), (75, -1.0), (100, -2.0)]
+    c = max(0.0, min(100.0, float(cover)))
+    adj = pts[-1][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if c <= x1:
+            adj = y0 + (y1 - y0) * (c - x0) / (x1 - x0)
+            break
+    pop = pop or 0
+    if adj > 0 and pop > 20:
+        adj *= max(0.0, 1.0 - (pop - 20) / 60.0)
+    elif adj < 0 and pop >= 50:
+        adj *= 0.5
+    return adj * weight
+
+
 def build(data, now, farm=None):
     hourly = data.get("hourly", {})
     times = hourly.get("time", [])
@@ -342,7 +374,14 @@ def build(data, now, farm=None):
         if temp is None:
             continue
         ahead = i - start_idx
-        b = bias_for(ahead)
+        # Station bias + Troy Dec 21 sky correction (sunny warmer,
+        # cloudy cooler, daytime only), total capped +/-3.5F so the
+        # two never stack into an overshoot/plunge. is_day from
+        # sunrise/sunset is resolved below; hour window here is the
+        # solar gate (adj is zero outside 7 AM-6 PM anyway).
+        b = max(-3.5, min(3.5, bias_for(ahead) + sky_temp_adj(
+            cols["cloud_cover"][i], cols["precipitation_probability"][i],
+            ht.hour, 7 <= ht.hour < 18)))
         temp_f = rhu(float(temp) + b)
         feels = cols["apparent_temperature"][i]
         feels_f = (rhu(float(feels) + b) if feels is not None else temp_f)
