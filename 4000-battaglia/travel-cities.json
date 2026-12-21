@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-21T12:32:46-05:00",
+  "generatedAt": "2026-12-21T13:33:01-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 45,
       "lowF": 38,
       "isDaytime": true,
@@ -42,8 +42,8 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Patchy Fog then Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 67,
       "lowF": 60,
       "isDaytime": true,
@@ -117,7 +117,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
       "highF": 39,
-      "lowF": 34,
+      "lowF": 36,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -132,10 +132,10 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 60,
-      "lowF": 40,
+      "lowF": 41,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -159,7 +159,7 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 48,
       "lowF": 30,
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 60,
       "lowF": 50,
       "isDaytime": true,
@@ -177,8 +177,8 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60/rain,30?size=medium",
-      "shortForecast": "Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 54,
       "lowF": 43,
       "isDaytime": true,
