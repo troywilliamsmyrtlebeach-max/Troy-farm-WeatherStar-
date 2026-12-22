@@ -4980,6 +4980,13 @@ $.fn.scrollIntoView = function ()
 
 var _PlayInterval = 100;
 var _PlayMs = 0;
+// TROY 2026-12-22 smooth Hourly/Travel scroll: the play clock ticks
+// every 100ms, so scrolling pages stepped 5-6px at 10fps. Each tick
+// stamps its play position + wall time; a requestAnimationFrame loop
+// (below NavigatePlayToggle) interpolates between ticks at the same
+// speeds, so rows glide ~1px/frame instead of stepping.
+var _SmoothTickPlayMs = null;
+var _SmoothTickAt = 0;
 var _PlayMsOffsets = {
     Start: 0,
     End: 0,
@@ -5910,6 +5917,8 @@ var NavigatePlayToggle = function ()
                 return;
             }
 
+            _SmoothTickPlayMs = _PlayMs;
+            _SmoothTickAt = performance.now();
             UpdatePlayPosition();
             _PlayMs += _PlayInterval;
 
@@ -5933,6 +5942,102 @@ var IsPlaying = function ()
 {
     return _IsPlaying;
 };
+
+// TROY 2026-12-22: smooth-scroll interpolation for the Hourly and
+// Travel pages only. The 100ms play clock still owns page timing and
+// pace (Hourly 50px/s, Travel 60px/s, same 3s hold before scrolling);
+// this loop redraws those two pages every animation frame at the
+// clock position interpolated between ticks, so the rows and their
+// icons glide instead of stepping 5-6px ten times a second. Every
+// other page is untouched. Travel icons are positioned here too
+// (replacing the Dec 18 exponential chase, whose speed pulsed with
+// each 6px tick jump).
+if (!window._smoothScrollRaf)
+{
+    window._smoothScrollRaf = true;
+    var _smoothLastOverlaySync = 0;
+    var _smoothScrollTick = function ()
+    {
+        requestAnimationFrame(_smoothScrollTick);
+        if (typeof _CurrentCanvasType === "undefined") return;
+
+        var _effPlayMs = null;
+        if (_IsPlaying && _SmoothTickPlayMs !== null)
+        {
+            var _elapsed = performance.now() - _SmoothTickAt;
+            if (_elapsed < 0) _elapsed = 0;
+            if (_elapsed > _PlayInterval) _elapsed = _PlayInterval;
+            _effPlayMs = _SmoothTickPlayMs + _elapsed;
+        }
+
+        if (_CurrentCanvasType == CanvasTypes.HourlyForecast)
+        {
+            if (_effPlayMs === null || !_WeatherParameters || typeof _P28DrawHourly !== "function") return;
+            var _hSubMs = _effPlayMs - _PlayMsOffsets.HourlyForecast_Start;
+            if (_hSubMs >= 0 && _hSubMs < _PlayMsOffsets.HourlyForecast_Length)
+            {
+                _P28DrawHourly(_WeatherParameters, _hSubMs);
+            }
+            return;
+        }
+
+        if (_CurrentCanvasType != CanvasTypes.TravelForecast) return;
+        var _scrollCanvas = document.getElementById("cnvTravelCitiesScroll");
+        var _travelCanvas = document.getElementById("canvasTravelForecast");
+        if (!_scrollCanvas || !_travelCanvas || !_scrollCanvas.height) return;
+
+        var _dy;
+        if (_effPlayMs !== null)
+        {
+            var _tSubMs = _effPlayMs - _PlayMsOffsets.TravelForecast_Start;
+            if (_tSubMs < 0 || _tSubMs >= _PlayMsOffsets.TravelForecast_Length) return;
+            _dy = (_tSubMs < 3000) ? 0 : 6 * ((_tSubMs - 3000) / _PlayInterval);
+            var _maxY = _scrollCanvas.height - 289;
+            if (_dy > _maxY) _dy = _maxY;
+            if (_dy < 0) _dy = 0;
+            _UpdateTravelCitiesY = _dy;
+        }
+        else
+        {
+            // Paused/manual: keep rows and icons aligned at the
+            // manually chosen offset.
+            _dy = _UpdateTravelCitiesY;
+        }
+
+        var _tContext = _travelCanvas.getContext("2d", { willReadFrequently: true });
+        _tContext.drawImage(_scrollCanvas, 0, _dy, 640, 289, 0, 110, 640, 289);
+
+        var _tDiv = document.getElementById("divTravelIcons");
+        if (_tDiv)
+        {
+            if (_tDiv.style.display !== "block") _tDiv.style.display = "block";
+            var _nowMs = performance.now();
+            if (_nowMs - _smoothLastOverlaySync > 200)
+            {
+                _smoothLastOverlaySync = _nowMs;
+                _SyncIconOverlay(_tDiv, _travelCanvas);
+            }
+            for (var _ti2 = 0; _ti2 < _TravelIconMotion.length; _ti2++)
+            {
+                var _tImg = _tDiv.children[_ti2];
+                if (!_tImg)
+                {
+                    _tImg = document.createElement("img");
+                    _tImg.style.cssText = "position:absolute;left:330px;width:47px;height:40px;object-fit:contain;pointer-events:none;";
+                    _tDiv.appendChild(_tImg);
+                }
+                if (_tImg.getAttribute("src") !== _TravelIconMotion[_ti2].icon) _tImg.src = _TravelIconMotion[_ti2].icon;
+                if (_tImg.style.display === "none") _tImg.style.display = "";
+                _tImg.style.top = (110 + _TravelIconMotion[_ti2].y - _dy) + "px";
+            }
+            for (var _tx = _TravelIconMotion.length; _tx < _tDiv.children.length; _tx++)
+            {
+                if (_tDiv.children[_tx].style.display !== "none") _tDiv.children[_tx].style.display = "none";
+            }
+        }
+    };
+    requestAnimationFrame(_smoothScrollTick);
+}
 
 var canvasProgress_mousemove = function (e)
 {
@@ -10826,9 +10931,9 @@ var _P28BuildSunsetBeachRow = function (WeatherParameters)
 // 390px; Battaglia's 48px icons rendered only 28px on Troy's phone
 // (the wrapper's width=660 viewport scales 660->390, factor 0.591), so
 // 70px canvas = 41px on screen, matching Channel's icon size. The
-// canvas play clock ticks every 100ms, so the scroll advances 6px per
-// tick (10fps) — a steady crawl, not page jumps; Channel's HTML scroll
-// is smoother (50fps), but the app has no finer clock to drive it with.
+// canvas play clock ticks every 100ms; since 2026-12-22 a
+// requestAnimationFrame loop interpolates between ticks, so the
+// scroll glides ~1px/frame at the same 50px/s instead of stepping.
 var _P28LastSubMs = 0;
 var _P28HourlyBg = null;
 var _P28IconCache = {};
@@ -11498,9 +11603,22 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
     var _hDiv0 = document.getElementById("divHourlyIcons");
     if (_hDiv0)
     {
-        _hDiv0.style.display = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.HourlyForecast) ? "block" : "none";
-        _SyncIconOverlay(_hDiv0, document.getElementById("canvasHourlyForecast"));
-        for (var _hi0 = 0; _hi0 < _hDiv0.children.length; _hi0++) _hDiv0.children[_hi0].style.display = "none";
+        // TROY 2026-12-22: this draw now runs every animation frame
+        // while Hourly scrolls; only touch styles that change, and
+        // re-sync the overlay geometry at most every 200ms (the
+        // 250ms overlay timer also keeps it aligned).
+        var _hShow = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.HourlyForecast) ? "block" : "none";
+        if (_hDiv0.style.display !== _hShow) _hDiv0.style.display = _hShow;
+        var _hNowMs = performance.now();
+        if (!window._hourlyOverlaySyncAt || _hNowMs - window._hourlyOverlaySyncAt > 200)
+        {
+            window._hourlyOverlaySyncAt = _hNowMs;
+            _SyncIconOverlay(_hDiv0, document.getElementById("canvasHourlyForecast"));
+        }
+        for (var _hi0 = 0; _hi0 < _hDiv0.children.length; _hi0++)
+        {
+            if (_hDiv0.children[_hi0].style.display !== "none") _hDiv0.children[_hi0].style.display = "none";
+        }
     }
     for (var i = 0; i < _rows.length; i++)
     {
@@ -11542,7 +11660,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
             var _hImg = _hDiv.children[i];
             if (_hImg.getAttribute("src") !== _hourlyIconUrl) _hImg.src = _hourlyIconUrl;
             _hImg.style.top = (_top - 12) + "px";
-            _hImg.style.display = "block";
+            if (_hImg.style.display !== "block") _hImg.style.display = "block";
         }
     }
     context.restore();
@@ -12584,44 +12702,12 @@ var PopulateTravelCities = function (WeatherParameters)
             //}, _UpdateTravelCitiesInterval);
 
             // TROY 2026-12-18: icons bouncing - fixed-size icon boxes
-            // (GIF frames vary in size; translate(-50%) shifted them)
-            // + rAF-smoothed scroll so canvas rows and icons move
-            // together steadily instead of 6px/100ms steps.
-            if (!window._travelRafStarted)
-            {
-            window._travelRafStarted = true;
-            var _travelTick = function ()
-            {
-                requestAnimationFrame(_travelTick);
-                var _tDiv = document.getElementById("divTravelIcons");
-                var _tShow = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.TravelForecast);
-                if (!_tShow) { if (_tDiv) _tDiv.style.display = "none"; window._travelDispY = undefined; return; }
-                if (window._travelDispY === undefined || Math.abs(_UpdateTravelCitiesY - window._travelDispY) > 60) window._travelDispY = _UpdateTravelCitiesY;
-                window._travelDispY += (_UpdateTravelCitiesY - window._travelDispY) * 0.18;
-                if (Math.abs(_UpdateTravelCitiesY - window._travelDispY) < 0.05) window._travelDispY = _UpdateTravelCitiesY;
-                var _dy = window._travelDispY;
-                context.drawImage(cnvTravelCitiesScroll[0], 0, _dy, 640, 289, 0, 110, 640, 289);
-                if (_tDiv)
-                {
-                    _tDiv.style.display = "block";
-                    _SyncIconOverlay(_tDiv, document.getElementById("canvasTravelForecast"));
-                    for (var _ti2 = 0; _ti2 < _TravelIconMotion.length; _ti2++)
-                    {
-                        var _tImg = _tDiv.children[_ti2];
-                        if (!_tImg)
-                        {
-                            _tImg = document.createElement("img");
-                            _tImg.style.cssText = "position:absolute;left:330px;width:47px;height:40px;object-fit:contain;pointer-events:none;";
-                            _tDiv.appendChild(_tImg);
-                        }
-                        if (_tImg.getAttribute("src") !== _TravelIconMotion[_ti2].icon) _tImg.src = _TravelIconMotion[_ti2].icon;
-                        _tImg.style.top = (110 + _TravelIconMotion[_ti2].y + 20 - 20 - _dy) + "px";
-                    }
-                    for (var _tx = _TravelIconMotion.length; _tx < _tDiv.children.length; _tx++) _tDiv.children[_tx].style.display = "none";
-                }
-            };
-            requestAnimationFrame(_travelTick);
-            }
+            // (GIF frames vary in size; translate(-50%) shifted them).
+            // TROY 2026-12-22: Travel rows + icons are drawn by the
+            // smooth-scroll rAF loop below NavigatePlayToggle, which
+            // interpolates the play clock between 100ms ticks; the
+            // Dec 18 exponential chase that lived here pulsed in
+            // speed with each 6px tick jump and is removed.
             if (false) window.setInterval(function ()
             {
                 // TROY-FARM 2026-12-12: sun shine / rain motion on
