@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-22T16:33:00-05:00",
+  "generatedAt": "2026-12-22T16:43:55-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,30?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
       "shortForecast": "Chance Light Snow",
       "highF": 33,
       "lowF": 14,
@@ -150,10 +150,10 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 49,
-      "lowF": 36,
+      "lowF": 37,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
