@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-22T13:22:04-05:00",
+  "generatedAt": "2026-12-22T13:32:50-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,17 +15,17 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 42,
-      "lowF": 33,
+      "lowF": 31,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/rain,20?size=medium",
-      "shortForecast": "Slight Chance Rain Showers then Slight Chance Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers?size=medium",
+      "shortForecast": "Slight Chance Rain Showers",
       "highF": 57,
       "lowF": 50,
       "isDaytime": true,
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/tsra_hi,30?size=medium",
-      "shortForecast": "Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,30?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 79,
       "lowF": 77,
       "isDaytime": true,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
-      "shortForecast": "Scattered Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 77,
       "lowF": 68,
       "isDaytime": true,
