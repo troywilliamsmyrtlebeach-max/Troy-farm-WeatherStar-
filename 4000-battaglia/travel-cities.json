@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-22T00:43:18-05:00",
+  "generatedAt": "2026-12-22T01:32:43-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -17,8 +17,8 @@
       "name": "Boston",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 41,
-      "lowF": 33,
+      "highF": 42,
+      "lowF": 31,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -71,8 +71,8 @@
       "name": "Hartford",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 45,
-      "lowF": 29,
+      "highF": 44,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -89,7 +89,7 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Partly Sunny",
-      "highF": 62,
+      "highF": 60,
       "lowF": 48,
       "isDaytime": true,
       "dayName": "Wednesday"
@@ -114,10 +114,10 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain then Chance Drizzle",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
+      "shortForecast": "Slight Chance Drizzle",
       "highF": 43,
-      "lowF": 25,
+      "lowF": 24,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -180,7 +180,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 55,
-      "lowF": 41,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -204,10 +204,10 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
+      "shortForecast": "Scattered Rain Showers",
       "highF": 77,
-      "lowF": 69,
+      "lowF": 68,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
