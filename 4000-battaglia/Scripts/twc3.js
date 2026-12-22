@@ -13698,6 +13698,28 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
         canvasRegionalMap = canvasRegionalObservations;
     }
 
+    // TROY 2026-12-21 (regional icons blink out of control): every
+    // ShowRegionalMap refresh created NEW SuperGif city players and a
+    // NEW 100ms copy interval without stopping the old ones. All the
+    // leaked intervals kept copying their (stale) offscreen maps onto
+    // the same display canvas and all the leaked players kept
+    // painting, so icons blinked/flickered worse with every refresh
+    // — same leak as the Dec 19 hero blink. One generation per map:
+    // pause the previous players, clear its interval, and ignore
+    // stale async callbacks so exactly one set ever draws.
+    var _regKey = cnvRegionalMapId;
+    window._RegionalMapState = window._RegionalMapState || {};
+    var _regPrev = window._RegionalMapState[_regKey];
+    if (_regPrev)
+    {
+        if (_regPrev.interval) window.clearInterval(_regPrev.interval);
+        $(_regPrev.gifs || []).each(function () { try { this.pause(); } catch (e) { } });
+    }
+    var _regGen = (_regPrev ? _regPrev.gen : 0) + 1;
+    var _regState = { gen: _regGen, gifs: Gifs, interval: null };
+    window._RegionalMapState[_regKey] = _regState;
+    var _regStale = function () { return window._RegionalMapState[_regKey] !== _regState; };
+
     if (_DontLoadGifs == false)
     {
         // Clear the current image.
@@ -13787,6 +13809,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
     var PopulateRegionalMap = function ()
     {
+        if (_regStale()) return;
         if (TomorrowForecast1 == true || TomorrowForecast2 == true)
         {
             //var Today = new Date();
@@ -13836,6 +13859,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
             var BackGroundImage = new Image();
             BackGroundImage.onload = function ()
             {
+                if (_regStale()) return;
                 var canvas = canvasRegionalMap[0];
                 var context = canvas.getContext("2d", { willReadFrequently: true });
                 context.drawImage(BackGroundImage, 0, 0);
@@ -13918,8 +13942,9 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
                 if (DontLoadGifs == false)
                 {
-                    window.setInterval(function ()
+                    _regState.interval = window.setInterval(function ()
                     {
+                        if (_regStale()) { window.clearInterval(_regState.interval); return; }
                         if (FirstTime == false && _RefreshGifs == false)
                         {
                             var Elm = document.elementFromPoint(0, 100);
@@ -13957,6 +13982,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
             var BackGroundImage = new Image();
             BackGroundImage.onload = function ()
             {
+                if (_regStale()) return;
                 var canvas = canvasRegionalObservations[0];
                 var context = canvas.getContext("2d", { willReadFrequently: true });
                 context.drawImage(BackGroundImage, 0, 0);
@@ -14012,8 +14038,9 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
                 if (DontLoadGifs == false)
                 {
-                    window.setInterval(function ()
+                    _regState.interval = window.setInterval(function ()
                     {
+                        if (_regStale()) { window.clearInterval(_regState.interval); return; }
                         if (FirstTime == false && _RefreshGifs == false)
                         {
                             var Elm = document.elementFromPoint(0, 100);
