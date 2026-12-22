@@ -2,41 +2,41 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-21T23:15:48.766198-05:00",
+ "generatedAt": "2026-12-22T00:41:22.819861-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
  "biasF": -3.0,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
- "farmTempF": 39,
+ "farmTempF": 38,
  "farmSkyConditionText": 0,
- "pressureTrend": "falling",
+ "pressureTrend": "rising",
  "periods": [
   {
-   "name": "Tonight",
-   "text": "Fog. Low around 36. Light and variable winds.",
-   "sky": "Fog",
-   "icon": "fog",
-   "tempF": 36,
+   "name": "Overnight",
+   "text": "Clear early, becoming fair late. Low around 35. Light and variable winds. Farm pressure rising.",
+   "sky": "Clear",
+   "icon": "skc",
+   "tempF": 35,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-21T23:15:48.766198-05:00",
+   "start": "2026-12-22T00:41:22.819861-05:00",
    "end": "2026-12-22T06:00:00-05:00"
   },
   {
-   "name": "Tomorrow",
-   "text": "Partly Cloudy. High around 67. Southeast winds around 5 mph.",
-   "sky": "Partly Cloudy",
-   "icon": "sct",
-   "tempF": 67,
+   "name": "Today",
+   "text": "Sunny. High around 66. Southeast winds around 5 mph. Farm pressure rising.",
+   "sky": "Sunny",
+   "icon": "skc",
+   "tempF": 66,
    "isDay": true,
    "precipChance": 0,
    "start": "2026-12-22T06:00:00-05:00",
    "end": "2026-12-22T18:00:00-05:00"
   },
   {
-   "name": "Tomorrow Night",
-   "text": "Mostly Cloudy. Low around 54. Southeast winds around 6 mph.",
+   "name": "Tonight",
+   "text": "Mostly Cloudy. Low around 54. Southeast winds around 5 mph.",
    "sky": "Mostly Cloudy",
    "icon": "bkn",
    "tempF": 54,
@@ -46,7 +46,7 @@
    "end": "2026-12-23T06:00:00-05:00"
   },
   {
-   "name": "Wednesday",
+   "name": "Tomorrow",
    "text": "Rain. High around 69. Southeast winds 7 mph with gusts to 17 mph. Chance of rain 90 percent.",
    "sky": "Rain",
    "icon": "rain",
@@ -57,8 +57,8 @@
    "end": "2026-12-23T18:00:00-05:00"
   },
   {
-   "name": "Wednesday Night",
-   "text": "Heavy Rain. Low around 66. South winds 10 mph with gusts to 21 mph. Chance of rain 100 percent.",
+   "name": "Tomorrow Night",
+   "text": "Heavy Rain. Low around 66. South winds 9 mph with gusts to 21 mph. Chance of rain 100 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
    "tempF": 66,
@@ -69,7 +69,7 @@
   },
   {
    "name": "Thursday",
-   "text": "Rain. High around 68. South winds 8 mph with gusts to 20 mph. Chance of rain 100 percent.",
+   "text": "Rain. High around 68. South winds 9 mph with gusts to 20 mph. Chance of rain 100 percent.",
    "sky": "Rain",
    "icon": "rain",
    "tempF": 68,
@@ -81,22 +81,12 @@
  ],
  "days": [
   {
-   "date": "2026-12-21",
-   "dayName": "Monday",
-   "dayShortName": "Mon",
-   "conditions": "Sunny",
-   "icon": "skc",
-   "highF": 61,
-   "lowF": 36,
-   "precipChance": 0
-  },
-  {
    "date": "2026-12-22",
    "dayName": "Tuesday",
    "dayShortName": "Tue",
-   "conditions": "Variably Cloudy",
-   "icon": "sct",
-   "highF": 67,
+   "conditions": "Sunny",
+   "icon": "skc",
+   "highF": 66,
    "lowF": 54,
    "precipChance": 0
   },
@@ -117,7 +107,7 @@
    "conditions": "Rain",
    "icon": "rain",
    "highF": 68,
-   "lowF": 40,
+   "lowF": 37,
    "precipChance": 100
   },
   {
@@ -127,18 +117,28 @@
    "conditions": "A Few Showers",
    "icon": "rain_showers",
    "highF": 49,
-   "lowF": 35,
+   "lowF": 36,
    "precipChance": 40
   },
   {
    "date": "2026-12-26",
    "dayName": "Saturday",
    "dayShortName": "Sat",
-   "conditions": "Sunny",
-   "icon": "skc",
+   "conditions": "Mostly Sunny",
+   "icon": "few",
    "highF": 57,
-   "lowF": 42,
+   "lowF": 40,
    "precipChance": 0
+  },
+  {
+   "date": "2026-12-27",
+   "dayName": "Sunday",
+   "dayShortName": "Sun",
+   "conditions": "Mostly Cloudy",
+   "icon": "bkn",
+   "highF": 61,
+   "lowF": 43,
+   "precipChance": 20
   }
  ]
 }
