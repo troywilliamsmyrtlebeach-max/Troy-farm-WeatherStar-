@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-22T12:34:58-05:00",
+  "generatedAt": "2026-12-22T13:22:04-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,10 +15,10 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 42,
-      "lowF": 31,
+      "lowF": 33,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -72,14 +72,14 @@
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 44,
-      "lowF": 28,
+      "lowF": 29,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/tsra_hi,90?size=medium",
-      "shortForecast": "Mostly Sunny then Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/tsra_sct,90?size=medium",
+      "shortForecast": "Partly Sunny then Showers And Thunderstorms",
       "highF": 75,
       "lowF": 57,
       "isDaytime": true,
@@ -87,10 +87,10 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 60,
-      "lowF": 48,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 63,
+      "lowF": 49,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -132,7 +132,7 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
       "highF": 61,
       "lowF": 51,
