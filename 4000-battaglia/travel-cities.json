@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-22T15:43:09-05:00",
+  "generatedAt": "2026-12-22T16:33:00-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30?size=medium",
       "shortForecast": "Chance Light Snow",
       "highF": 33,
       "lowF": 14,
@@ -60,8 +60,8 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 51,
       "lowF": 45,
       "isDaytime": true,
@@ -78,7 +78,7 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
       "shortForecast": "Showers And Thunderstorms",
       "highF": 75,
       "lowF": 57,
@@ -105,7 +105,7 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_hi,30?size=medium",
       "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 79,
       "lowF": 77,
