@@ -17019,7 +17019,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
     color = "#ffffff";
     shadow = 2;
     x = 70;
-    y = 430;
+    y = 452; // TROY-FARM 2026-12-21: ticker text centered in strip (was 430)
 
     if (WeatherParameters.Progress.GetTotalPercentage() != 100)
     {
@@ -17228,7 +17228,7 @@ var DrawCustomScrollText = function (WeatherParameters, context)
     color = "#ffffff";
     shadow = 2;
     x = 640;
-    y = 430;
+    y = 452; // TROY-FARM 2026-12-21: ticker text centered in strip (was 430)
 
     if (WeatherParameters.Progress.GetTotalPercentage() != 100)
     {
@@ -17264,7 +17264,7 @@ var DrawScrollHazardText = function (WeatherParameters, context)
     color = "#ffffff";
     shadow = 2;
     x = 640;
-    y = 430;
+    y = 452; // TROY-FARM 2026-12-21: ticker text centered in strip (was 430)
 
     if (WeatherParameters.Progress.GetTotalPercentage() != 100)
     {
