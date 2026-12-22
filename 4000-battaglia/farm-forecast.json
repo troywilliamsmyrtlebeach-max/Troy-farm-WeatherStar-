@@ -2,10 +2,10 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-22T06:54:28.986873-05:00",
+ "generatedAt": "2026-12-22T07:33:56.830549-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -0.3,
- "windRatio": 0.4,
+ "biasF": 0.2,
+ "windRatio": 1.0,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "farmTempF": 33,
@@ -14,23 +14,23 @@
  "periods": [
   {
    "name": "Today",
-   "text": "Sunny. High around 67. Southeast winds around 5 mph. Farm pressure rising.",
+   "text": "Sunny. High around 66. Southeast winds around 3 mph. Farm pressure rising.",
    "sky": "Sunny",
    "icon": "skc",
-   "tempF": 67,
+   "tempF": 66,
    "isDay": true,
    "precipChance": 0,
-   "start": "2026-12-22T06:54:28.986873-05:00",
+   "start": "2026-12-22T07:33:56.830549-05:00",
    "end": "2026-12-22T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "A Few Showers. Low around 54. Southeast winds around 8 mph. Chance of rain 30 percent.",
-   "sky": "A Few Showers",
-   "icon": "rain_showers",
-   "tempF": 54,
+   "text": "Mostly Cloudy. Low around 52. Southeast winds around 6 mph.",
+   "sky": "Mostly Cloudy",
+   "icon": "bkn",
+   "tempF": 52,
    "isDay": false,
-   "precipChance": 30,
+   "precipChance": 20,
    "start": "2026-12-22T18:00:00-05:00",
    "end": "2026-12-23T06:00:00-05:00"
   },
@@ -86,8 +86,8 @@
    "dayShortName": "Tue",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 67,
-   "lowF": 54,
+   "highF": 66,
+   "lowF": 52,
    "precipChance": 0
   },
   {
@@ -117,7 +117,7 @@
    "conditions": "Showers",
    "icon": "rain_showers",
    "highF": 48,
-   "lowF": 35,
+   "lowF": 36,
    "precipChance": 50
   },
   {
