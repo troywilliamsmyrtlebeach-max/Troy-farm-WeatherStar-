@@ -1,28 +1,13 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-21T21:52:21-05:00",
-  "updateTime": "2026-12-22T02:52:22.234271+00:00",
+  "generatedAt": "2026-12-21T22:32:55-05:00",
+  "updateTime": "2026-12-22T03:32:55.388913+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
   "biasF": -2.1,
   "windRatio": 0.4,
   "skyAnchor": "farm-data conditionText (WunderMap fetch failed)",
   "hours": [
-    {
-      "hourLabel": "9 PM",
-      "weekday": "Mon",
-      "tempF": 41,
-      "feelsLikeF": 35,
-      "dewpointF": 35,
-      "relativeHumidity": 72,
-      "shortForecast": "Clear",
-      "windDir": null,
-      "windSpeedMph": 0,
-      "pop": 0,
-      "isDaytime": false,
-      "iconCode": "skc",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Clear-1992.gif"
-    },
     {
       "hourLabel": "10 PM",
       "weekday": "Mon",
@@ -72,7 +57,7 @@
       "hourLabel": "1 AM",
       "weekday": "Tue",
       "tempF": 39,
-      "feelsLikeF": 34,
+      "feelsLikeF": 33,
       "dewpointF": 32,
       "relativeHumidity": 73,
       "shortForecast": "Clear",
@@ -101,7 +86,7 @@
     {
       "hourLabel": "3 AM",
       "weekday": "Tue",
-      "tempF": 37,
+      "tempF": 36,
       "feelsLikeF": 30,
       "dewpointF": 32,
       "relativeHumidity": 81,
@@ -367,6 +352,21 @@
       "isDaytime": false,
       "iconCode": "bkn",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Partly-Clear-1994.gif"
+    },
+    {
+      "hourLabel": "9 PM",
+      "weekday": "Tue",
+      "tempF": 54,
+      "feelsLikeF": 51,
+      "dewpointF": 48,
+      "relativeHumidity": 82,
+      "shortForecast": "Clear",
+      "windDir": "E",
+      "windSpeedMph": 4,
+      "pop": 0,
+      "isDaytime": false,
+      "iconCode": "skc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Clear-1992.gif"
     }
   ]
 }
