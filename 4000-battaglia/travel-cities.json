@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T12:32:06-05:00",
+  "generatedAt": "2026-12-23T12:34:15-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,100?size=medium",
-      "shortForecast": "Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/blizzard,100?size=medium",
+      "shortForecast": "Snow And Patchy Blowing Snow",
       "highF": 27,
       "lowF": 13,
       "isDaytime": true,
@@ -132,8 +132,8 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,30?size=medium",
-      "shortForecast": "Mostly Cloudy then Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 71,
       "lowF": 63,
       "isDaytime": true,
