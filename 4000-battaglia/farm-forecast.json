@@ -2,35 +2,35 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-23T06:33:21.871580-05:00",
+ "generatedAt": "2026-12-23T07:31:46.318322-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
  "biasF": 3.0,
- "windRatio": 0.48,
+ "windRatio": 0.47,
  "farmWindMph": 6,
  "farmGustMph": 7,
- "farmTempF": 65,
+ "farmTempF": 66,
  "farmSkyConditionText": 5,
- "pressureTrend": "falling",
+ "pressureTrend": "steady",
  "periods": [
   {
    "name": "Today",
-   "text": "Showers. High around 68. Southeast winds around 11 mph. Chance of rain 60 percent. Farm pressure falling.",
+   "text": "Showers. High around 68. Southeast winds around 12 mph. Chance of rain 50 percent.",
    "sky": "Showers",
    "icon": "rain_showers",
    "tempF": 68,
    "isDay": true,
-   "precipChance": 60,
-   "start": "2026-12-23T06:33:21.871580-05:00",
+   "precipChance": 50,
+   "start": "2026-12-23T07:31:46.318322-05:00",
    "end": "2026-12-23T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "Heavy Rain. Low around 67. Southeast winds around 15 mph. Chance of rain 100 percent. Farm pressure falling.",
+   "text": "Heavy Rain. Low around 67. South winds around 15 mph. Chance of rain 90 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
    "tempF": 67,
    "isDay": false,
-   "precipChance": 100,
+   "precipChance": 90,
    "start": "2026-12-23T18:00:00-05:00",
    "end": "2026-12-24T06:00:00-05:00"
   },
@@ -58,7 +58,7 @@
   },
   {
    "name": "Friday",
-   "text": "Showers. High around 48. West winds around 12 mph. Chance of rain 50 percent.",
+   "text": "Showers. High around 48. West winds around 13 mph. Chance of rain 50 percent.",
    "sky": "Showers",
    "icon": "rain_showers",
    "tempF": 48,
@@ -86,9 +86,9 @@
    "dayShortName": "Wed",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 68,
+   "highF": 69,
    "lowF": 67,
-   "precipChance": 60
+   "precipChance": 50
   },
   {
    "date": "2026-12-24",
@@ -96,9 +96,9 @@
    "dayShortName": "Thu",
    "conditions": "Heavy Rain",
    "icon": "rain_showers",
-   "highF": 67,
+   "highF": 68,
    "lowF": 39,
-   "precipChance": 100
+   "precipChance": 90
   },
   {
    "date": "2026-12-25",

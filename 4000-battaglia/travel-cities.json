@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T06:33:09-05:00",
+  "generatedAt": "2026-12-23T07:31:32-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -20,16 +20,16 @@
       "highF": 56,
       "lowF": 50,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Chicago",
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70/tsra,90?size=medium",
       "shortForecast": "Rain Showers",
-      "highF": 58,
+      "highF": 59,
       "lowF": 23,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Cleveland",
@@ -47,7 +47,7 @@
       "highF": 44,
       "lowF": 28,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Denver",
@@ -83,7 +83,7 @@
       "highF": 60,
       "lowF": 37,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Indianapolis",
@@ -119,7 +119,7 @@
       "highF": 26,
       "lowF": 13,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "New York",
@@ -128,7 +128,7 @@
       "highF": 60,
       "lowF": 59,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Norfolk",
@@ -164,7 +164,7 @@
       "highF": 63,
       "lowF": 49,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "St. Louis",
@@ -173,7 +173,7 @@
       "highF": 61,
       "lowF": 24,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "San Francisco",
@@ -200,7 +200,7 @@
       "highF": 61,
       "lowF": 54,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Tampa",
