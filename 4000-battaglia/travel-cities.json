@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T14:41:46-05:00",
+  "generatedAt": "2026-12-23T15:43:05-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,10 +15,10 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 56,
-      "lowF": 50,
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
+      "highF": 52,
+      "lowF": 51,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -33,7 +33,7 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80?size=medium",
       "shortForecast": "Rain Showers",
       "highF": 61,
       "lowF": 42,
@@ -69,10 +69,10 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 58,
-      "lowF": 53,
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
+      "highF": 56,
+      "lowF": 55,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -105,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 82,
       "lowF": 79,
       "isDaytime": true,
@@ -168,9 +168,9 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
-      "shortForecast": "Rain Showers Likely",
-      "highF": 61,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 59,
       "lowF": 24,
       "isDaytime": true,
       "dayName": "Wednesday"
