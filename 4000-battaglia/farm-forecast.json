@@ -2,9 +2,9 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-23T11:32:58.242615-05:00",
+ "generatedAt": "2026-12-23T12:32:18.375288-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": 3.0,
+ "biasF": 0.4,
  "windRatio": 0.43,
  "farmWindMph": 5,
  "farmGustMph": 9,
@@ -13,22 +13,22 @@
  "pressureTrend": "falling",
  "periods": [
   {
-   "name": "Today",
+   "name": "This Afternoon",
    "text": "Showers. High around 71. Southeast winds around 11 mph. Chance of rain 60 percent. Farm pressure falling.",
    "sky": "Showers",
    "icon": "rain_showers",
    "tempF": 71,
    "isDay": true,
    "precipChance": 60,
-   "start": "2026-12-23T11:32:58.242615-05:00",
+   "start": "2026-12-23T12:32:18.375288-05:00",
    "end": "2026-12-23T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "Heavy Rain. Low around 64. South winds 7 mph with gusts to 18 mph. Chance of rain 90 percent. Farm pressure falling.",
+   "text": "Heavy Rain. Low around 63. South winds around 11 mph. Chance of rain 90 percent. Farm pressure falling.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
-   "tempF": 64,
+   "tempF": 63,
    "isDay": false,
    "precipChance": 90,
    "start": "2026-12-23T18:00:00-05:00",
@@ -36,12 +36,12 @@
   },
   {
    "name": "Tomorrow",
-   "text": "Heavy Rain. High around 69. South winds 8 mph with gusts to 18 mph. Chance of rain 80 percent.",
+   "text": "Heavy Rain. High around 69. South winds around 15 mph. Chance of rain 90 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
    "tempF": 69,
    "isDay": true,
-   "precipChance": 80,
+   "precipChance": 90,
    "start": "2026-12-24T06:00:00-05:00",
    "end": "2026-12-24T18:00:00-05:00"
   },
@@ -58,10 +58,10 @@
   },
   {
    "name": "Friday",
-   "text": "Showers. High around 48. West winds around 13 mph. Chance of rain 50 percent.",
+   "text": "Showers. High around 47. Northwest winds around 13 mph. Chance of rain 50 percent.",
    "sky": "Showers",
    "icon": "rain_showers",
-   "tempF": 48,
+   "tempF": 47,
    "isDay": true,
    "precipChance": 50,
    "start": "2026-12-25T06:00:00-05:00",
@@ -87,7 +87,7 @@
    "conditions": "Rain",
    "icon": "rain",
    "highF": 71,
-   "lowF": 64,
+   "lowF": 63,
    "precipChance": 70
   },
   {
@@ -98,7 +98,7 @@
    "icon": "rain_showers",
    "highF": 69,
    "lowF": 37,
-   "precipChance": 80
+   "precipChance": 90
   },
   {
    "date": "2026-12-25",
@@ -106,7 +106,7 @@
    "dayShortName": "Fri",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 48,
+   "highF": 47,
    "lowF": 34,
    "precipChance": 50
   },
@@ -126,8 +126,8 @@
    "dayShortName": "Sun",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 57,
-   "lowF": 42,
+   "highF": 58,
+   "lowF": 39,
    "precipChance": 60
   },
   {
@@ -136,8 +136,8 @@
    "dayShortName": "Mon",
    "conditions": "Few Showers",
    "icon": "rain_showers",
-   "highF": 55,
-   "lowF": 38,
+   "highF": 56,
+   "lowF": 36,
    "precipChance": 30
   }
  ]

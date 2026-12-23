@@ -1,15 +1,15 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T11:32:39-05:00",
+  "generatedAt": "2026-12-23T12:32:06-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80/tsra,100?size=medium",
-      "shortForecast": "Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
+      "shortForecast": "Showers And Thunderstorms",
       "highF": 67,
-      "lowF": 40,
+      "lowF": 41,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -52,7 +52,7 @@
     {
       "name": "Denver",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "shortForecast": "Mostly Cloudy",
       "highF": 26,
       "lowF": 10,
       "isDaytime": true,
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/blizzard,100?size=medium",
-      "shortForecast": "Snow And Patchy Blowing Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,100?size=medium",
+      "shortForecast": "Snow",
       "highF": 27,
       "lowF": 13,
       "isDaytime": true,
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60/rain_showers,100?size=medium",
-      "shortForecast": "Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "shortForecast": "Light Rain",
       "highF": 63,
       "lowF": 49,
       "isDaytime": true,
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/tsra,50?size=medium",
-      "shortForecast": "Scattered Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60/rain_showers,70?size=medium",
+      "shortForecast": "Rain Showers Likely",
       "highF": 61,
       "lowF": 24,
       "isDaytime": true,
