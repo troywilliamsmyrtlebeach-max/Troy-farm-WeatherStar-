@@ -2,9 +2,9 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-23T00:24:24.428197-05:00",
+ "generatedAt": "2026-12-23T00:50:16.848562-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -0.7,
+ "biasF": -0.6,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
@@ -20,7 +20,7 @@
    "tempF": 53,
    "isDay": false,
    "precipChance": 10,
-   "start": "2026-12-23T00:24:24.428197-05:00",
+   "start": "2026-12-23T00:50:16.848562-05:00",
    "end": "2026-12-23T06:00:00-05:00"
   },
   {
@@ -58,10 +58,10 @@
   },
   {
    "name": "Tomorrow Night",
-   "text": "Heavy Rain. Low around 38. West winds around 15 mph. Chance of rain 100 percent.",
-   "sky": "Heavy Rain",
-   "icon": "rain_showers",
-   "tempF": 38,
+   "text": "Rain. Low around 39. West winds around 15 mph. Chance of rain 100 percent.",
+   "sky": "Rain",
+   "icon": "rain",
+   "tempF": 39,
    "isDay": false,
    "precipChance": 100,
    "start": "2026-12-24T18:00:00-05:00",
@@ -69,10 +69,10 @@
   },
   {
    "name": "Friday",
-   "text": "Showers. High around 48. West winds around 13 mph. Chance of rain 50 percent.",
+   "text": "Showers. High around 49. West winds around 12 mph. Chance of rain 50 percent.",
    "sky": "Showers",
    "icon": "rain_showers",
-   "tempF": 48,
+   "tempF": 49,
    "isDay": true,
    "precipChance": 50,
    "start": "2026-12-25T06:00:00-05:00",
@@ -97,7 +97,7 @@
    "conditions": "Heavy Rain",
    "icon": "rain_showers",
    "highF": 70,
-   "lowF": 38,
+   "lowF": 39,
    "precipChance": 100
   },
   {
@@ -106,8 +106,8 @@
    "dayShortName": "Fri",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 48,
-   "lowF": 35,
+   "highF": 49,
+   "lowF": 34,
    "precipChance": 50
   },
   {
@@ -116,8 +116,8 @@
    "dayShortName": "Sat",
    "conditions": "Variably Cloudy",
    "icon": "sct",
-   "highF": 57,
-   "lowF": 44,
+   "highF": 55,
+   "lowF": 45,
    "precipChance": 0
   },
   {
@@ -126,8 +126,8 @@
    "dayShortName": "Sun",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 57,
-   "lowF": 44,
+   "highF": 56,
+   "lowF": 39,
    "precipChance": 60
   },
   {
@@ -136,8 +136,8 @@
    "dayShortName": "Mon",
    "conditions": "Mostly Cloudy",
    "icon": "bkn",
-   "highF": 56,
-   "lowF": 33,
+   "highF": 53,
+   "lowF": 37,
    "precipChance": 20
   }
  ]
