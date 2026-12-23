@@ -1,12 +1,12 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T00:02:25-05:00",
+  "generatedAt": "2026-12-23T00:24:12-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80/tsra,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100/tsra,80?size=medium",
       "shortForecast": "Showers And Thunderstorms",
       "highF": 67,
       "lowF": 41,
@@ -159,19 +159,19 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/rain,100?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 64,
-      "lowF": 48,
+      "highF": 63,
+      "lowF": 49,
       "isDaytime": true,
       "dayName": "Thursday"
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,80/tsra_sct,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80/tsra,50?size=medium",
       "shortForecast": "Showers And Thunderstorms",
       "highF": 61,
-      "lowF": 25,
+      "lowF": 24,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -204,10 +204,10 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/tsra_hi,20?size=medium",
-      "shortForecast": "Mostly Sunny then Slight Chance Showers And Thunderstorms",
-      "highF": 82,
-      "lowF": 72,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/tsra_hi,20?size=medium",
+      "shortForecast": "Scattered Rain Showers then Isolated Showers And Thunderstorms",
+      "highF": 81,
+      "lowF": 70,
       "isDaytime": true,
       "dayName": "Thursday"
     },

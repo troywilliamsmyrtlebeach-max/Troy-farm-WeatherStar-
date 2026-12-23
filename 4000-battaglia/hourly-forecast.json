@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T00:02:24-05:00",
-  "updateTime": "2026-12-23T05:02:24.350477+00:00",
+  "generatedAt": "2026-12-23T00:24:11-05:00",
+  "updateTime": "2026-12-23T05:24:11.835477+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
   "biasF": -0.7,
   "windRatio": 0.4,
@@ -18,7 +18,7 @@
       "shortForecast": "Clear",
       "windDir": null,
       "windSpeedMph": 0,
-      "pop": 10,
+      "pop": 0,
       "isDaytime": false,
       "iconCode": "skc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Clear-1992.gif"
@@ -228,7 +228,7 @@
       "shortForecast": "Light Rain",
       "windDir": "SSE",
       "windSpeedMph": 15,
-      "pop": 50,
+      "pop": 40,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -236,17 +236,17 @@
     {
       "hourLabel": "3 PM",
       "weekday": "Wed",
-      "tempF": 65,
-      "feelsLikeF": 62,
+      "tempF": 64,
+      "feelsLikeF": 61,
       "dewpointF": 64,
       "relativeHumidity": 91,
-      "shortForecast": "Light Drizzle",
+      "shortForecast": "Overcast",
       "windDir": "SSE",
       "windSpeedMph": 17,
       "pop": 50,
       "isDaytime": true,
-      "iconCode": "light_drizzle",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Scattered-Showers-1994.gif"
+      "iconCode": "ovc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
     },
     {
       "hourLabel": "4 PM",
@@ -303,7 +303,7 @@
       "shortForecast": "Drizzle",
       "windDir": "SSE",
       "windSpeedMph": 20,
-      "pop": 90,
+      "pop": 70,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -318,7 +318,7 @@
       "shortForecast": "Light Rain",
       "windDir": "S",
       "windSpeedMph": 19,
-      "pop": 70,
+      "pop": 90,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -333,7 +333,7 @@
       "shortForecast": "Rain",
       "windDir": "S",
       "windSpeedMph": 19,
-      "pop": 60,
+      "pop": 90,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -363,7 +363,7 @@
       "shortForecast": "Rain",
       "windDir": "S",
       "windSpeedMph": 12,
-      "pop": 80,
+      "pop": 90,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
