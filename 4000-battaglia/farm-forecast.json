@@ -2,33 +2,33 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-23T08:32:54.048790-05:00",
+ "generatedAt": "2026-12-23T10:03:33.974240-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": 3.0,
- "windRatio": 0.53,
+ "biasF": 2.0,
+ "windRatio": 0.5,
  "farmWindMph": 4,
  "farmGustMph": 9,
- "farmTempF": 68,
+ "farmTempF": 69,
  "farmSkyConditionText": 5,
- "pressureTrend": "falling",
+ "pressureTrend": "steady",
  "periods": [
   {
    "name": "Today",
-   "text": "Showers. High around 69. Southeast winds around 13 mph. Chance of rain 60 percent. Farm pressure falling.",
+   "text": "Showers. High around 70. Southeast winds around 13 mph. Chance of rain 60 percent.",
    "sky": "Showers",
    "icon": "rain_showers",
-   "tempF": 69,
+   "tempF": 70,
    "isDay": true,
    "precipChance": 60,
-   "start": "2026-12-23T08:32:54.048790-05:00",
+   "start": "2026-12-23T10:03:33.974240-05:00",
    "end": "2026-12-23T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "Heavy Rain. Low around 65. Southeast winds 9 mph with gusts to 21 mph. Chance of rain 90 percent. Farm pressure falling.",
+   "text": "Heavy Rain. Low around 64. Southeast winds 9 mph with gusts to 21 mph. Chance of rain 90 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
-   "tempF": 65,
+   "tempF": 64,
    "isDay": false,
    "precipChance": 90,
    "start": "2026-12-23T18:00:00-05:00",
@@ -36,10 +36,10 @@
   },
   {
    "name": "Tomorrow",
-   "text": "Heavy Rain. High around 68. West winds around 15 mph. Chance of rain 90 percent.",
+   "text": "Heavy Rain. High around 69. South winds 8 mph with gusts to 18 mph. Chance of rain 90 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
-   "tempF": 68,
+   "tempF": 69,
    "isDay": true,
    "precipChance": 90,
    "start": "2026-12-24T06:00:00-05:00",
@@ -47,10 +47,10 @@
   },
   {
    "name": "Tomorrow Night",
-   "text": "Heavy Rain. Low around 39. West winds around 16 mph. Chance of rain 100 percent.",
-   "sky": "Heavy Rain",
-   "icon": "rain_showers",
-   "tempF": 39,
+   "text": "Rain. Low around 37. West winds around 16 mph. Chance of rain 100 percent.",
+   "sky": "Rain",
+   "icon": "rain",
+   "tempF": 37,
    "isDay": false,
    "precipChance": 100,
    "start": "2026-12-24T18:00:00-05:00",
@@ -86,8 +86,8 @@
    "dayShortName": "Wed",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 69,
-   "lowF": 65,
+   "highF": 70,
+   "lowF": 64,
    "precipChance": 60
   },
   {
@@ -96,8 +96,8 @@
    "dayShortName": "Thu",
    "conditions": "Heavy Rain",
    "icon": "rain_showers",
-   "highF": 68,
-   "lowF": 39,
+   "highF": 69,
+   "lowF": 37,
    "precipChance": 90
   },
   {
@@ -134,11 +134,11 @@
    "date": "2026-12-28",
    "dayName": "Monday",
    "dayShortName": "Mon",
-   "conditions": "Mostly Cloudy",
-   "icon": "bkn",
+   "conditions": "Few Showers",
+   "icon": "rain_showers",
    "highF": 55,
    "lowF": 38,
-   "precipChance": 20
+   "precipChance": 30
   }
  ]
 }

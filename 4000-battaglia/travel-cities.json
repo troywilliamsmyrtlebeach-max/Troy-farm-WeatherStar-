@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T08:32:42-05:00",
+  "generatedAt": "2026-12-23T10:03:21-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,8 +87,8 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,80/tsra,50?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/tsra,50?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 63,
       "lowF": 27,
       "isDaytime": true,
@@ -101,7 +101,7 @@
       "highF": 62,
       "lowF": 42,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Miami",
@@ -182,7 +182,7 @@
       "highF": 54,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Seattle",
@@ -191,7 +191,7 @@
       "highF": 44,
       "lowF": 41,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Syracuse",
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/tsra_hi,20?size=medium",
-      "shortForecast": "Scattered Rain Showers then Isolated Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/tsra_hi,20?size=medium",
+      "shortForecast": "Isolated Rain Showers then Isolated Showers And Thunderstorms",
       "highF": 81,
       "lowF": 70,
       "isDaytime": true,
