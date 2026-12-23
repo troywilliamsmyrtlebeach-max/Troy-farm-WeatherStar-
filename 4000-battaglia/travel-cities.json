@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T05:38:16-05:00",
+  "generatedAt": "2026-12-23T06:33:09-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -11,7 +11,7 @@
       "highF": 67,
       "lowF": 40,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Boston",
@@ -24,7 +24,7 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,90/tsra,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70/tsra,90?size=medium",
       "shortForecast": "Rain Showers",
       "highF": 58,
       "lowF": 23,
@@ -38,7 +38,7 @@
       "highF": 59,
       "lowF": 41,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Dallas",
@@ -65,7 +65,7 @@
       "highF": 58,
       "lowF": 31,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Hartford",
@@ -74,7 +74,7 @@
       "highF": 58,
       "lowF": 53,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Houston",
@@ -88,11 +88,11 @@
     {
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,80/tsra,50?size=medium",
-      "shortForecast": "Rain",
+      "shortForecast": "Light Rain",
       "highF": 63,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Los Angeles",
@@ -110,7 +110,7 @@
       "highF": 82,
       "lowF": 79,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Minneapolis",
@@ -137,7 +137,7 @@
       "highF": 71,
       "lowF": 63,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Orlando",
@@ -146,7 +146,7 @@
       "highF": 81,
       "lowF": 71,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Philadelphia",
@@ -155,7 +155,7 @@
       "highF": 66,
       "lowF": 60,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Pittsburgh",
@@ -209,7 +209,7 @@
       "highF": 81,
       "lowF": 70,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     },
     {
       "name": "Washington DC",
@@ -218,7 +218,7 @@
       "highF": 65,
       "lowF": 60,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Wednesday"
     }
   ]
 }
