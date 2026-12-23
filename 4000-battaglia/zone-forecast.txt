@@ -1,720 +1,760 @@
-Expires:202612231515;;684003
-FPUS52 KILM 230201
+Expires:202612231930;;684003
+FPUS52 KILM 230628
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-NCZ106-231515-
+NCZ106-231930-
 Coastal Pender-
 Including the city of Surf City
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Partly cloudy. Lows in the upper 50s. Southeast
-winds 5 to 10 mph.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers with a slight chance of
-thunderstorms in the afternoon. Patchy fog in the afternoon.
+.REST OF TONIGHT...Mostly cloudy. Near steady temperature around
+60. Southeast winds 5 to 10 mph with gusts up to 20 mph.
+.WEDNESDAY...Mostly cloudy. Showers likely in the afternoon.
 Highs in the lower 70s. Southeast winds 15 to 20 mph with gusts
-up to 35 mph. Chance of rain 80 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Near steady temperature in the upper 60s. South winds 15 to
-20 mph with gusts up to 35 mph. Chance of rain near 100 percent.
-.THURSDAY...Patchy fog in the morning. Showers with a chance of
-thunderstorms. Highs around 70. South winds 15 to 20 mph with
+up to 30 mph. Chance of rain 70 percent.
+.WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
+the evening. Lows in the lower 60s. South winds 15 to 20 mph with
 gusts up to 35 mph. Chance of rain near 100 percent.
-.THURSDAY NIGHT...Showers. Lows in the upper 30s. West winds
-10 to 15 mph with gusts up to 30 mph. Chance of rain near
-100 percent.
-.CHRISTMAS DAY...Mostly sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the lower 30s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the lower 40s.
-.SUNDAY...Partly sunny. A chance of showers in the afternoon.
-Highs around 60. Chance of rain 40 percent.
-.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
-evening, then partly cloudy after midnight. Lows in the upper
-30s. Chance of rain 40 percent.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the mid 30s.
-
-$$
-
-NCZ105-231515-
-Inland Pender-
-Including the city of Burgaw
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Partly cloudy late this evening, then becoming
-mostly cloudy. Lows in the lower 50s. East winds around 5 mph.
-.WEDNESDAY...Partly sunny with a slight chance of showers in the
-morning, then mostly cloudy with showers likely with a slight
-chance of thunderstorms in the afternoon. Patchy fog in the
-afternoon. Highs in the lower 70s. Southeast winds 10 to 15 mph
-with gusts up to 30 mph. Chance of rain 70 percent.
-.WEDNESDAY NIGHT...Showers. A slight chance of thunderstorms in
-the evening, then a chance of thunderstorms after midnight.
-Patchy fog. Lows in the mid 60s. South winds 10 to 15 mph with
-gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY...Patchy fog in the morning. Showers. A chance of
-thunderstorms, mainly in the morning. Highs in the lower 70s.
-Temperature falling into the mid 60s in the afternoon. Southwest
-winds 10 to 15 mph with gusts up to 30 mph. Chance of rain near
-100 percent.
-.THURSDAY NIGHT...Showers. Lows in the upper 30s. West winds 5 to
-10 mph. Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Partly sunny. A chance of rain showers in the
-afternoon. Highs around 60. Chance of rain 40 percent.
-.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
-evening, then partly cloudy after midnight. Lows in the upper
-30s. Chance of rain 40 percent.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
-
-$$
-
-NCZ108-231515-
-Coastal New Hanover-
-Including the cities of Masonboro, Myrtle Grove, Ogden,
-Carolina Beach, and Seagate
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Partly cloudy. Lows in the upper 50s. Southeast
-winds 10 to 15 mph.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers with a slight chance of
-thunderstorms in the afternoon. Patchy fog in the afternoon.
-Highs around 70. Southeast winds 15 to 20 mph with gusts up to
-35 mph. Chance of rain 80 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Breezy. Near steady temperature in the upper 60s. South
-winds 15 to 25 mph with gusts up to 35 mph. Chance of rain near
-100 percent.
-.THURSDAY...Patchy fog in the morning. Showers with a chance of
-thunderstorms. Breezy with highs in the upper 60s. Southwest
-winds 15 to 25 mph with gusts up to 35 mph. Chance of rain near
-100 percent.
-.THURSDAY NIGHT...Showers. Lows in the upper 30s. West winds
-15 to 20 mph with gusts up to 30 mph. Chance of rain near
-100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the mid 30s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the lower 40s.
-.SUNDAY...Partly sunny. A chance of showers in the afternoon.
-Highs in the upper 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
-evening, then partly cloudy after midnight. Lows around 40.
-Chance of rain 30 percent.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the upper 30s.
-
-$$
-
-NCZ107-231515-
-Inland New Hanover-
-Including the city of Wilmington
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Partly cloudy late this evening, then becoming
-mostly cloudy. Lows in the mid 50s. Temperature rising into the
-lower 60s. Southeast winds 5 to 10 mph.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers with a slight chance of
-thunderstorms in the afternoon. Patchy fog in the afternoon.
-Highs in the lower 70s. Southeast winds 10 to 15 mph with gusts
-up to 30 mph. Chance of rain 80 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Lows in the mid 60s. South winds around 15 mph with gusts up
-to 30 mph. Chance of rain near 100 percent.
-.THURSDAY...Patchy fog in the morning. Showers with a chance of
-thunderstorms. Highs in the lower 70s. Temperature falling into
-the mid 60s in the afternoon. Southwest winds 10 to 15 mph with
-gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY NIGHT...Showers. Lows in the upper 30s. West winds 5 to
-10 mph with gusts up to 20 mph. Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows around 30.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
-.SUNDAY...Partly sunny. A chance of showers in the afternoon.
-Highs around 60. Chance of rain 40 percent.
-.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
-evening, then partly cloudy after midnight. Lows in the upper
-30s. Chance of rain 40 percent.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the mid 30s.
-
-$$
-
-NCZ110-231515-
-Coastal Brunswick-
-Including the cities of Oak Island, Long Beach, Southport,
-and Sunset Beach
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Partly cloudy late this evening, then becoming
-mostly cloudy. A 20 percent chance of showers. Lows in the mid
-50s. Southeast winds 5 to 10 mph.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then cloudy with showers with a chance of thunderstorms
-in the afternoon. Patchy fog in the afternoon. Highs in the upper
-60s. Southeast winds 15 to 20 mph with gusts up to 30 mph. Chance
-of rain 90 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Near steady temperature in the mid 60s. South winds 15 to
-20 mph with gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY...Patchy fog in the morning. Showers with a chance of
-thunderstorms. Highs in the upper 60s. Temperature falling into
-the lower 60s in the afternoon. Southwest winds 15 to 20 mph with
-gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the mid
+.THURSDAY...Showers with a chance of thunderstorms. Highs around
+70. South winds 15 to 20 mph, becoming southwest in the
+afternoon. Gusts up to 35 mph. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers with a slight chance of thunderstorms
+in the evening, then showers after midnight. Lows in the upper
 30s. West winds 15 to 20 mph with gusts up to 30 mph. Chance of
 rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the lower 30s.
+.FRIDAY NIGHT...Clear. Lows in the upper 20s.
 .SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the lower 40s.
-.SUNDAY...Partly sunny with a 30 percent chance of showers. Highs
-in the upper 50s.
-.SUNDAY NIGHT...Partly cloudy. Lows in the upper 30s.
+.SATURDAY NIGHT...Partly cloudy. Lows around 40.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+showers likely in the afternoon. Highs in the lower 60s. Chance
+of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy in the evening, then becoming
+partly cloudy. A 50 percent chance of showers. Lows in the upper
+30s.
 .MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
 Lows in the mid 30s.
 
 $$
 
-NCZ109-231515-
+NCZ105-231930-
+Inland Pender-
+Including the city of Burgaw
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy. Lows in the lower 50s.
+Southeast winds 5 to 10 mph.
+.WEDNESDAY...Mostly cloudy. Showers in the afternoon. Highs in
+the lower 70s. Southeast winds 15 to 20 mph with gusts up to
+30 mph. Chance of rain 90 percent.
+.WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
+the evening. Lows in the mid 60s. South winds 15 to 20 mph with
+gusts up to 30 mph. Chance of rain near 100 percent.
+.THURSDAY...A chance of thunderstorms. Showers. Highs in the
+lower 70s. Temperature falling into the mid 60s in the afternoon.
+South winds around 15 mph, becoming southwest in the afternoon.
+Gusts up to 30 mph. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers. Lows in the mid 30s. West winds 10 to
+15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the mid 50s.
+.SATURDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs around 60. Chance of
+rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a 50 percent chance of
+showers. Lows in the upper 30s.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
+Lows in the lower 30s.
+
+$$
+
+NCZ108-231930-
+Coastal New Hanover-
+Including the cities of Masonboro, Myrtle Grove, Ogden,
+Carolina Beach, and Seagate
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy. Near steady temperature around
+60. Southeast winds 10 to 15 mph.
+.WEDNESDAY...Partly sunny in the morning, then cloudy with
+showers with a slight chance of thunderstorms in the afternoon.
+Highs in the upper 60s. Southeast winds 15 to 20 mph with gusts
+up to 30 mph. Chance of rain 80 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms.
+Breezy. Near steady temperature in the mid 60s. South winds 15 to
+25 mph with gusts up to 35 mph. Chance of rain near 100 percent.
+.THURSDAY...Showers with a chance of thunderstorms. Highs in the
+upper 60s. South winds 15 to 20 mph, becoming southwest in the
+afternoon. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers with a slight chance of thunderstorms
+in the evening, then showers likely after midnight. Lows in the
+upper 30s. West winds 15 to 20 mph with gusts up to 30 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
+.FRIDAY NIGHT...Clear. Lows in the lower 30s.
+.SATURDAY...Sunny. Highs in the mid 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 40s.
+.SUNDAY...Partly sunny with a chance of showers in the morning,
+then mostly cloudy with showers likely in the afternoon. Highs
+around 60. Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then partly cloudy after midnight. Lows around 40.
+Chance of rain 50 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
+Lows in the mid 30s.
+
+$$
+
+NCZ107-231930-
+Inland New Hanover-
+Including the city of Wilmington
+128 AM EST Wed Dec 23 2026
+
+...COASTAL FLOOD ADVISORY IN EFFECT FROM 7 AM TO 10 AM EST THIS
+MORNING...
+
+.REST OF TONIGHT...Mostly cloudy. Lows in the lower 50s.
+Southeast winds 5 to 10 mph.
+.WEDNESDAY...Partly sunny in the morning, then cloudy with
+showers in the afternoon. Highs in the lower 70s. Southeast winds
+15 to 20 mph with gusts up to 30 mph. Chance of rain 80 percent.
+.WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
+the evening. Near steady temperature in the upper 60s. South
+winds 15 to 20 mph with gusts up to 30 mph. Chance of rain near
+100 percent.
+.THURSDAY...A chance of thunderstorms. Showers. Highs in the
+lower 70s. Temperature falling into the mid 60s in the afternoon.
+South winds 15 to 20 mph, becoming southwest 10 to 15 mph in the
+afternoon. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers. Lows in the mid 30s. West winds 10 to
+15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
+.FRIDAY NIGHT...Clear. Lows in the upper 20s.
+.SATURDAY...Sunny. Highs in the mid 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+showers likely in the afternoon. Highs in the lower 60s. Chance
+of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then partly cloudy after midnight. Lows in the upper
+30s. Chance of rain 50 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
+Lows in the lower 30s.
+
+$$
+
+NCZ110-231930-
+Coastal Brunswick-
+Including the cities of Oak Island, Long Beach, Southport,
+and Sunset Beach
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy. Near steady temperature around
+60. Southeast winds 10 to 15 mph.
+.WEDNESDAY...Partly sunny with a slight chance of showers in the
+morning, then cloudy with showers with a slight chance of
+thunderstorms in the afternoon. Highs around 70. Southeast winds
+15 to 20 mph with gusts up to 30 mph. Chance of rain 90 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms.
+Breezy. Near steady temperature in the mid 60s. South winds 15 to
+25 mph with gusts up to 35 mph. Chance of rain near 100 percent.
+.THURSDAY...A chance of thunderstorms. Showers. Highs around 70.
+Temperature falling into the lower 60s in the afternoon. South
+winds 15 to 20 mph, becoming southwest in the afternoon. Chance
+of rain near 100 percent.
+.THURSDAY NIGHT...Showers. Lows in the mid 30s. West winds 15 to
+20 mph with gusts up to 30 mph. Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
+.FRIDAY NIGHT...Clear. Lows in the upper 20s.
+.SATURDAY...Sunny. Highs in the mid 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
+.SUNDAY...Partly sunny with a chance of showers in the morning,
+then mostly cloudy with showers likely in the afternoon. Highs
+around 60. Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then partly cloudy after midnight. Lows in the upper
+30s. Chance of rain 50 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
+Lows in the mid 30s.
+
+$$
+
+NCZ109-231930-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Partly cloudy late this evening, then mostly cloudy
-with a slight chance of showers. Lows in the lower 50s.
-Temperature rising into the lower 60s. Southeast winds around
-5 mph. Chance of rain 20 percent.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers with a slight chance of
-thunderstorms in the afternoon. Patchy fog in the afternoon.
+.REST OF TONIGHT...Mostly cloudy with a 20 percent chance of
+showers. Lows in the lower 50s. Southeast winds 5 to 10 mph.
+.WEDNESDAY...Partly sunny in the morning, then cloudy with
+showers with a slight chance of thunderstorms in the afternoon.
 Highs in the lower 70s. Southeast winds 10 to 15 mph with gusts
 up to 30 mph. Chance of rain 90 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Near steady temperature in the upper 60s. South winds around
-15 mph with gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY...Patchy fog in the morning. Showers with a chance of
-thunderstorms. Highs in the lower 70s. Temperature falling into
-the lower 60s in the afternoon. Southwest winds 10 to 15 mph with
-gusts up to 25 mph. Chance of rain near 100 percent.
-.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the mid
-30s. West winds around 10 mph. Chance of rain near 100 percent.
+.WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
+the evening. Near steady temperature in the upper 60s. South
+winds 15 to 20 mph with gusts up to 30 mph. Chance of rain near
+100 percent.
+.THURSDAY...A chance of thunderstorms. Showers. Highs in the
+lower 70s. Temperature falling into the mid 60s in the afternoon.
+South winds around 15 mph, becoming west in the afternoon. Gusts
+up to 30 mph. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers. Lows in the mid 30s. West winds 10 to
+15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s.
 .FRIDAY NIGHT...Clear. Lows in the upper 20s.
 .SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
-.SUNDAY...Partly sunny with a 40 percent chance of showers. Highs
-around 60.
-.SUNDAY NIGHT...Partly cloudy. A chance of showers in the
-evening. Lows in the upper 30s. Chance of rain 40 percent.
+.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+showers likely in the afternoon. Highs in the lower 60s. Chance
+of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then partly cloudy after midnight. Lows in the upper
+30s. Chance of rain 50 percent.
 .MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
 Lows in the lower 30s.
 
 $$
 
-NCZ096-231515-
+NCZ096-231930-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy. A slight chance of showers. Lows in
-the lower 50s. Light and variable winds, becoming east around
-5 mph. Chance of rain 20 percent.
+.REST OF TONIGHT...Mostly cloudy with a 20 percent chance of
+showers. Near steady temperature in the lower 50s. East winds
+around 5 mph.
 .WEDNESDAY...A chance of showers in the morning, then showers
-with a slight chance of thunderstorms in the afternoon. Patchy
-fog in the afternoon. Highs around 70. Southeast winds 10 to
-15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
+with a slight chance of thunderstorms in the afternoon. Highs in
+the lower 70s. Southeast winds 10 to 15 mph with gusts up to
+25 mph. Chance of rain near 100 percent.
 .WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
-Patchy fog. Lows in the mid 60s. South winds 10 to 15 mph with
-gusts up to 25 mph. Chance of rain near 100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs around 70. Temperature
-falling into the lower 60s in the afternoon. South winds around
-10 mph, becoming southwest in the afternoon. Gusts up to 25 mph.
+Near steady temperature in the upper 60s. South winds around
+15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
+.THURSDAY...Showers with a chance of thunderstorms in the
+morning, then showers with a slight chance of thunderstorms in
+the afternoon. Highs in the lower 70s. Temperature falling into
+the lower 60s in the afternoon. South winds around 15 mph,
+becoming west in the afternoon. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the
+lower 30s. West winds around 10 mph with gusts up to 20 mph.
 Chance of rain near 100 percent.
-.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the mid
-30s. West winds 5 to 10 mph. Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Partly sunny. A chance of rain showers in the
-afternoon. Highs in the upper 50s. Chance of rain 40 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY AND MONDAY NIGHT...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
-.TUESDAY...Mostly sunny. Highs in the mid 50s.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the upper 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 50 percent.
+.MONDAY...Sunny. Highs in the mid 50s.
+.MONDAY NIGHT...Clear. Lows in the upper 20s.
+.TUESDAY...Sunny. Highs in the mid 50s.
 
 $$
 
-NCZ099-231515-
+NCZ099-231930-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy with a 20 percent chance of showers.
-Lows in the lower 50s. East winds around 5 mph.
+.REST OF TONIGHT...Mostly cloudy with a 20 percent chance of
+showers. Near steady temperature in the mid 50s. Southeast winds
+5 to 10 mph.
 .WEDNESDAY...A chance of showers in the morning, then showers
-with a slight chance of thunderstorms in the afternoon. Patchy
-fog in the afternoon. Highs around 70. Southeast winds 10 to
-15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Lows in the mid 60s. South winds 10 to 15 mph with gusts up
-to 25 mph. Chance of rain near 100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs around 70. Temperature
-falling into the lower 60s in the afternoon. South winds 10 to
-15 mph, becoming southwest in the afternoon. Chance of rain near
+with a slight chance of thunderstorms in the afternoon. Highs in
+the lower 70s. Southeast winds 10 to 15 mph with gusts up to
+30 mph. Chance of rain near 100 percent.
+.WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
+the evening. Lows in the mid 60s. South winds around 15 mph with
+gusts up to 25 mph. Chance of rain near 100 percent.
+.THURSDAY...Showers. A chance of thunderstorms, mainly in the
+morning. Highs in the lower 70s. Temperature falling into the
+lower 60s in the afternoon. Southwest winds around 15 mph,
+becoming west in the afternoon. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the
+lower 30s. West winds 10 to 15 mph. Chance of rain near
 100 percent.
-.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the mid
-30s. West winds 5 to 10 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
 .SATURDAY...Sunny. Highs in the mid 50s.
 .SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Partly sunny with a 40 percent chance of rain showers.
-Highs in the upper 50s.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the upper 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then partly cloudy after midnight. Lows in the mid 30s.
+Chance of rain 50 percent.
+.MONDAY...Sunny. Highs in the mid 50s.
+.MONDAY NIGHT...Clear. Lows around 30.
+.TUESDAY...Sunny. Highs in the mid 50s.
 
 $$
 
-NCZ087-231515-
+NCZ087-231930-
 Robeson-
 Including the city of Lumberton
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy. A slight chance of showers late this
-evening, then a chance of showers. Lows in the lower 50s. East
-winds around 5 mph. Chance of rain 50 percent.
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the lower 50s. East winds
+5 to 10 mph.
 .WEDNESDAY...A chance of showers in the morning, then showers
-with a slight chance of thunderstorms in the afternoon. Patchy
-fog in the afternoon. Highs in the upper 60s. Southeast winds
-10 to 15 mph with gusts up to 30 mph. Chance of rain near
+with a chance of thunderstorms in the afternoon. Highs around 70.
+Southeast winds 15 to 20 mph with gusts up to 30 mph. Chance of
+rain near 100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms in the
+evening, then showers with a slight chance of thunderstorms after
+midnight. Near steady temperature in the upper 60s. South winds
+around 15 mph with gusts up to 25 mph. Chance of rain near
 100 percent.
-.WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
-Patchy fog. Near steady temperature in the mid 60s. South winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the upper 50s in the afternoon. South
-winds 10 to 15 mph, becoming southwest in the afternoon. Chance
-of rain near 100 percent.
+.THURSDAY...A slight chance of thunderstorms. Showers. Highs
+around 70. Temperature falling into the upper 50s in the
+afternoon. Southwest winds around 15 mph with gusts up to 25 mph.
+Chance of rain near 100 percent.
 .THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the mid 30s. West winds 10 to 15 mph with gusts up to 25 mph.
+the lower 30s. West winds 10 to 15 mph with gusts up to 25 mph.
 Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
 .SATURDAY...Sunny. Highs in the lower 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Mostly sunny. A chance of rain showers in the
-afternoon. Highs in the mid 50s. Chance of rain 40 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the mid 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 50 percent.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Clear. Lows around 30.
+.TUESDAY...Sunny. Highs in the lower 50s.
 
 $$
 
-SCZ054-231515-
+SCZ054-231930-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
-Lows in the mid 50s. East winds around 5 mph, increasing to
-southeast 10 to 15 mph.
-.WEDNESDAY...A chance of showers in the morning, then showers
-with a chance of thunderstorms in the afternoon. Patchy fog in
-the afternoon. Highs in the upper 60s. Southeast winds 15 to
-20 mph with gusts up to 30 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Near steady temperature in the mid 60s. South winds 15 to
-20 mph with gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY...Patchy fog in the morning. Showers with a slight
-chance of thunderstorms. Highs in the upper 60s. Temperature
-falling to around 60 in the afternoon. Southwest winds 15 to
-20 mph with gusts up to 30 mph. Chance of rain near 100 percent.
-.THURSDAY NIGHT...Showers, mainly in the evening. Lows in the mid
-30s. West winds 10 to 15 mph with gusts up to 30 mph. Chance of
+.REST OF TONIGHT...Mostly cloudy with a 30 percent chance of
+showers. Near steady temperature around 60. Southeast winds 10 to
+15 mph.
+.WEDNESDAY...Showers likely in the morning, then showers with a
+chance of thunderstorms in the afternoon. Highs in the upper 60s.
+Southeast winds 15 to 20 mph with gusts up to 30 mph. Chance of
 rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the lower 30s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the lower 40s.
-.SUNDAY...Mostly sunny. A chance of showers in the morning. Highs
-in the upper 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the upper 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the mid 30s.
-
-$$
-
-SCZ058-231515-
-Central Horry-
-Including the cities of Conway, Longs, and Bucksport
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
-Lows in the mid 50s. Temperature rising into the lower 60s. East
-winds 5 to 10 mph.
-.WEDNESDAY...Showers in the morning, then showers with a chance
-of thunderstorms in the afternoon. Patchy fog in the afternoon.
-Highs around 70. Southeast winds 10 to 15 mph with gusts up to
-25 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Patchy
-fog. Near steady temperature in the upper 60s. South winds 10 to
-15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs around 70. Temperature
-falling into the lower 60s in the afternoon. South winds 10 to
-15 mph, becoming west in the afternoon. Chance of rain near
-100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Near
+steady temperature in the mid 60s. South winds 15 to 20 mph with
+gusts up to 30 mph. Chance of rain near 100 percent.
+.THURSDAY...A chance of thunderstorms. Showers. Highs around 70.
+Temperature falling into the lower 60s in the afternoon.
+Southwest winds 15 to 20 mph, becoming west 10 to 15 mph in the
+afternoon. Chance of rain near 100 percent.
 .THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the mid 30s. West winds 5 to 10 mph with gusts up to 20 mph.
+the mid 30s. West winds 15 to 20 mph with gusts up to 30 mph.
 Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s.
 .FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
+.SATURDAY...Sunny. Highs in the lower 50s.
 .SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
-.SUNDAY...Partly sunny with a 30 percent chance of rain showers.
-Highs in the upper 50s.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+showers likely in the afternoon. Highs in the upper 50s. Chance
+of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then partly cloudy after midnight. Lows in the upper
+30s. Chance of rain 50 percent.
 .MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
 Lows in the lower 30s.
 
 $$
 
-SCZ059-231515-
-Northern Horry-
-Including the cities of Loris, Green Sea, and Aynor
-901 PM EST Tue Dec 22 2026
+SCZ058-231930-
+Central Horry-
+Including the cities of Conway, Longs, and Bucksport
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
-Lows in the lower 50s. Light and variable winds, becoming east
-around 5 mph.
-.WEDNESDAY...A chance of showers in the morning, then showers
-with a slight chance of thunderstorms in the afternoon. Patchy
-fog in the afternoon. Highs around 70. Southeast winds 10 to
-15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
-Patchy fog. Near steady temperature in the upper 60s. South winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Showers. Highs around 70. Temperature falling to around 60 in the
-afternoon. South winds 10 to 15 mph, becoming west 5 to 10 mph in
-the afternoon. Chance of rain near 100 percent.
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the upper 50s. Southeast
+winds 5 to 10 mph.
+.WEDNESDAY...Showers likely in the morning, then showers with a
+chance of thunderstorms in the afternoon. Highs around 70.
+Southeast winds 10 to 15 mph with gusts up to 30 mph. Chance of
+rain near 100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Near
+steady temperature in the upper 60s. South winds 10 to 15 mph
+with gusts up to 25 mph. Chance of rain near 100 percent.
+.THURSDAY...Showers with a chance of thunderstorms in the
+morning, then showers with a slight chance of thunderstorms in
+the afternoon. Highs in the lower 70s. Temperature falling into
+the lower 60s in the afternoon. Southwest winds 10 to 15 mph,
+becoming west in the afternoon. Chance of rain near 100 percent.
 .THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the mid 30s. West winds 5 to 10 mph. Chance of rain near
-100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
+the lower 30s. West winds around 10 mph with gusts up to 20 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
 .SATURDAY...Sunny. Highs in the mid 50s.
 .SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Partly sunny with a 30 percent chance of rain showers.
-Highs in the upper 50s.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the upper 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 50 percent.
+.MONDAY...Sunny. Highs in the mid 50s.
+.MONDAY NIGHT...Clear. Lows in the lower 30s.
+.TUESDAY...Sunny. Highs in the mid 50s.
 
 $$
 
-SCZ056-231515-
-Coastal Georgetown-
-Including the cities of Georgetown and Murrells Inlet
-901 PM EST Tue Dec 22 2026
+SCZ059-231930-
+Northern Horry-
+Including the cities of Loris, Green Sea, and Aynor
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
-then a slight chance of showers. Lows in the upper 50s. East
-winds 5 to 10 mph. Chance of rain 70 percent.
-.WEDNESDAY...Showers with a slight chance of thunderstorms in the
-morning, then showers with a chance of thunderstorms in the
-afternoon. Patchy fog in the afternoon. Highs around 70.
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the mid 50s. Southeast winds
+5 to 10 mph.
+.WEDNESDAY...Showers likely in the morning, then showers with a
+chance of thunderstorms in the afternoon. Highs around 70.
 Southeast winds 15 to 20 mph with gusts up to 30 mph. Chance of
 rain near 100 percent.
 .WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
-the evening. Patchy fog. Near steady temperature in the upper
-60s. South winds 10 to 15 mph with gusts up to 30 mph. Chance of
-rain near 100 percent.
-.THURSDAY...Showers with a slight chance of thunderstorms. Highs
-in the upper 60s. Temperature falling into the upper 50s in the
-afternoon. South winds 10 to 15 mph, becoming southwest in the
-afternoon. Gusts up to 30 mph. Chance of rain near 100 percent.
+the evening. Near steady temperature in the upper 60s. South
+winds 10 to 15 mph with gusts up to 25 mph. Chance of rain near
+100 percent.
+.THURSDAY...Showers with a chance of thunderstorms in the
+morning, then showers with a slight chance of thunderstorms in
+the afternoon. Highs in the lower 70s. Temperature falling to
+around 60 in the afternoon. Southwest winds 10 to 15 mph,
+becoming west in the afternoon. Chance of rain near 100 percent.
 .THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the mid 30s. West winds 10 to 15 mph with gusts up to 30 mph.
+the lower 30s. West winds 10 to 15 mph with gusts up to 25 mph.
 Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
-.FRIDAY NIGHT...Clear. Lows in the lower 30s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows around 40.
-.SUNDAY...Mostly sunny. A chance of showers in the morning. Highs
-in the upper 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the mid 30s.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the upper 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 50 percent.
+.MONDAY...Sunny. Highs in the mid 50s.
+.MONDAY NIGHT...Clear. Lows around 30.
+.TUESDAY...Sunny. Highs in the mid 50s.
 
 $$
 
-SCZ055-231515-
-Inland Georgetown-
-Including the city of Andrews
-901 PM EST Tue Dec 22 2026
+SCZ056-231930-
+Coastal Georgetown-
+Including the cities of Georgetown and Murrells Inlet
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
-then a chance of showers. Lows in the mid 50s. East winds around
-5 mph. Chance of rain 70 percent.
-.WEDNESDAY...Showers with a slight chance of thunderstorms in the
-morning, then showers with a chance of thunderstorms in the
-afternoon. Patchy fog. Highs around 70. Southeast winds 10 to
-15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers. A chance of thunderstorms, mainly in
-the evening. Patchy fog. Lows in the mid 60s. South winds around
-10 mph with gusts up to 25 mph. Chance of rain near 100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the upper 50s in the afternoon. South
-winds around 10 mph, becoming west in the afternoon. Chance of
-rain near 100 percent.
-.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 5 to 10 mph with gusts up to 20 mph.
+.REST OF TONIGHT...Mostly cloudy with a 20 percent chance of
+showers. Near steady temperature in the lower 60s. Southeast
+winds 5 to 10 mph with gusts up to 20 mph.
+.WEDNESDAY...A chance of showers in the morning, then showers
+with a chance of thunderstorms in the afternoon. Highs in the
+upper 60s. Southeast winds 15 to 20 mph with gusts up to 30 mph.
 Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Lows
+in the lower 60s. South winds 10 to 15 mph with gusts up to
+30 mph. Chance of rain near 100 percent.
+.THURSDAY...A slight chance of thunderstorms. Showers. Highs in
+the upper 60s. Temperature falling into the upper 50s in the
+afternoon. Southwest winds around 15 mph, becoming west in the
+afternoon. Gusts up to 30 mph. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
+the lower 30s. West winds 10 to 15 mph with gusts up to 30 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the upper 40s.
 .FRIDAY NIGHT...Clear. Lows in the upper 20s.
 .SATURDAY...Sunny. Highs in the mid 50s.
 .SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
-.SUNDAY...Mostly sunny. A chance of showers in the morning. Highs
-in the upper 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny with a 50 percent chance of showers. Highs
+in the upper 50s.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then mostly clear after midnight. Lows in the mid
+30s. Chance of rain 50 percent.
 .MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
 Lows in the lower 30s.
 
 $$
 
-SCZ024-231515-
-Dillon-
-Including the city of Dillon
-901 PM EST Tue Dec 22 2026
+SCZ055-231930-
+Inland Georgetown-
+Including the city of Andrews
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
-Lows in the lower 50s. East winds around 5 mph.
-.WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
-fog in the afternoon. Highs in the upper 60s. Southeast winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.WEDNESDAY NIGHT...A slight chance of thunderstorms. Showers.
-Patchy fog. Near steady temperature in the mid 60s. South winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the upper 50s in the afternoon. South
-winds 10 to 15 mph, becoming southwest in the afternoon. Chance
-of rain near 100 percent.
-.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 10 to 15 mph. Chance of rain near
-100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the lower 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Mostly sunny. A chance of rain showers in the
-afternoon. Highs in the mid 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
-
-$$
-
-SCZ033-231515-
-Marion-
-Including the cities of Marion and Mullins
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
-then a chance of showers. Lows in the lower 50s. Light and
-variable winds, becoming east around 5 mph. Chance of rain
-70 percent.
-.WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
-fog in the afternoon. Highs in the upper 60s. Southeast winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
-Patchy fog. Near steady temperature in the upper 60s. South winds
-around 10 mph with gusts up to 20 mph. Chance of rain near
-100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the upper 50s in the afternoon. South
-winds 5 to 10 mph, becoming west in the afternoon. Chance of rain
-near 100 percent.
-.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 5 to 10 mph with gusts up to 20 mph.
-Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Mostly sunny. A chance of rain showers in the
-afternoon. Highs in the upper 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
-
-$$
-
-SCZ032-231515-
-Florence-
-Including the city of Florence
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
-then a chance of showers. Lows in the lower 50s. East winds
-around 5 mph. Chance of rain 70 percent.
-.WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
-fog. Highs in the upper 60s. Southeast winds 10 to 15 mph with
-gusts up to 25 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
-Patchy fog. Lows in the lower 60s. South winds 10 to 15 mph.
-Chance of rain near 100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the upper 50s in the afternoon. South
-winds around 10 mph, becoming west in the afternoon. Chance of
-rain near 100 percent.
-.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 5 to 10 mph with gusts up to 20 mph.
-Chance of rain near 100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Mostly sunny. A chance of rain showers in the
-afternoon. Highs in the upper 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy in the evening, then clearing. Lows
-in the mid 30s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
-
-$$
-
-SCZ039-231515-
-Williamsburg-
-Including the city of Kingstree
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
-then a chance of showers. Lows in the mid 50s. Light and variable
-winds, becoming east around 5 mph. Chance of rain 70 percent.
-.WEDNESDAY...Showers with a slight chance of thunderstorms.
-Patchy fog. Highs in the upper 60s. Southeast winds 5 to 10 mph
-with gusts up to 20 mph. Chance of rain near 100 percent.
-.WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
-Patchy fog. Lows in the lower 60s. South winds 5 to 10 mph with
-gusts up to 20 mph. Chance of rain near 100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the upper 50s in the afternoon. South
-winds 5 to 10 mph, becoming west in the afternoon. Chance of rain
-near 100 percent.
-.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 5 to 10 mph. Chance of rain near
-100 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT THROUGH SUNDAY NIGHT...Partly cloudy. Lows in the
-mid 30s. Highs in the upper 50s.
-.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
-
-$$
-
-SCZ017-231515-
-Marlboro-
-Including the cities of Bennettsville and McColl
-901 PM EST Tue Dec 22 2026
-
-.OVERNIGHT...Showers likely. Lows around 50. East winds around
-5 mph. Chance of rain 70 percent.
-.WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
-fog in the afternoon. Highs in the upper 60s. Southeast winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.WEDNESDAY NIGHT...A slight chance of thunderstorms. Showers.
-Patchy fog. Near steady temperature in the mid 60s. South winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
-.THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the mid 50s in the afternoon. Southwest
+.REST OF TONIGHT...Mostly cloudy with a 20 percent chance of
+showers. Lows in the mid 50s. Southeast winds 5 to 10 mph.
+.WEDNESDAY...A chance of showers with a slight chance of
+thunderstorms in the morning, then showers with a chance of
+thunderstorms in the afternoon. Highs in the upper 60s. Southeast
 winds 10 to 15 mph with gusts up to 25 mph. Chance of rain near
 100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms. Lows
+in the mid 60s. South winds 10 to 15 mph with gusts up to 25 mph.
+Chance of rain near 100 percent.
+.THURSDAY...Showers with a chance of thunderstorms in the
+morning, then showers with a slight chance of thunderstorms in
+the afternoon. Highs around 70. Temperature falling into the
+upper 50s in the afternoon. Southwest winds 10 to 15 mph,
+becoming west in the afternoon. Chance of rain near 100 percent.
 .THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 10 to 15 mph. Chance of rain
-90 percent.
+the lower 30s. West winds around 10 mph with gusts up to 20 mph.
+Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the lower 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
-.SUNDAY...Mostly sunny. A chance of rain showers in the
-afternoon. Highs in the mid 50s. Chance of rain 40 percent.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the mid 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the upper 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the upper 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of showers in the
+evening, then mostly clear after midnight. Lows in the mid 30s.
+Chance of rain 50 percent.
 .MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows around 30.
+Lows in the lower 30s.
 
 $$
 
-SCZ023-231515-
+SCZ024-231930-
+Dillon-
+Including the city of Dillon
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the mid 50s. East winds 5 to
+10 mph.
+.WEDNESDAY...Showers likely in the morning, then showers with a
+chance of thunderstorms in the afternoon. Highs in the upper 60s.
+Southeast winds 10 to 15 mph with gusts up to 30 mph. Chance of
+rain near 100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms in the
+evening, then showers with a slight chance of thunderstorms after
+midnight. Lows in the mid 60s. South winds around 15 mph with
+gusts up to 25 mph. Chance of rain near 100 percent.
+.THURSDAY...Showers with a slight chance of thunderstorms in the
+morning, then showers in the afternoon. Highs around 70.
+Temperature falling into the upper 50s in the afternoon.
+Southwest winds 10 to 15 mph with gusts up to 25 mph. Chance of
+rain near 100 percent.
+.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
+the lower 30s. West winds 10 to 15 mph with gusts up to 25 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the mid 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 40 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the lower 50s.
+Lows in the upper 20s.
+
+$$
+
+SCZ033-231930-
+Marion-
+Including the cities of Marion and Mullins
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Lows in the lower 50s. East winds around 5 mph.
+.WEDNESDAY...Showers likely in the morning, then showers with a
+chance of thunderstorms in the afternoon. Highs in the upper 60s.
+Southeast winds 10 to 15 mph with gusts up to 25 mph. Chance of
+rain near 100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms in the
+evening, then showers with a slight chance of thunderstorms after
+midnight. Near steady temperature in the upper 60s. South winds
+10 to 15 mph with gusts up to 25 mph. Chance of rain near
+100 percent.
+.THURSDAY...A slight chance of thunderstorms in the morning.
+Showers. Highs around 70. Temperature falling into the upper 50s
+in the afternoon. Southwest winds 10 to 15 mph. Chance of rain
+near 100 percent.
+.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
+the lower 30s. West winds around 10 mph with gusts up to 20 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the mid 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 40 percent.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Clear. Lows around 30.
+.TUESDAY...Sunny. Highs in the mid 50s.
+
+$$
+
+SCZ032-231930-
+Florence-
+Including the city of Florence
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the mid 50s. East winds
+around 5 mph.
+.WEDNESDAY...A slight chance of thunderstorms. Showers. Highs in
+the upper 60s. Southeast winds 10 to 15 mph with gusts up to
+25 mph. Chance of rain near 100 percent.
+.WEDNESDAY NIGHT...A slight chance of thunderstorms. Showers.
+Lows in the mid 60s. South winds 10 to 15 mph. Chance of rain
+near 100 percent.
+.THURSDAY...Showers with a slight chance of thunderstorms in the
+morning, then showers in the afternoon. Highs in the upper 60s.
+Temperature falling into the upper 50s in the afternoon.
+Southwest winds 10 to 15 mph. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
+the upper 20s. West winds around 10 mph with gusts up to 20 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the lower 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the mid 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then mostly clear after midnight. Lows in the mid
+30s. Chance of rain 40 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
+Lows in the upper 20s.
+
+$$
+
+SCZ039-231930-
+Williamsburg-
+Including the city of Kingstree
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy with a 20 percent chance of
+showers. Near steady temperature in the upper 50s. East winds
+around 5 mph.
+.WEDNESDAY...A slight chance of thunderstorms. A chance of
+showers in the morning, then showers in the afternoon. Highs in
+the upper 60s. Southeast winds 10 to 15 mph with gusts up to
+25 mph. Chance of rain near 100 percent.
+.WEDNESDAY NIGHT...Showers with a slight chance of thunderstorms.
+Lows in the mid 60s. South winds 10 to 15 mph. Chance of rain
+near 100 percent.
+.THURSDAY...Showers likely with a slight chance of thunderstorms
+in the morning, then showers in the afternoon. Highs in the upper
+60s. Temperature falling into the upper 50s in the afternoon.
+Southwest winds 10 to 15 mph. Chance of rain near 100 percent.
+.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
+the upper 20s. West winds around 10 mph with gusts up to 20 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the upper 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then mostly clear after midnight. Lows in the mid
+30s. Chance of rain 40 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
+Lows in the upper 20s.
+
+$$
+
+SCZ017-231930-
+Marlboro-
+Including the cities of Bennettsville and McColl
+128 AM EST Wed Dec 23 2026
+
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the lower 50s. East winds
+5 to 10 mph.
+.WEDNESDAY...Showers likely in the morning, then showers with a
+chance of thunderstorms in the afternoon. Highs in the upper 60s.
+Southeast winds 10 to 15 mph with gusts up to 25 mph. Chance of
+rain near 100 percent.
+.WEDNESDAY NIGHT...Showers with a chance of thunderstorms in the
+evening, then showers with a slight chance of thunderstorms after
+midnight. Lows in the lower 60s. South winds 10 to 15 mph with
+gusts up to 25 mph. Chance of rain near 100 percent.
+.THURSDAY...A slight chance of thunderstorms. Showers. Highs in
+the upper 60s. Temperature falling into the mid 50s in the
+afternoon. Southwest winds 10 to 15 mph. Chance of rain near
+100 percent.
+.THURSDAY NIGHT...Rain showers, mainly in the evening. Lows
+around 30. West winds 10 to 15 mph. Chance of rain near
+100 percent.
+.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
+.FRIDAY NIGHT...Clear. Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the mid 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then partly cloudy after midnight. Lows in the mid
+30s. Chance of rain 40 percent.
+.MONDAY THROUGH TUESDAY...Mostly clear. Highs in the lower 50s.
+Lows in the upper 20s.
+
+$$
+
+SCZ023-231930-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-901 PM EST Tue Dec 22 2026
+128 AM EST Wed Dec 23 2026
 
-.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
-then a chance of showers. Lows in the lower 50s. East winds
-around 5 mph. Chance of rain 70 percent.
-.WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
-fog. Highs in the upper 60s. Southeast winds 10 to 15 mph with
-gusts up to 25 mph. Chance of rain near 100 percent.
+.REST OF TONIGHT...Mostly cloudy with a 40 percent chance of
+showers. Near steady temperature in the mid 50s. East winds 5 to
+10 mph.
+.WEDNESDAY...A slight chance of thunderstorms. Showers. Highs in
+the upper 60s. Southeast winds 10 to 15 mph with gusts up to
+25 mph. Chance of rain near 100 percent.
 .WEDNESDAY NIGHT...A slight chance of thunderstorms. Showers.
-Patchy fog. Near steady temperature in the mid 60s. South winds
-10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
+Lows in the lower 60s. South winds around 15 mph with gusts up to
+25 mph. Chance of rain near 100 percent.
 .THURSDAY...A slight chance of thunderstorms in the morning.
-Patchy fog in the morning. Showers. Highs in the upper 60s.
-Temperature falling into the mid 50s in the afternoon. Southwest
-winds 10 to 15 mph with gusts up to 25 mph. Chance of rain near
-100 percent.
+Showers. Highs in the upper 60s. Temperature falling into the mid
+50s in the afternoon. Southwest winds 10 to 15 mph. Chance of
+rain near 100 percent.
 .THURSDAY NIGHT...Rain showers, mainly in the evening. Lows in
-the lower 30s. West winds 10 to 15 mph. Chance of rain
-90 percent.
-.CHRISTMAS DAY...Sunny. Highs in the mid 40s.
-.FRIDAY NIGHT...Clear. Lows in the upper 20s.
-.SATURDAY...Sunny. Highs in the mid 50s.
-.SATURDAY NIGHT...Partly cloudy. Lows in the mid 30s.
-.SUNDAY...Mostly sunny. A chance of rain showers in the
-afternoon. Highs in the mid 50s. Chance of rain 30 percent.
-.SUNDAY NIGHT...Partly cloudy in the evening, then clearing. Lows
-in the mid 30s.
+the upper 20s. West winds 10 to 15 mph with gusts up to 25 mph.
+Chance of rain near 100 percent.
+.CHRISTMAS DAY AND FRIDAY NIGHT...Clear. Highs in the mid 40s.
+Lows in the mid 20s.
+.SATURDAY...Sunny. Highs in the lower 50s.
+.SATURDAY NIGHT...Partly cloudy. Lows in the lower 30s.
+.SUNDAY...Partly sunny in the morning, then mostly cloudy with
+rain showers likely in the afternoon. Highs in the mid 50s.
+Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly cloudy with a chance of rain showers in
+the evening, then mostly clear after midnight. Lows in the mid
+30s. Chance of rain 40 percent.
 .MONDAY THROUGH TUESDAY...Mostly clear. Highs in the mid 50s.
-Lows in the lower 30s.
+Lows in the upper 20s.
 
 $$
 
