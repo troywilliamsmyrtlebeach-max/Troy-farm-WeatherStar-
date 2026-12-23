@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T17:05:02-05:00",
+  "generatedAt": "2026-12-23T17:41:14-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -33,7 +33,7 @@
     },
     {
       "name": "Cleveland",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60?size=medium",
       "shortForecast": "Rain Showers Likely",
       "highF": 61,
       "lowF": 42,
@@ -71,8 +71,8 @@
       "name": "Hartford",
       "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
       "shortForecast": "Cloudy",
-      "highF": 56,
-      "lowF": 55,
+      "highF": 46,
+      "lowF": 40,
       "isDaytime": true,
       "dayName": "Wednesday"
     },
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,30?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 62,
       "lowF": 55,
       "isDaytime": true,
@@ -186,7 +186,7 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/rain,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
       "shortForecast": "Light Rain",
       "highF": 44,
       "lowF": 41,
