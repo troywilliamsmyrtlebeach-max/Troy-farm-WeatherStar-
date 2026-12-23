@@ -182,7 +182,7 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False, extended=False):
             return ("Light Rain" if total < 0.05 else "Rain"), "rain", extra, pop, total
         if shown_pop >= 50:
             return "Showers", "rain_showers", extra, pop, total
-        return "A Few Showers", "rain_showers", extra, pop, total
+        return ("Few Showers" if extended else "A Few Showers"), "rain_showers", extra, pop, total  # Troy Dec 22 10:52 PM: Extended says Few Showers
     # Word/icon must agree with the rain chance Troy sees (nearest
     # 10%, always shown). Dec 21 11:19 AM: Extended read "Fair"
     # beside 50% -- daytime pop ~46% rounded to 50 but no rain code
@@ -211,7 +211,7 @@ def sky_for(hours, is_day, farm_rank=None, cap_today=False, extended=False):
             return "Chance Thunderstorms", "tsra", extra, pop, total
         if codes & SNOW:
             return "Snow Showers", "snow_showers", extra, pop, total
-        return "A Few Showers", "rain_showers", extra, pop, total
+        return ("Few Showers" if extended else "A Few Showers"), "rain_showers", extra, pop, total  # Troy Dec 22 10:52 PM: Extended says Few Showers
     if shown_pop >= 20 and not cap_today and rank < 3:
         rank = 3  # Mostly Cloudy
         if extended and is_day:
@@ -278,7 +278,7 @@ def sky_temp_adj(cover, pop, hour, is_day):
 
 
 PRECIP_WORDS = {"Thunderstorm", "Chance Thunderstorms", "Rain",
-                "Light Rain", "Heavy Rain", "Showers", "A Few Showers",
+                "Light Rain", "Heavy Rain", "Showers", "A Few Showers", "Few Showers",
                 "Snow", "Light Snow", "Heavy Snow", "Snow Showers",
                 "Freezing Rain"}
 

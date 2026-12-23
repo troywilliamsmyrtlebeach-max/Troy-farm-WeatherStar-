@@ -3665,21 +3665,30 @@ var _LoadFarmForecast = function (WeatherParameters, done)
                 };
                 WeatherParameters.WeatherExtendedForecast = { Day: json.days.map(function (d)
                 {
-                    var parts = d.conditions.split(" ");
+                    // TROY 2026-12-22 10:52 PM: Extended says
+                    // "Few Showers", not "A Few Showers" (also maps
+                    // already-staged JSON until the next hourly
+                    // stage; Local wording keeps "A Few Showers").
+                    var _cond = (d.conditions === "A Few Showers") ? "Few Showers" : d.conditions;
+                    var parts = _cond.split(" ");
                     var c2 = parts.slice(1).join(" ");
                     // TROY 2026-12-20 6:25 PM: Extended ALWAYS shows
                     // chance of rain, whole % 0-100, every day incl.
                     // Sunny/Fair (Sunny 0%, never blank).
                     var _pct = Math.max(0, Math.min(100, Math.round((d.precipChance || 0) / 10) * 10)); // Troy Dec 20 6:37 PM: nearest 10% (90/100/30)
-                    c2 = (c2 ? c2 + " " : "") + _pct + "%";
+                    // TROY 2026-12-22 10:52 PM: rain % moved UP to
+                    // where the sky icon is (drawn above the icon in
+                    // PopulateExtendedForecast), no longer appended
+                    // to Conditions2 down by Lo/Hi.
                     return {
                         Date: d.date, DayName: d.dayName, DayShortName: d.dayShortName,
                         MaximumTemperature: d.highF,
                         MaximumTemperatureC: (d.highF - 32) * 5 / 9,
                         MinimumTemperature: d.lowF,
                         MinimumTemperatureC: (d.lowF - 32) * 5 / 9,
-                        Conditions: d.conditions, Conditions1: parts[0],
-                        Conditions2: c2, Icon: _P28HourlyIconUrl(d.icon, true)
+                        Conditions: _cond, Conditions1: parts[0],
+                        Conditions2: c2, RainPct: _pct + "%",
+                        Icon: _P28HourlyIconUrl(d.icon, true)
                     };
                 }) };
                 PopulateLocalForecast(WeatherParameters);
@@ -8202,8 +8211,24 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
                 var Conditions1 = Day.Conditions1;
                 var Conditions2 = Day.Conditions2;
 
-                DrawText(context, "Star4000", "24pt", "#FFFFFF", x, 270, Conditions1, 2, "center");
-                DrawText(context, "Star4000", "24pt", "#FFFFFF", x, 310, Conditions2, 2, "center");
+                // TROY 2026-12-22 10:52 PM: with the rain % moved
+                // up by the icon, full sky words (Partly Cloudy,
+                // Mostly Cloudy, Variably Cloudy, Few Showers)
+                // get the room -- shrink a long line just enough
+                // to fit its 174px column, never clip/abbreviate.
+                var _fitSize = function (t)
+                {
+                    var s = 24;
+                    context.font = s + "pt 'Star4000'";
+                    while (s > 14 && context.measureText(t || "").width > 168)
+                    {
+                        s -= 2;
+                        context.font = s + "pt 'Star4000'";
+                    }
+                    return s + "pt";
+                };
+                DrawText(context, "Star4000", _fitSize(Conditions1), "#FFFFFF", x, 270, Conditions1, 2, "center");
+                DrawText(context, "Star4000", _fitSize(Conditions2), "#FFFFFF", x, 310, Conditions2, 2, "center");
                 x += 195;
             });
 
@@ -8225,8 +8250,21 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
                     if (Index < LBound || Index > UBound) return true;
                     var img = document.createElement("img");
                     img.src = this.Icon;
-                    img.style.cssText = "position:absolute;left:" + (_eX - 55) + "px;top:150px;width:110px;height:85px;object-fit:contain;pointer-events:none;";
+                    // TROY 2026-12-22 10:52 PM: icon nudged down a
+                    // touch so the rain % sits up where the sky icon
+                    // is, centered right above the cloud, readable
+                    // and not hiding the icon. Day name baseline is
+                    // y135, % occupies 140-170, icon 172-244,
+                    // Conditions1 baseline y270 -- no overlaps.
+                    img.style.cssText = "position:absolute;left:" + (_eX - 55) + "px;top:172px;width:110px;height:72px;object-fit:contain;pointer-events:none;";
                     _eDiv.appendChild(img);
+                    if (this.RainPct)
+                    {
+                        var pct = document.createElement("div");
+                        pct.textContent = this.RainPct;
+                        pct.style.cssText = "position:absolute;left:" + (_eX - 55) + "px;top:140px;width:110px;height:30px;line-height:30px;text-align:center;font-family:'Star4000';font-size:30px;color:#FFFF00;text-shadow:2px 2px 0 #000000,-1px -1px 0 #000000,1px -1px 0 #000000,-1px 1px 0 #000000;pointer-events:none;";
+                        _eDiv.appendChild(pct);
+                    }
                     _eX += 194;
                 });
             }
