@@ -1,18 +1,18 @@
-Expires:202612231215;;684003
-FPUS52 KILM 222303
+Expires:202612231515;;684003
+FPUS52 KILM 230201
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-NCZ106-231215-
+NCZ106-231515-
 Coastal Pender-
 Including the city of Surf City
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Partly cloudy. Lows in the upper 50s. Southeast winds
-5 to 10 mph.
+.OVERNIGHT...Partly cloudy. Lows in the upper 50s. Southeast
+winds 5 to 10 mph.
 .WEDNESDAY...Partly sunny with a chance of showers in the
 morning, then mostly cloudy with showers with a slight chance of
 thunderstorms in the afternoon. Patchy fog in the afternoon.
@@ -41,13 +41,13 @@ Lows in the mid 30s.
 
 $$
 
-NCZ105-231215-
+NCZ105-231515-
 Inland Pender-
 Including the city of Burgaw
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the lower 50s. East winds around 5 mph.
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. Lows in the lower 50s. East winds around 5 mph.
 .WEDNESDAY...Partly sunny with a slight chance of showers in the
 morning, then mostly cloudy with showers likely with a slight
 chance of thunderstorms in the afternoon. Patchy fog in the
@@ -78,14 +78,14 @@ Lows in the lower 30s.
 
 $$
 
-NCZ108-231215-
+NCZ108-231515-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Partly cloudy. Lows in the upper 50s. Southeast winds
-10 to 15 mph.
+.OVERNIGHT...Partly cloudy. Lows in the upper 50s. Southeast
+winds 10 to 15 mph.
 .WEDNESDAY...Partly sunny with a chance of showers in the
 morning, then mostly cloudy with showers with a slight chance of
 thunderstorms in the afternoon. Patchy fog in the afternoon.
@@ -116,14 +116,14 @@ Lows in the upper 30s.
 
 $$
 
-NCZ107-231215-
+NCZ107-231515-
 Inland New Hanover-
 Including the city of Wilmington
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly clear this evening, then becoming mostly
-cloudy. Lows in the mid 50s. Temperature rising into the lower
-60s after midnight. Southeast winds 5 to 10 mph.
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. Lows in the mid 50s. Temperature rising into the
+lower 60s. Southeast winds 5 to 10 mph.
 .WEDNESDAY...Partly sunny with a chance of showers in the
 morning, then mostly cloudy with showers with a slight chance of
 thunderstorms in the afternoon. Patchy fog in the afternoon.
@@ -152,15 +152,15 @@ Lows in the mid 30s.
 
 $$
 
-NCZ110-231215-
+NCZ110-231515-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly clear this evening, then mostly cloudy with a
-slight chance of showers after midnight. Lows in the mid 50s.
-East winds 5 to 10 mph. Chance of rain 20 percent.
+.OVERNIGHT...Partly cloudy late this evening, then becoming
+mostly cloudy. A 20 percent chance of showers. Lows in the mid
+50s. Southeast winds 5 to 10 mph.
 .WEDNESDAY...Partly sunny with a chance of showers in the
 morning, then cloudy with showers with a chance of thunderstorms
 in the afternoon. Patchy fog in the afternoon. Highs in the upper
@@ -188,16 +188,16 @@ Lows in the mid 30s.
 
 $$
 
-NCZ109-231215-
+NCZ109-231515-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly clear this evening, then mostly cloudy with a
-slight chance of showers after midnight. Lows in the lower 50s.
-Temperature rising into the lower 60s after midnight. East winds
-around 5 mph. Chance of rain 20 percent.
+.OVERNIGHT...Partly cloudy late this evening, then mostly cloudy
+with a slight chance of showers. Lows in the lower 50s.
+Temperature rising into the lower 60s. Southeast winds around
+5 mph. Chance of rain 20 percent.
 .WEDNESDAY...Partly sunny with a chance of showers in the
 morning, then mostly cloudy with showers with a slight chance of
 thunderstorms in the afternoon. Patchy fog in the afternoon.
@@ -225,15 +225,14 @@ Lows in the lower 30s.
 
 $$
 
-NCZ096-231215-
+NCZ096-231515-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Partly cloudy this evening, then mostly cloudy with a
-slight chance of showers after midnight. Lows in the lower 50s.
-Light and variable winds, becoming east around 5 mph after
-midnight. Chance of rain 20 percent.
+.OVERNIGHT...Mostly cloudy. A slight chance of showers. Lows in
+the lower 50s. Light and variable winds, becoming east around
+5 mph. Chance of rain 20 percent.
 .WEDNESDAY...A chance of showers in the morning, then showers
 with a slight chance of thunderstorms in the afternoon. Patchy
 fog in the afternoon. Highs around 70. Southeast winds 10 to
@@ -261,15 +260,14 @@ Lows in the lower 30s.
 
 $$
 
-NCZ099-231215-
+NCZ099-231515-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. A 20 percent chance of showers. Lows in the lower 50s.
-East winds around 5 mph.
+.OVERNIGHT...Mostly cloudy with a 20 percent chance of showers.
+Lows in the lower 50s. East winds around 5 mph.
 .WEDNESDAY...A chance of showers in the morning, then showers
 with a slight chance of thunderstorms in the afternoon. Patchy
 fog in the afternoon. Highs around 70. Southeast winds 10 to
@@ -296,15 +294,14 @@ Lows in the lower 30s.
 
 $$
 
-NCZ087-231215-
+NCZ087-231515-
 Robeson-
 Including the city of Lumberton
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Partly cloudy with a slight chance of showers this
-evening, then mostly cloudy with a chance of showers after
-midnight. Lows in the lower 50s. East winds around 5 mph. Chance
-of rain 50 percent.
+.OVERNIGHT...Mostly cloudy. A slight chance of showers late this
+evening, then a chance of showers. Lows in the lower 50s. East
+winds around 5 mph. Chance of rain 50 percent.
 .WEDNESDAY...A chance of showers in the morning, then showers
 with a slight chance of thunderstorms in the afternoon. Patchy
 fog in the afternoon. Highs in the upper 60s. Southeast winds
@@ -334,15 +331,15 @@ Lows in the lower 30s.
 
 $$
 
-SCZ054-231215-
+SCZ054-231515-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy with a 50 percent chance of showers.
+.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
 Lows in the mid 50s. East winds around 5 mph, increasing to
-southeast 10 to 15 mph after midnight.
+southeast 10 to 15 mph.
 .WEDNESDAY...A chance of showers in the morning, then showers
 with a chance of thunderstorms in the afternoon. Patchy fog in
 the afternoon. Highs in the upper 60s. Southeast winds 15 to
@@ -369,14 +366,14 @@ Lows in the mid 30s.
 
 $$
 
-SCZ058-231215-
+SCZ058-231515-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy with a 50 percent chance of showers.
-Lows in the mid 50s. Temperature rising into the lower 60s after
-midnight. East winds 5 to 10 mph.
+.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
+Lows in the mid 50s. Temperature rising into the lower 60s. East
+winds 5 to 10 mph.
 .WEDNESDAY...Showers in the morning, then showers with a chance
 of thunderstorms in the afternoon. Patchy fog in the afternoon.
 Highs around 70. Southeast winds 10 to 15 mph with gusts up to
@@ -404,15 +401,14 @@ Lows in the lower 30s.
 
 $$
 
-SCZ059-231215-
+SCZ059-231515-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Partly cloudy this evening, then becoming mostly
-cloudy. A 50 percent chance of showers. Lows in the lower 50s.
-Light and variable winds, becoming east around 5 mph after
-midnight.
+.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
+Lows in the lower 50s. Light and variable winds, becoming east
+around 5 mph.
 .WEDNESDAY...A chance of showers in the morning, then showers
 with a slight chance of thunderstorms in the afternoon. Patchy
 fog in the afternoon. Highs around 70. Southeast winds 10 to
@@ -440,14 +436,14 @@ Lows in the lower 30s.
 
 $$
 
-SCZ056-231215-
+SCZ056-231515-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy. Showers likely, mainly this evening.
-Lows in the upper 50s. East winds 5 to 10 mph. Chance of rain
-70 percent.
+.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
+then a slight chance of showers. Lows in the upper 50s. East
+winds 5 to 10 mph. Chance of rain 70 percent.
 .WEDNESDAY...Showers with a slight chance of thunderstorms in the
 morning, then showers with a chance of thunderstorms in the
 afternoon. Patchy fog in the afternoon. Highs around 70.
@@ -476,14 +472,14 @@ Lows in the mid 30s.
 
 $$
 
-SCZ055-231215-
+SCZ055-231515-
 Inland Georgetown-
 Including the city of Andrews
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy. Showers likely, mainly this evening.
-Lows in the mid 50s. East winds around 5 mph. Chance of rain
-70 percent.
+.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
+then a chance of showers. Lows in the mid 50s. East winds around
+5 mph. Chance of rain 70 percent.
 .WEDNESDAY...Showers with a slight chance of thunderstorms in the
 morning, then showers with a chance of thunderstorms in the
 afternoon. Patchy fog. Highs around 70. Southeast winds 10 to
@@ -511,12 +507,12 @@ Lows in the lower 30s.
 
 $$
 
-SCZ024-231215-
+SCZ024-231515-
 Dillon-
 Including the city of Dillon
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy with a 50 percent chance of showers.
+.OVERNIGHT...Mostly cloudy with a 50 percent chance of showers.
 Lows in the lower 50s. East winds around 5 mph.
 .WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
 fog in the afternoon. Highs in the upper 60s. Southeast winds
@@ -546,13 +542,14 @@ Lows in the lower 30s.
 
 $$
 
-SCZ033-231215-
+SCZ033-231515-
 Marion-
 Including the cities of Marion and Mullins
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy. Showers likely, mainly this evening.
-Lows in the lower 50s. East winds around 5 mph. Chance of rain
+.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
+then a chance of showers. Lows in the lower 50s. Light and
+variable winds, becoming east around 5 mph. Chance of rain
 70 percent.
 .WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
 fog in the afternoon. Highs in the upper 60s. Southeast winds
@@ -582,14 +579,14 @@ Lows in the lower 30s.
 
 $$
 
-SCZ032-231215-
+SCZ032-231515-
 Florence-
 Including the city of Florence
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy. Showers likely, mainly this evening.
-Lows in the lower 50s. East winds around 5 mph. Chance of rain
-70 percent.
+.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
+then a chance of showers. Lows in the lower 50s. East winds
+around 5 mph. Chance of rain 70 percent.
 .WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
 fog. Highs in the upper 60s. Southeast winds 10 to 15 mph with
 gusts up to 25 mph. Chance of rain near 100 percent.
@@ -617,14 +614,14 @@ Lows in the lower 30s.
 
 $$
 
-SCZ039-231215-
+SCZ039-231515-
 Williamsburg-
 Including the city of Kingstree
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy. Showers likely, mainly this evening.
-Lows in the mid 50s. Light and variable winds, becoming east
-around 5 mph after midnight. Chance of rain 70 percent.
+.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
+then a chance of showers. Lows in the mid 50s. Light and variable
+winds, becoming east around 5 mph. Chance of rain 70 percent.
 .WEDNESDAY...Showers with a slight chance of thunderstorms.
 Patchy fog. Highs in the upper 60s. Southeast winds 5 to 10 mph
 with gusts up to 20 mph. Chance of rain near 100 percent.
@@ -649,12 +646,12 @@ Lows in the lower 30s.
 
 $$
 
-SCZ017-231215-
+SCZ017-231515-
 Marlboro-
 Including the cities of Bennettsville and McColl
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Showers likely. Lows around 50. East winds around
+.OVERNIGHT...Showers likely. Lows around 50. East winds around
 5 mph. Chance of rain 70 percent.
 .WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
 fog in the afternoon. Highs in the upper 60s. Southeast winds
@@ -684,15 +681,15 @@ Lows around 30.
 
 $$
 
-SCZ023-231215-
+SCZ023-231515-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-603 PM EST Tue Dec 22 2026
+901 PM EST Tue Dec 22 2026
 
-.TONIGHT...Mostly cloudy. Showers likely, mainly this evening.
-Lows in the lower 50s. East winds around 5 mph. Chance of rain
-70 percent.
+.OVERNIGHT...Mostly cloudy. Showers likely late this evening,
+then a chance of showers. Lows in the lower 50s. East winds
+around 5 mph. Chance of rain 70 percent.
 .WEDNESDAY...A slight chance of thunderstorms. Showers. Patchy
 fog. Highs in the upper 60s. Southeast winds 10 to 15 mph with
 gusts up to 25 mph. Chance of rain near 100 percent.
