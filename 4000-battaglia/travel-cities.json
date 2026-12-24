@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T17:33:53-05:00",
+  "generatedAt": "2026-12-24T17:41:48-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 44,
       "lowF": 29,
       "isDaytime": true,
@@ -142,7 +142,7 @@
     {
       "name": "Orlando",
       "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,90?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
+      "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 81,
       "lowF": 43,
       "isDaytime": true,
@@ -160,7 +160,7 @@
     {
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "shortForecast": "Partly Sunny",
       "highF": 56,
       "lowF": 25,
       "isDaytime": true,
@@ -186,7 +186,7 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,90?size=medium",
       "shortForecast": "Light Rain",
       "highF": 46,
       "lowF": 43,
@@ -195,7 +195,7 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,60?size=medium",
       "shortForecast": "Rain Showers Likely",
       "highF": 67,
       "lowF": 29,
