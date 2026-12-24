@@ -69,7 +69,7 @@ var _AutoRefreshIntervalId = null;
 var _AutoRefreshIntervalMs = 500;
 //var _AutoRefreshTotalIntervalMs = 10000; // 10 sec.
 //var _AutoRefreshTotalIntervalMs = 300000; // 5 min.
-var _AutoRefreshTotalIntervalMs = 600000; // 10 min.
+var _AutoRefreshTotalIntervalMs = 180000; // TROY 2026-12-23: 3 min, matching live WU readings.
 var _AutoRefreshCountMs = 0;
 
 var _IsAudioPlaying = false;
@@ -1715,13 +1715,12 @@ var StartAutoRefreshTimer = function ()
     }
 
     // TROY 2026-12-23: align every copy (Battaglia link + YouTube
-    // stream kiosk) to the same wall-clock refresh marks — :03, :13,
-    // :23, :33, :43, :53 — so they all update at the same exact time
-    // instead of 10 minutes after whenever each one happened to load.
-    // :33 gives the hourly :31 update time to land first.
+    // stream kiosk) to the same wall-clock refresh marks every
+    // 3 minutes (:00, :03, :06, ...) so they all update at the same
+    // exact time with the live WU readings the watcher pushes.
     var _nowAlign = new Date();
-    var _msInto10 = ((_nowAlign.getMinutes() % 10) * 60 + _nowAlign.getSeconds()) * 1000 + _nowAlign.getMilliseconds();
-    _AutoRefreshCountMs = (_msInto10 - 180000 + _AutoRefreshTotalIntervalMs) % _AutoRefreshTotalIntervalMs;
+    var _msInto3 = ((_nowAlign.getMinutes() % 3) * 60 + _nowAlign.getSeconds()) * 1000 + _nowAlign.getMilliseconds();
+    _AutoRefreshCountMs = _msInto3 % _AutoRefreshTotalIntervalMs;
 
     var AutoRefreshTimer = function ()
     {
