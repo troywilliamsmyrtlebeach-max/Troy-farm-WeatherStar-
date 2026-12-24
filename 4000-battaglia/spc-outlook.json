@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T00:32:47-05:00",
-  "updateTime": "2026-12-24T05:32:47.373318+00:00",
+  "generatedAt": "2026-12-24T01:34:35-05:00",
+  "updateTime": "2026-12-24T06:34:36.150558+00:00",
   "source": "Storm Prediction Center categorical outlooks (Day 1/2/3 GeoJSON) for 33.92,-78.57",
   "sources": {
     "1": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
@@ -12,19 +12,6 @@
   "days": [
     {
       "day": 1,
-      "dateLabel": "Wed Dec 23",
-      "riskCode": "MRGL",
-      "riskLabel": "Marginal Risk",
-      "color": "#66A366",
-      "validFrom": "2026-12-23T20:00:00-05:00",
-      "validTo": "2026-12-24T07:00:00-05:00",
-      "validLabel": "Wed 8 PM - Thu 7 AM EST",
-      "issued": "2026-12-23T20:00:00-05:00",
-      "source": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
-      "matchedPolygon": "MRGL"
-    },
-    {
-      "day": 2,
       "dateLabel": "Thu Dec 24",
       "riskCode": "MRGL",
       "riskLabel": "Marginal Risk",
@@ -32,9 +19,22 @@
       "validFrom": "2026-12-24T07:00:00-05:00",
       "validTo": "2026-12-25T07:00:00-05:00",
       "validLabel": "Thu 7 AM - Fri 7 AM EST",
-      "issued": "2026-12-23T11:32:00-05:00",
-      "source": "https://www.spc.noaa.gov/products/outlook/day2otlk_cat.lyr.geojson",
+      "issued": "2026-12-24T01:01:00-05:00",
+      "source": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
       "matchedPolygon": "MRGL"
+    },
+    {
+      "day": 2,
+      "dateLabel": "Fri Dec 25",
+      "riskCode": "NONE",
+      "riskLabel": "No Severe Outlook",
+      "color": "#FFFFFF",
+      "validFrom": "2026-12-25T07:00:00-05:00",
+      "validTo": "2026-12-26T07:00:00-05:00",
+      "validLabel": "Fri 7 AM - Sat 7 AM EST",
+      "issued": "2026-12-24T00:43:00-05:00",
+      "source": "https://www.spc.noaa.gov/products/outlook/day2otlk_cat.lyr.geojson",
+      "matchedPolygon": null
     },
     {
       "day": 3,
