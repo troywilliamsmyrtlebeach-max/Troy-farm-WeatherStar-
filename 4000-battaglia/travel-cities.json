@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T16:34:04-05:00",
+  "generatedAt": "2026-12-24T17:29:16-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -15,18 +15,18 @@
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Rain",
-      "highF": 65,
-      "lowF": 43,
+      "highF": 63,
+      "lowF": 41,
       "isDaytime": true,
       "dayName": "Thursday"
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,50?size=medium",
-      "shortForecast": "Scattered Snow Showers",
-      "highF": 27,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
+      "shortForecast": "Chance Snow Showers",
+      "highF": 25,
       "lowF": 19,
       "isDaytime": true,
       "dayName": "Thursday"
@@ -42,8 +42,8 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 44,
       "lowF": 29,
       "isDaytime": true,
@@ -123,8 +123,8 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,70?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 63,
       "lowF": 39,
       "isDaytime": true,
@@ -150,8 +150,8 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 67,
       "lowF": 34,
       "isDaytime": true,
@@ -186,7 +186,7 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,90?size=medium",
       "shortForecast": "Light Rain",
       "highF": 46,
       "lowF": 43,
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
-      "shortForecast": "Rain Showers Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,80?size=medium",
+      "shortForecast": "Rain Showers",
       "highF": 67,
       "lowF": 29,
       "isDaytime": true,
