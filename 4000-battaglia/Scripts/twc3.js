@@ -5965,9 +5965,16 @@ if (!window._smoothScrollRaf)
 {
     window._smoothScrollRaf = true;
     var _smoothLastOverlaySync = 0;
+    var _smoothLastDrawAt = 0;
     var _smoothScrollTick = function ()
     {
         requestAnimationFrame(_smoothScrollTick);
+        // Troy 2026-12-24: cap redraws at ~20fps. Full-canvas redraw
+        // every animation frame starved the stream computer (encoder
+        // sharing 1.5 CPU) and Hourly/Travel lagged behind on his TV.
+        var _nowDraw = performance.now();
+        if (_nowDraw - _smoothLastDrawAt < 50) return;
+        _smoothLastDrawAt = _nowDraw;
         if (typeof _CurrentCanvasType === "undefined") return;
 
         var _effPlayMs = null;
