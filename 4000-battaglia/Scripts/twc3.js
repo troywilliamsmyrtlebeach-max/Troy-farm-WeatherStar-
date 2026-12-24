@@ -5658,11 +5658,8 @@ var UpdatePlayPosition = function ()
         _CurrentPosition = _CurrentCanvasType;
         SubMs = _PlayMs - _PlayMsOffsets.HourlyForecast_Start;
 
-        // TROY-FARM hourly scroll (2026-11-17): the list scrolls
-        // continuously like Channel — redraw on every play tick (100ms)
-        // with the offset for this SubMs, so the rows crawl instead of
-        // jumping between pages. The draw is idempotent and cheap.
-        _P28DrawHourly(_WeatherParameters, SubMs);
+        // TROY 2026-12-24: smooth-scroll loop owns Hourly drawing;
+        // the 100ms tick redrawing behind it made rows step back.
     }
     else if (_PlayMs >= _PlayMsOffsets.DaypartForecast_Start && _PlayMs < _PlayMsOffsets.DaypartForecast_End)
     {
@@ -5697,7 +5694,8 @@ var UpdatePlayPosition = function ()
 
         //_CurrentPosition += Math.floor(_UpdateTravelCitiesY / 72) / 10;
 
-        UpdateTravelCities();
+        // TROY 2026-12-24: smooth-scroll loop owns Travel drawing;
+        // tick redraw behind it froze/stepped the rows.
     }
     else if (_PlayMs >= _PlayMsOffsets.RegionalForecast1_Start && _PlayMs < _PlayMsOffsets.RegionalForecast1_End)
     {
@@ -6035,7 +6033,7 @@ if (!window._smoothScrollRaf)
         {
             if (_tDiv.style.display !== "block") _tDiv.style.display = "block";
             var _nowMs = performance.now();
-            if (_nowMs - _smoothLastOverlaySync > 200)
+            if (_nowMs - _smoothLastOverlaySync > 500)
             {
                 _smoothLastOverlaySync = _nowMs;
                 _SyncIconOverlay(_tDiv, _travelCanvas);
@@ -6049,9 +6047,18 @@ if (!window._smoothScrollRaf)
                     _tImg.style.cssText = "position:absolute;left:330px;top:0px;width:47px;height:40px;object-fit:contain;pointer-events:none;will-change:transform;";
                     _tDiv.appendChild(_tImg);
                 }
+                // TROY 2026-12-24: hide offscreen travel icons so
+                // ~24 animated GIFs are not all animating at once;
+                // only the ~5 in the window stay live.
+                var _tTop = 110 + _TravelIconMotion[_ti2].y - _dy;
+                if (_tTop < 70 || _tTop > 400)
+                {
+                    if (_tImg.style.display !== "none") _tImg.style.display = "none";
+                    continue;
+                }
                 if (_tImg.getAttribute("src") !== _TravelIconMotion[_ti2].icon) _tImg.src = _TravelIconMotion[_ti2].icon;
                 if (_tImg.style.display === "none") _tImg.style.display = "";
-                _tImg.style.transform = "translateY(" + (110 + _TravelIconMotion[_ti2].y - _dy) + "px)";
+                _tImg.style.transform = "translateY(" + _tTop + "px)";
             }
             for (var _tx = _TravelIconMotion.length; _tx < _tDiv.children.length; _tx++)
             {
