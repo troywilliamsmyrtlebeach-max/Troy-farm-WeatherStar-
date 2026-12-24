@@ -1,22 +1,22 @@
-Expires:202612250045;;684003
-FPUS52 KILM 241131
+Expires:202612250245;;684003
+FPUS52 KILM 241332
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-NCZ106-250045-
+NCZ106-250245-
 Coastal Pender-
 Including the city of Surf City
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Southwest winds 15 to 20 mph with
-gusts up to 35 mph. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Southwest winds 15 to 20 mph
+with gusts up to 35 mph. Chance of rain 90 percent.
 .TONIGHT...A slight chance of thunderstorms in the evening.
 Patchy fog in the evening. Showers. Lows in the upper 30s. West
-winds 10 to 15 mph with gusts up to 30 mph. Chance of rain
+winds 15 to 20 mph with gusts up to 30 mph. Chance of rain
 90 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 10 to
 15 mph with gusts up to 30 mph.
@@ -36,18 +36,17 @@ Lows in the lower 30s.
 
 $$
 
-NCZ105-250045-
+NCZ105-250245-
 Inland Pender-
 Including the city of Burgaw
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the upper
-60s this afternoon. Southwest winds 10 to 15 mph with gusts up to
-25 mph. Chance of rain near 100 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Temperature falling into the
+upper 60s this afternoon. Southwest winds 10 to 15 mph with gusts
+up to 25 mph. Chance of rain near 100 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the upper
-30s. West winds 5 to 10 mph with gusts up to 20 mph. Chance of
-rain near 100 percent.
+30s. West winds 5 to 10 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the lower 20s. West winds around
@@ -66,15 +65,15 @@ Lows in the upper 20s.
 
 $$
 
-NCZ108-250045-
+NCZ108-250245-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs around 70. Southwest winds 15 to 20 mph with gusts up
-to 30 mph. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs around 70. Southwest winds 15 to 20 mph with
+gusts up to 30 mph. Chance of rain 90 percent.
 .TONIGHT...A slight chance of thunderstorms in the evening.
 Patchy fog in the evening. Showers. Lows in the upper 30s. West
 winds 15 to 20 mph with gusts up to 30 mph. Chance of rain
@@ -97,17 +96,16 @@ Lows in the mid 30s.
 
 $$
 
-NCZ107-250045-
+NCZ107-250245-
 Inland New Hanover-
 Including the city of Wilmington
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
 ...COASTAL FLOOD ADVISORY IN EFFECT UNTIL NOON EST TODAY...
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the upper
-60s this afternoon. Southwest winds 10 to 15 mph with gusts up to
-25 mph. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Southwest winds 10 to 15 mph
+with gusts up to 25 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the upper
 30s. West winds 10 to 15 mph. Chance of rain 90 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 10 to
@@ -130,16 +128,16 @@ Lows around 30.
 
 $$
 
-NCZ110-250045-
+NCZ110-250245-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs around 70. Temperature falling into the lower 60s this
-afternoon. Southwest winds 15 to 20 mph with gusts up to 30 mph.
-Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs around 70. Temperature falling into the lower
+60s this afternoon. Southwest winds 15 to 20 mph with gusts up to
+30 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the mid
 30s. West winds 15 to 20 mph with gusts up to 30 mph. Chance of
 rain near 100 percent.
@@ -162,19 +160,18 @@ Lows in the lower 30s.
 
 $$
 
-NCZ109-250045-
+NCZ109-250245-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the mid 60s
-this afternoon. Southwest winds 10 to 15 mph with gusts up to
-25 mph. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Temperature falling into the
+mid 60s this afternoon. Southwest winds 10 to 15 mph with gusts
+up to 25 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the upper
-30s. West winds 5 to 10 mph with gusts up to 20 mph. Chance of
-rain near 100 percent.
+30s. West winds 10 to 15 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s. West winds 10 to
 15 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. West winds around
@@ -195,18 +192,17 @@ Lows around 30.
 
 $$
 
-NCZ096-250045-
+NCZ096-250245-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the lower
-60s this afternoon. South winds around 10 mph, becoming west this
-afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Temperature falling into the
+lower 60s this afternoon. South winds around 10 mph, becoming
+southwest this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the mid
-30s. West winds 5 to 10 mph with gusts up to 20 mph. Chance of
-rain near 100 percent.
+30s. West winds 5 to 10 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. Southwest winds
@@ -225,16 +221,16 @@ Lows in the upper 20s.
 
 $$
 
-NCZ099-250045-
+NCZ099-250245-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the lower
-60s this afternoon. South winds around 10 mph, becoming west this
-afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Temperature falling into the
+lower 60s this afternoon. South winds around 10 mph, becoming
+southwest this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the mid
 30s. West winds 5 to 10 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
@@ -258,15 +254,15 @@ Lows in the upper 20s.
 
 $$
 
-NCZ087-250045-
+NCZ087-250245-
 Robeson-
 Including the city of Lumberton
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Patchy fog this morning. Showers with a slight chance of
-thunderstorms. Highs in the upper 60s. Temperature falling to
-around 60 this afternoon. South winds 10 to 15 mph, becoming west
-this afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Patchy fog early this morning. Showers with a
+slight chance of thunderstorms. Highs in the upper 60s.
+Temperature falling to around 60 this afternoon. Southwest winds
+10 to 15 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers, mainly in the
 evening. Lows in the mid 30s. West winds 10 to 15 mph. Chance of
 rain near 100 percent.
@@ -288,18 +284,18 @@ Lows in the upper 20s.
 
 $$
 
-SCZ054-250045-
+SCZ054-250245-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs around 70. Temperature falling into the lower 60s this
-afternoon. South winds 15 to 20 mph, becoming west 10 to 15 mph
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs around 70. Temperature falling into the lower
+60s this afternoon. Southwest winds 10 to 15 mph, becoming west
 this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers. Lows in the mid
-30s. West winds 10 to 15 mph with gusts up to 30 mph. Chance of
+30s. West winds 10 to 15 mph with gusts up to 25 mph. Chance of
 rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s. West winds 10 to
 15 mph with gusts up to 25 mph.
@@ -320,15 +316,15 @@ Lows in the lower 30s.
 
 $$
 
-SCZ058-250045-
+SCZ058-250245-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the lower
-60s this afternoon. South winds 10 to 15 mph, becoming west this
-afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Temperature falling into the
+lower 60s this afternoon. Southwest winds around 10 mph, becoming
+west this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers, mainly in the
 evening. Lows in the lower 30s. West winds 5 to 10 mph with gusts
 up to 20 mph. Chance of rain near 100 percent.
@@ -351,18 +347,18 @@ Lows around 30.
 
 $$
 
-SCZ059-250045-
+SCZ059-250245-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the lower 70s. Temperature falling into the lower
-60s this afternoon. South winds around 10 mph, becoming west this
-afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the lower 70s. Temperature falling to around
+60 this afternoon. Southwest winds 5 to 10 mph, becoming west
+this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Showers, mainly in the
-evening. Lows in the mid 30s. West winds 5 to 10 mph with gusts
-up to 20 mph. Chance of rain near 100 percent.
+evening. Lows in the mid 30s. West winds 5 to 10 mph. Chance of
+rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. Southwest winds
@@ -384,18 +380,18 @@ the evening, then partly cloudy after midnight. Lows in the mid
 
 $$
 
-SCZ056-250045-
+SCZ056-250245-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the upper 60s. Temperature falling to around
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the upper 60s. Temperature falling to around
 60 this afternoon. Southwest winds 10 to 15 mph, becoming west
-this afternoon. Gusts up to 30 mph. Chance of rain 90 percent.
+this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
 evening. Lows in the lower 30s. West winds 10 to 15 mph with
-gusts up to 30 mph. Chance of rain near 100 percent.
+gusts up to 25 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the upper 40s. West winds 10 to
 15 mph with gusts up to 25 mph.
 .FRIDAY NIGHT...Clear. Lows in the upper 20s. West winds 5 to
@@ -414,15 +410,15 @@ Lows in the lower 30s.
 
 $$
 
-SCZ055-250045-
+SCZ055-250245-
 Inland Georgetown-
 Including the city of Andrews
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the upper 60s. Temperature falling into the upper
-50s this afternoon. South winds 10 to 15 mph, becoming west 5 to
-10 mph this afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the upper 60s. Temperature falling into the
+upper 50s this afternoon. Southwest winds around 10 mph, becoming
+west this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
 evening. Lows in the lower 30s. West winds 5 to 10 mph with gusts
 up to 20 mph. Chance of rain near 100 percent.
@@ -444,19 +440,18 @@ Lows in the lower 30s.
 
 $$
 
-SCZ024-250045-
+SCZ024-250245-
 Dillon-
 Including the city of Dillon
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog this afternoon. Highs in the upper 60s. Temperature falling
-into the upper 50s this afternoon. Southwest winds around 10 mph,
-becoming west this afternoon. Gusts up to 25 mph. Chance of rain
-90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog this afternoon. Highs in the upper 60s. Temperature
+falling into the upper 50s this afternoon. Southwest winds around
+10 mph with gusts up to 20 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
-evening. Lows in the lower 30s. West winds around 10 mph with
-gusts up to 20 mph. Chance of rain near 100 percent.
+evening. Lows in the lower 30s. West winds 5 to 10 mph. Chance of
+rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 10 to
 15 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. Southwest winds
@@ -478,18 +473,18 @@ the evening, then partly cloudy after midnight. Lows in the lower
 
 $$
 
-SCZ033-250045-
+SCZ033-250245-
 Marion-
 Including the cities of Marion and Mullins
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the upper 60s. Temperature falling into the upper
-50s this afternoon. Southwest winds 5 to 10 mph, becoming west
-this afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog this afternoon. Highs in the upper 60s. Temperature
+falling into the upper 50s this afternoon. Southwest winds 5 to
+10 mph, becoming west this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
-evening. Lows in the lower 30s. West winds 5 to 10 mph with gusts
-up to 20 mph. Chance of rain near 100 percent.
+evening. Lows in the lower 30s. West winds 5 to 10 mph. Chance of
+rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. Southwest winds
@@ -511,18 +506,18 @@ the evening, then partly cloudy after midnight. Lows in the lower
 
 $$
 
-SCZ032-250045-
+SCZ032-250245-
 Florence-
 Including the city of Florence
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...A slight chance of thunderstorms this morning. Showers.
-Highs in the upper 60s. Temperature falling into the mid 50s this
-afternoon. Southwest winds around 10 mph, becoming west this
-afternoon. Chance of rain 90 percent.
+.REST OF TODAY...A slight chance of thunderstorms early this
+morning. Showers. Highs in the upper 60s. Temperature falling
+into the mid 50s this afternoon. Southwest winds 5 to 10 mph with
+gusts up to 20 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
-evening. Lows in the lower 30s. West winds around 10 mph with
-gusts up to 20 mph. Chance of rain near 100 percent.
+evening. Lows in the lower 30s. West winds 5 to 10 mph with gusts
+up to 20 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the lower 20s. Southwest winds
@@ -543,18 +538,18 @@ in the lower 30s.
 
 $$
 
-SCZ039-250045-
+SCZ039-250245-
 Williamsburg-
 Including the city of Kingstree
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers with a slight chance of thunderstorms. Patchy
-fog. Highs in the upper 60s. Temperature falling into the upper
-50s this afternoon. Southwest winds 5 to 10 mph, becoming west
-this afternoon. Chance of rain 90 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms.
+Patchy fog. Highs in the upper 60s. Temperature falling into the
+mid 50s this afternoon. Southwest winds 5 to 10 mph, becoming
+west this afternoon. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
-evening. Lows in the lower 30s. West winds 5 to 10 mph with gusts
-up to 20 mph. Chance of rain near 100 percent.
+evening. Lows in the lower 30s. West winds 5 to 10 mph. Chance of
+rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. West winds around
@@ -573,17 +568,17 @@ Lows in the upper 20s.
 
 $$
 
-SCZ017-250045-
+SCZ017-250245-
 Marlboro-
 Including the cities of Bennettsville and McColl
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers. Highs in the upper 60s. Temperature falling
-into the mid 50s this afternoon. Southwest winds 10 to 15 mph.
-Chance of rain 90 percent.
+.REST OF TODAY...Showers. Highs in the upper 60s. Temperature
+falling into the mid 50s this afternoon. Southwest winds 5 to
+10 mph with gusts up to 20 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
-evening. Lows in the lower 30s. West winds around 10 mph with
-gusts up to 20 mph. Chance of rain near 100 percent.
+evening. Lows in the lower 30s. West winds 10 to 15 mph. Chance
+of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 10 to
 15 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. Southwest winds
@@ -602,18 +597,18 @@ Lows in the upper 20s.
 
 $$
 
-SCZ023-250045-
+SCZ023-250245-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-631 AM EST Thu Dec 24 2026
+832 AM EST Thu Dec 24 2026
 
-.TODAY...Showers. Highs in the upper 60s. Temperature falling
-into the mid 50s this afternoon. Southwest winds 10 to 15 mph.
-Chance of rain 90 percent.
+.REST OF TODAY...Showers. Highs in the upper 60s. Temperature
+falling into the mid 50s this afternoon. Southwest winds 10 to
+15 mph. Chance of rain 90 percent.
 .TONIGHT...Patchy fog in the evening. Rain showers, mainly in the
-evening. Lows in the lower 30s. West winds 10 to 15 mph. Chance
-of rain near 100 percent.
+evening. Lows in the lower 30s. West winds around 10 mph with
+gusts up to 20 mph. Chance of rain near 100 percent.
 .CHRISTMAS DAY...Sunny. Highs in the mid 40s. West winds 5 to
 10 mph with gusts up to 20 mph.
 .FRIDAY NIGHT...Clear. Lows in the mid 20s. Southwest winds
