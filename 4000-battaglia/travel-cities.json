@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T02:33:11-05:00",
+  "generatedAt": "2026-12-24T03:34:52-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,7 +87,7 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,30/snow,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,30?size=medium",
       "shortForecast": "Scattered Snow Showers",
       "highF": 28,
       "lowF": 22,
@@ -132,10 +132,10 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
       "shortForecast": "Showers And Thunderstorms",
-      "highF": 72,
-      "lowF": 38,
+      "highF": 71,
+      "lowF": 39,
       "isDaytime": true,
       "dayName": "Friday"
     },
@@ -169,7 +169,7 @@
     {
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,30/bkn?size=medium",
-      "shortForecast": "Chance Light Snow then Mostly Cloudy",
+      "shortForecast": "Chance Snow Showers then Mostly Cloudy",
       "highF": 34,
       "lowF": 25,
       "isDaytime": true,
