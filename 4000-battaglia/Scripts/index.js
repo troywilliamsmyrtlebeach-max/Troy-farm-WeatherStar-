@@ -69,7 +69,7 @@ var _AutoRefreshIntervalId = null;
 var _AutoRefreshIntervalMs = 500;
 //var _AutoRefreshTotalIntervalMs = 10000; // 10 sec.
 //var _AutoRefreshTotalIntervalMs = 300000; // 5 min.
-var _AutoRefreshTotalIntervalMs = 60000; // TROY 2026-12-23: every minute, matching live WU readings.
+var _AutoRefreshTotalIntervalMs = 180000; // TROY 2026-12-23: every 3 min, breathing room.
 var _AutoRefreshCountMs = 0;
 
 var _IsAudioPlaying = false;
@@ -1719,8 +1719,8 @@ var StartAutoRefreshTimer = function ()
     // minute (:00 seconds) so they all update at the same
     // exact time with the live WU readings the watcher pushes.
     var _nowAlign = new Date();
-    var _msIntoMin = _nowAlign.getSeconds() * 1000 + _nowAlign.getMilliseconds();
-    _AutoRefreshCountMs = _msIntoMin % _AutoRefreshTotalIntervalMs;
+    var _msInto3 = ((_nowAlign.getMinutes() % 3) * 60 + _nowAlign.getSeconds()) * 1000 + _nowAlign.getMilliseconds();
+    _AutoRefreshCountMs = _msInto3 % _AutoRefreshTotalIntervalMs;
 
     var AutoRefreshTimer = function ()
     {
