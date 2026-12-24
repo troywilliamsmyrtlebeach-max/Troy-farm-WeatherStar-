@@ -5801,7 +5801,14 @@ var UpdatePlayPosition = function ()
 
         //_CurrentPosition += _DopplerRadarImageIndex / 10;
 
-        UpdateDopplarRadarImage();
+        // TROY 2026-12-24: radar was skipping/sputtering. The merge
+        // below walks every pixel, so only redraw when the radar
+        // frame actually changes (every 500ms), not every tick.
+        if (window._LastDopplerRadarIndexDrawn !== _DopplerRadarImageIndex)
+        {
+            window._LastDopplerRadarIndexDrawn = _DopplerRadarImageIndex;
+            UpdateDopplarRadarImage();
+        }
     }
     else if (_PlayMs >= _PlayMsOffsets.SunsetCam_Start && _PlayMs < _PlayMsOffsets.SunsetCam_End)
     {
@@ -15615,7 +15622,7 @@ var ScheduleDopplerRadarRefresh = function (WeatherParameters)
     if (_DopplerRadarRefreshTimer != null) { return; }
     _DopplerRadarRefreshTimer = window.setInterval(function ()
     {
-        try { ShowDopplerMap(WeatherParameters); } catch (e) { console.error("Radar refresh failed: " + e); }
+        try { window._LastDopplerRadarIndexDrawn = -1; ShowDopplerMap2(WeatherParameters); } catch (e) { console.error("Radar refresh failed: " + e); }
     }, 5 * 60 * 1000);
 };
 
@@ -15853,7 +15860,12 @@ var ShowDopplerMap2 = function (WeatherParameters)
                             DrawBox(context, "rgb(250, 122, 232)", 320, 85, 28, 20);
                             DrawText(context, "Arial", "bold 18pt", "#ffffff", 355, 105, "= Incomplete Data", 2);
 
-                            window.setInterval(function ()
+                            // TROY 2026-12-24: clear the old copy timer
+                            // first -- a new one stacked up every
+                            // 5-minute radar refresh and made the
+                            // picture sputter worse over time.
+                            if (window._LocalRadarCopyTimer) { window.clearInterval(window._LocalRadarCopyTimer); }
+                            window._LocalRadarCopyTimer = window.setInterval(function ()
                             {
                                 // TROY-FARM perf (2026-12-12): don't
                                 // copy/redraw radar while offscreen.
@@ -15864,7 +15876,7 @@ var ShowDopplerMap2 = function (WeatherParameters)
                                 }
                                 context.drawImage(cnvDopplerMap[0], 0, 0, 640, 367, 0, 113, 640, 367);
                                 UpdateWeatherCanvas(WeatherParameters, canvasLocalRadar);
-                            }, 100);
+                            }, 200);
 
                             WeatherParameters.Progress.DopplerRadar = LoadStatuses.Loaded;
                         };
