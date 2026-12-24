@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T11:33:03-05:00",
+  "generatedAt": "2026-12-24T11:43:54-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,40/snow,30?size=medium",
-      "shortForecast": "Scattered Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/snow,40?size=medium",
+      "shortForecast": "Chance Snow Showers",
       "highF": 26,
       "lowF": 21,
       "isDaytime": true,
@@ -44,8 +44,8 @@
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 47,
-      "lowF": 31,
+      "highF": 46,
+      "lowF": 29,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -88,7 +88,7 @@
     {
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,20?size=medium",
-      "shortForecast": "Slight Chance Light Snow",
+      "shortForecast": "Isolated Snow Showers",
       "highF": 29,
       "lowF": 22,
       "isDaytime": true,
@@ -114,10 +114,10 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/blizzard,80/blizzard,30?size=medium",
-      "shortForecast": "Light Snow And Patchy Blowing Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/blizzard,60/blizzard,30?size=medium",
+      "shortForecast": "Chance Light Snow And Patchy Blowing Snow",
       "highF": 17,
-      "lowF": 10,
+      "lowF": 8,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20/bkn?size=medium",
-      "shortForecast": "Slight Chance Rain Showers then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30/bkn?size=medium",
+      "shortForecast": "Chance Rain Showers then Mostly Cloudy",
       "highF": 55,
       "lowF": 26,
       "isDaytime": true,
@@ -168,10 +168,10 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow/bkn?size=medium",
+      "shortForecast": "Chance Snow Showers then Mostly Cloudy",
       "highF": 34,
-      "lowF": 24,
+      "lowF": 25,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -204,7 +204,7 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,40/tsra_sct,70?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,30/tsra,70?size=medium",
       "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 78,
       "lowF": 42,
