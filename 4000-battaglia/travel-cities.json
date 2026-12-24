@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T23:33:14-05:00",
+  "generatedAt": "2026-12-23T23:36:25-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -213,9 +213,9 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100/rain,80?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 69,
+      "highF": 68,
       "lowF": 32,
       "isDaytime": true,
       "dayName": "Thursday"
