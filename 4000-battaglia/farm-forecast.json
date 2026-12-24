@@ -2,11 +2,11 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-24T03:35:03.458453-05:00",
+ "generatedAt": "2026-12-24T04:00:34.530064-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -0.7,
- "windRatio": 0.43,
- "farmWindMph": 1,
+ "biasF": -0.8,
+ "windRatio": 0.4,
+ "farmWindMph": 3,
  "farmGustMph": 6,
  "farmTempF": 69,
  "farmSkyConditionText": 3,
@@ -14,23 +14,23 @@
  "periods": [
   {
    "name": "Overnight",
-   "text": "Rain. Low around 69. Southwest winds around 6 mph. Chance of rain 80 percent.",
-   "sky": "Rain",
+   "text": "Light Rain. Low around 69. Southwest winds around 4 mph. Chance of rain 70 percent.",
+   "sky": "Light Rain",
    "icon": "rain",
    "tempF": 69,
    "isDay": false,
-   "precipChance": 80,
-   "start": "2026-12-24T03:35:03.458453-05:00",
+   "precipChance": 70,
+   "start": "2026-12-24T04:00:34.530064-05:00",
    "end": "2026-12-24T06:00:00-05:00"
   },
   {
    "name": "Today",
-   "text": "Heavy Rain. High around 70. West winds around 7 mph. Chance of rain 70 percent.",
+   "text": "Heavy Rain. High around 70. Northwest winds around 7 mph. Chance of rain 80 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
    "tempF": 70,
    "isDay": true,
-   "precipChance": 70,
+   "precipChance": 80,
    "start": "2026-12-24T06:00:00-05:00",
    "end": "2026-12-24T18:00:00-05:00"
   },
@@ -86,9 +86,9 @@
    "dayShortName": "Thu",
    "conditions": "Heavy Rain",
    "icon": "rain_showers",
-   "highF": 71,
+   "highF": 72,
    "lowF": 40,
-   "precipChance": 70
+   "precipChance": 80
   },
   {
    "date": "2026-12-25",
@@ -114,11 +114,11 @@
    "date": "2026-12-27",
    "dayName": "Sunday",
    "dayShortName": "Sun",
-   "conditions": "Rain",
-   "icon": "rain",
+   "conditions": "Showers",
+   "icon": "rain_showers",
    "highF": 58,
    "lowF": 37,
-   "precipChance": 70
+   "precipChance": 60
   },
   {
    "date": "2026-12-28",
@@ -138,7 +138,7 @@
    "icon": "ovc",
    "highF": 39,
    "lowF": 30,
-   "precipChance": 10
+   "precipChance": 20
   }
  ]
 }
