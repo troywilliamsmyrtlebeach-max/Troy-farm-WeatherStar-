@@ -15707,72 +15707,19 @@ var ShowDopplerMap2 = function (WeatherParameters)
         // Find the most current doppler radar image.
         //var Url = "https://radar.weather.gov/Conus/RadarImg/";
         //https://mesonet.agron.iastate.edu/archive/data/2020/11/26/GIS/uscomp/
-        var Today = new Date();
-        var Yesterday = Today.addDays(-1);
-        var UrlLinks = [
-            "https://mesonet.agron.iastate.edu/archive/data/" + Yesterday.getUTCYYYYMMDDSlashed() + "/GIS/" + FolderName + "/",
-            "https://mesonet.agron.iastate.edu/archive/data/" + Today.getUTCYYYYMMDDSlashed() + "/GIS/" + FolderName + "/",
-        ];
-
+        // TROY 2026-12-24: IEM archive directory listings stopped
+        // loading in the kiosk (huge/slow listing, fetch failed), so
+        // the Local Radar page was skipped from the cycle. Use IEM's
+        // rolling current frames instead: n0r_0 is newest, then
+        // 5-minute steps back. Same 2550x1600 uscomp image.
         var TimesCount = 0;
         var RadarUrls = [];
         var RadarImages = [];
         var RadarContexts = [];
-
-        var UrlCounter = 0;
-        var UrlMax = UrlLinks.length;
-        var CheckFinishedRadarUrls = function ()
+        for (var _ri = 0; _ri < _DopplerRadarImageMax; _ri++)
         {
-            UrlCounter++;
-            if (UrlCounter == UrlMax)
-            {
-                FinishedRadarUrls();
-            }
-        };
-
-        $(UrlLinks).each(function ()
-        {
-            var UrlLink = this.toString();
-
-            $.ajaxCORS({
-                type: "GET",
-                url: UrlLink,
-                dataType: "text",
-                crossDomain: true,
-                cache: false,
-                success: function (text)
-                {
-                    var $text = $(text);
-                    $text.find("[src]").attr("src", "");
-
-                    var Urls = $text.find("a[href^='n0r_'][href$='.png']");
-                    var UrlsUnd = Urls.length - 1;
-
-                    // Get the 6 most recent images.
-                    for (var Index = UrlsUnd; Index > UrlsUnd - _DopplerRadarImageMax; Index--)
-                    {
-                        var Url = UrlLink;
-                        var href = $(Urls[Index]).attr("href");
-                        if (href == undefined)
-                        {
-                            break;
-                        }
-
-                        Url += href;
-                        // TROY-FARM: load the IEM image directly — IEM sends
-                        // CORS * and <img> loads need no CORS at all. The
-                        // stock cors/?u= prefix 404s on static hosting.
-                        RadarUrls.push(Url);
-                    }
-
-                    CheckFinishedRadarUrls();
-                },
-                error: function (xhr, error, errorThrown)
-                {
-                    CheckFinishedRadarUrls();
-                }
-            });
-        });
+            RadarUrls.push("https://mesonet.agron.iastate.edu/data/gis/images/4326/USCOMP/n0r_" + _ri + ".png");
+        }
 
         var FinishedRadarUrls = function ()
         {
@@ -15961,7 +15908,8 @@ var ShowDopplerMap2 = function (WeatherParameters)
                 }
                 RadarContexts.push(RadarContext);
             });
-        }
+        };
+        FinishedRadarUrls();
 
     };
 
