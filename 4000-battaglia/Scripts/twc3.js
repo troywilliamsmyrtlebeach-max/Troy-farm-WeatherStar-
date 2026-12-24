@@ -11703,7 +11703,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
             while (_hDiv.children.length <= i)
             {
                 var _nImg = document.createElement("img");
-                _nImg.style.cssText = "position:absolute;left:255px;top:0px;width:70px;height:64px;object-fit:contain;pointer-events:none;will-change:transform;";
+                _nImg.style.cssText = "position:absolute;left:290px;top:0px;pointer-events:none;will-change:transform;"; // TROY 2026-12-24: natural icon size, same as netbymatt hourly (was forced 70x64, bigger)
                 _hDiv.appendChild(_nImg);
             }
             var _hImg = _hDiv.children[i];
@@ -11713,7 +11713,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                 continue;
             }
             if (_hImg.getAttribute("src") !== _url) _hImg.src = _url;
-            _hImg.style.transform = "translateY(" + (_top - 12) + "px)";
+            _hImg.style.transform = "translate(-50%," + (_top + 20) + "px) translateY(-50%)";
             if (_hImg.style.display !== "block") _hImg.style.display = "block";
         }
         for (var _hx = _rows.length; _hx < _hDiv.children.length; _hx++)
