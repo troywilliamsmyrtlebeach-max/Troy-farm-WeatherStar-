@@ -2,36 +2,25 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-24T04:42:45.176687-05:00",
+ "generatedAt": "2026-12-24T05:05:01.271827-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -2.3,
+ "biasF": -1.2,
  "windRatio": 0.4,
- "farmWindMph": 2,
+ "farmWindMph": 4,
  "farmGustMph": 7,
- "farmTempF": 68,
+ "farmTempF": 69,
  "farmSkyConditionText": 3,
  "pressureTrend": "steady",
  "periods": [
   {
-   "name": "Overnight",
-   "text": "Showers. Low around 68. Southwest winds around 3 mph. Chance of rain 60 percent.",
-   "sky": "Showers",
-   "icon": "rain_showers",
-   "tempF": 68,
-   "isDay": false,
-   "precipChance": 60,
-   "start": "2026-12-24T04:42:45.176687-05:00",
-   "end": "2026-12-24T06:00:00-05:00"
-  },
-  {
    "name": "Today",
-   "text": "Heavy Rain. High around 69. Southwest winds around 7 mph. Chance of rain 80 percent.",
+   "text": "Heavy Rain. High around 70. Southwest winds around 7 mph. Chance of rain 80 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
-   "tempF": 69,
+   "tempF": 70,
    "isDay": true,
    "precipChance": 80,
-   "start": "2026-12-24T06:00:00-05:00",
+   "start": "2026-12-24T05:05:01.271827-05:00",
    "end": "2026-12-24T18:00:00-05:00"
   },
   {
@@ -77,6 +66,17 @@
    "precipChance": 0,
    "start": "2026-12-26T06:00:00-05:00",
    "end": "2026-12-26T18:00:00-05:00"
+  },
+  {
+   "name": "Saturday Night",
+   "text": "Overcast. Low around 42. Light and variable winds.",
+   "sky": "Overcast",
+   "icon": "ovc",
+   "tempF": 42,
+   "isDay": false,
+   "precipChance": 0,
+   "start": "2026-12-26T18:00:00-05:00",
+   "end": "2026-12-27T06:00:00-05:00"
   }
  ],
  "days": [
