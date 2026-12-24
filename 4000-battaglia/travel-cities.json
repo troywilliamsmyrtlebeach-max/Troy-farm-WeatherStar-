@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T15:29:19-05:00",
+  "generatedAt": "2026-12-24T15:42:44-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -42,8 +42,8 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 44,
       "lowF": 29,
       "isDaytime": true,
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/blizzard?size=medium",
-      "shortForecast": "Chance Snow Showers And Patchy Blowing Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/blizzard,30?size=medium",
+      "shortForecast": "Chance Light Snow And Patchy Blowing Snow",
       "highF": 16,
       "lowF": 8,
       "isDaytime": true,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70?size=medium",
-      "shortForecast": "Showers And Thunderstorms Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,70?size=medium",
+      "shortForecast": "Chance Showers And Thunderstorms",
       "highF": 78,
       "lowF": 43,
       "isDaytime": true,
@@ -216,7 +216,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Light Rain",
       "highF": 68,
-      "lowF": 31,
+      "lowF": 33,
       "isDaytime": true,
       "dayName": "Thursday"
     }
