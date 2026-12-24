@@ -1714,8 +1714,14 @@ var StartAutoRefreshTimer = function ()
         return;
     }
 
-    // Reset the time elapsed.
-    _AutoRefreshCountMs = 0;
+    // TROY 2026-12-23: align every copy (Battaglia link + YouTube
+    // stream kiosk) to the same wall-clock refresh marks — :03, :13,
+    // :23, :33, :43, :53 — so they all update at the same exact time
+    // instead of 10 minutes after whenever each one happened to load.
+    // :33 gives the hourly :31 update time to land first.
+    var _nowAlign = new Date();
+    var _msInto10 = ((_nowAlign.getMinutes() % 10) * 60 + _nowAlign.getSeconds()) * 1000 + _nowAlign.getMilliseconds();
+    _AutoRefreshCountMs = (_msInto10 - 180000 + _AutoRefreshTotalIntervalMs) % _AutoRefreshTotalIntervalMs;
 
     var AutoRefreshTimer = function ()
     {
