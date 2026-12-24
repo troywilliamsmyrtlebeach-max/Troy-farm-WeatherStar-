@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T15:42:44-05:00",
+  "generatedAt": "2026-12-24T16:34:04-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
-      "shortForecast": "Chance Snow Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,50?size=medium",
+      "shortForecast": "Scattered Snow Showers",
       "highF": 27,
       "lowF": 19,
       "isDaytime": true,
@@ -42,8 +42,8 @@
     },
     {
       "name": "Dallas",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 44,
       "lowF": 29,
       "isDaytime": true,
@@ -69,9 +69,9 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
       "shortForecast": "Rain",
-      "highF": 64,
+      "highF": 63,
       "lowF": 38,
       "isDaytime": true,
       "dayName": "Thursday"
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/blizzard,30?size=medium",
-      "shortForecast": "Chance Light Snow And Patchy Blowing Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 16,
       "lowF": 8,
       "isDaytime": true,
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,100?size=medium",
-      "shortForecast": "Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,70?size=medium",
+      "shortForecast": "Rain Showers Likely",
       "highF": 67,
       "lowF": 29,
       "isDaytime": true,
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra_sct,70?size=medium",
-      "shortForecast": "Chance Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/tsra,70?size=medium",
+      "shortForecast": "Showers And Thunderstorms Likely",
       "highF": 78,
       "lowF": 43,
       "isDaytime": true,
