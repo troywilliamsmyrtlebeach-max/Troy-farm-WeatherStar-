@@ -1,10 +1,10 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T12:16:33-05:00",
-  "updateTime": "2026-12-24T17:16:33.146468+00:00",
+  "generatedAt": "2026-12-24T12:33:18-05:00",
+  "updateTime": "2026-12-24T17:33:19.173802+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
-  "biasF": -0.9,
+  "biasF": -0.2,
   "windRatio": 0.4,
   "skyAnchor": "Troy eye override (farm-data conditionText)",
   "hours": [
@@ -26,7 +26,7 @@
     {
       "hourLabel": "1 PM",
       "weekday": "Thu",
-      "tempF": 68,
+      "tempF": 69,
       "feelsLikeF": 70,
       "dewpointF": 67,
       "relativeHumidity": 89,
@@ -56,7 +56,7 @@
     {
       "hourLabel": "3 PM",
       "weekday": "Thu",
-      "tempF": 64,
+      "tempF": 65,
       "feelsLikeF": 65,
       "dewpointF": 62,
       "relativeHumidity": 83,
@@ -71,8 +71,8 @@
     {
       "hourLabel": "4 PM",
       "weekday": "Thu",
-      "tempF": 64,
-      "feelsLikeF": 66,
+      "tempF": 65,
+      "feelsLikeF": 67,
       "dewpointF": 62,
       "relativeHumidity": 86,
       "shortForecast": "Overcast",
@@ -117,7 +117,7 @@
       "hourLabel": "7 PM",
       "weekday": "Thu",
       "tempF": 55,
-      "feelsLikeF": 47,
+      "feelsLikeF": 48,
       "dewpointF": 50,
       "relativeHumidity": 82,
       "shortForecast": "Overcast",
@@ -131,8 +131,8 @@
     {
       "hourLabel": "8 PM",
       "weekday": "Thu",
-      "tempF": 49,
-      "feelsLikeF": 40,
+      "tempF": 50,
+      "feelsLikeF": 41,
       "dewpointF": 45,
       "relativeHumidity": 83,
       "shortForecast": "Overcast",
