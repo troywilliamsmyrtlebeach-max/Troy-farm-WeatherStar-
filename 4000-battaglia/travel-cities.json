@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T11:58:27-05:00",
+  "generatedAt": "2026-12-24T12:16:33-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -96,9 +96,9 @@
     },
     {
       "name": "Los Angeles",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 68,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
+      "highF": 66,
       "lowF": 43,
       "isDaytime": true,
       "dayName": "Thursday"
@@ -168,10 +168,10 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow/bkn?size=medium",
-      "shortForecast": "Chance Snow Showers then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 34,
-      "lowF": 25,
+      "lowF": 24,
       "isDaytime": true,
       "dayName": "Thursday"
     },
@@ -195,8 +195,8 @@
     },
     {
       "name": "Syracuse",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,60/tsra,100?size=medium",
-      "shortForecast": "Showers And Thunderstorms",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,100?size=medium",
+      "shortForecast": "Rain Showers",
       "highF": 67,
       "lowF": 28,
       "isDaytime": true,
