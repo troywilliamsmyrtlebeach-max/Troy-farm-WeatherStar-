@@ -2,55 +2,44 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-23T20:58:28.658818-05:00",
+ "generatedAt": "2026-12-23T21:50:38.855358-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -1.1,
- "windRatio": 0.4,
- "farmWindMph": 6,
- "farmGustMph": 8,
- "farmTempF": 67,
- "farmSkyConditionText": 63,
- "pressureTrend": "rising",
+ "biasF": -0.2,
+ "windRatio": 0.67,
+ "farmWindMph": 5,
+ "farmGustMph": 11,
+ "farmTempF": 68,
+ "farmSkyConditionText": 3,
+ "pressureTrend": "steady",
  "periods": [
   {
-   "name": "This Evening",
-   "text": "Heavy Rain. Low around 67. South winds around 12 mph. Chance of rain 90 percent.",
+   "name": "Tonight",
+   "text": "Heavy Rain. Low around 68. South winds 8 mph with gusts to 17 mph. Chance of rain 90 percent.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
-   "tempF": 67,
+   "tempF": 68,
    "isDay": false,
    "precipChance": 90,
-   "start": "2026-12-23T20:58:28.658818-05:00",
-   "end": "2026-12-24T00:00:00-05:00"
-  },
-  {
-   "name": "Overnight",
-   "text": "Heavy Rain. Low around 67. South winds around 12 mph. Chance of rain 100 percent.",
-   "sky": "Heavy Rain",
-   "icon": "rain_showers",
-   "tempF": 67,
-   "isDay": false,
-   "precipChance": 100,
-   "start": "2026-12-24T00:00:00-05:00",
+   "start": "2026-12-23T21:50:38.855358-05:00",
    "end": "2026-12-24T06:00:00-05:00"
   },
   {
    "name": "Tomorrow",
-   "text": "Heavy Rain. High around 70. South winds 7 mph with gusts to 17 mph. Chance of rain 80 percent.",
-   "sky": "Heavy Rain",
-   "icon": "rain_showers",
+   "text": "Rain. High around 70. Southwest winds 8 mph with gusts to 20 mph. Chance of rain 90 percent.",
+   "sky": "Rain",
+   "icon": "rain",
    "tempF": 70,
    "isDay": true,
-   "precipChance": 80,
+   "precipChance": 90,
    "start": "2026-12-24T06:00:00-05:00",
    "end": "2026-12-24T18:00:00-05:00"
   },
   {
    "name": "Tomorrow Night",
-   "text": "Rain. Low around 36. West winds 7 mph with gusts to 17 mph. Chance of rain 90 percent.",
+   "text": "Rain. Low around 38. West winds around 16 mph. Chance of rain 90 percent.",
    "sky": "Rain",
    "icon": "rain",
-   "tempF": 36,
+   "tempF": 38,
    "isDay": false,
    "precipChance": 90,
    "start": "2026-12-24T18:00:00-05:00",
@@ -58,10 +47,10 @@
   },
   {
    "name": "Friday",
-   "text": "Sunny. High around 47. West winds around 9 mph.",
+   "text": "Sunny. High around 44. West winds around 9 mph.",
    "sky": "Sunny",
    "icon": "skc",
-   "tempF": 47,
+   "tempF": 44,
    "isDay": true,
    "precipChance": 0,
    "start": "2026-12-25T06:00:00-05:00",
@@ -77,6 +66,17 @@
    "precipChance": 0,
    "start": "2026-12-25T18:00:00-05:00",
    "end": "2026-12-26T06:00:00-05:00"
+  },
+  {
+   "name": "Saturday",
+   "text": "Fair, clouds increasing late. High around 54. Light and variable winds.",
+   "sky": "Fair",
+   "icon": "few",
+   "tempF": 54,
+   "isDay": true,
+   "precipChance": 0,
+   "start": "2026-12-26T06:00:00-05:00",
+   "end": "2026-12-26T18:00:00-05:00"
   }
  ],
  "days": [
@@ -87,18 +87,18 @@
    "conditions": "Light Rain",
    "icon": "rain",
    "highF": 72,
-   "lowF": 67,
+   "lowF": 68,
    "precipChance": 90
   },
   {
    "date": "2026-12-24",
    "dayName": "Thursday",
    "dayShortName": "Thu",
-   "conditions": "Heavy Rain",
-   "icon": "rain_showers",
+   "conditions": "Rain",
+   "icon": "rain",
    "highF": 70,
-   "lowF": 36,
-   "precipChance": 80
+   "lowF": 38,
+   "precipChance": 90
   },
   {
    "date": "2026-12-25",
@@ -106,7 +106,7 @@
    "dayShortName": "Fri",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 47,
+   "highF": 44,
    "lowF": 33,
    "precipChance": 0
   },
@@ -134,11 +134,11 @@
    "date": "2026-12-28",
    "dayName": "Monday",
    "dayShortName": "Mon",
-   "conditions": "Mostly Cloudy",
-   "icon": "bkn",
+   "conditions": "Sunny",
+   "icon": "skc",
    "highF": 55,
    "lowF": 35,
-   "precipChance": 20
+   "precipChance": 0
   }
  ]
 }

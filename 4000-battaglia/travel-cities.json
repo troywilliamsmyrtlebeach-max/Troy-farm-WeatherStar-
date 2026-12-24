@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-23T20:58:16-05:00",
+  "generatedAt": "2026-12-23T21:50:27-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -25,7 +25,7 @@
     {
       "name": "Chicago",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
-      "shortForecast": "Scattered Snow Showers",
+      "shortForecast": "Chance Snow then Scattered Snow Showers",
       "highF": 27,
       "lowF": 20,
       "isDaytime": true,
@@ -96,12 +96,12 @@
     },
     {
       "name": "Los Angeles",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 62,
-      "lowF": 41,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
+      "highF": 65,
+      "lowF": 43,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Thursday"
     },
     {
       "name": "Miami",
@@ -177,21 +177,21 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 54,
-      "lowF": 42,
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_bkn/rain,40?size=medium",
+      "shortForecast": "Mostly Cloudy then Chance Light Rain",
+      "highF": 59,
+      "lowF": 49,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Thursday"
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,30?size=medium",
       "shortForecast": "Light Rain",
-      "highF": 44,
-      "lowF": 41,
+      "highF": 46,
+      "lowF": 42,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Thursday"
     },
     {
       "name": "Syracuse",
