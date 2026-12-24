@@ -1,10 +1,10 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T11:12:48-05:00",
-  "updateTime": "2026-12-24T16:12:48.365572+00:00",
+  "generatedAt": "2026-12-24T11:18:09-05:00",
+  "updateTime": "2026-12-24T16:18:09.302403+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
-  "biasF": -1.2,
+  "biasF": -1.1,
   "windRatio": 0.4,
   "skyAnchor": "Troy eye override (farm-data conditionText)",
   "hours": [
@@ -18,7 +18,7 @@
       "shortForecast": "Drizzle",
       "windDir": "SSW",
       "windSpeedMph": 8,
-      "pop": 80,
+      "pop": 70,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -33,7 +33,7 @@
       "shortForecast": "Overcast",
       "windDir": "SW",
       "windSpeedMph": 4,
-      "pop": 80,
+      "pop": 90,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
@@ -41,14 +41,14 @@
     {
       "hourLabel": "1 PM",
       "weekday": "Thu",
-      "tempF": 68,
-      "feelsLikeF": 71,
+      "tempF": 69,
+      "feelsLikeF": 72,
       "dewpointF": 67,
       "relativeHumidity": 89,
       "shortForecast": "Overcast",
       "windDir": "WNW",
-      "windSpeedMph": 5,
-      "pop": 50,
+      "windSpeedMph": 3,
+      "pop": 60,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
@@ -62,8 +62,8 @@
       "relativeHumidity": 84,
       "shortForecast": "Overcast",
       "windDir": "WNW",
-      "windSpeedMph": 6,
-      "pop": 50,
+      "windSpeedMph": 5,
+      "pop": 40,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
@@ -71,14 +71,14 @@
     {
       "hourLabel": "3 PM",
       "weekday": "Thu",
-      "tempF": 63,
+      "tempF": 62,
       "feelsLikeF": 64,
       "dewpointF": 60,
       "relativeHumidity": 85,
       "shortForecast": "Overcast",
       "windDir": "WNW",
-      "windSpeedMph": 4,
-      "pop": 60,
+      "windSpeedMph": 5,
+      "pop": 50,
       "isDaytime": true,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
@@ -86,17 +86,17 @@
     {
       "hourLabel": "4 PM",
       "weekday": "Thu",
-      "tempF": 64,
-      "feelsLikeF": 65,
+      "tempF": 63,
+      "feelsLikeF": 64,
       "dewpointF": 61,
       "relativeHumidity": 86,
-      "shortForecast": "Light Drizzle",
+      "shortForecast": "Overcast",
       "windDir": "W",
       "windSpeedMph": 4,
-      "pop": 50,
+      "pop": 40,
       "isDaytime": true,
-      "iconCode": "light_drizzle",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Scattered-Showers-1994.gif"
+      "iconCode": "ovc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
     },
     {
       "hourLabel": "5 PM",
@@ -108,7 +108,7 @@
       "shortForecast": "Light Rain",
       "windDir": "WNW",
       "windSpeedMph": 5,
-      "pop": 60,
+      "pop": 70,
       "isDaytime": true,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -123,7 +123,7 @@
       "shortForecast": "Rain",
       "windDir": "W",
       "windSpeedMph": 6,
-      "pop": 60,
+      "pop": 70,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -132,13 +132,13 @@
       "hourLabel": "7 PM",
       "weekday": "Thu",
       "tempF": 54,
-      "feelsLikeF": 47,
+      "feelsLikeF": 48,
       "dewpointF": 49,
       "relativeHumidity": 80,
       "shortForecast": "Overcast",
       "windDir": "WNW",
       "windSpeedMph": 4,
-      "pop": 40,
+      "pop": 50,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
@@ -153,7 +153,7 @@
       "shortForecast": "Drizzle",
       "windDir": "WNW",
       "windSpeedMph": 8,
-      "pop": 70,
+      "pop": 60,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -168,7 +168,7 @@
       "shortForecast": "Rain",
       "windDir": "WNW",
       "windSpeedMph": 6,
-      "pop": 80,
+      "pop": 60,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -183,7 +183,7 @@
       "shortForecast": "Drizzle",
       "windDir": "WNW",
       "windSpeedMph": 4,
-      "pop": 60,
+      "pop": 70,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -213,7 +213,7 @@
       "shortForecast": "Light Rain",
       "windDir": "W",
       "windSpeedMph": 11,
-      "pop": 70,
+      "pop": 80,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -228,7 +228,7 @@
       "shortForecast": "Drizzle",
       "windDir": "W",
       "windSpeedMph": 12,
-      "pop": 70,
+      "pop": 90,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -242,8 +242,8 @@
       "relativeHumidity": 84,
       "shortForecast": "Overcast",
       "windDir": "W",
-      "windSpeedMph": 7,
-      "pop": 40,
+      "windSpeedMph": 12,
+      "pop": 50,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
@@ -273,7 +273,7 @@
       "shortForecast": "Overcast",
       "windDir": "W",
       "windSpeedMph": 8,
-      "pop": 10,
+      "pop": 20,
       "isDaytime": false,
       "iconCode": "ovc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
