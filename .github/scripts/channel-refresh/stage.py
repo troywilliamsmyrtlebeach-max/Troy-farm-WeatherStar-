@@ -765,7 +765,7 @@ if _EYE is not None:
         else:
             print("EYE OVERRIDE BLOCKED: eye report %r but precip gate FAILED - keeping computed sky %s (ct %d); eye report stands un-overwritten in sky_ground_truth.json" % (_EYE["condition"], SKY_WORD, CONDITION_TEXT))
     else:
-        if _precip_staged:
+        if _precip_staged and _EYE["age_h"] > 0.5:
             # NOV 27 FIX (Troy's question): real precip beats a stale
             # non-precip eye word. The gate already proved rain/snow/
             # thunder over the farm (WunderMap + radar echo + farm
