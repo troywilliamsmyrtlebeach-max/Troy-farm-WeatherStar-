@@ -5980,7 +5980,7 @@ if (!window._smoothScrollRaf)
         // every animation frame starved the stream computer (encoder
         // sharing 1.5 CPU) and Hourly/Travel lagged behind on his TV.
         var _nowDraw = performance.now();
-        if (_nowDraw - _smoothLastDrawAt < 50) return;
+        if (_nowDraw - _smoothLastDrawAt < 66) return;
         _smoothLastDrawAt = _nowDraw;
         if (typeof _CurrentCanvasType === "undefined") return;
 
@@ -6046,12 +6046,12 @@ if (!window._smoothScrollRaf)
                 if (!_tImg)
                 {
                     _tImg = document.createElement("img");
-                    _tImg.style.cssText = "position:absolute;left:330px;width:47px;height:40px;object-fit:contain;pointer-events:none;";
+                    _tImg.style.cssText = "position:absolute;left:330px;top:0px;width:47px;height:40px;object-fit:contain;pointer-events:none;will-change:transform;";
                     _tDiv.appendChild(_tImg);
                 }
                 if (_tImg.getAttribute("src") !== _TravelIconMotion[_ti2].icon) _tImg.src = _TravelIconMotion[_ti2].icon;
                 if (_tImg.style.display === "none") _tImg.style.display = "";
-                _tImg.style.top = (110 + _TravelIconMotion[_ti2].y - _dy) + "px";
+                _tImg.style.transform = "translateY(" + (110 + _TravelIconMotion[_ti2].y - _dy) + "px)";
             }
             for (var _tx = _TravelIconMotion.length; _tx < _tDiv.children.length; _tx++)
             {
@@ -11611,20 +11611,51 @@ var _P28DrawHourlyHeader = function (context)
     DrawCurrentDateTime(context, undefined);
 };
 
+var _P28HourlyStrip = null;
+var _P28HourlyStripKey = "";
+var _P28BuildHourlyStrip = function (_rows)
+{
+    // TROY 2026-12-24: pre-render the whole Hourly list ONCE into an
+    // offscreen strip; each scroll frame then just copies a slice
+    // (like Travel) instead of repainting background, gradients and
+    // every text row 20x a second, which made Hourly stop/start and
+    // freeze on the stream computer.
+    var _strip = document.createElement("canvas");
+    _strip.width = 640;
+    _strip.height = Math.max(300, _rows.length * 72 + 20);
+    var _c = _strip.getContext("2d");
+    for (var _bandY = -338; _bandY < _strip.height; _bandY += 338)
+    {
+        var _g = _c.createLinearGradient(0, _bandY, 0, _bandY + 338);
+        _g.addColorStop(0, "#001040");
+        _g.addColorStop(136 / 338, "#102080");
+        _g.addColorStop(202 / 338, "#102080");
+        _g.addColorStop(1, "#001040");
+        _c.fillStyle = _g;
+        _c.fillRect(0, _bandY, 640, 338);
+    }
+    for (var i = 0; i < _rows.length; i++)
+    {
+        var _row = _rows[i];
+        var _y = 50 + i * 72;
+        DrawText(_c, "Star4000 Large", "32px", "#FFFF00", 25, _y, _row.weekday + " " + _row.hourLabel, 3);
+        DrawText(_c, "Star4000 Large", "32px", "#FFFF00", 355, _y, ("   " + _row.tempF).slice(-3), 3);
+        if (typeof _row.feelsLikeF === "number")
+        {
+            var _likeColor = (_row.feelsLikeF > _row.tempF) ? "#EE0000" : ((_row.feelsLikeF < _row.tempF) ? "#8080FF" : "#FFFF00");
+            DrawText(_c, "Star4000 Large", "32px", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
+        }
+        var _wind = (_row.windSpeedMph === 0) ? "Light" : (_row.windDir + " " + _row.windSpeedMph);
+        DrawText(_c, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
+    }
+    return _strip;
+};
 var _P28DrawHourly = function (WeatherParameters, subMs)
 {
     var HourlyForecast = WeatherParameters.HourlyForecast;
     var canvas = canvasHourlyForecast[0];
     var context = canvas.getContext("2d", { willReadFrequently: true });
     _P28LastSubMs = subMs;
-    // TROY 2026-12-20 BLACK HOURLY FIX: the loader trims elapsed
-    // hours (Dec 19), so a file staged over an hour ago legitimately
-    // carries 23, 22... rows — but this draw used to demand exactly
-    // 24 and return without painting anything, leaving the Hourly
-    // screen solid black whenever GitHub staging ran late. Draw
-    // whatever upcoming rows remain (validator already requires
-    // >= 4), adapt the scroll range to the row count, and even with
-    // no rows paint background + header so the screen is never black.
     var _rows = (HourlyForecast && HourlyForecast.hours) ? HourlyForecast.hours : [];
     _P28ScrollMaxOffset = Math.max(0, _rows.length * 72 - 300);
     var _offset = _P28ScrollOffsetForMs(subMs);
@@ -11634,88 +11665,55 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
         context.drawImage(_P28HourlyBg, 0, 0);
     }
 
-    // Repeating 338px list gradient scrolling WITH the rows,
-    // clipped to the list window y110..400 so it can never paint
-    // over the header.
+    var _key = _rows.length + "|" + (_rows.length ? (_rows[0].weekday + _rows[0].hourLabel + _rows[0].tempF + "|" + _rows[_rows.length - 1].hourLabel + _rows[_rows.length - 1].tempF) : "");
+    if (!_P28HourlyStrip || _P28HourlyStripKey !== _key)
+    {
+        _P28HourlyStrip = _P28BuildHourlyStrip(_rows);
+        _P28HourlyStripKey = _key;
+    }
     context.save();
     context.beginPath();
     context.rect(0, 110, 640, 290);
     context.clip();
-    for (var _bandY = 110 - (_offset % 338) - 338; _bandY < 400; _bandY += 338)
-    {
-        var _listGrad = context.createLinearGradient(0, _bandY, 0, _bandY + 338);
-        _listGrad.addColorStop(0, "#001040");
-        _listGrad.addColorStop(136 / 338, "#102080");
-        _listGrad.addColorStop(202 / 338, "#102080");
-        _listGrad.addColorStop(1, "#001040");
-        context.fillStyle = _listGrad;
-        context.fillRect(0, _bandY, 640, 338);
-    }
+    context.drawImage(_P28HourlyStrip, 0, _offset, 640, 290, 0, 110, 640, 290);
+    context.restore();
 
-    var _hDiv0 = document.getElementById("divHourlyIcons");
-    if (_hDiv0)
+    var _hDiv = document.getElementById("divHourlyIcons");
+    if (_hDiv)
     {
-        // TROY 2026-12-22: this draw now runs every animation frame
-        // while Hourly scrolls; only touch styles that change, and
-        // re-sync the overlay geometry at most every 200ms (the
-        // 250ms overlay timer also keeps it aligned).
         var _hShow = (typeof _CurrentCanvasType !== "undefined" && _CurrentCanvasType == CanvasTypes.HourlyForecast) ? "block" : "none";
-        if (_hDiv0.style.display !== _hShow) _hDiv0.style.display = _hShow;
+        if (_hDiv.style.display !== _hShow) _hDiv.style.display = _hShow;
         var _hNowMs = performance.now();
-        if (!window._hourlyOverlaySyncAt || _hNowMs - window._hourlyOverlaySyncAt > 200)
+        if (!window._hourlyOverlaySyncAt || _hNowMs - window._hourlyOverlaySyncAt > 500)
         {
             window._hourlyOverlaySyncAt = _hNowMs;
-            _SyncIconOverlay(_hDiv0, document.getElementById("canvasHourlyForecast"));
+            _SyncIconOverlay(_hDiv, document.getElementById("canvasHourlyForecast"));
         }
-        for (var _hi0 = 0; _hi0 < _hDiv0.children.length; _hi0++)
+        for (var i = 0; i < _rows.length; i++)
         {
-            if (_hDiv0.children[_hi0].style.display !== "none") _hDiv0.children[_hi0].style.display = "none";
-        }
-    }
-    for (var i = 0; i < _rows.length; i++)
-    {
-        var _row = _rows[i];
-        var _top = 120 + i * 72 - _offset;
-        if (_top + 72 < 110 || _top > 400) continue;
-        // Text top-anchored 8px below row top, 32px Star4000 Large:
-        // baseline _top+40 (32px ascent ~32 measured on kiosk).
-        var _y = _top + 40;
-
-        DrawText(context, "Star4000 Large", "32px", "#FFFF00", 25, _y, _row.weekday + " " + _row.hourLabel, 3);
-        DrawText(context, "Star4000 Large", "32px", "#FFFF00", 355, _y, ("   " + _row.tempF).slice(-3), 3);
-        if (typeof _row.feelsLikeF === "number")
-        {
-            // Netbymatt original LIKE colors: heat #e00, chill #8080FF.
-            var _likeColor = (_row.feelsLikeF > _row.tempF) ? "#EE0000" : ((_row.feelsLikeF < _row.tempF) ? "#8080FF" : "#FFFF00");
-            DrawText(context, "Star4000 Large", "32px", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
-        }
-        // Wind right-aligned at x605, single space: Battaglia's
-        // Star4000 Large is wider than netbymatt's rendered face,
-        // so netbymatt's padded "ESE   4" (135px) overlapped LIKE
-        // (ends x483); "ESE 4" is 96px, starts x509, clear gap.
-        var _wind = (_row.windSpeedMph === 0) ? "Light" : (_row.windDir + " " + _row.windSpeedMph); // Troy Dec 21: forecast "Light", calm is current only
-        DrawText(context, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
-
-        var _hourlyIconUrl = _P28HourlyIconUrl(_row.iconCode, _row.isDaytime);
-        // TROY 2026-12-18: original netbymatt animation - real
-        // animated GIF <img> in its own 70px spot, browser animates
-        // it smooth, no canvas redraw blink, no overlay overlap.
-        var _hDiv = document.getElementById("divHourlyIcons");
-        if (_hDiv && _hourlyIconUrl)
-        {
+            var _top = 120 + i * 72 - _offset;
+            var _url = _P28HourlyIconUrl(_rows[i].iconCode, _rows[i].isDaytime);
             while (_hDiv.children.length <= i)
             {
                 var _nImg = document.createElement("img");
-                _nImg.style.cssText = "position:absolute;left:255px;width:70px;height:64px;object-fit:contain;pointer-events:none;";
+                _nImg.style.cssText = "position:absolute;left:255px;top:0px;width:70px;height:64px;object-fit:contain;pointer-events:none;will-change:transform;";
                 _hDiv.appendChild(_nImg);
             }
             var _hImg = _hDiv.children[i];
-            if (_hImg.getAttribute("src") !== _hourlyIconUrl) _hImg.src = _hourlyIconUrl;
-            _hImg.style.top = (_top - 12) + "px";
+            if (_top + 72 < 110 || _top > 400 || !_url)
+            {
+                if (_hImg.style.display !== "none") _hImg.style.display = "none";
+                continue;
+            }
+            if (_hImg.getAttribute("src") !== _url) _hImg.src = _url;
+            _hImg.style.transform = "translateY(" + (_top - 12) + "px)";
             if (_hImg.style.display !== "block") _hImg.style.display = "block";
         }
+        for (var _hx = _rows.length; _hx < _hDiv.children.length; _hx++)
+        {
+            if (_hDiv.children[_hx].style.display !== "none") _hDiv.children[_hx].style.display = "none";
+        }
     }
-    context.restore();
 
     // Header LAST, every frame: nothing scrolls over it, ever.
     _P28DrawHourlyHeader(context);
