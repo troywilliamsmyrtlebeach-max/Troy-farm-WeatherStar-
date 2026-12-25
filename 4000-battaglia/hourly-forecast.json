@@ -1,10 +1,10 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T21:46:16-05:00",
-  "updateTime": "2026-12-25T02:46:17.081849+00:00",
+  "generatedAt": "2026-12-24T21:57:30-05:00",
+  "updateTime": "2026-12-25T02:57:30.223059+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
-  "biasF": -0.6,
+  "biasF": -0.8,
   "windRatio": 0.57,
   "skyAnchor": "farm-data conditionText (WunderMap fetch failed)",
   "hours": [
@@ -12,13 +12,13 @@
       "hourLabel": "9 PM",
       "weekday": "Thu",
       "tempF": 51,
-      "feelsLikeF": 48,
+      "feelsLikeF": 47,
       "dewpointF": 49,
       "relativeHumidity": 89,
       "shortForecast": "Heavy Drizzle",
       "windDir": "W",
       "windSpeedMph": 6,
-      "pop": 80,
+      "pop": 60,
       "isDaytime": false,
       "iconCode": "rain",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Rain-1992.gif"
@@ -78,7 +78,7 @@
       "shortForecast": "Light Drizzle",
       "windDir": "W",
       "windSpeedMph": 11,
-      "pop": 60,
+      "pop": 80,
       "isDaytime": false,
       "iconCode": "light_drizzle",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Scattered-Showers-Night-1994.gif"
@@ -116,8 +116,8 @@
     {
       "hourLabel": "4 AM",
       "weekday": "Fri",
-      "tempF": 43,
-      "feelsLikeF": 34,
+      "tempF": 42,
+      "feelsLikeF": 33,
       "dewpointF": 36,
       "relativeHumidity": 77,
       "shortForecast": "Overcast",
@@ -131,7 +131,7 @@
     {
       "hourLabel": "5 AM",
       "weekday": "Fri",
-      "tempF": 42,
+      "tempF": 41,
       "feelsLikeF": 33,
       "dewpointF": 35,
       "relativeHumidity": 77,
@@ -191,7 +191,7 @@
     {
       "hourLabel": "9 AM",
       "weekday": "Fri",
-      "tempF": 39,
+      "tempF": 38,
       "feelsLikeF": 29,
       "dewpointF": 32,
       "relativeHumidity": 71,

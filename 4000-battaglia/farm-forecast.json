@@ -2,14 +2,14 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-24T21:47:27.269639-05:00",
+ "generatedAt": "2026-12-24T21:57:41.418411-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
  "biasF": -0.6,
  "windRatio": 0.57,
- "farmWindMph": 3,
+ "farmWindMph": 1,
  "farmGustMph": 7,
  "farmTempF": 51,
- "farmSkyConditionText": 3,
+ "farmSkyConditionText": 63,
  "pressureTrend": "steady",
  "periods": [
   {
@@ -20,7 +20,7 @@
    "tempF": 49,
    "isDay": false,
    "precipChance": 80,
-   "start": "2026-12-24T21:47:27.269639-05:00",
+   "start": "2026-12-24T21:57:41.418411-05:00",
    "end": "2026-12-25T06:00:00-05:00"
   },
   {
@@ -69,12 +69,12 @@
   },
   {
    "name": "Sunday",
-   "text": "Light Rain. High around 58. West winds around 11 mph. Chance of rain 70 percent.",
+   "text": "Light Rain. High around 57. West winds around 11 mph. Chance of rain 80 percent.",
    "sky": "Light Rain",
    "icon": "rain",
-   "tempF": 58,
+   "tempF": 57,
    "isDay": true,
-   "precipChance": 70,
+   "precipChance": 80,
    "start": "2026-12-27T06:00:00-05:00",
    "end": "2026-12-27T18:00:00-05:00"
   }
@@ -116,9 +116,9 @@
    "dayShortName": "Sun",
    "conditions": "Light Rain",
    "icon": "rain",
-   "highF": 58,
+   "highF": 57,
    "lowF": 37,
-   "precipChance": 70
+   "precipChance": 80
   },
   {
    "date": "2026-12-28",
