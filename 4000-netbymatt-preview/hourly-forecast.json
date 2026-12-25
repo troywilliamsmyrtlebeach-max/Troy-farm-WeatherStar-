@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-25T02:21:59-05:00",
-  "updateTime": "2026-12-25T07:21:59.423476+00:00",
+  "generatedAt": "2026-12-25T02:33:11-05:00",
+  "updateTime": "2026-12-25T07:33:12.267021+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
   "biasF": -1.9,
   "windRatio": 0.52,
@@ -17,7 +17,7 @@
       "relativeHumidity": 85,
       "shortForecast": "Overcast",
       "windDir": "W",
-      "windSpeedMph": 6,
+      "windSpeedMph": 9,
       "pop": 30,
       "isDaytime": false,
       "iconCode": "ovc",
@@ -30,12 +30,12 @@
       "feelsLikeF": 33,
       "dewpointF": 37,
       "relativeHumidity": 77,
-      "shortForecast": "Mostly Cloudy",
+      "shortForecast": "Partly Cloudy",
       "windDir": "W",
       "windSpeedMph": 6,
       "pop": 20,
       "isDaytime": false,
-      "iconCode": "bkn",
+      "iconCode": "sct",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Partly-Clear-1994.gif"
     },
     {
@@ -60,13 +60,13 @@
       "feelsLikeF": 31,
       "dewpointF": 34,
       "relativeHumidity": 77,
-      "shortForecast": "Cloudy",
+      "shortForecast": "Mostly Cloudy",
       "windDir": "W",
       "windSpeedMph": 6,
       "pop": 10,
       "isDaytime": false,
-      "iconCode": "ovc",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
+      "iconCode": "bkn",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Partly-Clear-1994.gif"
     },
     {
       "hourLabel": "6 AM",
