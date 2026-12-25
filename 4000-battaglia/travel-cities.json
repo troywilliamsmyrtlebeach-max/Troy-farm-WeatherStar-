@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-25T04:29:57-05:00",
+  "generatedAt": "2026-12-25T05:33:22-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -61,7 +61,7 @@
     {
       "name": "Detroit",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow?size=medium",
-      "shortForecast": "Chance Snow Showers",
+      "shortForecast": "Scattered Snow Showers",
       "highF": 33,
       "lowF": 29,
       "isDaytime": true,
@@ -150,10 +150,10 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/bkn?size=medium",
-      "shortForecast": "Rain And Snow Likely then Partly Sunny",
-      "highF": 39,
-      "lowF": 29,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,50/bkn?size=medium",
+      "shortForecast": "Chance Rain And Snow then Partly Sunny",
+      "highF": 38,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Saturday"
     },
@@ -186,8 +186,8 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,70/rain,20?size=medium",
-      "shortForecast": "Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50/rain,20?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 48,
       "lowF": 40,
       "isDaytime": true,
