@@ -414,10 +414,17 @@ assert 950 <= prev_p_hpa <= 1080, prev_p_hpa
 assert 28.0 <= prev_p_inhg <= 32.0, prev_p_inhg
 assert prev.get("pressureTrend") in ("rising", "falling", "steady"), prev.get("pressureTrend")
 CUR_INHG = round(PRESS_INHG, 2)
-TREND = "falling" if CUR_INHG < prev_p_inhg else ("rising" if CUR_INHG > prev_p_inhg else "steady")
-assert (CUR_INHG < prev_p_inhg) == (TREND == "falling"), (CUR_INHG, prev_p_inhg, TREND)
-assert (CUR_INHG > prev_p_inhg) == (TREND == "rising"), (CUR_INHG, prev_p_inhg, TREND)
-assert (CUR_INHG == prev_p_inhg) == (TREND == "steady"), (CUR_INHG, prev_p_inhg, TREND)
+# Troy Dec 25, 2026: trend showed FALLING while pressure rose all morning.
+# The conditions watcher now computes trend vs ~3h ago from station history
+# and pushes it every 3 min; prev staged data is usually that watcher push,
+# minutes old, so comparing this run's (lagging) pressure against it flips
+# the word wrongly. Preserve the watcher's trend; only derive here when
+# prev did not come from the watcher.
+if "watcher push" in str(prev.get("source", "")):
+    TREND = prev["pressureTrend"]
+else:
+    _d = CUR_INHG - prev_p_inhg
+    TREND = "rising" if _d >= 0.01 else ("falling" if _d <= -0.01 else "steady")
 print("PRESSURE TREND: prev %.2f inHg -> now %.2f inHg = %s (prev from clone live HEAD)" % (prev_p_inhg, CUR_INHG, TREND))
 
 # --- Sky derivation (OSOILM has no sky word) ---
