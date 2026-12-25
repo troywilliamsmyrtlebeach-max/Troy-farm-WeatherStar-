@@ -1,32 +1,32 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-25T01:20:37-05:00",
+  "generatedAt": "2026-12-25T02:06:37-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 45,
-      "lowF": 28,
+      "highF": 44,
+      "lowF": 26,
       "isDaytime": true,
       "dayName": "Saturday"
     },
     {
       "name": "Boston",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,40?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,100/rain,20?size=medium",
       "shortForecast": "Rain",
-      "highF": 50,
-      "lowF": 31,
+      "highF": 51,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Saturday"
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 35,
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 37,
       "lowF": 33,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -44,8 +44,8 @@
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 60,
-      "lowF": 42,
+      "highF": 61,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Saturday"
     },
@@ -60,7 +60,7 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,20/snow?size=medium",
       "shortForecast": "Chance Snow Showers",
       "highF": 33,
       "lowF": 29,
@@ -79,8 +79,8 @@
     {
       "name": "Houston",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 60,
+      "shortForecast": "Areas Of Frost then Sunny",
+      "highF": 59,
       "lowF": 48,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -89,14 +89,14 @@
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 36,
+      "highF": 37,
       "lowF": 31,
       "isDaytime": true,
       "dayName": "Saturday"
     },
     {
       "name": "Los Angeles",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
       "highF": 69,
       "lowF": 46,
@@ -116,8 +116,8 @@
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 33,
-      "lowF": 21,
+      "highF": 34,
+      "lowF": 19,
       "isDaytime": true,
       "dayName": "Saturday"
     },
@@ -134,7 +134,7 @@
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40/sct?size=medium",
       "shortForecast": "Chance Rain Showers then Mostly Sunny",
-      "highF": 43,
+      "highF": 42,
       "lowF": 30,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -170,8 +170,8 @@
       "name": "St. Louis",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 49,
-      "lowF": 36,
+      "highF": 50,
+      "lowF": 35,
       "isDaytime": true,
       "dayName": "Saturday"
     },
@@ -179,7 +179,7 @@
       "name": "San Francisco",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 58,
+      "highF": 59,
       "lowF": 51,
       "isDaytime": true,
       "dayName": "Saturday"
@@ -197,8 +197,8 @@
       "name": "Syracuse",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 34,
-      "lowF": 29,
+      "highF": 33,
+      "lowF": 28,
       "isDaytime": true,
       "dayName": "Saturday"
     },
