@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-25T02:33:13-05:00",
+  "generatedAt": "2026-12-25T03:06:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -125,7 +125,7 @@
       "name": "New York",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,100/wind_bkn?size=medium",
       "shortForecast": "Light Rain then Partly Sunny",
-      "highF": 43,
+      "highF": 44,
       "lowF": 37,
       "isDaytime": true,
       "dayName": "Saturday"
