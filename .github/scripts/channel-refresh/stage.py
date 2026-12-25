@@ -1153,6 +1153,15 @@ print(_ff.stdout.strip() if _ff.stdout else "", _ff.stderr.strip() if _ff.stderr
 if _ff.returncode != 0:
     print("farm-forecast.json KEPT (generator failed rc=%s; previous file / page fallback stands)" % _ff.returncode)
 
+# Troy Dec 24, 2026: netbymatt everything just like Battaglia - stage
+# byte-for-byte copies of Troy's Farm Forecast + hourly into the
+# netbymatt preview so its Local/Extended/Hourly/Daypart/Regional
+# Calabash read the same staged values Battaglia shows.
+for _fn in ("farm-forecast.json", "hourly-forecast.json"):
+    shutil.copyfile(os.path.join(SRC, "4000-battaglia", _fn),
+                    os.path.join(SRC, "4000-netbymatt-preview", _fn))
+print("staged 4000-netbymatt-preview/farm-forecast.json + hourly-forecast.json (byte-for-byte Battaglia copies)")
+
 # --- netbymatt Almanac: official daily-history archive growth (Dec 11) ---
 # Troy: official daily weather history updates at 11:55 PM nightly (the
 # Muse nightly job appends + pushes then). This hourly stage is the
@@ -1534,6 +1543,7 @@ allowed = {
     # files" (run-1195 precedent).
     "4000-netbymatt-preview/farm-data.json", "4000-netbymatt-preview/sunset-beach.json",
     "4000-netbymatt-preview/daily-history-archive.json",
+    "4000-netbymatt-preview/farm-forecast.json", "4000-netbymatt-preview/hourly-forecast.json",
     "4000-battaglia/regional-metars.xml", "4000-battaglia/regional-map-metars.xml",
     "4000-battaglia/outlook.json", "4000-battaglia/hourly-forecast.json",
     "4000-battaglia/farm-forecast.json",
