@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T19:16:11-05:00",
+  "generatedAt": "2026-12-24T19:32:56-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,12 +24,12 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
-      "shortForecast": "Chance Snow Showers",
-      "highF": 25,
-      "lowF": 19,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 35,
+      "lowF": 33,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "Cleveland",
@@ -44,10 +44,10 @@
       "name": "Dallas",
       "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 44,
-      "lowF": 29,
+      "highF": 60,
+      "lowF": 42,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "Denver",
@@ -114,12 +114,12 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 16,
-      "lowF": 8,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 33,
+      "lowF": 21,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "New York",
@@ -168,12 +168,12 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
-      "highF": 34,
-      "lowF": 24,
+      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "shortForecast": "Sunny",
+      "highF": 48,
+      "lowF": 36,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "San Francisco",
@@ -186,8 +186,8 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,40?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 46,
       "lowF": 43,
       "isDaytime": true,
