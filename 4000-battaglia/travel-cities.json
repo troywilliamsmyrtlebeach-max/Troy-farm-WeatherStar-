@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T18:41:13-05:00",
+  "generatedAt": "2026-12-24T19:16:11-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -69,12 +69,12 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/tsra,90?size=medium",
-      "shortForecast": "Rain",
-      "highF": 63,
-      "lowF": 38,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90/bkn?size=medium",
+      "shortForecast": "Rain then Partly Sunny",
+      "highF": 43,
+      "lowF": 28,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "Houston",
@@ -105,12 +105,12 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 84,
-      "lowF": 58,
+      "iconLink": "https://api.weather.gov/icons/land/day/wind_sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 64,
+      "lowF": 60,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "Minneapolis",
@@ -127,6 +127,15 @@
       "shortForecast": "Light Rain then Partly Sunny",
       "highF": 43,
       "lowF": 37,
+      "isDaytime": true,
+      "dayName": "Friday"
+    },
+    {
+      "name": "Norfolk",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50/sct?size=medium",
+      "shortForecast": "Chance Rain Showers then Mostly Sunny",
+      "highF": 43,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Friday"
     },
@@ -150,12 +159,12 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 56,
-      "lowF": 25,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,40/snow,20?size=medium",
+      "shortForecast": "Chance Snow Showers",
+      "highF": 32,
+      "lowF": 28,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "St. Louis",
