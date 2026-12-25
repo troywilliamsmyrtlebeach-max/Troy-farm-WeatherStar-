@@ -13891,10 +13891,12 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
     if (TomorrowForecast2 == true)
     {
-        if (!WeatherParameters.RegionalForecastCities2)
-        {
-            WeatherParameters.RegionalForecastCities2 = [];
-        }
+        // TROY 2026-12-25 (regional maps blinking on stream): the city
+        // lists were only created once and grew every refresh (249
+        // entries live) — PopulateRegionalMap made a SuperGif player
+        // for every duplicate, all painting the same spots = blink.
+        // Start each map build from an empty list.
+        WeatherParameters.RegionalForecastCities2 = [];
         RegionalForecastCities = WeatherParameters.RegionalForecastCities2;
 
         if (Today.getHours() >= 12)
@@ -13919,9 +13921,13 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
     }
     else
     {
-        if (!WeatherParameters.RegionalForecastCities1)
+        if (TomorrowForecast1 == true)
         {
             WeatherParameters.RegionalForecastCities1 = [];
+        }
+        else
+        {
+            WeatherParameters.RegionalObservationsCities = [];
         }
         RegionalForecastCities = WeatherParameters.RegionalForecastCities1;
 
