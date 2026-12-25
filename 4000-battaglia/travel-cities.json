@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-24T19:32:56-05:00",
+  "generatedAt": "2026-12-24T20:29:15-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -51,12 +51,12 @@
     },
     {
       "name": "Denver",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 45,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
+      "highF": 54,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "Detroit",
@@ -69,7 +69,7 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90/bkn?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80/bkn?size=medium",
       "shortForecast": "Rain then Partly Sunny",
       "highF": 43,
       "lowF": 28,
@@ -80,10 +80,10 @@
       "name": "Houston",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
-      "highF": 49,
-      "lowF": 32,
+      "highF": 60,
+      "lowF": 48,
       "isDaytime": true,
-      "dayName": "Thursday"
+      "dayName": "Friday"
     },
     {
       "name": "Indianapolis",
