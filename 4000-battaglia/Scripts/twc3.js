@@ -17210,7 +17210,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
             break;
     }
 
-    if (_UpdateWeatherCurrentConditionCounterMs >= 5000)
+    if (_UpdateWeatherCurrentConditionCounterMs >= 4000 // Troy Dec 26, 2026: ticker frame back to 4s (his preferred pace))
     {
         _UpdateWeatherCurrentConditionCounterMs = 0;
         _UpdateWeatherCurrentConditionType++;
@@ -17301,7 +17301,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
         case CurrentConditionTypes.MonthPrecipitation:
             if (PrecipitationTotal.toString() == "")
             {
-                _UpdateWeatherCurrentConditionCounterMs += 5000;
+                _UpdateWeatherCurrentConditionCounterMs += 4000;
                 DrawCurrentConditions(WeatherParameters, context);
                 return;
             }
