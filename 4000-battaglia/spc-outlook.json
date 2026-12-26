@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-26T14:32:31-05:00",
-  "updateTime": "2026-12-26T19:32:31.902204+00:00",
+  "generatedAt": "2026-12-26T15:32:43-05:00",
+  "updateTime": "2026-12-26T20:32:43.923954+00:00",
   "source": "Storm Prediction Center categorical outlooks (Day 1/2/3 GeoJSON) for 33.92,-78.57",
   "sources": {
     "1": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
@@ -16,10 +16,10 @@
       "riskCode": "NONE",
       "riskLabel": "No Severe Outlook",
       "color": "#FFFFFF",
-      "validFrom": "2026-12-26T11:30:00-05:00",
+      "validFrom": "2026-12-26T15:00:00-05:00",
       "validTo": "2026-12-27T07:00:00-05:00",
-      "validLabel": "Sat 11 AM - Sun 7 AM EST",
-      "issued": "2026-12-26T11:03:00-05:00",
+      "validLabel": "Sat 3 PM - Sun 7 AM EST",
+      "issued": "2026-12-26T14:45:00-05:00",
       "source": "https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson",
       "matchedPolygon": null
     },
