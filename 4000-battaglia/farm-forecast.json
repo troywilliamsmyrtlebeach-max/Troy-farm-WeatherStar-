@@ -2,30 +2,19 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-26T04:30:38.152197-05:00",
+ "generatedAt": "2026-12-26T05:26:08.466927-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -4.3,
- "windRatio": 1.0,
+ "biasF": -4.7,
+ "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 0,
- "recentLowF": 28,
+ "recentLowF": 27,
  "recentHighF": 29,
- "farmTempF": 28,
+ "farmTempF": 27,
  "farmSkyConditionText": 0,
  "pressureTrend": "rising",
  "periods": [
-  {
-   "name": "Overnight",
-   "text": "Clear. Low around 28. Light and variable winds. Freezing at the farm. Farm pressure rising.",
-   "sky": "Clear",
-   "icon": "skc",
-   "tempF": 28,
-   "isDay": false,
-   "precipChance": 0,
-   "start": "2026-12-26T04:30:38.152197-05:00",
-   "end": "2026-12-26T06:00:00-05:00"
-  },
   {
    "name": "Today",
    "text": "Sunny. High around 50. Light and variable winds. Farm pressure rising.",
@@ -34,12 +23,12 @@
    "tempF": 50,
    "isDay": true,
    "precipChance": 0,
-   "start": "2026-12-26T06:00:00-05:00",
+   "start": "2026-12-26T05:26:08.466927-05:00",
    "end": "2026-12-26T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "Cloudy. Low around 37. North winds around 3 mph.",
+   "text": "Cloudy. Low around 37. Light and variable winds.",
    "sky": "Cloudy",
    "icon": "ovc",
    "tempF": 37,
@@ -80,6 +69,17 @@
    "precipChance": 10,
    "start": "2026-12-28T06:00:00-05:00",
    "end": "2026-12-28T18:00:00-05:00"
+  },
+  {
+   "name": "Monday Night",
+   "text": "Clear. Low around 38. West winds around 6 mph.",
+   "sky": "Clear",
+   "icon": "skc",
+   "tempF": 38,
+   "isDay": false,
+   "precipChance": 0,
+   "start": "2026-12-28T18:00:00-05:00",
+   "end": "2026-12-29T06:00:00-05:00"
   }
  ],
  "days": [
