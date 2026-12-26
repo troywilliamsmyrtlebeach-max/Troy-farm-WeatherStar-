@@ -10927,7 +10927,7 @@ var _P28ValidateSunsetBeach = function (json)
     // staging broke — omit the row, never show old conditions).
     var _gen = new Date(json.generatedAt);
     if (isNaN(_gen.getTime())) return false;
-    if ((new Date() - _gen) > 12 * 60 * 60 * 1000) return false; // TROY 2026-12-19: stay on screen through late staging
+    if ((new Date() - _gen) > 2 * 60 * 60 * 1000) return false; // Dec 26 2026: watcher restages >45min; older than 2h omit row, never stale (was 12h, showed Dec 25 41F)
     return true;
 };
 
