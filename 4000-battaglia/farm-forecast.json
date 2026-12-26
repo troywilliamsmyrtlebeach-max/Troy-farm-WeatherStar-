@@ -2,16 +2,16 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-26T06:42:44.083181-05:00",
+ "generatedAt": "2026-12-26T07:59:21.227350-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -3.8,
+ "biasF": -2.2,
  "windRatio": 1.0,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 0,
  "recentLowF": 26,
  "recentHighF": 29,
- "farmTempF": 28,
+ "farmTempF": 29,
  "farmSkyConditionText": 0,
  "pressureTrend": "rising",
  "periods": [
@@ -23,14 +23,14 @@
    "tempF": 50,
    "isDay": true,
    "precipChance": 0,
-   "start": "2026-12-26T06:42:44.083181-05:00",
+   "start": "2026-12-26T07:59:21.227350-05:00",
    "end": "2026-12-26T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "Cloudy. Low around 37. North winds around 3 mph.",
-   "sky": "Cloudy",
-   "icon": "ovc",
+   "text": "Mostly Cloudy. Low around 37. North winds around 3 mph.",
+   "sky": "Mostly Cloudy",
+   "icon": "bkn",
    "tempF": 37,
    "isDay": false,
    "precipChance": 0,
@@ -72,7 +72,7 @@
   },
   {
    "name": "Monday Night",
-   "text": "Clear. Low around 37. West winds around 6 mph.",
+   "text": "Clear. Low around 37. West winds around 3 mph.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 37,
@@ -101,7 +101,7 @@
    "icon": "rain",
    "highF": 54,
    "lowF": 40,
-   "precipChance": 100
+   "precipChance": 90
   },
   {
    "date": "2026-12-28",
