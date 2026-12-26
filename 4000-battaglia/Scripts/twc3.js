@@ -17210,7 +17210,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
             break;
     }
 
-    if (_UpdateWeatherCurrentConditionCounterMs >= 4000 // Troy Dec 26, 2026: ticker frame back to 4s (his preferred pace))
+    if (_UpdateWeatherCurrentConditionCounterMs >= 4000) // Troy Dec 26, 2026: ticker frame back to 4s
     {
         _UpdateWeatherCurrentConditionCounterMs = 0;
         _UpdateWeatherCurrentConditionType++;
