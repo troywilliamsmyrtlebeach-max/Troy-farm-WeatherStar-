@@ -4047,6 +4047,24 @@ setTimeout(() =>
         $(WeatherCanvases).each(function ()
         {
             var WeatherCanvas = $(this);
+            // TROY 2026-12-26 HD TV look: render every page at the
+            // stream's real 960x720 instead of drawing 640x480 and
+            // stretching it (the soft computerized look). Bitmap
+            // 960x720, CSS stays 640x480, context scaled 1.5 so all
+            // existing 640x480 drawing coordinates are unchanged;
+            // text/icons now rasterize at TV resolution.
+            var _hdEl = WeatherCanvas[0];
+            if (_hdEl && _hdEl.width === 640 && _hdEl.height === 480)
+            {
+                _hdEl.width = 960;
+                _hdEl.height = 720;
+                _hdEl.style.width = "640px";
+                _hdEl.style.height = "480px";
+                var _hdCtx = _hdEl.getContext("2d", { willReadFrequently: true });
+                _hdCtx.scale(1.5, 1.5);
+                _hdCtx.imageSmoothingEnabled = true;
+                _hdCtx.imageSmoothingQuality = "high";
+            }
             WeatherCanvas.css("position", "absolute");
             WeatherCanvas.css("top", "0px");
             WeatherCanvas.css("left", "0px");
@@ -5001,12 +5019,12 @@ var _PlayMsOffsets = {
     End: 0,
     Length: 0,
     CurrentWeather_Start: 0,
-    CurrentWeather_End: 8000,
-    CurrentWeather_Length: 8000,
+    CurrentWeather_End: 13000,
+    CurrentWeather_Length: 13000,
     CurrentWeather_Loaded: false,
     LatestObservations_Start: 0,
     LatestObservations_End: 0,
-    LatestObservations_Length: 8000,
+    LatestObservations_Length: 13000,
     LatestObservations_Loaded: false,
     HourlyForecast_Start: 0,
     HourlyForecast_End: 0,
@@ -5027,15 +5045,15 @@ var _PlayMsOffsets = {
     TravelForecast_Loaded: false,
     RegionalForecast1_Start: 0,
     RegionalForecast1_End: 0,
-    RegionalForecast1_Length: 8000,
+    RegionalForecast1_Length: 13000,
     RegionalForecast1_Loaded: false,
     RegionalForecast2_Start: 0,
     RegionalForecast2_End: 0,
-    RegionalForecast2_Length: 8000,
+    RegionalForecast2_Length: 13000,
     RegionalForecast2_Loaded: false,
     RegionalObservations_Start: 0,
     RegionalObservations_End: 0,
-    RegionalObservations_Length: 8000,
+    RegionalObservations_Length: 13000,
     RegionalObservations_Loaded: false,
     LocalForecast_Start: 0,
     LocalForecast_End: 0,
@@ -5043,39 +5061,39 @@ var _PlayMsOffsets = {
     LocalForecast_Loaded: false,
     MarineForecast_Start: 0,
     MarineForecast_End: 0,
-    MarineForecast_Length: 8000,
+    MarineForecast_Length: 13000,
     MarineForecast_Loaded: false,
     AirQuality_Start: 0,
     AirQuality_End: 0,
-    AirQuality_Length: 8000,
+    AirQuality_Length: 13000,
     AirQuality_Loaded: false,
     ExtendedForecast1_Start: 0,
     ExtendedForecast1_End: 0,
-    ExtendedForecast1_Length: 8000,
+    ExtendedForecast1_Length: 13000,
     ExtendedForecast1_Loaded: false,
     ExtendedForecast2_Start: 0,
     ExtendedForecast2_End: 0,
-    ExtendedForecast2_Length: 8000,
+    ExtendedForecast2_Length: 13000,
     ExtendedForecast2_Loaded: false,
     SpcOutlook_Start: 0,
     SpcOutlook_End: 0,
-    SpcOutlook_Length: 8000,
+    SpcOutlook_Length: 13000,
     SpcOutlook_Loaded: false,
     Almanac_Start: 0,
     Almanac_End: 0,
-    Almanac_Length: 8000,
+    Almanac_Length: 13000,
     Almanac_Loaded: false,
     AlmanacTides_Start: 0,
     AlmanacTides_End: 0,
-    AlmanacTides_Length: 8000,
+    AlmanacTides_Length: 13000,
     AlmanacTides_Loaded: false,
     Outlook_Start: 0,
     Outlook_End: 0,
-    Outlook_Length: 8000,
+    Outlook_Length: 13000,
     Outlook_Loaded: false,
     DailyHistory_Start: 0,
     DailyHistory_End: 0,
-    DailyHistory_Length: 8000,
+    DailyHistory_Length: 13000,
     DailyHistory_Loaded: false,
     LocalRadar_Start: 0,
     LocalRadar_End: 0,
@@ -5103,7 +5121,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.CurrentWeather_Start = 0
     if (Progress.CurrentConditions == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.LatestObservations_Length = 8000;
+        _PlayMsOffsets.LatestObservations_Length = 13000;
     }
     else
     {
@@ -5117,7 +5135,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     // table exists, not only when progress says Loaded.
     if (_P25LoReady())
     {
-        _PlayMsOffsets.LatestObservations_Length = 8000;
+        _PlayMsOffsets.LatestObservations_Length = 13000;
     }
     else
     {
@@ -5163,7 +5181,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.RegionalForecast1_Start = _PlayMsOffsets.TravelForecast_End;
     if (Progress.TomorrowsRegionalMap == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.RegionalForecast1_Length = 8000;
+        _PlayMsOffsets.RegionalForecast1_Length = 13000;
     }
     else
     {
@@ -5175,7 +5193,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.RegionalForecast2_Start = _PlayMsOffsets.RegionalForecast1_End;
     if (Progress.TomorrowsRegionalMap == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.RegionalForecast2_Length = 8000;
+        _PlayMsOffsets.RegionalForecast2_Length = 13000;
     }
     else
     {
@@ -5187,7 +5205,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.RegionalObservations_Start = _PlayMsOffsets.RegionalForecast2_End;
     if (Progress.CurrentRegionalMap == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.RegionalObservations_Length = 8000;
+        _PlayMsOffsets.RegionalObservations_Length = 13000;
     }
     else
     {
@@ -5199,7 +5217,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.LocalForecast_Start = _PlayMsOffsets.RegionalObservations_End;
     if (Progress.WordedForecast == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.LocalForecast_Length = LocalForecastScreenTexts.length * 8000;
+        _PlayMsOffsets.LocalForecast_Length = LocalForecastScreenTexts.length * 13000;
     }
     else
     {
@@ -5211,7 +5229,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.MarineForecast_Start = _PlayMsOffsets.LocalForecast_End;
     if (Progress.WordedForecast == LoadStatuses.Loaded && _WeatherParameters.MarineForecast)
     {
-        _PlayMsOffsets.MarineForecast_Length = 8000;
+        _PlayMsOffsets.MarineForecast_Length = 13000;
     }
     else
     {
@@ -5223,7 +5241,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.AirQuality_Start = _PlayMsOffsets.MarineForecast_End;
     if (Progress.WordedForecast == LoadStatuses.Loaded && _WeatherParameters.AirQuality)
     {
-        _PlayMsOffsets.AirQuality_Length = 8000;
+        _PlayMsOffsets.AirQuality_Length = 13000;
     }
     else
     {
@@ -5235,7 +5253,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.ExtendedForecast1_Start = _PlayMsOffsets.AirQuality_End;
     if (Progress.FourDayForecast == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.ExtendedForecast1_Length = 8000;
+        _PlayMsOffsets.ExtendedForecast1_Length = 13000;
     }
     else
     {
@@ -5247,7 +5265,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.ExtendedForecast2_Start = _PlayMsOffsets.ExtendedForecast1_End;
     if (Progress.FourDayForecast == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.ExtendedForecast2_Length = 8000;
+        _PlayMsOffsets.ExtendedForecast2_Length = 13000;
     }
     else
     {
@@ -5259,7 +5277,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.SpcOutlook_Start = _PlayMsOffsets.ExtendedForecast2_End;
     if (Progress.SpcOutlook == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.SpcOutlook_Length = 8000;
+        _PlayMsOffsets.SpcOutlook_Length = 13000;
     }
     else
     {
@@ -5271,7 +5289,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.Almanac_Start = _PlayMsOffsets.SpcOutlook_End;
     if (Progress.Almanac == LoadStatuses.Loaded)
     {
-        _PlayMsOffsets.Almanac_Length = 8000;
+        _PlayMsOffsets.Almanac_Length = 13000;
     }
     else
     {
@@ -5283,7 +5301,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.AlmanacTides_Start = _PlayMsOffsets.Almanac_End;
     if (Progress.Almanac == LoadStatuses.Loaded && _WeatherParameters.WeatherTides)
     {
-        _PlayMsOffsets.AlmanacTides_Length = 8000;
+        _PlayMsOffsets.AlmanacTides_Length = 13000;
     }
     else
     {
@@ -5295,7 +5313,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.Outlook_Start = _PlayMsOffsets.AlmanacTides_End;
     if (Progress.Almanac == LoadStatuses.Loaded && _WeatherParameters.Outlook)
     {
-        _PlayMsOffsets.Outlook_Length = 8000;
+        _PlayMsOffsets.Outlook_Length = 13000;
     }
     else
     {
@@ -5307,7 +5325,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
     _PlayMsOffsets.DailyHistory_Start = _PlayMsOffsets.Outlook_End;
     if (Progress.DailyHistory == LoadStatuses.Loaded && _WeatherParameters.DailyHistory)
     {
-        _PlayMsOffsets.DailyHistory_Length = 8000;
+        _PlayMsOffsets.DailyHistory_Length = 13000;
     }
     else
     {
@@ -5718,7 +5736,7 @@ var UpdatePlayPosition = function ()
         _CurrentPosition = _CurrentCanvasType;
         SubMs = _PlayMs - _PlayMsOffsets.LocalForecast_Start;
 
-        _UpdateLocalForecastIndex = Math.floor(SubMs / 8000);
+        _UpdateLocalForecastIndex = Math.floor(SubMs / 13000);
         _CurrentPosition += _UpdateLocalForecastIndex / 10;
 
         if (_IsSpeaking == true)
@@ -6013,7 +6031,7 @@ if (!window._smoothScrollRaf)
             var _tSubMs = _effPlayMs - _PlayMsOffsets.TravelForecast_Start;
             if (_tSubMs < 0 || _tSubMs >= _PlayMsOffsets.TravelForecast_Length) return;
             _dy = (_tSubMs < 3000) ? 0 : 6 * ((_tSubMs - 3000) / _PlayInterval);
-            var _maxY = _scrollCanvas.height - 289;
+            var _maxY = _scrollCanvas.height / 1.5 - 289; // HD strip bitmap is 1.5x
             if (_dy > _maxY) _dy = _maxY;
             if (_dy < 0) _dy = 0;
             _UpdateTravelCitiesY = _dy;
@@ -6026,7 +6044,7 @@ if (!window._smoothScrollRaf)
         }
 
         var _tContext = _travelCanvas.getContext("2d", { willReadFrequently: true });
-        _tContext.drawImage(_scrollCanvas, 0, _dy, 640, 289, 0, 110, 640, 289);
+        _tContext.drawImage(_scrollCanvas, 0, _dy * 1.5, 960, 433.5, 0, 110, 640, 289);
 
         var _tDiv = document.getElementById("divTravelIcons");
         if (_tDiv)
@@ -11628,10 +11646,13 @@ var _P28BuildHourlyStrip = function (_rows)
     // every text row 20x a second, which made Hourly stop/start and
     // freeze on the stream computer.
     var _strip = document.createElement("canvas");
-    _strip.width = 640;
-    _strip.height = Math.max(300, _rows.length * 72 + 20);
+    // TROY 2026-12-26 HD: strip rendered 1.5x so Hourly text is
+    // crisp at TV size; drawing coords stay in 640-space.
+    _strip.width = 960;
+    _strip.height = Math.ceil(Math.max(300, _rows.length * 72 + 20) * 1.5);
     var _c = _strip.getContext("2d");
-    for (var _bandY = -338; _bandY < _strip.height; _bandY += 338)
+    _c.scale(1.5, 1.5);
+    for (var _bandY = -338; _bandY < _strip.height / 1.5; _bandY += 338)
     {
         var _g = _c.createLinearGradient(0, _bandY, 0, _bandY + 338);
         _g.addColorStop(0, "#001040");
@@ -11682,7 +11703,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
     context.beginPath();
     context.rect(0, 110, 640, 290);
     context.clip();
-    context.drawImage(_P28HourlyStrip, 0, _offset, 640, 290, 0, 110, 640, 290);
+    context.drawImage(_P28HourlyStrip, 0, _offset * 1.5, 960, 435, 0, 110, 640, 290);
     context.restore();
 
     var _hDiv = document.getElementById("divHourlyIcons");
@@ -12802,13 +12823,18 @@ var PopulateTravelCities = function (WeatherParameters)
 
             divTravelCitiesScroll.html("<canvas id='" + cnvTravelCitiesScrollId + "' />");
             cnvTravelCitiesScroll = $("#" + cnvTravelCitiesScrollId);
-            cnvTravelCitiesScroll.attr("width", "640"); // For Chrome.
-            cnvTravelCitiesScroll.attr("height", "1728"); // For Chrome.
+            // TROY 2026-12-26 HD: strip bitmap 1.5x, CSS size
+            // unchanged so layout/.height() math stays 640-space.
+            cnvTravelCitiesScroll.attr("width", "960");
+            cnvTravelCitiesScroll.attr("height", "2592");
+            cnvTravelCitiesScroll.css("width", "640px");
+            cnvTravelCitiesScroll.css("height", "1728px");
             cnvTravelCitiesScroll[0].RelatedCanvas = canvasTravelForecast[0];
             //cnvTravelCitiesScroll.css("background",  "repeating-linear-gradient(#4040ff, #202080, #202080, #4040ff 20%)");
         }
         cnvTravelCitiesScroll = $("#" + cnvTravelCitiesScrollId);
         context = cnvTravelCitiesScroll[0].getContext("2d", { willReadFrequently: true });
+        context.scale(1.5, 1.5); // HD strip, 640-space coords
 
         DrawBox(context, "rgb(35, 50, 112)", 0, 0, 640, 1728);
 
@@ -12930,7 +12956,7 @@ var UpdateTravelCities = function (Offset)
             break;
     }
 
-    context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY, 640, 289, 0, 110, 640, 289);
+    context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY * 1.5, 960, 433.5, 0, 110, 640, 289); // HD strip
 
     //// Wait 3 seconds and then start scrolling.
     //if (_UpdateTravelCitiesCounterMs == 0)
@@ -16602,8 +16628,8 @@ var Progress = function (e)
             DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
 
             //canvasBackGroundDateTime[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 0, 175, 60, 410, 30, 175, 60);
-            canvasBackGroundDateTime[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 410, 30, 175, 60, 0, 0, 175, 60);
-            canvasBackGroundCurrentConditions[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 405, 640, 75, 0, 0, 640, 75);
+            canvasBackGroundDateTime[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 615, 45, 262.5, 90, 0, 0, 175, 60); // HD bitmap source rect 1.5x
+            canvasBackGroundCurrentConditions[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 607.5, 960, 112.5, 0, 0, 640, 75); // HD bitmap source rect 1.5x
 
             ////DrawText(context, "Star4000 Large", "16pt", "#ffff00", 170, 55, "Current", 3);
             ////DrawText(context, "Star4000 Large", "16pt", "#ffff00", 170, 80, "Conditions", 3);
@@ -17184,7 +17210,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
             break;
     }
 
-    if (_UpdateWeatherCurrentConditionCounterMs >= 4000)
+    if (_UpdateWeatherCurrentConditionCounterMs >= 5000)
     {
         _UpdateWeatherCurrentConditionCounterMs = 0;
         _UpdateWeatherCurrentConditionType++;
@@ -17275,7 +17301,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
         case CurrentConditionTypes.MonthPrecipitation:
             if (PrecipitationTotal.toString() == "")
             {
-                _UpdateWeatherCurrentConditionCounterMs += 4000;
+                _UpdateWeatherCurrentConditionCounterMs += 5000;
                 DrawCurrentConditions(WeatherParameters, context);
                 return;
             }
