@@ -1005,7 +1005,11 @@ def _texts(fc):
     out = []
     for p in periods:
         pop = (p.get("probabilityOfPrecipitation") or {}).get("value") or 0
-        out.append("%s... %s Precip chance %d%%." % (p["name"].upper(), p["detailedForecast"], pop))
+        # Dec 26, 2026 (run #897): NWS period "New Year's Day" carries an
+        # apostrophe; sanitize to a typographic quote (JS single-quote safe,
+        # displays the same) instead of assert-failing the whole hourly run.
+        _t = "%s... %s Precip chance %d%%." % (p["name"].upper(), p["detailedForecast"], pop)
+        out.append(_t.replace("'", "\u2019").replace("\\", "/"))
     return out
 newfc = json.load(open(os.path.join(HF, "nws_forecast_run%d.json" % RUN)))
 newfc2 = json.load(open(os.path.join(HF, "nws_forecast_run%d_recheck.json" % RUN)))
