@@ -992,6 +992,11 @@ data = {
     "windGust": WIND_GUST_KMH,
     "windSpeed": WIND_KMH,
 }
+# Dec 26, 2026: watcher station memory (recent gust/low/high) feeds
+# farm forecast calibration; preserve it across this hourly restage.
+for _rk in ("recentGustMph", "recentLowF", "recentHighF"):
+    if prev.get(_rk) is not None:
+        data[_rk] = prev[_rk]
 
 # --- Forecast: staged gen read from the source files (dynamic, never hardcoded) ---
 def _texts(fc):

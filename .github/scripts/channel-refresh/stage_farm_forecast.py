@@ -283,20 +283,31 @@ PRECIP_WORDS = {"Thunderstorm", "Chance Thunderstorms", "Rain",
                 "Freezing Rain"}
 
 
-def wind_phrase(hours, factor=1.0, storm_signal=False):
+def wind_phrase(hours, factor=1.0, storm_signal=False, farm_eff=0.0,
+                recent_gust=0.0, first=False):
     """Troy wind rule: gust <16 -> higher of sustained/gust, one number,
     no gust wording; gust >=16 -> sustained + gusts, but ONLY with a
     storm/front signal (Troy Dec 20: true gusts at his sheltered farm
-    come with a storm or front). Fair periods cap at 12 mph."""
+    come with a storm or front). Fair periods cap at 12 mph.
+    Dec 26, 2026 Troy: Christmas Day gusted 17 mph at the farm while
+    the forecast read light/4 mph. A station that is ACTUALLY gusting
+    (now, or >=15 mph in the last 18h) is the front signal made real:
+    scaling relaxes to storm levels and the first period never reads
+    far below what the farm is measuring right now."""
     def _p75(vals):
         vals = sorted(vals); return vals[min(len(vals) - 1, int(0.75 * len(vals)))]
+    windy_pattern = storm_signal or recent_gust >= 15 or farm_eff >= 10
     # Sheltered property: model 10m wind overstates farm wind.
     # Fair: hard scaling toward farm-observed levels (~5 mph tonight).
-    # Storm/front: relaxed, so a true gust can still reach wording.
+    # Storm/front (or proven gusty pattern): relaxed.
     model_sust = _p75([h["wind"] or 0 for h in hours])
     model_gust = _p75([h["gust"] or 0 for h in hours])
-    sust = model_sust * factor * (0.55 if storm_signal else 0.45)
-    gust = model_gust * factor * (0.6 if storm_signal else 0.35)
+    sust = model_sust * factor * (0.55 if windy_pattern else 0.45)
+    gust = model_gust * factor * (0.6 if windy_pattern else 0.35)
+    if first and farm_eff >= 6:
+        # Anchor to the station: gusting 11 now must not forecast 4.
+        gust = max(gust, farm_eff * 0.85)
+        sust = max(sust, farm_eff * 0.55)
     # Dec 21 11:14 AM Troy: "my wind forecast today is around 5 mph...
     # not completely calm". Daytime mixing at the farm runs ~5 mph on
     # a fair day (station SSW 2 gust 5, day max 5) even though the
@@ -306,18 +317,18 @@ def wind_phrase(hours, factor=1.0, storm_signal=False):
     # wording "Light and variable winds", never "Calm winds" (calm is
     # only for actual measured current conditions).
     is_day_period = sum(1 for h in hours if h.get("is_day")) >= len(hours) / 2
-    if not storm_signal and is_day_period and (model_sust >= 6 or model_gust >= 10):
+    if not storm_signal and is_day_period and (model_sust >= 4 or model_gust >= 8):
         sust = max(sust, 5.0)
     # direction from the hour of max sustained wind
     top = max(hours, key=lambda h: h["wind"] or 0)
     d = DIRS[int(((top["wdir"] or 0) + 22.5) // 45) % 8]
     if max(sust, gust) < 3:
         return "Light and variable winds."
-    if storm_signal and gust >= 16:
+    if gust >= 16 and (storm_signal or recent_gust >= 16):
         return "%s winds %d mph with gusts to %d mph." % (
             d.capitalize(), max(1, rhu(sust)), rhu(min(gust, 45)))
     shown = max(sust, gust)
-    if not storm_signal:
+    if not storm_signal and recent_gust < 16:
         shown = min(shown, 12)
     return "%s winds around %d mph." % (d.capitalize(), max(1, rhu(shown)))
 
@@ -354,6 +365,8 @@ def main():
     if obs_dt.tzinfo is None:
         obs_dt = obs_dt.replace(tzinfo=NY)
     bias = 0.0
+    bias_tau = 6.0
+    bias_lo, bias_hi = -3.0, 3.0
     if abs((now - obs_dt).total_seconds()) <= 3 * 3600:
         # Compare against the model hour CONTAINING the obs (floor), not
         # the nearest hour: at sunset the model drops ~5F in one hour, so
@@ -362,7 +375,21 @@ def main():
         # 52.1F -- the farm was tracking the model almost exactly).
         containing = [h for h in hours if h["dt"] <= obs_dt]
         near = containing[-1] if containing else hours[0]
-        bias = max(-3.0, min(3.0, farm_temp_f - near["temp"]))
+        raw_bias = farm_temp_f - near["temp"]
+        # Dec 26, 2026 Troy: farm already 27.5F at 3:12 AM while the
+        # forecast overnight low sat at 33F. On a clear, calm night the
+        # farm radiates colder than the model grid cell and STAYS
+        # colder -- that plunge is real, not sunset timing, so a
+        # negative bias then gets a wider clamp (-6F) and slower
+        # decay (tau 8h). Sunny-day warm bias likewise to +4F.
+        farm_rank_pre = CT_RANK.get(int(farm.get("conditionText", -1)))
+        farm_wind_pre = float(farm.get("windSpeed") or 0) * 0.621371
+        if raw_bias < 0 and farm_rank_pre is not None and farm_rank_pre <= 1 \
+                and farm_wind_pre <= 6 and not near["is_day"]:
+            bias_lo, bias_tau = -6.0, 8.0
+        elif raw_bias > 0 and farm_rank_pre == 0 and near["is_day"]:
+            bias_hi = 4.0
+        bias = max(bias_lo, min(bias_hi, raw_bias))
     # --- wind correction (farm sheltered vs model) ---
     # farm-data wind is metric-native km/h; convert to mph.
     farm_wind_mph = float(farm.get("windSpeed") or 0) * 0.621371
@@ -392,12 +419,20 @@ def main():
         # on a sunny day the warm bias IS partly the sunny warming,
         # so they must not stack to +5.5F; likewise a cold bias on a
         # cloudy day must not plunge (Dec 20 32F lesson).
-        total = bias * math.exp(-lead_h / 6.0) + sky_temp_adj(
+        total = bias * math.exp(-lead_h / bias_tau) + sky_temp_adj(
             x.get("cover"), x.get("pop"), x["dt"].hour, x.get("is_day"))
-        return x["temp"] + max(-3.5, min(3.5, total))
+        # Cap follows the bias regime: clear/calm-night plunge to -6F,
+        # sunny warm bias to +4F, otherwise the Dec 20 +/-3.5F guard.
+        return x["temp"] + max(min(-3.5, bias_lo), min(max(3.5, bias_hi), total))
 
     farm_dew_f = float(farm["dewPoint"]) * 9 / 5 + 32 if farm.get("dewPoint") is not None else None
     farm_rh = float(farm.get("humidity") or 0)
+    # Watcher station memory (Dec 26, 2026): what the farm ACTUALLY did
+    # recently -- max gust 18h, low/high 12h. Absent on old farm-data.
+    recent_gust = float(farm.get("recentGustMph") or 0)
+    recent_low = farm.get("recentLowF")
+    recent_high = farm.get("recentHighF")
+    farm_eff = max(farm_wind_mph, farm_gust_mph)
 
     def hours_between(start, end):
         return [h for h in hours if start <= h["dt"] < end] or \
@@ -456,13 +491,21 @@ def main():
             temp = rhu(max(corrected_temp(x) for x in ph))
             if idx == 0:
                 temp = max(temp, rhu(farm_temp_f))
+                if recent_high is not None:
+                    temp = max(temp, rhu(float(recent_high)))
             temp_txt = "High around %d." % temp
         else:
             temp = rhu(min(corrected_temp(x) for x in ph))
-            if idx == 0 and farm_dew_f is not None and farm_rh >= 90:
-                # Saturated clear/calm night: low stalls near dewpoint.
-                temp = max(temp, rhu(farm_dew_f - 2))
+            if idx == 0:
+                if farm_dew_f is not None and farm_rh >= 90:
+                    # Saturated clear/calm night: low stalls near dewpoint.
+                    temp = max(temp, rhu(farm_dew_f - 2))
+                # Dec 26, 2026: forecast low must NEVER sit above what
+                # the station already reached tonight (33F forecast
+                # vs 27.5F actual at 3:12 AM).
                 temp = min(temp, rhu(farm_temp_f))
+                if recent_low is not None:
+                    temp = min(temp, rhu(float(recent_low)))
             temp_txt = "Low around %d." % temp
         sky_txt = word + ((" " if extra.startswith("early") else ", ") + extra if extra else "") + "."
         codes = set(x["code"] for x in ph if x["code"] is not None)
@@ -471,7 +514,10 @@ def main():
             pop >= 50 or word in PRECIP_WORDS or bool(codes & THUNDER)
             or (idx <= 1 and trend == "falling" and pop >= 30))
         parts = [sky_txt, temp_txt,
-                 wind_phrase(ph, wind_factor_for(start, end), storm_signal)]
+                 wind_phrase(ph, wind_factor_for(start, end), storm_signal,
+                             farm_eff=farm_eff if idx == 0 else 0.0,
+                             recent_gust=recent_gust if idx <= 1 else 0.0,
+                             first=(idx == 0))]
         if pop >= 20 and word not in ("Thunderstorm",):
             kind = ("thunderstorms" if codes & THUNDER else
                     "snow" if codes & SNOW else "rain")
@@ -527,8 +573,16 @@ def main():
             # Today is mostly observed by evening; a current-hour bias
             # must not drag today's high down (Sun 49F at 10:32 PM).
             high = max(high, farm_temp_f, D["temperature_2m_max"][i] or 0)
+            if recent_high is not None:
+                high = max(high, float(recent_high))
             if farm_dew_f is not None and farm_rh >= 90 and now.hour >= 17:
                 low = max(low, farm_dew_f - 2)
+            if now.hour >= 17:
+                # Tonight's low never above the temp already reached
+                # this evening (Dec 26, 2026 rule).
+                low = min(low, farm_temp_f)
+                if recent_low is not None:
+                    low = min(low, float(recent_low))
         days.append({
             "date": D["time"][i],
             "dayName": date.strftime("%A"), "dayShortName": date.strftime("%a"),
@@ -549,6 +603,9 @@ def main():
         "windRatio": round(wind_ratio, 2),
         "farmWindMph": rhu(farm_wind_mph),
         "farmGustMph": rhu(farm_gust_mph),
+        "recentGustMph": rhu(recent_gust),
+        "recentLowF": (rhu(float(recent_low)) if recent_low is not None else None),
+        "recentHighF": (rhu(float(recent_high)) if recent_high is not None else None),
         "farmTempF": rhu(farm_temp_f),
         "farmSkyConditionText": farm.get("conditionText"),
         "pressureTrend": trend or None,

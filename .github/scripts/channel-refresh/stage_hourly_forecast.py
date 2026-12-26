@@ -322,6 +322,10 @@ def build(data, now, farm=None):
     # actual farm sky for the first hours. Station alone cannot
     # forecast; it corrects the guidance to his property.
     bias = 0.0
+    bias_tau = 6.0
+    bias_lo, bias_hi = -3.0, 3.0
+    farm_temp_f = None
+    recent_gust = 0.0
     wind_ratio = 1.0
     farm_eff_mph = None
     farm_rank = None
@@ -340,8 +344,23 @@ def build(data, now, farm=None):
                           if datetime.datetime.fromisoformat(times[j]) <= obs_naive],
                          default=start_idx)
                 farm_temp_f = float(farm["temperature"]) * 9 / 5 + 32
+                recent_gust = float(farm.get("recentGustMph") or 0)
                 if cols["temperature_2m"][oi] is not None:
-                    bias = max(-3.0, min(3.0, farm_temp_f - float(cols["temperature_2m"][oi])))
+                    raw_bias = farm_temp_f - float(cols["temperature_2m"][oi])
+                    # Dec 26, 2026 Troy: farm 27.5F at 3:12 AM vs
+                    # hourly 33F. Clear/calm-night radiational plunge
+                    # is real and persistent: wider clamp (-6F),
+                    # slower decay. Sunny warm bias to +4F.
+                    obs_hour = obs_naive.hour
+                    farm_wind_pre = float(farm.get("windSpeed") or 0) * 0.621371
+                    if raw_bias < 0 and farm_rank is not None \
+                            and farm_rank <= 1 and farm_wind_pre <= 6 \
+                            and (obs_hour >= 18 or obs_hour < 7):
+                        bias_lo, bias_tau = -6.0, 8.0
+                    elif raw_bias > 0 and farm_rank == 0 \
+                            and 7 <= obs_hour < 18:
+                        bias_hi = 4.0
+                    bias = max(bias_lo, min(bias_hi, raw_bias))
                 farm_eff = max(float(farm.get("windSpeed") or 0),
                                float(farm.get("windGust") or 0)) * 0.621371
                 farm_eff_mph = farm_eff
@@ -357,7 +376,7 @@ def build(data, now, farm=None):
         # Dec 20 11:30 PM calibration, same as Farm Forecast: evening
         # radiational-drop bias decays exponentially (tau 6h), never
         # full strength for 6 hours -- that plunged tonight to 33F.
-        return bias * math.exp(-max(0, hours_ahead) / 6.0)
+        return bias * math.exp(-max(0, hours_ahead) / bias_tau)
 
     def wind_factor_for(hours_ahead):
         if hours_ahead <= 12: return wind_ratio
@@ -379,12 +398,26 @@ def build(data, now, farm=None):
         # two never stack into an overshoot/plunge. is_day from
         # sunrise/sunset is resolved below; hour window here is the
         # solar gate (adj is zero outside 7 AM-6 PM anyway).
-        b = max(-3.5, min(3.5, bias_for(ahead) + sky_temp_adj(
-            cols["cloud_cover"][i], cols["precipitation_probability"][i],
-            ht.hour, 7 <= ht.hour < 18)))
+        b = max(min(-3.5, bias_lo), min(max(3.5, bias_hi),
+                bias_for(ahead) + sky_temp_adj(
+                    cols["cloud_cover"][i],
+                    cols["precipitation_probability"][i],
+                    ht.hour, 7 <= ht.hour < 18)))
         temp_f = rhu(float(temp) + b)
         feels = cols["apparent_temperature"][i]
         feels_f = (rhu(float(feels) + b) if feels is not None else temp_f)
+        # Dec 26, 2026: first hours anchored to the station itself --
+        # hour 0 IS the farm temp, then blend back to the corrected
+        # model curve along the model's own trend. The forecast must
+        # start from what's actually happening at the farm.
+        if farm_temp_f is not None and ahead <= 3 \
+                and cols["temperature_2m"][start_idx] is not None:
+            w = (1.0, 0.6, 0.35, 0.18)[ahead]
+            target = farm_temp_f + (float(temp)
+                                    - float(cols["temperature_2m"][start_idx]))
+            anchored = rhu(w * target + (1 - w) * temp_f)
+            feels_f += anchored - temp_f
+            temp_f = anchored
         dew = cols["dew_point_2m"][i]
         dew_f = (rhu(float(dew)) if dew is not None else None)
         rh = cols["relative_humidity_2m"][i]
@@ -401,19 +434,26 @@ def build(data, now, farm=None):
                  or (code_int in PRECIP_CODES and (pop_val or 0) >= 40)
                  or (ahead <= 6 and trend == "falling" and (pop_val or 0) >= 30))
         factor = wind_factor_for(ahead)
-        sust = float(cols["wind_speed_10m"][i] or 0) * factor * (0.55 if storm else 0.45)
-        gust = float(cols["wind_gusts_10m"][i] or 0) * factor * (0.6 if storm else 0.35)
+        # Dec 26, 2026 Troy: Christmas gusted 17 mph at the farm while
+        # hourly read 3-4/Light. Station actually gusting (now or
+        # >=15 mph last 18h) = frontal/windy pattern proven: relax
+        # shelter scaling, anchor first hours to measured wind.
+        windy = storm or recent_gust >= 15 or (farm_eff_mph or 0) >= 10
+        sust = float(cols["wind_speed_10m"][i] or 0) * factor * (0.55 if windy else 0.45)
+        gust = float(cols["wind_gusts_10m"][i] or 0) * factor * (0.6 if windy else 0.35)
         shown = max(sust, gust)
+        if farm_eff_mph and farm_eff_mph >= 6 and ahead <= 6:
+            shown = max(shown, farm_eff_mph * 0.85 * math.exp(-ahead / 6.0))
         # Dec 21 11:14 AM Troy: today wind "around 5 mph...not
         # completely calm" (station SSW 2 gust 5). Daytime floor ~5
         # when model wind supports it; night keeps calm rule below.
         model_sust = float(cols["wind_speed_10m"][i] or 0)
         model_gust = float(cols["wind_gusts_10m"][i] or 0)
         daytime_floor = (not storm and 8 <= ht.hour < 17
-                         and (model_sust >= 6 or model_gust >= 10))
+                         and (model_sust >= 4 or model_gust >= 8))
         if daytime_floor:
             shown = max(shown, 5.0)
-        shown = min(shown, 35 if storm else 12)
+        shown = min(shown, 35 if storm else (20 if recent_gust >= 16 else 12))
         speed_mph = rhu(shown)
         # Troy Dec 20 11:37/11:38 PM: light/variable corrected wind
         # anchored by a calm farm reading reads no direction + speed.
