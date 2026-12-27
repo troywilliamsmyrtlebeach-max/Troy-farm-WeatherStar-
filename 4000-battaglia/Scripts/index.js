@@ -622,6 +622,11 @@ var LoadTwcData = function (Url, AutoRefresh)
 
             default:
                 iframeTwc.off("load");
+                if (/[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-27: no mouse arrow on stream
+                {
+                    $("body").addClass("HideCursor");
+                    try { $(iframeTwc[0].contentWindow.document).find("body").addClass("HideCursor"); } catch (e) {}
+                }
                 FullScreenResize(AutoRefresh);
 
                 if (radScrollText.is(":checked") == true)
@@ -917,8 +922,16 @@ var UpdateFullScreenNavigate = function ()
     //    //divTwcLeft.fadeIn();
     //}
     //$("body").css("cursor", "");
-    $("body").removeClass("HideCursor");
-    $(iframeTwc[0].contentWindow.document).find("body").removeClass("HideCursor");
+    if (!/[?&]kiosk=true/.test(window.location.search)) // TROY-FARM 2026-12-27: kiosk/stream cursor always hidden
+    {
+        $("body").removeClass("HideCursor");
+        $(iframeTwc[0].contentWindow.document).find("body").removeClass("HideCursor");
+    }
+    else
+    {
+        $("body").addClass("HideCursor");
+        try { $(iframeTwc[0].contentWindow.document).find("body").addClass("HideCursor"); } catch (e) {}
+    }
     divTwcLeft.fadeIn2();
     divTwcRight.fadeIn2();
     divTwcBottom.fadeIn2();
