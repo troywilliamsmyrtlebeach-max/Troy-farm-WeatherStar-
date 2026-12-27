@@ -1058,7 +1058,10 @@
             {
                 // TROY 2026-12-19: upscale small regional-set hero icon
                 // to its hero box width (max_width only scales down).
+                // TROY 2026-12-26: contain within 84x72 unified box.
                 scale = options.target_width / hdr.width;
+                if (options.max_height && hdr.height)
+                    scale = Math.min(scale, options.max_height / hdr.height);
             }
             else if (options.max_width && hdr && hdr.width > options.max_width)
             {

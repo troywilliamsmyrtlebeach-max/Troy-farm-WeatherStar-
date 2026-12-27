@@ -7795,8 +7795,8 @@ var PopulateCurrentConditions = function (WeatherParameters)
         var _heroBase = (WeatherCurrentConditions.Icon || "").split("/").pop().toLowerCase();
         var _isMoonStars = (_heroBase === "clear.gif" || _heroBase === "clear-1992.gif");
         var _isNightMoon = !_isMoonStars && (_heroBase.indexOf("partly-clear") >= 0 || _heroBase.indexOf("mostly-clear") >= 0 || _heroBase.indexOf("partly-cloudy-night") >= 0);
-        var _heroW = 110; // TROY 2026-12-26: hero = Extended icon size 110x72
-        var _heroX = 145;
+        var _heroW = 84; // TROY 2026-12-26: ALL sky icons unified 84x72 (Daypart size)
+        var _heroX = 158; // center 84px box on x=200
         var _heroY = 182;
         window._HeroIconX = _heroX;
         window._HeroIconY = _heroY;
@@ -7808,6 +7808,7 @@ var PopulateCurrentConditions = function (WeatherParameters)
             x: _heroX,
             y: _heroY,
             max_width: _heroW,
+            max_height: 72,
             target_width: _heroW,
         });
         window._HeroGifIcon = gifIcon;
@@ -8293,13 +8294,13 @@ var PopulateExtendedForecast = function (WeatherParameters, ScreenIndex)
                     // and not hiding the icon. Day name baseline is
                     // y135, % occupies 140-170, icon 172-244,
                     // Conditions1 baseline y270 -- no overlaps.
-                    img.style.cssText = "position:absolute;left:" + (_eX - 55) + "px;top:172px;width:110px;height:72px;object-fit:contain;pointer-events:none;";
+                    img.style.cssText = "position:absolute;left:" + (_eX - 42) + "px;top:172px;width:84px;height:72px;object-fit:contain;pointer-events:none;";
                     _eDiv.appendChild(img);
                     if (this.RainPct)
                     {
                         var pct = document.createElement("div");
                         pct.textContent = this.RainPct;
-                        pct.style.cssText = "position:absolute;left:" + (_eX - 55) + "px;top:140px;width:110px;height:30px;line-height:30px;text-align:center;font-family:'Star4000';font-size:30px;color:#FFFF00;text-shadow:2px 2px 0 #000000,-1px -1px 0 #000000,1px -1px 0 #000000,-1px 1px 0 #000000;pointer-events:none;";
+                        pct.style.cssText = "position:absolute;left:" + (_eX - 42) + "px;top:140px;width:84px;height:30px;line-height:30px;text-align:center;font-family:'Star4000';font-size:30px;color:#FFFF00;text-shadow:2px 2px 0 #000000,-1px -1px 0 #000000,1px -1px 0 #000000,-1px 1px 0 #000000;pointer-events:none;";
                         _eDiv.appendChild(pct);
                     }
                     _eX += 194;
@@ -11732,10 +11733,10 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                 continue;
             }
             if (_hImg.getAttribute("src") !== _url) _hImg.src = _url;
-            _hImg.style.width = "54px"; // TROY 2026-12-26 11:25PM: Hourly icons smaller
-            _hImg.style.height = "42px";
+            _hImg.style.width = "84px"; // TROY 2026-12-26: unified 84x72 all pages
+            _hImg.style.height = "72px";
             _hImg.style.objectFit = "contain";
-            _hImg.style.transform = "translate(-50%," + (_top + 20) + "px) translateY(-50%)";
+            _hImg.style.transform = "translate(-50%," + (_top + 36) + "px) translateY(-50%)";
             if (_hImg.style.display !== "block") _hImg.style.display = "block";
         }
         for (var _hx = _rows.length; _hx < _hDiv.children.length; _hx++)
