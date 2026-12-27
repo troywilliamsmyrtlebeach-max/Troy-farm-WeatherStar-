@@ -7817,9 +7817,14 @@ var PopulateCurrentConditions = function (WeatherParameters)
         var _heroBase = (WeatherCurrentConditions.Icon || "").split("/").pop().toLowerCase();
         var _isMoonStars = (_heroBase === "clear.gif" || _heroBase === "clear-1992.gif");
         var _isNightMoon = !_isMoonStars && (_heroBase.indexOf("partly-clear") >= 0 || _heroBase.indexOf("mostly-clear") >= 0 || _heroBase.indexOf("partly-cloudy-night") >= 0);
-        var _heroW = 84; // TROY 2026-12-26 11:37PM: Current=Daypart=Extended 84x72, Hourly 54x42 smaller
-        var _heroX = 158; // center 84px on x=200
-        var _heroY = 182;
+        // TROY 2026-12-27: Current hero back to old screenshot size
+        // (Cloudy 118x84, Fair 130x86, Sunny 112x108) = contain
+        // 130x108. Daypart/Extended stay 84x72, Hourly 54x42.
+        // Clear night keeps old smaller crescent+stars at 84x72.
+        var _heroW = _isMoonStars ? 84 : 130;
+        var _heroH = _isMoonStars ? 72 : 108;
+        var _heroX = _isMoonStars ? 158 : 135; // center on x=200
+        var _heroY = _isMoonStars ? 182 : 178;
         window._HeroIconX = _heroX;
         window._HeroIconY = _heroY;
         var gifIcon = new SuperGif({
@@ -7830,7 +7835,7 @@ var PopulateCurrentConditions = function (WeatherParameters)
             x: _heroX,
             y: _heroY,
             max_width: _heroW,
-            max_height: 72,
+            max_height: _heroH,
             target_width: _heroW,
         });
         window._HeroGifIcon = gifIcon;
