@@ -16913,6 +16913,13 @@ var UpdateWeatherCanvas = function (WeatherParameters, Canvas)
         OkToDrawNoaaImage = false;
     }
 
+    if (Canvas[0] == canvasTravelForecast[0])
+    {
+        // TROY-FARM (2026-12-27): no NOAA emblem on Travel Forecast —
+        // Troy said it blocks words there. Emblem stays on other pages.
+        OkToDrawNoaaImage = false;
+    }
+
     if (Canvas[0] == canvasRegionalForecast1[0])
     {
         // TROY-FARM: NOAA emblem stays on every screen.
