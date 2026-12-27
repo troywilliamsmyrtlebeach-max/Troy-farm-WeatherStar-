@@ -13607,21 +13607,18 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         DrawTitleText(context, "Latest", "Observations");
 
-        // TROY-FARM (2026-12-27 1:10 AM EST, Troy's ask): temp, sky
-        // condition, and wind big white bold like the town names,
-        // keeping the good spacing — same bold 22pt Star4000, pure
-        // white, 1px outline as the names. Weather x 374 -> 370 and
-        // wind x 514 -> 510 so bold text keeps clear gaps and the
-        // longest wind ("NNW 12") stays inside the panel.
+        // TROY-FARM (2026-12-27 5:01 PM EST, Troy's ask): back like
+        // it was — plain (not bold/bright) temp, sky, wind; spacing
+        // columns kept. Bright bold white blinded him.
         var _loBold = function (text, x, y)
         {
             context.textAlign = "start";
-            context.font = "bold 22pt 'Star4000'";
+            context.font = "22pt 'Star4000'";
             context.shadowColor = "#000000";
             context.shadowOffsetX = 2;
             context.shadowOffsetY = 2;
             context.strokeStyle = "#000000";
-            context.lineWidth = 1;
+            context.lineWidth = 2;
             context.strokeText(text, x, y);
             context.fillStyle = "#FFFFFF";
             context.fillText(text, x, y);
@@ -13681,12 +13678,12 @@ var PopulateRegionalObservations = function (WeatherParameters)
             // ends ~499, clear of wind at 514.
             var _loName = WeatherCurrentCondition.StationName;
             context.textAlign = "start";
-            context.font = "bold 22pt 'Star4000'";
+            context.font = "19pt 'Star4000'"; // TROY 2026-12-27: back like it was, plain
             context.shadowColor = "#000000";
             context.shadowOffsetX = 2;
             context.shadowOffsetY = 2;
             context.strokeStyle = "#000000";
-            context.lineWidth = 1;
+            context.lineWidth = 2;
             context.strokeText(_loName, 58, y);
             context.fillStyle = "#FFFFFF";
             context.fillText(_loName, 58, y);
@@ -17412,24 +17409,22 @@ var DrawCurrentConditions = function (WeatherParameters, context)
     // leak lower case. The Title frame is re-fitted after the
     // transform because capitals are wider.
     text = String(text).toUpperCase();
-    // TROY-FARM (2026-12-27 1:23 AM EST, Troy's ask): bottom ticker
-    // whiter and bolder — bold Star4000, pure white, thinner 1px
-    // outline (stock DrawText 2px stroke grayed it). 4s pace above
-    // unchanged. Fit guard shrinks any frame that would run past
-    // the right edge so bold text never cuts off.
+    // TROY-FARM (2026-12-27 5:01 PM EST, Troy's ask): bottom ticker
+    // back like it was — plain Star4000, stock 2px outline; bold
+    // bright white blinded him. 4s pace unchanged.
     size = "24pt";
-    context.font = "bold " + size + " '" + font + "'";
+    context.font = size + " '" + font + "'";
     while (context.measureText(text).width > (640 - x - 5) && parseInt(size, 10) > 12)
     {
         size = (parseInt(size, 10) - 2) + "pt";
-        context.font = "bold " + size + " '" + font + "'";
+        context.font = size + " '" + font + "'";
     }
     context.textAlign = "start";
     context.shadowColor = "#000000";
     context.shadowOffsetX = shadow;
     context.shadowOffsetY = shadow;
     context.strokeStyle = "#000000";
-    context.lineWidth = 1;
+    context.lineWidth = 2;
     context.strokeText(text, x, y);
     context.fillStyle = "#FFFFFF";
     context.fillText(text, x, y);
