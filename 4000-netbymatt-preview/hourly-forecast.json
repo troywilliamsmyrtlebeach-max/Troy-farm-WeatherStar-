@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T12:13:47-05:00",
-  "updateTime": "2026-12-27T17:13:47.473542+00:00",
+  "generatedAt": "2026-12-27T12:24:13-05:00",
+  "updateTime": "2026-12-27T17:24:14.497438+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
   "biasF": 3.0,
   "windRatio": 0.4,
@@ -11,8 +11,8 @@
     {
       "hourLabel": "12 PM",
       "weekday": "Sun",
-      "tempF": 54,
-      "feelsLikeF": 48,
+      "tempF": 55,
+      "feelsLikeF": 49,
       "dewpointF": 37,
       "relativeHumidity": 63,
       "shortForecast": "Mostly Cloudy",
