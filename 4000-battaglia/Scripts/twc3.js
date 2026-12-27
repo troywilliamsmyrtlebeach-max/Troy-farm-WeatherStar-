@@ -13582,13 +13582,13 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         if (_Units == Units.English)
         {
-            DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 295, 105, String.fromCharCode(176) + "F", 2);
+            DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 318, 105, String.fromCharCode(176) + "F", 2);
         }
         else if (_Units == Units.Metric)
         {
-            DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 295, 105, String.fromCharCode(176) + "C", 2);
+            DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 318, 105, String.fromCharCode(176) + "C", 2);
         }
-        DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 345, 105, "WEATHER", 2);
+        DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 355, 105, "WEATHER", 2);
         DrawText(context, "Star4000 Small", "24pt", "#FFFFFF", 495, 105, "WIND", 2);
 
         var y = 140;
@@ -13615,20 +13615,33 @@ var PopulateRegionalObservations = function (WeatherParameters)
                     break;
             }
 
-            // TROY-FARM (2026-11-16, corrected ~00:59 EST, sizing fixed
-            // ~01:15 EST): every row label draws at the same 19pt in
-            // Star4000 — one size for all seven rows, no per-row shrink,
-            // no truncation, full "North Myrtle Beach". The name column
-            // runs x 65 to the temperature column at ~295 (230px), and
-            // canvas pixels are points x 4/3: "North Myrtle Beach"
-            // measures 273.7px at 24pt, so it cannot fit at 24pt — at
-            // 19pt it measures 216.6px and clears the temperature with
-            // ~13px to spare. (The earlier 205px figure was points, not
-            // canvas pixels.) Temperatures, conditions and wind stay 24pt.
+            // TROY-FARM (2026-12-26 ~11:46 PM EST, Troy's ask): town
+            // names bigger, whiter, bolder like netbymatt/original —
+            // bold 22pt Star4000 (was plain 19pt), pure white fill with
+            // a thinner 1px outline so the white reads brighter (the
+            // stock DrawText 2px black stroke grayed the thin 19pt).
+            // One size for all rows, no truncation: the longest name,
+            // "North Myrtle Beach", measures 250.8px at bold 22pt, so
+            // from x=60 it ends ~311 and clears the temperature column
+            // (moved right to x=318 for 2-digit temps). Weather column
+            // moved 345 -> 355; worst 9-char condition ("L T'storm",
+            // 136.8px at 24pt) ends ~492, clear of wind at 495.
             var _loName = WeatherCurrentCondition.StationName;
-            DrawText(context, "Star4000", "19pt", "#FFFFFF", 65, y, _loName, 2);
-            //DrawText(context, "Star4000", "24pt", "#FFFFFF", 295, y, Temperature, 2);
-            DrawText(context, "Star4000", "24pt", "#FFFFFF", 345, y, WeatherCurrentCondition.ShortConditions.substr(0, 9), 2);
+            context.textAlign = "start";
+            context.font = "bold 22pt 'Star4000'";
+            context.shadowColor = "#000000";
+            context.shadowOffsetX = 2;
+            context.shadowOffsetY = 2;
+            context.strokeStyle = "#000000";
+            context.lineWidth = 1;
+            context.strokeText(_loName, 60, y);
+            context.fillStyle = "#FFFFFF";
+            context.fillText(_loName, 60, y);
+            context.fillStyle = "";
+            context.strokeStyle = "";
+            context.shadowOffsetX = 0;
+            context.shadowOffsetY = 0;
+            DrawText(context, "Star4000", "24pt", "#FFFFFF", 355, y, WeatherCurrentCondition.ShortConditions.substr(0, 9), 2);
 
             //DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + (Array(6 - WeatherCurrentCondition.WindDirection.length - WeatherCurrentCondition.WindSpeed.toString().length).join(" ")) + WeatherCurrentCondition.WindSpeed), 2);
             //if (WeatherCurrentCondition.WindSpeed > 0)
@@ -13645,7 +13658,7 @@ var PopulateRegionalObservations = function (WeatherParameters)
                 DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, "Calm", 2);
             }
 
-            var x = (325 - (Temperature.toString().length * 15));
+            var x = (348 - (Temperature.toString().length * 15));
             DrawText(context, "Star4000", "24pt", "#FFFFFF", x, y, Temperature, 2);
 
             y += 40;
