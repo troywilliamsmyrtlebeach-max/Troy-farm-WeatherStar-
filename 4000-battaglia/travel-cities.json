@@ -1,15 +1,15 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T13:58:03-05:00",
+  "generatedAt": "2026-12-27T14:33:36-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
       "name": "Atlanta",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,90/rain_showers,50?size=medium",
-      "shortForecast": "Rain Showers",
-      "highF": 45,
-      "lowF": 37,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,50?size=medium",
+      "shortForecast": "Chance Rain Showers",
+      "highF": 48,
+      "lowF": 36,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -108,14 +108,14 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
       "shortForecast": "Slight Chance Rain Showers",
       "highF": 78,
-      "lowF": 65,
+      "lowF": 61,
       "isDaytime": true,
       "dayName": "Sunday"
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Partly Sunny",
       "highF": 34,
       "lowF": 26,
       "isDaytime": true,
@@ -132,10 +132,10 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,20?size=medium",
-      "shortForecast": "Mostly Cloudy then Slight Chance Rain Showers",
-      "highF": 53,
-      "lowF": 45,
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
+      "highF": 51,
+      "lowF": 47,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -144,7 +144,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
       "shortForecast": "Slight Chance Rain Showers",
       "highF": 74,
-      "lowF": 53,
+      "lowF": 51,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -186,10 +186,10 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/bkn?size=medium",
-      "shortForecast": "Chance Light Rain then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 49,
-      "lowF": 42,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
     },
