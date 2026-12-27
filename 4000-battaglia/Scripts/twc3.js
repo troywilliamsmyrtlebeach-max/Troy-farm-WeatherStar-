@@ -6062,7 +6062,7 @@ if (!window._smoothScrollRaf)
                 if (!_tImg)
                 {
                     _tImg = document.createElement("img");
-                    _tImg.style.cssText = "position:absolute;left:330px;top:0px;width:47px;height:40px;object-fit:contain;pointer-events:none;will-change:transform;";
+                    _tImg.style.cssText = "position:absolute;left:322px;top:0px;width:64px;height:48px;object-fit:contain;pointer-events:none;will-change:transform;";
                     _tDiv.appendChild(_tImg);
                 }
                 // TROY 2026-12-24: hide offscreen travel icons so
@@ -7795,9 +7795,9 @@ var PopulateCurrentConditions = function (WeatherParameters)
         var _heroBase = (WeatherCurrentConditions.Icon || "").split("/").pop().toLowerCase();
         var _isMoonStars = (_heroBase === "clear.gif" || _heroBase === "clear-1992.gif");
         var _isNightMoon = !_isMoonStars && (_heroBase.indexOf("partly-clear") >= 0 || _heroBase.indexOf("mostly-clear") >= 0 || _heroBase.indexOf("partly-cloudy-night") >= 0);
-        var _heroW = _isMoonStars ? 100 : (_isNightMoon ? 140 : 126);
-        var _heroX = _isMoonStars ? 153 : (_isNightMoon ? 130 : 140);
-        var _heroY = _isMoonStars ? 188 : (_isNightMoon ? 170 : 175);
+        var _heroW = 110; // TROY 2026-12-26: hero = Extended icon size 110x72
+        var _heroX = 145;
+        var _heroY = 182;
         window._HeroIconX = _heroX;
         window._HeroIconY = _heroY;
         var gifIcon = new SuperGif({
@@ -11732,8 +11732,9 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                 continue;
             }
             if (_hImg.getAttribute("src") !== _url) _hImg.src = _url;
-            _hImg.style.width = (_url.indexOf("current-conditions/Clear.gif") >= 0) ? "60px" : "";
-            _hImg.style.height = (_url.indexOf("current-conditions/Clear.gif") >= 0) ? "auto" : "";
+            _hImg.style.width = "84px"; // TROY 2026-12-26: Hourly icons = Daypart size
+            _hImg.style.height = "72px";
+            _hImg.style.objectFit = "contain";
             _hImg.style.transform = "translate(-50%," + (_top + 20) + "px) translateY(-50%)";
             if (_hImg.style.display !== "block") _hImg.style.display = "block";
         }
@@ -14068,7 +14069,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                             // Conditions Icon
                             var Gif = new SuperGif({
                                 src: weatherTravelForecast.Icon,
-                                max_width: 42,
+                                max_width: 52,
                                 loop_delay: 100,
                                 auto_play: true,
                                 canvas: cnvRegionalMap[0],
@@ -14182,7 +14183,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                         // Conditions Icon
                         var Gif = new SuperGif({
                             src: GetWeatherRegionalIconFromIconLink(weatherCurrentConditions.Icon, undefined, undefined, IsNightTime),
-                            max_width: 42,
+                            max_width: 52,
                             loop_delay: 100,
                             auto_play: true,
                             canvas: cnvRegionalMap[0],
@@ -14736,7 +14737,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                         //// Conditions Icon
                         //var Gif = new SuperGif({
                         //    src: weatherTravelForecast.Icon,
-                        //    max_width: 42,
+                        //    max_width: 52,
                         //    loop_delay: 100,
                         //    auto_play: true,
                         //    canvas: cnvRegionalMap[0],
@@ -14848,7 +14849,7 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
                             //// Conditions Icon
                             //var Gif = new SuperGif({
                             //    src: GetWeatherRegionalIconFromIconLink(weatherCurrentConditions.Icon),
-                            //    max_width: 42,
+                            //    max_width: 52,
                             //    loop_delay: 100,
                             //    auto_play: true,
                             //    canvas: cnvRegionalMap[0],
