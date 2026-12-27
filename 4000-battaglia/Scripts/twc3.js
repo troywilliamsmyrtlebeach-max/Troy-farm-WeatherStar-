@@ -13602,6 +13602,30 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         DrawTitleText(context, "Latest", "Observations");
 
+        // TROY-FARM (2026-12-27 1:10 AM EST, Troy's ask): temp, sky
+        // condition, and wind big white bold like the town names,
+        // keeping the good spacing — same bold 22pt Star4000, pure
+        // white, 1px outline as the names. Weather x 374 -> 370 and
+        // wind x 514 -> 510 so bold text keeps clear gaps and the
+        // longest wind ("NNW 12") stays inside the panel.
+        var _loBold = function (text, x, y)
+        {
+            context.textAlign = "start";
+            context.font = "bold 22pt 'Star4000'";
+            context.shadowColor = "#000000";
+            context.shadowOffsetX = 2;
+            context.shadowOffsetY = 2;
+            context.strokeStyle = "#000000";
+            context.lineWidth = 1;
+            context.strokeText(text, x, y);
+            context.fillStyle = "#FFFFFF";
+            context.fillText(text, x, y);
+            context.fillStyle = "";
+            context.strokeStyle = "";
+            context.shadowOffsetX = 0;
+            context.shadowOffsetY = 0;
+        };
+
         if (_Units == Units.English)
         {
             DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 326, 105, String.fromCharCode(176) + "F", 2);
@@ -13610,8 +13634,8 @@ var PopulateRegionalObservations = function (WeatherParameters)
         {
             DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 326, 105, String.fromCharCode(176) + "C", 2);
         }
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 374, 105, "WEATHER", 2);
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 514, 105, "WIND", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 370, 105, "WEATHER", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 510, 105, "WIND", 2);
 
         var y = 139;
 
@@ -13665,25 +13689,25 @@ var PopulateRegionalObservations = function (WeatherParameters)
             context.strokeStyle = "";
             context.shadowOffsetX = 0;
             context.shadowOffsetY = 0;
-            DrawText(context, "Star4000", "22pt", "#FFFFFF", 374, y, WeatherCurrentCondition.ShortConditions.substr(0, 9), 2);
+            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 370, y);
 
             //DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + (Array(6 - WeatherCurrentCondition.WindDirection.length - WeatherCurrentCondition.WindSpeed.toString().length).join(" ")) + WeatherCurrentCondition.WindSpeed), 2);
             //if (WeatherCurrentCondition.WindSpeed > 0)
             if (WindSpeed > 0 && WeatherCurrentCondition.WindDirection !== undefined)
             {
-                DrawText(context, "Star4000", "22pt", "#FFFFFF", 514, y, WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 2);
+                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 510, y);
             }
             else if (WindSpeed == "NA")
             {
-                DrawText(context, "Star4000", "22pt", "#FFFFFF", 514, y, "NA", 2);
+                _loBold("NA", 510, y);
             }
             else
             {
-                DrawText(context, "Star4000", "22pt", "#FFFFFF", 514, y, "Calm", 2);
+                _loBold("Calm", 510, y);
             }
 
             var x = (354 - (Temperature.toString().length * 14));
-            DrawText(context, "Star4000", "22pt", "#FFFFFF", x, y, Temperature, 2);
+            _loBold(Temperature.toString(), x, y);
 
             y += 41;
         });
