@@ -11732,8 +11732,8 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                 continue;
             }
             if (_hImg.getAttribute("src") !== _url) _hImg.src = _url;
-            _hImg.style.width = "84px"; // TROY 2026-12-26: Hourly icons = Daypart size
-            _hImg.style.height = "72px";
+            _hImg.style.width = "54px"; // TROY 2026-12-26 11:25PM: Hourly icons smaller
+            _hImg.style.height = "42px";
             _hImg.style.objectFit = "contain";
             _hImg.style.transform = "translate(-50%," + (_top + 20) + "px) translateY(-50%)";
             if (_hImg.style.display !== "block") _hImg.style.display = "block";
