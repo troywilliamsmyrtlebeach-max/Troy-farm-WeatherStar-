@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T13:01:39-05:00",
+  "generatedAt": "2026-12-27T13:07:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -68,6 +68,15 @@
       "dayName": "Sunday"
     },
     {
+      "name": "Hartford",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
+      "highF": 47,
+      "lowF": 34,
+      "isDaytime": true,
+      "dayName": "Sunday"
+    },
+    {
       "name": "Houston",
       "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
       "shortForecast": "Sunny",
@@ -96,8 +105,8 @@
     },
     {
       "name": "Miami",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct/rain_showers,20?size=medium",
-      "shortForecast": "Mostly Sunny then Slight Chance Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
+      "shortForecast": "Slight Chance Rain Showers",
       "highF": 78,
       "lowF": 65,
       "isDaytime": true,
@@ -152,7 +161,7 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 47,
+      "highF": 48,
       "lowF": 34,
       "isDaytime": true,
       "dayName": "Sunday"
