@@ -1230,7 +1230,10 @@ var GetWeatherRegionalIconFromIconLink = function (WeatherIconLink, WeatherCondi
         case "cc_clear0.gif":
         case "clear.gif":
         case "clear-1992.gif":
-            Icon = "Clear-1992.gif";
+            // TROY 2026-12-26: Clear back to original smaller
+            // black/white crescent moon with stars (Dec 18 look),
+            // not the big moon / yellow crescent.
+            Icon = "../current-conditions/Clear.gif";
             break;
 
         case "cc_mostlycloudy1.gif":
