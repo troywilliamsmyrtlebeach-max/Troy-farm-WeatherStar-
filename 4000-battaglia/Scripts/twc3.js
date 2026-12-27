@@ -12850,9 +12850,9 @@ var PopulateTravelCities = function (WeatherParameters)
             // TROY 2026-12-26 HD: strip bitmap 1.5x, CSS size
             // unchanged so layout/.height() math stays 640-space.
             cnvTravelCitiesScroll.attr("width", "960");
-            cnvTravelCitiesScroll.attr("height", "2592");
+            cnvTravelCitiesScroll.attr("height", "2160");
             cnvTravelCitiesScroll.css("width", "640px");
-            cnvTravelCitiesScroll.css("height", "1728px");
+            cnvTravelCitiesScroll.css("height", "1440px");
             cnvTravelCitiesScroll[0].RelatedCanvas = canvasTravelForecast[0];
             //cnvTravelCitiesScroll.css("background",  "repeating-linear-gradient(#4040ff, #202080, #202080, #4040ff 20%)");
         }
@@ -12860,11 +12860,11 @@ var PopulateTravelCities = function (WeatherParameters)
         context = cnvTravelCitiesScroll[0].getContext("2d", { willReadFrequently: true });
         context.scale(1.5, 1.5); // HD strip, 640-space coords
 
-        DrawBox(context, "rgb(35, 50, 112)", 0, 0, 640, 1728);
+        DrawBox(context, "rgb(35, 50, 112)", 0, 0, 640, 1440);
 
         // Netbymatt original travel-lines background: repeating
         // 338px gradient, same stops as its Hourly Forecast.
-        for (var Index = 0; Index * 338 < 1728; Index++)
+        for (var Index = 0; Index * 338 < 1440; Index++)
         {
             var y = Index * 338;
             var _tGrad = context.createLinearGradient(0, y, 0, y + 338);
@@ -12873,7 +12873,7 @@ var PopulateTravelCities = function (WeatherParameters)
             _tGrad.addColorStop(202 / 338, "#102080");
             _tGrad.addColorStop(1, "#001040");
             context.fillStyle = _tGrad;
-            context.fillRect(0, y, 640, Math.min(338, 1728 - y));
+            context.fillRect(0, y, 640, Math.min(338, 1440 - y));
         }
 
         var y = 43;
@@ -12886,7 +12886,7 @@ var PopulateTravelCities = function (WeatherParameters)
             var TravelCity = this;
             var WeatherTravelForecast = TravelCity.WeatherTravelForecast;
             
-            DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 80, y, TravelCity.Name, 2);
+            DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 80, y, TravelCity.Name, 2); // TROY 2026-12-27 Travel up close: scaled down
 
             if (WeatherTravelForecast && WeatherTravelForecast.Icon != "../4000-netbymatt-preview/images/icons/regional-maps/")
             {
@@ -12908,13 +12908,13 @@ var PopulateTravelCities = function (WeatherParameters)
 
                 //DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 460, y, WeatherTravelForecast.MinimumTemperature, 2);
                 //var MinimumTemperature = WeatherTravelForecast.MinimumTemperature.toString();
-                DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 480, y, MinimumTemperature, 2, "center");
+                DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 480, y, MinimumTemperature, 2, "center");
 
                 //DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 520, y, WeatherTravelForecast.MaximumTemperature, 2);
                 //var MaximumTemperature = WeatherTravelForecast.MaximumTemperature.toString();
-                DrawText(context, "Star4000 Large", "24pt", "#FFFF00", 540, y, MaximumTemperature, 2, "center");
+                DrawText(context, "Star4000 Large", "20pt", "#FFFF00", 540, y, MaximumTemperature, 2, "center");
 
-                _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 28, icon: WeatherTravelForecast.Icon });
+                _TravelIconMotion.push({ kind: _StillIconKindFromIconUrl(WeatherTravelForecast.Icon), y: y - 24, icon: WeatherTravelForecast.Icon });
                 if (_DontLoadGifs == true)
                 {
                     Counter++;
@@ -12944,7 +12944,7 @@ var PopulateTravelCities = function (WeatherParameters)
                 };
             }
 
-            y += 72;
+            y += 60;
         });
     };
     ShowTravelCitiesScroll();
@@ -14185,6 +14185,15 @@ var ShowRegionalMap = function (WeatherParameters, TomorrowForecast1, TomorrowFo
 
                 UpdateWeatherCanvas(WeatherParameters, canvasRegionalMap);
             };
+            // TROY 2026-12-27: Forecast for Sunday blank blue after reload
+            // (city fetches failed/empty, title only). Retry instead of
+            // marking Loaded with no cities.
+            if (!RegionalForecastCities || RegionalForecastCities.length === 0)
+            {
+                WeatherParameters.Progress.TomorrowsRegionalMap = LoadStatuses.Loading;
+                window.setTimeout(function () { ShowRegionalMap(WeatherParameters, TomorrowForecast1, TomorrowForecast2); }, 30000);
+                return;
+            }
             BackGroundImage.src = "images/BackGround5_1.png";
             //BackGroundImage.src = "images/BackGround5_" + _Themes.toString() + ".png";
         }
