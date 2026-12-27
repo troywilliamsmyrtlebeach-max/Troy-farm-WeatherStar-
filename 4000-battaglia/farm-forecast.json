@@ -2,28 +2,28 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-27T05:57:13.960192-05:00",
+ "generatedAt": "2026-12-27T06:36:42.670881-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": 2.1,
+ "biasF": 3.0,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 5,
  "recentLowF": 31,
- "recentHighF": 42,
- "farmTempF": 35,
- "farmSkyConditionText": 0,
+ "recentHighF": 39,
+ "farmTempF": 37,
+ "farmSkyConditionText": 1,
  "pressureTrend": "falling",
  "periods": [
   {
    "name": "Today",
-   "text": "Heavy Rain. High around 57. East winds around 6 mph. Chance of rain 90 percent. Farm pressure falling.",
+   "text": "Heavy Rain. High around 58. East winds around 5 mph. Chance of rain 90 percent. Farm pressure falling.",
    "sky": "Heavy Rain",
    "icon": "rain_showers",
-   "tempF": 57,
+   "tempF": 58,
    "isDay": true,
    "precipChance": 90,
-   "start": "2026-12-27T05:57:13.960192-05:00",
+   "start": "2026-12-27T06:36:42.670881-05:00",
    "end": "2026-12-27T18:00:00-05:00"
   },
   {
@@ -50,10 +50,10 @@
   },
   {
    "name": "Tomorrow Night",
-   "text": "Fair. Low around 38. West winds around 8 mph.",
+   "text": "Fair. Low around 37. West winds around 8 mph.",
    "sky": "Fair",
    "icon": "few",
-   "tempF": 38,
+   "tempF": 37,
    "isDay": false,
    "precipChance": 0,
    "start": "2026-12-28T18:00:00-05:00",
@@ -72,10 +72,10 @@
   },
   {
    "name": "Tuesday Night",
-   "text": "Fair. Low around 36. Northwest winds around 8 mph.",
-   "sky": "Fair",
-   "icon": "few",
-   "tempF": 36,
+   "text": "Partly Cloudy. Low around 35. Northwest winds around 8 mph.",
+   "sky": "Partly Cloudy",
+   "icon": "sct",
+   "tempF": 35,
    "isDay": false,
    "precipChance": 0,
    "start": "2026-12-29T18:00:00-05:00",
@@ -89,7 +89,7 @@
    "dayShortName": "Sun",
    "conditions": "Heavy Rain",
    "icon": "rain_showers",
-   "highF": 58,
+   "highF": 60,
    "lowF": 39,
    "precipChance": 90
   },
@@ -100,7 +100,7 @@
    "conditions": "Mostly Sunny",
    "icon": "few",
    "highF": 53,
-   "lowF": 38,
+   "lowF": 37,
    "precipChance": 0
   },
   {
@@ -110,7 +110,7 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 58,
-   "lowF": 36,
+   "lowF": 35,
    "precipChance": 0
   },
   {
@@ -119,18 +119,18 @@
    "dayShortName": "Wed",
    "conditions": "Variably Cloudy",
    "icon": "sct",
-   "highF": 54,
-   "lowF": 37,
+   "highF": 51,
+   "lowF": 38,
    "precipChance": 0
   },
   {
    "date": "2026-12-31",
    "dayName": "Thursday",
    "dayShortName": "Thu",
-   "conditions": "Overcast",
-   "icon": "ovc",
-   "highF": 51,
-   "lowF": 37,
+   "conditions": "Variably Cloudy",
+   "icon": "sct",
+   "highF": 56,
+   "lowF": 38,
    "precipChance": 0
   },
   {
@@ -140,7 +140,7 @@
    "conditions": "Variably Cloudy",
    "icon": "sct",
    "highF": 52,
-   "lowF": 47,
+   "lowF": 43,
    "precipChance": 0
   }
  ]
