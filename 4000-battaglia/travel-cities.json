@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T12:51:06-05:00",
+  "generatedAt": "2026-12-27T12:54:41-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -87,10 +87,10 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain,50?size=medium",
-      "shortForecast": "Mostly Cloudy then Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 41,
-      "lowF": 32,
+      "lowF": 30,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -161,7 +161,7 @@
       "name": "Pittsburgh",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
       "shortForecast": "Mostly Cloudy",
-      "highF": 47,
+      "highF": 48,
       "lowF": 34,
       "isDaytime": true,
       "dayName": "Sunday"
@@ -204,8 +204,8 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,30?size=medium",
-      "shortForecast": "Scattered Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,30?size=medium",
+      "shortForecast": "Partly Sunny then Scattered Rain Showers",
       "highF": 74,
       "lowF": 54,
       "isDaytime": true,
