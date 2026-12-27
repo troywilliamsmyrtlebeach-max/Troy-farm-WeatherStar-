@@ -7637,22 +7637,26 @@ var PopulateCurrentConditions = function (WeatherParameters)
             // TROY-FARM (2026-12-26 ~11:47 PM EST, Troy's ask):
             // CALABASH-FARM AT BRUNSWICK bigger, bolder, more yellow
             // like netbymatt/original on Current Conditions — bold
-            // 16pt Star4000 (was bold 12pt Star4000 Large), pure
+            // 20pt Star4000 x-squeezed 0.82 (16pt read same-size to Troy), pure
             // #FFFF00 fill with a thinner 1px outline so the yellow
             // reads brighter. Measured width 263.5px, so from x=308
             // it ends ~572, inside the panel (values right-edge 560,
             // panel edge ~584) with no cutoff.
             var _StationName = WeatherCurrentConditions.StationName;
+            context.save();
+            context.translate(300, 124);
+            context.scale(0.82, 1);
             context.textAlign = "start";
-            context.font = "bold 16pt 'Star4000'";
+            context.font = "bold 20pt 'Star4000'";
             context.shadowColor = "#000000";
             context.shadowOffsetX = 2;
             context.shadowOffsetY = 2;
             context.strokeStyle = "#000000";
             context.lineWidth = 1;
-            context.strokeText(_caps(_StationName), 308, 122);
+            context.strokeText(_caps(_StationName), 0, 0);
             context.fillStyle = "#FFFF00";
-            context.fillText(_caps(_StationName), 308, 122);
+            context.fillText(_caps(_StationName), 0, 0);
+            context.restore();
             context.fillStyle = "";
             context.strokeStyle = "";
             context.shadowOffsetX = 0;
