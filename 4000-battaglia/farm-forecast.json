@@ -2,44 +2,33 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-27T04:32:50.138449-05:00",
+ "generatedAt": "2026-12-27T05:00:58.101756-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -1.5,
+ "biasF": 0.4,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 5,
  "recentLowF": 31,
- "recentHighF": 51,
- "farmTempF": 32,
- "farmSkyConditionText": 0,
+ "recentHighF": 48,
+ "farmTempF": 34,
+ "farmSkyConditionText": 1,
  "pressureTrend": "falling",
  "periods": [
   {
-   "name": "Overnight",
-   "text": "Clear early, becoming cloudy late. Low around 31. Light and variable winds. Freezing at the farm.",
-   "sky": "Clear",
-   "icon": "skc",
-   "tempF": 31,
-   "isDay": false,
-   "precipChance": 0,
-   "start": "2026-12-27T04:32:50.138449-05:00",
-   "end": "2026-12-27T06:00:00-05:00"
-  },
-  {
    "name": "Today",
-   "text": "Rain. High around 56. East winds around 5 mph. Chance of rain 90 percent. Farm pressure falling.",
+   "text": "Rain. High around 57. East winds around 6 mph. Chance of rain 90 percent. Farm pressure falling.",
    "sky": "Rain",
    "icon": "rain",
-   "tempF": 56,
+   "tempF": 57,
    "isDay": true,
    "precipChance": 90,
-   "start": "2026-12-27T06:00:00-05:00",
+   "start": "2026-12-27T05:00:58.101756-05:00",
    "end": "2026-12-27T18:00:00-05:00"
   },
   {
    "name": "Tonight",
-   "text": "Rain. Low around 39. Northwest winds around 15 mph. Chance of rain 90 percent.",
+   "text": "Rain. Low around 39. Northwest winds around 14 mph. Chance of rain 90 percent. Farm pressure falling.",
    "sky": "Rain",
    "icon": "rain",
    "tempF": 39,
@@ -61,10 +50,10 @@
   },
   {
    "name": "Tomorrow Night",
-   "text": "Fair. Low around 37. West winds around 8 mph.",
+   "text": "Fair. Low around 38. West winds around 8 mph.",
    "sky": "Fair",
    "icon": "few",
-   "tempF": 37,
+   "tempF": 38,
    "isDay": false,
    "precipChance": 0,
    "start": "2026-12-28T18:00:00-05:00",
@@ -80,6 +69,17 @@
    "precipChance": 0,
    "start": "2026-12-29T06:00:00-05:00",
    "end": "2026-12-29T18:00:00-05:00"
+  },
+  {
+   "name": "Tuesday Night",
+   "text": "Fair. Low around 36. Northwest winds around 8 mph.",
+   "sky": "Fair",
+   "icon": "few",
+   "tempF": 36,
+   "isDay": false,
+   "precipChance": 0,
+   "start": "2026-12-29T18:00:00-05:00",
+   "end": "2026-12-30T06:00:00-05:00"
   }
  ],
  "days": [
@@ -89,7 +89,7 @@
    "dayShortName": "Sun",
    "conditions": "Rain",
    "icon": "rain",
-   "highF": 57,
+   "highF": 60,
    "lowF": 39,
    "precipChance": 90
   },
@@ -100,7 +100,7 @@
    "conditions": "Mostly Sunny",
    "icon": "few",
    "highF": 53,
-   "lowF": 37,
+   "lowF": 38,
    "precipChance": 10
   },
   {
