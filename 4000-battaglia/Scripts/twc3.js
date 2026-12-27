@@ -7634,11 +7634,29 @@ var PopulateCurrentConditions = function (WeatherParameters)
                 DrawText(context, "Star4000 Extended", "24pt", "#FFFFFF", 80, 375, "GUSTS TO " + WindGust, 2);
             }
 
-            // TROY-FARM: show the full farm name; shrink the font when it
-            // is longer than the stock 20-character field.
+            // TROY-FARM (2026-12-26 ~11:47 PM EST, Troy's ask):
+            // CALABASH-FARM AT BRUNSWICK bigger, bolder, more yellow
+            // like netbymatt/original on Current Conditions — bold
+            // 16pt Star4000 (was bold 12pt Star4000 Large), pure
+            // #FFFF00 fill with a thinner 1px outline so the yellow
+            // reads brighter. Measured width 263.5px, so from x=308
+            // it ends ~572, inside the panel (values right-edge 560,
+            // panel edge ~584) with no cutoff.
             var _StationName = WeatherCurrentConditions.StationName;
-            var _StationFont = _StationName.length > 20 ? "bold 12pt" : "bold 16pt";
-            DrawText(context, "Star4000 Large", _StationFont, "#FFFF00", 315, 120, _caps(_StationName), 2);
+            context.textAlign = "start";
+            context.font = "bold 16pt 'Star4000'";
+            context.shadowColor = "#000000";
+            context.shadowOffsetX = 2;
+            context.shadowOffsetY = 2;
+            context.strokeStyle = "#000000";
+            context.lineWidth = 1;
+            context.strokeText(_caps(_StationName), 308, 122);
+            context.fillStyle = "#FFFF00";
+            context.fillText(_caps(_StationName), 308, 122);
+            context.fillStyle = "";
+            context.strokeStyle = "";
+            context.shadowOffsetX = 0;
+            context.shadowOffsetY = 0;
 
             DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 340, 165, "HUMIDITY:", 2);
             DrawText(context, "Star4000 Large", "bold 16pt", "#FFFFFF", 560, 165, Humidity + "%", 2, "right");
