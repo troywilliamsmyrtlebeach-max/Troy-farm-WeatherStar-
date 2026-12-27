@@ -1,21 +1,20 @@
-Expires:202612280015;;684003
-FPUS52 KILM 271106
+Expires:202612280230;;684003
+FPUS52 KILM 271326
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-NCZ106-280015-
+NCZ106-280230-
 Coastal Pender-
 Including the city of Surf City
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Mostly cloudy. Showers likely with a slight chance of
-thunderstorms this afternoon. Highs in the lower 60s. Northeast
-winds 5 to 10 mph with gusts up to 20 mph, becoming east 10 to
-15 mph with gusts up to 30 mph this afternoon. Chance of rain
-70 percent.
+.REST OF TODAY...Mostly cloudy. Showers likely with a slight
+chance of thunderstorms this afternoon. Highs in the lower 60s.
+East winds 10 to 15 mph. Gusts up to 30 mph this afternoon.
+Chance of rain 70 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening. Patchy fog. Locally heavy rainfall possible in the
 evening. Lows in the upper 30s. Southeast winds 10 to 15 mph,
@@ -38,14 +37,14 @@ winds 5 to 10 mph.
 
 $$
 
-NCZ105-280015-
+NCZ105-280230-
 Inland Pender-
 Including the city of Burgaw
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Mostly cloudy. Rain showers likely with a slight chance
-of thunderstorms this afternoon. Highs around 60. Northeast winds
-5 to 10 mph. Chance of rain 70 percent.
+.REST OF TODAY...Mostly cloudy. Showers likely with a slight
+chance of thunderstorms this afternoon. Highs around 60.
+Northeast winds 5 to 10 mph. Chance of rain 70 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a chance of showers after midnight. Patchy fog.
 Locally heavy rainfall possible in the evening. Lows in the upper
@@ -67,16 +66,15 @@ rain 50 percent.
 
 $$
 
-NCZ108-280015-
+NCZ108-280230-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Mostly cloudy. Showers likely with a slight chance of
-thunderstorms this afternoon. Highs in the lower 60s. Northeast
-winds 10 to 15 mph, becoming east 15 to 20 mph this afternoon.
-Chance of rain 70 percent.
+.REST OF TODAY...Mostly cloudy. Showers likely with a slight
+chance of thunderstorms this afternoon. Highs in the lower 60s.
+East winds 15 to 20 mph. Chance of rain 70 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a slight chance of showers after midnight. Patchy
 fog. Locally heavy rainfall possible in the evening. Breezy with
@@ -98,15 +96,17 @@ morning. Breezy with highs in the mid 50s. Northwest winds 15 to
 
 $$
 
-NCZ107-280015-
+NCZ107-280230-
 Inland New Hanover-
 Including the city of Wilmington
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Mostly cloudy. Showers likely with a slight chance of
-thunderstorms this afternoon. Highs in the lower 60s. Northeast
-winds 5 to 10 mph, becoming east 10 to 15 mph this afternoon.
-Chance of rain 70 percent.
+...COASTAL FLOOD ADVISORY IN EFFECT UNTIL 3 PM EST THIS
+AFTERNOON...
+
+.REST OF TODAY...Mostly cloudy. Showers likely with a slight
+chance of thunderstorms this afternoon. Highs in the lower 60s.
+Northeast winds 10 to 15 mph. Chance of rain 70 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a slight chance of showers after midnight. Patchy
 fog. Locally heavy rainfall possible in the evening. Lows in the
@@ -128,16 +128,16 @@ in the mid 50s. Northwest winds 15 to 20 mph. Chance of rain
 
 $$
 
-NCZ110-280015-
+NCZ110-280230-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Mostly cloudy. A chance of showers with a slight chance
-of thunderstorms this afternoon. Highs in the lower 60s.
-Northeast winds 5 to 10 mph, becoming east 10 to 15 mph this
-afternoon. Chance of rain 50 percent.
+.REST OF TODAY...Mostly cloudy. A chance of showers with a slight
+chance of thunderstorms this afternoon. Highs in the lower 60s.
+East winds 10 to 15 mph with gusts up to 25 mph. Chance of rain
+50 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening. Patchy fog. Locally heavy rainfall possible in the
 evening. Lows in the upper 30s. Southwest winds 15 to 20 mph,
@@ -156,15 +156,15 @@ the mid 30s. Highs in the mid 50s.
 
 $$
 
-NCZ109-280015-
+NCZ109-280230-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Rain showers with a slight chance of thunderstorms this
-afternoon. Highs in the lower 60s. East winds 5 to 10 mph. Chance
-of rain near 100 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms
+this afternoon. Highs in the lower 60s. East winds 5 to 10 mph.
+Chance of rain near 100 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a slight chance of showers after midnight. Patchy
 fog. Locally heavy rainfall possible in the evening. Lows in the
@@ -185,14 +185,15 @@ lower 30s. Highs in the upper 50s.
 
 $$
 
-NCZ096-280015-
+NCZ096-280230-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Rain showers with a slight chance of thunderstorms this
-afternoon. Patchy fog this afternoon. Highs in the mid 50s.
-Northeast winds 5 to 10 mph. Chance of rain near 100 percent.
+.REST OF TODAY...Rain showers with a slight chance of
+thunderstorms this afternoon. Patchy fog this afternoon. Highs in
+the mid 50s. Northeast winds 5 to 10 mph. Chance of rain near
+100 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a chance of showers after midnight. Patchy fog.
 Locally heavy rainfall possible in the evening. Lows in the mid
@@ -215,15 +216,15 @@ lower 30s. Highs in the mid 50s.
 
 $$
 
-NCZ099-280015-
+NCZ099-280230-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Rain showers with a chance of thunderstorms this
+.REST OF TODAY...Showers with a chance of thunderstorms this
 afternoon. Patchy fog this afternoon. Highs in the upper 50s.
-Northeast winds 5 to 10 mph. Chance of rain near 100 percent.
+East winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers with a chance of thunderstorms in the evening,
 then a chance of showers after midnight. Patchy fog. Lows in the
 upper 30s. Northwest winds 10 to 15 mph with gusts up to 25 mph.
@@ -243,15 +244,15 @@ lower 30s. Highs in the upper 50s.
 
 $$
 
-NCZ087-280015-
+NCZ087-280230-
 Robeson-
 Including the city of Lumberton
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Partly sunny this morning, then rain showers with a
-slight chance of thunderstorms this afternoon. Patchy fog this
-afternoon. Highs in the lower 50s. Northeast winds 5 to 10 mph.
-Chance of rain near 100 percent.
+.REST OF TODAY...Showers with a slight chance of thunderstorms
+this afternoon. Patchy fog this afternoon. Highs in the lower
+50s. Northeast winds 5 to 10 mph. Chance of rain near
+100 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a chance of showers after midnight. Patchy fog.
 Lows in the mid 30s. Northwest winds 15 to 20 mph with gusts up
@@ -271,15 +272,15 @@ lower 30s. Highs in the mid 50s.
 
 $$
 
-SCZ054-280015-
+SCZ054-280230-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Showers with a chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs around 60. East winds 10 to
-15 mph. Chance of rain near 100 percent.
+.REST OF TODAY...Showers with a chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs around 60. East winds
+10 to 15 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers with a chance of thunderstorms in the evening.
 Patchy fog. Lows in the upper 30s. Northwest winds 15 to 20 mph
 with gusts up to 30 mph. Chance of rain near 100 percent.
@@ -297,15 +298,14 @@ mid 50s. Lows in the mid 30s.
 
 $$
 
-SCZ058-280015-
+SCZ058-280230-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Partly sunny this morning, then showers with a chance of
-thunderstorms this afternoon. Patchy fog this afternoon. Highs in
-the upper 50s. East winds 5 to 10 mph. Chance of rain near
-100 percent.
+.REST OF TODAY...Showers with a chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the upper 50s.
+East winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Mostly cloudy. Showers with a chance of thunderstorms
 in the evening. Patchy fog. Lows in the upper 30s. Northwest
 winds 10 to 15 mph with gusts up to 25 mph. Chance of rain
@@ -324,15 +324,14 @@ lower 30s. Highs in the upper 50s.
 
 $$
 
-SCZ059-280015-
+SCZ059-280230-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...Partly sunny this morning, then rain showers with a
-chance of thunderstorms this afternoon. Patchy fog this
-afternoon. Highs in the upper 50s. East winds 5 to 10 mph. Chance
-of rain near 100 percent.
+.REST OF TODAY...Showers with a chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the upper 50s.
+East winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers with a chance of thunderstorms in the evening,
 then a slight chance of showers after midnight. Patchy fog. Lows
 in the mid 30s. Northwest winds 10 to 15 mph. Chance of rain near
@@ -352,16 +351,16 @@ lower 30s. Highs in the mid 50s.
 
 $$
 
-SCZ056-280015-
+SCZ056-280230-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of showers this morning, then showers
-with a slight chance of thunderstorms this afternoon. Patchy fog
-this afternoon. Highs around 60. Northeast winds 5 to 10 mph,
-becoming east 10 to 15 mph this afternoon. Chance of rain near
-100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs around 60. Northeast
+winds 5 to 10 mph, becoming east 10 to 15 mph this afternoon.
+Chance of rain near 100 percent.
 .TONIGHT...Mostly cloudy. Showers with a slight chance of
 thunderstorms in the evening. Patchy fog in the evening. Lows in
 the upper 30s. Northwest winds 10 to 15 mph with gusts up to
@@ -379,15 +378,15 @@ mid 50s. Lows in the mid 30s.
 
 $$
 
-SCZ055-280015-
+SCZ055-280230-
 Inland Georgetown-
 Including the city of Andrews
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of showers this morning, then showers
-with a slight chance of thunderstorms this afternoon. Patchy fog
-this afternoon. Highs in the upper 50s. East winds 5 to 10 mph.
-Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the upper 50s.
+East winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Mostly cloudy. Showers likely with a slight chance of
 thunderstorms in the evening. Patchy fog. Lows in the upper 30s.
 Northwest winds 5 to 10 mph with gusts up to 25 mph. Chance of
@@ -405,15 +404,15 @@ upper 50s. Lows in the mid 30s.
 
 $$
 
-SCZ024-280015-
+SCZ024-280230-
 Dillon-
 Including the city of Dillon
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of rain showers this morning, then rain
-showers with a slight chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs in the lower 50s. Northeast
-winds 5 to 10 mph. Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the lower 50s.
+Northeast winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a slight chance of showers after midnight. Patchy
 fog. Lows in the mid 30s. Northwest winds 10 to 15 mph with gusts
@@ -433,15 +432,15 @@ around 30. Highs in the mid 50s.
 
 $$
 
-SCZ033-280015-
+SCZ033-280230-
 Marion-
 Including the cities of Marion and Mullins
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of rain showers this morning, then rain
-showers with a slight chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs in the mid 50s. Northeast winds
-around 5 mph. Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the mid 50s.
+Northeast winds around 5 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening. Patchy fog. Lows in the mid 30s. Northwest winds 10 to
 15 mph with gusts up to 25 mph. Chance of rain near 100 percent.
@@ -460,15 +459,15 @@ lower 30s. Highs in the mid 50s.
 
 $$
 
-SCZ032-280015-
+SCZ032-280230-
 Florence-
 Including the city of Florence
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of rain showers this morning, then rain
-showers with a slight chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs in the lower 50s. Northeast
-winds 5 to 10 mph. Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the lower 50s.
+Northeast winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Mostly cloudy. Showers in the evening. Patchy fog.
 Lows in the mid 30s. Northwest winds 5 to 10 mph with gusts up to
 20 mph. Chance of rain 90 percent.
@@ -487,15 +486,15 @@ upper 50s. Lows in the lower 30s.
 
 $$
 
-SCZ039-280015-
+SCZ039-280230-
 Williamsburg-
 Including the city of Kingstree
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of rain showers this morning, then rain
-showers with a slight chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs in the mid 50s. Northeast winds
-around 5 mph. Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the mid 50s.
+Northeast winds around 5 mph. Chance of rain near 100 percent.
 .TONIGHT...Mostly cloudy. Showers in the evening. Patchy fog.
 Lows in the mid 30s. Northwest winds 5 to 10 mph with gusts up to
 20 mph. Chance of rain 80 percent.
@@ -512,15 +511,15 @@ upper 50s. Lows in the lower 30s.
 
 $$
 
-SCZ017-280015-
+SCZ017-280230-
 Marlboro-
 Including the cities of Bennettsville and McColl
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of rain showers this morning, then rain
-showers with a slight chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs in the lower 50s. Northeast
-winds 5 to 10 mph. Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the lower 50s.
+Northeast winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Showers with a slight chance of thunderstorms in the
 evening, then a slight chance of showers after midnight. Patchy
 fog. Lows in the mid 30s. Northwest winds 10 to 15 mph with gusts
@@ -540,16 +539,16 @@ Highs in the mid 50s.
 
 $$
 
-SCZ023-280015-
+SCZ023-280230-
 Darlington-
 Including the cities of Hartsville, Darlington,
 and North Hartsville
-606 AM EST Sun Dec 27 2026
+826 AM EST Sun Dec 27 2026
 
-.TODAY...A slight chance of rain showers this morning, then rain
-showers with a slight chance of thunderstorms this afternoon.
-Patchy fog this afternoon. Highs in the lower 50s. Northeast
-winds 5 to 10 mph. Chance of rain near 100 percent.
+.REST OF TODAY...A slight chance of showers early this morning,
+then showers with a slight chance of thunderstorms this
+afternoon. Patchy fog this afternoon. Highs in the lower 50s.
+Northeast winds 5 to 10 mph. Chance of rain near 100 percent.
 .TONIGHT...Mostly cloudy. Showers, mainly in the evening. Patchy
 fog. Lows in the mid 30s. Northwest winds 10 to 15 mph. Chance of
 rain 90 percent.
