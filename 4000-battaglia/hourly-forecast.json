@@ -1,8 +1,8 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T13:11:55-05:00",
-  "updateTime": "2026-12-27T18:11:55.509935+00:00",
+  "generatedAt": "2026-12-27T13:33:12-05:00",
+  "updateTime": "2026-12-27T18:33:12.543164+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
   "biasF": 3.0,
   "windRatio": 0.54,
@@ -15,13 +15,13 @@
       "feelsLikeF": 52,
       "dewpointF": 42,
       "relativeHumidity": 73,
-      "shortForecast": "Mostly Cloudy",
+      "shortForecast": "Cloudy",
       "windDir": "ENE",
       "windSpeedMph": 6,
       "pop": 0,
       "isDaytime": true,
-      "iconCode": "bkn",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Mostly-Cloudy-1994.gif"
+      "iconCode": "ovc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
     },
     {
       "hourLabel": "2 PM",
@@ -30,13 +30,13 @@
       "feelsLikeF": 46,
       "dewpointF": 44,
       "relativeHumidity": 84,
-      "shortForecast": "Mostly Cloudy",
+      "shortForecast": "Cloudy",
       "windDir": "NE",
       "windSpeedMph": 5,
       "pop": 10,
       "isDaytime": true,
-      "iconCode": "bkn",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Mostly-Cloudy-1994.gif"
+      "iconCode": "ovc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
     },
     {
       "hourLabel": "3 PM",
