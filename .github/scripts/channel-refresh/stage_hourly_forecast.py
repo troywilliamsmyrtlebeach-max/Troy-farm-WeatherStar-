@@ -42,7 +42,7 @@ FILE (24 hourly rows, next 24 hours from the current hour):
 WMO weather_code -> staged iconCode (the codes _P28HourlyIconUrl in
 twc3.js understands) -> the images/r/*.gif the Channel hourly shows
 for the same code (icons.mjs getWeatherRegionalIconFromIconLink):
-  0 Clear -> skc / Sunny.gif (night Clear-1992.gif)
+  0 Clear -> skc / Sunny.gif (night original Clear.gif)
   1 Mainly clear -> few / Sunny.gif (night Mostly-Clear.gif)
   2 Partly cloudy -> sct / Partly-Cloudy.gif (night Mostly-Clear.gif)
   3 Overcast -> ovc / Cloudy.gif
@@ -143,7 +143,7 @@ def gif_for(icon_code, is_daytime):
     -> the images/r/*.gif the Channel hourly shows for the same sky."""
     day = bool(is_daytime)
     if icon_code in ("skc", "cold", "hot"):
-        gif = "Sunny.gif" if day else "Clear-1992.gif"
+        gif = "Sunny.gif" if day else "../current-conditions/Clear.gif"  # Troy Dec 26 original smaller Clear
     elif icon_code == "few":
         gif = "Sunny.gif" if day else "Partly-Cloudy-Night.gif"
     elif icon_code == "sct":
