@@ -17407,19 +17407,31 @@ var DrawCurrentConditions = function (WeatherParameters, context)
     // leak lower case. The Title frame is re-fitted after the
     // transform because capitals are wider.
     text = String(text).toUpperCase();
-    if (_UpdateWeatherCurrentConditionType == CurrentConditionTypes.Title)
+    // TROY-FARM (2026-12-27 1:23 AM EST, Troy's ask): bottom ticker
+    // whiter and bolder — bold Star4000, pure white, thinner 1px
+    // outline (stock DrawText 2px stroke grayed it). 4s pace above
+    // unchanged. Fit guard shrinks any frame that would run past
+    // the right edge so bold text never cuts off.
+    size = "24pt";
+    context.font = "bold " + size + " '" + font + "'";
+    while (context.measureText(text).width > (640 - x - 5) && parseInt(size, 10) > 12)
     {
-        size = "24pt";
-        context.font = size + " '" + font + "'";
-        while (context.measureText(text).width > 630 && parseInt(size, 10) > 12)
-        {
-            size = (parseInt(size, 10) - 2) + "pt";
-            context.font = size + " '" + font + "'";
-        }
+        size = (parseInt(size, 10) - 2) + "pt";
+        context.font = "bold " + size + " '" + font + "'";
     }
-
-    // Draw the current condition.
-    DrawText(context, font, size, color, x, y, text, shadow);
+    context.textAlign = "start";
+    context.shadowColor = "#000000";
+    context.shadowOffsetX = shadow;
+    context.shadowOffsetY = shadow;
+    context.strokeStyle = "#000000";
+    context.lineWidth = 1;
+    context.strokeText(text, x, y);
+    context.fillStyle = "#FFFFFF";
+    context.fillText(text, x, y);
+    context.fillStyle = "";
+    context.strokeStyle = "";
+    context.shadowOffsetX = 0;
+    context.shadowOffsetY = 0;
 
     //_UpdateWeatherCurrentConditionCounterMs += _UpdateWeatherUpdateMs;
     //console.log(_UpdateWeatherUpdateMs);
