@@ -11655,7 +11655,7 @@ var _P28DrawHourlyHeader = function (context)
     context.fillRect(0, 90, 640, 20);
     DrawText(context, "Star4000 Small", "32px", "#FFFF00", 355, 108, "TEMP", 3);
     DrawText(context, "Star4000 Small", "32px", "#FFFF00", 435, 108, "LIKE", 3);
-    DrawText(context, "Star4000 Small", "32px", "#FFFF00", 535, 108, "WIND", 3);
+    DrawText(context, "Star4000 Small", "32px", "#FFFF00", 502, 108, "WIND", 3); // TROY 2026-12-27: wind column pulled left off orange border
     // Emblem last (netbymatt logo z-index 10): its box ends y97,
     // below the band top y90, and must not be cut by the band.
     DrawLogoImage(context);
@@ -11700,7 +11700,7 @@ var _P28BuildHourlyStrip = function (_rows)
             DrawText(_c, "Star4000 Large", "32px", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
         }
         var _wind = (_row.windSpeedMph === 0) ? "Light" : (_row.windDir + " " + _row.windSpeedMph);
-        DrawText(_c, "Star4000 Large", "32px", "#FFFF00", 605, _y, _wind, 3, "end");
+        DrawText(_c, "Star4000 Large", "32px", "#FFFF00", 572, _y, _wind, 3, "end"); // TROY 2026-12-27: was 605, spilled onto orange border
     }
     return _strip;
 };
