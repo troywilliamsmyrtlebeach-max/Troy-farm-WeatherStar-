@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T13:33:13-05:00",
+  "generatedAt": "2026-12-27T13:52:02-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -60,10 +60,10 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,40/rain,60?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
       "shortForecast": "Light Rain Likely",
       "highF": 42,
-      "lowF": 34,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -108,7 +108,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
       "shortForecast": "Slight Chance Rain Showers",
       "highF": 78,
-      "lowF": 65,
+      "lowF": 61,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -123,8 +123,8 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
       "highF": 49,
       "lowF": 45,
       "isDaytime": true,
@@ -144,7 +144,7 @@
       "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,20?size=medium",
       "shortForecast": "Slight Chance Rain Showers",
       "highF": 74,
-      "lowF": 53,
+      "lowF": 51,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -177,8 +177,8 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 58,
       "lowF": 49,
       "isDaytime": true,
@@ -186,10 +186,10 @@
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,30/bkn?size=medium",
-      "shortForecast": "Chance Light Rain then Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 49,
-      "lowF": 42,
+      "lowF": 43,
       "isDaytime": true,
       "dayName": "Sunday"
     },
@@ -204,10 +204,10 @@
     },
     {
       "name": "Tampa",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain_showers,30?size=medium",
-      "shortForecast": "Partly Sunny then Scattered Rain Showers",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain_showers,40?size=medium",
+      "shortForecast": "Chance Rain Showers",
       "highF": 74,
-      "lowF": 54,
+      "lowF": 53,
       "isDaytime": true,
       "dayName": "Sunday"
     },
