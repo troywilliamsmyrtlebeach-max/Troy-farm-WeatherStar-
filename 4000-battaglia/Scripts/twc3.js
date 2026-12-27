@@ -11700,7 +11700,7 @@ var _P28BuildHourlyStrip = function (_rows)
             DrawText(_c, "Star4000 Large", "32px", _likeColor, 425, _y, ("   " + _row.feelsLikeF).slice(-3), 3);
         }
         var _wind = (_row.windSpeedMph === 0) ? "Light" : (_row.windDir + " " + _row.windSpeedMph);
-        DrawText(_c, "Star4000 Large", "32px", "#FFFF00", 572, _y, _wind, 3, "end"); // TROY 2026-12-27: was 605, spilled onto orange border
+        DrawText(_c, "Star4000 Large", "28px", "#FFFF00", 572, _y, _wind, 3, "end"); // TROY 2026-12-27: was 605/32px, spilled onto orange border; 28px keeps clear of LIKE
     }
     return _strip;
 };
@@ -13607,20 +13607,21 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         DrawTitleText(context, "Latest", "Observations");
 
-        // TROY-FARM (2026-12-27 5:01 PM EST, Troy's ask): back like
-        // it was — plain (not bold/bright) temp, sky, wind; spacing
-        // columns kept. Bright bold white blinded him.
+        // TROY-FARM (2026-12-27 5:08 PM EST, Troy's correction):
+        // Latest towns and all BOLDER but NOT brighter — bold 22pt
+        // kept, fill softened pure white -> #D9D9D9 off-white so it
+        // does not blind him. Spacing columns kept.
         var _loBold = function (text, x, y)
         {
             context.textAlign = "start";
-            context.font = "22pt 'Star4000'";
+            context.font = "bold 22pt 'Star4000'";
             context.shadowColor = "#000000";
             context.shadowOffsetX = 2;
             context.shadowOffsetY = 2;
             context.strokeStyle = "#000000";
             context.lineWidth = 2;
             context.strokeText(text, x, y);
-            context.fillStyle = "#FFFFFF";
+            context.fillStyle = "#D9D9D9";
             context.fillText(text, x, y);
             context.fillStyle = "";
             context.strokeStyle = "";
@@ -13678,14 +13679,14 @@ var PopulateRegionalObservations = function (WeatherParameters)
             // ends ~499, clear of wind at 514.
             var _loName = WeatherCurrentCondition.StationName;
             context.textAlign = "start";
-            context.font = "19pt 'Star4000'"; // TROY 2026-12-27: back like it was, plain
+            context.font = "bold 22pt 'Star4000'"; // TROY 2026-12-27: bolder not brighter
             context.shadowColor = "#000000";
             context.shadowOffsetX = 2;
             context.shadowOffsetY = 2;
             context.strokeStyle = "#000000";
             context.lineWidth = 2;
             context.strokeText(_loName, 58, y);
-            context.fillStyle = "#FFFFFF";
+            context.fillStyle = "#D9D9D9";
             context.fillText(_loName, 58, y);
             context.fillStyle = "";
             context.strokeStyle = "";
