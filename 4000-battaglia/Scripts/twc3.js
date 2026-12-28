@@ -13599,11 +13599,12 @@ var PopulateRegionalObservations = function (WeatherParameters)
     var BackGroundImage = new Image();
     BackGroundImage.onload = function ()
     {
-        // TROY 2026-12-27 7:50 PM: Latest Observations solid blue
-        // screen, no orange border (top or sides), columns spread
-        // to fit the full width.
-        context.fillStyle = "#102080";
-        context.fillRect(0, 0, 640, 480);
+        // TROY 2026-12-27 8:45 PM clarification: keep the original
+        // orange/red top banner and thin white line above the ticker;
+        // extend the original center blue over the former orange
+        // side borders only (y 90-399), columns spread full width.
+        context.drawImage(BackGroundImage, 0, 0, 640, 480);
+        context.drawImage(BackGroundImage, 52, 90, 536, 310, 0, 90, 640, 310);
 
         DrawTitleText(context, "Latest", "Observations");
 
@@ -16953,9 +16954,7 @@ var UpdateWeatherCanvas = function (WeatherParameters, Canvas)
 
     if (OkToDrawCurrentDateTime == true)
     {
-        window._p28SolidBlue = (Canvas[0] == canvasLatestObservations[0]);
         DrawCurrentDateTime(context, bottom);
-        window._p28SolidBlue = false;
     }
 
     if (OkToDrawLogoImage == true)
@@ -17022,8 +17021,7 @@ var DrawCurrentDateTime = function (context, bottom)
     }
     else
     {
-        if (window._p28SolidBlue) { context.fillStyle = "#102080"; context.fillRect(410, 30, 175, 60); }
-        else context.drawImage(canvasBackGroundDateTime[0], 0, 0, 175, 60, 410, 30, 175, 60);
+        context.drawImage(canvasBackGroundDateTime[0], 0, 0, 175, 60, 410, 30, 175, 60);
     }
 
     // Get the current date and time.
