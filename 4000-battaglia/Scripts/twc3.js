@@ -16924,6 +16924,14 @@ var UpdateWeatherCanvas = function (WeatherParameters, Canvas)
         OkToDrawNoaaImage = false;
     }
 
+    if (Canvas[0] == canvasLatestObservations[0])
+    {
+        // TROY-FARM (2026-12-27): no NOAA emblem on Latest Observations
+        // (red/orange banner screen) — Troy asked it off there like
+        // Travel. Emblem stays on Current/Daypart/Regional/etc.
+        OkToDrawNoaaImage = false;
+    }
+
     if (Canvas[0] == canvasRegionalForecast1[0])
     {
         // TROY-FARM: NOAA emblem stays on every screen.
