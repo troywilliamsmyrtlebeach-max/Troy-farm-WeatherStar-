@@ -16953,7 +16953,9 @@ var UpdateWeatherCanvas = function (WeatherParameters, Canvas)
 
     if (OkToDrawCurrentDateTime == true)
     {
+        window._p28SolidBlue = (Canvas[0] == canvasLatestObservations[0]);
         DrawCurrentDateTime(context, bottom);
+        window._p28SolidBlue = false;
     }
 
     if (OkToDrawLogoImage == true)
@@ -17020,7 +17022,8 @@ var DrawCurrentDateTime = function (context, bottom)
     }
     else
     {
-        context.drawImage(canvasBackGroundDateTime[0], 0, 0, 175, 60, 410, 30, 175, 60);
+        if (window._p28SolidBlue) { context.fillStyle = "#102080"; context.fillRect(410, 30, 175, 60); }
+        else context.drawImage(canvasBackGroundDateTime[0], 0, 0, 175, 60, 410, 30, 175, 60);
     }
 
     // Get the current date and time.
