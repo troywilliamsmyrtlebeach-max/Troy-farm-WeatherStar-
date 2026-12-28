@@ -1,7 +1,7 @@
 {
     "ceiling": 900,
     "cloudCover": 100,
-    "conditionText": 65,
+    "conditionText": 3,
     "dewPoint": 7.8,
     "feelsLike": 5.8,
     "humidity": 99,
