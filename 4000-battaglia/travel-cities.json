@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T14:32:31-05:00",
+  "generatedAt": "2026-12-28T15:32:38-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -34,7 +34,7 @@
     {
       "name": "Cleveland",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "shortForecast": "Partly Sunny",
       "highF": 44,
       "lowF": 35,
       "isDaytime": true,
@@ -87,17 +87,17 @@
     },
     {
       "name": "Indianapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
       "highF": 38,
-      "lowF": 31,
+      "lowF": 32,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "Los Angeles",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain,60?size=medium",
-      "shortForecast": "Mostly Cloudy then Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 71,
       "lowF": 50,
       "isDaytime": true,
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,80?size=medium",
-      "shortForecast": "Rain And Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
+      "shortForecast": "Rain And Snow Likely",
       "highF": 36,
       "lowF": 28,
       "isDaytime": true,
