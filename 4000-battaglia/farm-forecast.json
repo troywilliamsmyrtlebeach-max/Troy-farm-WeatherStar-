@@ -2,33 +2,33 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-27T23:32:54.546928-05:00",
+ "generatedAt": "2026-12-28T01:33:16.890457-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -1.5,
- "windRatio": 0.57,
- "farmWindMph": 7,
- "farmGustMph": 13,
+ "biasF": -0.1,
+ "windRatio": 0.59,
+ "farmWindMph": 6,
+ "farmGustMph": 14,
  "recentGustMph": 18,
- "recentLowF": 43,
+ "recentLowF": 42,
  "recentHighF": 60,
- "farmTempF": 44,
+ "farmTempF": 42,
  "farmSkyConditionText": 3,
  "pressureTrend": "falling",
  "periods": [
   {
-   "name": "Tonight",
-   "text": "Cloudy early, becoming overcast late. Low around 40. West winds around 11 mph.",
+   "name": "Overnight",
+   "text": "Cloudy early, becoming overcast late. Low around 41. West winds around 12 mph.",
    "sky": "Cloudy",
    "icon": "ovc",
-   "tempF": 40,
+   "tempF": 41,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-27T23:32:54.546928-05:00",
+   "start": "2026-12-28T01:33:16.890457-05:00",
    "end": "2026-12-28T06:00:00-05:00"
   },
   {
-   "name": "Tomorrow",
-   "text": "Fair. High around 54. Northwest winds around 16 mph.",
+   "name": "Today",
+   "text": "Fair. High around 54. Northwest winds around 12 mph.",
    "sky": "Fair",
    "icon": "few",
    "tempF": 54,
@@ -38,7 +38,7 @@
    "end": "2026-12-28T18:00:00-05:00"
   },
   {
-   "name": "Tomorrow Night",
+   "name": "Tonight",
    "text": "Clear. Low around 37. West winds around 5 mph.",
    "sky": "Clear",
    "icon": "skc",
@@ -49,7 +49,7 @@
    "end": "2026-12-29T06:00:00-05:00"
   },
   {
-   "name": "Tuesday",
+   "name": "Tomorrow",
    "text": "Partly Cloudy, clouds increasing late. High around 52. West winds around 5 mph.",
    "sky": "Partly Cloudy",
    "icon": "sct",
@@ -60,11 +60,11 @@
    "end": "2026-12-29T18:00:00-05:00"
   },
   {
-   "name": "Tuesday Night",
-   "text": "Fair. Low around 36. West winds around 8 mph.",
-   "sky": "Fair",
-   "icon": "few",
-   "tempF": 36,
+   "name": "Tomorrow Night",
+   "text": "Partly Cloudy, clouds increasing late. Low around 37. West winds around 8 mph.",
+   "sky": "Partly Cloudy",
+   "icon": "sct",
+   "tempF": 37,
    "isDay": false,
    "precipChance": 0,
    "start": "2026-12-29T18:00:00-05:00",
@@ -72,10 +72,10 @@
   },
   {
    "name": "Wednesday",
-   "text": "Fair. High around 53. Northwest winds around 7 mph.",
-   "sky": "Fair",
-   "icon": "few",
-   "tempF": 53,
+   "text": "Cloudy. High around 52. Northwest winds around 7 mph.",
+   "sky": "Cloudy",
+   "icon": "ovc",
+   "tempF": 52,
    "isDay": true,
    "precipChance": 0,
    "start": "2026-12-30T06:00:00-05:00",
@@ -84,22 +84,12 @@
  ],
  "days": [
   {
-   "date": "2026-12-27",
-   "dayName": "Sunday",
-   "dayShortName": "Sun",
-   "conditions": "Heavy Rain",
-   "icon": "rain_showers",
-   "highF": 60,
-   "lowF": 40,
-   "precipChance": 100
-  },
-  {
    "date": "2026-12-28",
    "dayName": "Monday",
    "dayShortName": "Mon",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 54,
+   "highF": 60,
    "lowF": 37,
    "precipChance": 0
   },
@@ -110,17 +100,17 @@
    "conditions": "Variably Cloudy",
    "icon": "sct",
    "highF": 52,
-   "lowF": 36,
+   "lowF": 37,
    "precipChance": 0
   },
   {
    "date": "2026-12-30",
    "dayName": "Wednesday",
    "dayShortName": "Wed",
-   "conditions": "Mostly Sunny",
-   "icon": "few",
-   "highF": 53,
-   "lowF": 34,
+   "conditions": "Overcast",
+   "icon": "ovc",
+   "highF": 52,
+   "lowF": 33,
    "precipChance": 0
   },
   {
@@ -129,8 +119,8 @@
    "dayShortName": "Thu",
    "conditions": "Overcast",
    "icon": "ovc",
-   "highF": 53,
-   "lowF": 34,
+   "highF": 47,
+   "lowF": 33,
    "precipChance": 0
   },
   {
@@ -139,8 +129,18 @@
    "dayShortName": "Fri",
    "conditions": "Variably Cloudy",
    "icon": "sct",
-   "highF": 53,
+   "highF": 50,
    "lowF": 38,
+   "precipChance": 10
+  },
+  {
+   "date": "2027-01-02",
+   "dayName": "Saturday",
+   "dayShortName": "Sat",
+   "conditions": "Sunny",
+   "icon": "skc",
+   "highF": 61,
+   "lowF": 46,
    "precipChance": 10
   }
  ]
