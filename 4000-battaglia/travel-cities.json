@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T18:32:30-05:00",
+  "generatedAt": "2026-12-28T18:49:06-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -34,11 +34,11 @@
     {
       "name": "Cleveland",
       "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Partly Sunny",
-      "highF": 44,
-      "lowF": 35,
+      "shortForecast": "Mostly Cloudy",
+      "highF": 40,
+      "lowF": 34,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Dallas",
@@ -60,12 +60,12 @@
     },
     {
       "name": "Detroit",
-      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 44,
-      "lowF": 31,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 42,
+      "lowF": 30,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Hartford",
@@ -114,8 +114,8 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
-      "shortForecast": "Chance Rain And Snow",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
       "highF": 37,
       "lowF": 28,
       "isDaytime": true,
@@ -123,12 +123,12 @@
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
-      "shortForecast": "Rain",
-      "highF": 47,
-      "lowF": 44,
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
+      "highF": 48,
+      "lowF": 39,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Norfolk",
@@ -150,12 +150,12 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
-      "shortForecast": "Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
+      "shortForecast": "Mostly Sunny",
       "highF": 48,
-      "lowF": 40,
+      "lowF": 35,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Pittsburgh",
