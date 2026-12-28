@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-27T19:37:13-05:00",
+  "generatedAt": "2026-12-27T19:58:45-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -24,12 +24,12 @@
     },
     {
       "name": "Chicago",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 47,
-      "lowF": 31,
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
+      "highF": 44,
+      "lowF": 34,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Cleveland",
@@ -78,12 +78,12 @@
     },
     {
       "name": "Houston",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
       "shortForecast": "Sunny",
-      "highF": 61,
-      "lowF": 41,
+      "highF": 60,
+      "lowF": 40,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "Indianapolis",
@@ -114,12 +114,12 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
-      "highF": 38,
-      "lowF": 26,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,60/snow,70?size=medium",
+      "shortForecast": "Chance Light Snow",
+      "highF": 37,
+      "lowF": 22,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "New York",
@@ -168,12 +168,12 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/skc?size=medium",
-      "shortForecast": "Sunny",
-      "highF": 50,
-      "lowF": 29,
+      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
+      "shortForecast": "Patchy Fog then Mostly Cloudy",
+      "highF": 47,
+      "lowF": 32,
       "isDaytime": true,
-      "dayName": "Sunday"
+      "dayName": "Monday"
     },
     {
       "name": "San Francisco",
