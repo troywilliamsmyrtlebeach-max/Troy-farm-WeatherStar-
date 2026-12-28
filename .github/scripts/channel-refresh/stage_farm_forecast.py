@@ -53,7 +53,7 @@ Fail-safe: any fetch/parse failure exits non-zero and leaves the
 previous farm-forecast.json untouched; stage.py keeps the last good
 file and hourly farm-data staging never breaks because of forecast.
 """
-import argparse, json, math, os, sys, urllib.request
+import argparse, json, math, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 try:
     from zoneinfo import ZoneInfo
@@ -333,6 +333,32 @@ def wind_phrase(hours, factor=1.0, storm_signal=False, farm_eff=0.0,
     return "%s winds around %d mph." % (d.capitalize(), max(1, rhu(shown)))
 
 
+
+def troy_forecast_override(out_dir, now):
+    """Troy's own official daily call (.github/forecast_override.json,
+    Dec 28, 2026: high near 60, wind near 15). Applies only on its date
+    and before its expiry, so hourly/watcher restages cannot overwrite
+    his call that day; tonight/tomorrow are untouched."""
+    for cand in (os.path.join(os.path.dirname(os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__)))),
+            "forecast_override.json"),
+                 os.path.join(out_dir, "..", ".github",
+                              "forecast_override.json")):
+        try:
+            with open(cand, encoding="utf-8") as f:
+                rec = json.load(f)
+            if str(rec.get("date")) != now.date().isoformat():
+                return None
+            exp = datetime.fromisoformat(str(rec["expiresAt"]))
+            if exp.tzinfo is None:
+                exp = exp.replace(tzinfo=NY)
+            if now > exp:
+                return None
+            return rec
+        except Exception:
+            continue
+    return None
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="4000-battaglia dir")
@@ -591,6 +617,28 @@ def main():
             "lowF": rhu(low),
             "precipChance": pop10(pop),
         })
+
+
+    # Troy's official call for today wins over model guidance (Dec 28,
+    # 2026). Only today's daytime period + today's Extended high change.
+    _ovr = troy_forecast_override(args.out, now)
+    if _ovr:
+        _hi, _wind = int(_ovr["highF"]), int(_ovr["windMph"])
+        for _d in days:
+            if _d.get("date") == _ovr["date"]:
+                _d["highF"] = max(int(_d["highF"]), _hi)
+        if periods and periods[0].get("isDay") and \
+                str(periods[0].get("start", ""))[:10] == _ovr["date"]:
+            _p = periods[0]
+            _p["tempF"] = max(int(_p["tempF"]), _hi)
+            _p["text"] = re.sub(r"High around \d+",
+                                "High around %d" % _p["tempF"], _p["text"])
+            _p["text"] = re.sub(r"winds around \d+ mph",
+                                "winds around %d mph" % _wind, _p["text"])
+            _p["text"] = re.sub(r"winds \d+ mph",
+                                "winds around %d mph" % _wind, _p["text"])
+        print("TROY FORECAST OVERRIDE applied: high %d wind %d (%s)"
+              % (_hi, _wind, _ovr["date"]))
 
     out = {
         "station": "KNCCAROL120",

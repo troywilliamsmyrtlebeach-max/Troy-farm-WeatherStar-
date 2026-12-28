@@ -522,6 +522,31 @@ def build(data, now, farm=None):
     }
 
 
+
+def troy_forecast_override(out_dir, now):
+    """Troy's own official daily call (.github/forecast_override.json,
+    Dec 28, 2026: high near 60, wind near 15). Today daytime hours only;
+    tonight/tomorrow untouched. See stage_farm_forecast.py."""
+    for cand in (os.path.join(os.path.dirname(os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__)))),
+            "forecast_override.json"),
+                 os.path.join(out_dir, "..", ".github",
+                              "forecast_override.json")):
+        try:
+            with open(cand, encoding="utf-8") as f:
+                rec = json.load(f)
+            if str(rec.get("date")) != now.date().isoformat():
+                return None
+            exp = datetime.datetime.fromisoformat(str(rec["expiresAt"]))
+            if exp.tzinfo is None:
+                exp = exp.replace(tzinfo=now.tzinfo)
+            if now > exp:
+                return None
+            return rec
+        except Exception:
+            continue
+    return None
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=SRC_DIR,
@@ -591,6 +616,25 @@ def main():
                 farm["_anchor_source"] = "farm-data conditionText (WunderMap fetch failed)"
                 print("WUNDERMAP anchor fetch failed (%r) - farm-data sky stands" % (e,))
     data = build(fetch_open_meteo(), now, farm)
+
+    _ovr = troy_forecast_override(args.out, now)
+    if _ovr:
+        _hi, _wind = int(_ovr["highF"]), int(_ovr["windMph"])
+        _today = now.strftime("%a")
+        _peaked = False
+        for _h in data.get("hours", []):
+            if _h.get("weekday") != _today:
+                break
+            if _h.get("isDaytime"):
+                _h["windSpeedMph"] = _wind
+                if not _peaked and int(_h["tempF"]) < _hi:
+                    _delta = _hi - int(_h["tempF"])
+                    _h["tempF"] = _hi
+                    if _h.get("feelsLikeF") is not None:
+                        _h["feelsLikeF"] = int(_h["feelsLikeF"]) + _delta
+                    _peaked = True
+        print("TROY FORECAST OVERRIDE applied hourly: high %d wind %d (%s)"
+              % (_hi, _wind, _ovr["date"]))
     path = os.path.join(args.out, "hourly-forecast.json")
     tmp = path + ".tmp"
     text = json.dumps(data, indent=2)
