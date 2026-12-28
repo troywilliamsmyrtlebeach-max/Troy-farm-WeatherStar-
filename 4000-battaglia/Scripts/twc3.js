@@ -13599,11 +13599,11 @@ var PopulateRegionalObservations = function (WeatherParameters)
     var BackGroundImage = new Image();
     BackGroundImage.onload = function ()
     {
-        context.drawImage(BackGroundImage, 0, 0);
-        DrawHorizontalGradientSingle(context, 0, 30, 500, 90, _TopColor1, _TopColor2);
-        DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
-        DrawHorizontalGradientSingle(context, 0, 90, 52, 399, _SideColor1, _SideColor2);
-        DrawHorizontalGradientSingle(context, 584, 90, 640, 399, _SideColor1, _SideColor2);
+        // TROY 2026-12-27 7:50 PM: Latest Observations solid blue
+        // screen, no orange border (top or sides), columns spread
+        // to fit the full width.
+        context.fillStyle = "#102080";
+        context.fillRect(0, 0, 640, 480);
 
         DrawTitleText(context, "Latest", "Observations");
 
@@ -13631,14 +13631,14 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         if (_Units == Units.English)
         {
-            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 326, 105, String.fromCharCode(176) + "F", 2);
+            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 340, 105, String.fromCharCode(176) + "F", 2);
         }
         else if (_Units == Units.Metric)
         {
-            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 326, 105, String.fromCharCode(176) + "C", 2);
+            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 340, 105, String.fromCharCode(176) + "C", 2);
         }
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 370, 105, "WEATHER", 2);
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 510, 105, "WIND", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 395, 105, "WEATHER", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 535, 105, "WIND", 2);
 
         var y = 139;
 
@@ -13685,31 +13685,31 @@ var PopulateRegionalObservations = function (WeatherParameters)
             context.shadowOffsetY = 2;
             context.strokeStyle = "#000000";
             context.lineWidth = 2;
-            context.strokeText(_loName, 58, y);
+            context.strokeText(_loName, 25, y);
             context.fillStyle = "#D9D9D9";
-            context.fillText(_loName, 58, y);
+            context.fillText(_loName, 25, y);
             context.fillStyle = "";
             context.strokeStyle = "";
             context.shadowOffsetX = 0;
             context.shadowOffsetY = 0;
-            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 370, y);
+            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 395, y);
 
             //DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + (Array(6 - WeatherCurrentCondition.WindDirection.length - WeatherCurrentCondition.WindSpeed.toString().length).join(" ")) + WeatherCurrentCondition.WindSpeed), 2);
             //if (WeatherCurrentCondition.WindSpeed > 0)
             if (WindSpeed > 0 && WeatherCurrentCondition.WindDirection !== undefined)
             {
-                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 510, y);
+                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 535, y);
             }
             else if (WindSpeed == "NA")
             {
-                _loBold("NA", 510, y);
+                _loBold("NA", 535, y);
             }
             else
             {
-                _loBold("Calm", 510, y);
+                _loBold("Calm", 535, y);
             }
 
-            var x = (354 - (Temperature.toString().length * 14));
+            var x = (368 - (Temperature.toString().length * 14));
             _loBold(Temperature.toString(), x, y);
 
             y += 41;
