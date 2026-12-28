@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T04:32:35-05:00",
+  "generatedAt": "2026-12-28T06:35:05-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -11,7 +11,7 @@
       "highF": 51,
       "lowF": 33,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Boston",
@@ -26,7 +26,7 @@
       "name": "Chicago",
       "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
       "shortForecast": "Patchy Fog then Mostly Cloudy",
-      "highF": 42,
+      "highF": 41,
       "lowF": 32,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -38,7 +38,7 @@
       "highF": 44,
       "lowF": 34,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Dallas",
@@ -74,7 +74,7 @@
       "highF": 49,
       "lowF": 38,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Houston",
@@ -116,7 +116,7 @@
       "name": "Minneapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/snow,40/snow,70?size=medium",
       "shortForecast": "Rain And Snow Likely",
-      "highF": 35,
+      "highF": 37,
       "lowF": 25,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -128,7 +128,7 @@
       "highF": 51,
       "lowF": 44,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Norfolk",
@@ -137,7 +137,7 @@
       "highF": 49,
       "lowF": 36,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Orlando",
@@ -146,14 +146,14 @@
       "highF": 63,
       "lowF": 43,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Philadelphia",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
-      "shortForecast": "Rain",
+      "shortForecast": "Heavy Rain",
       "highF": 48,
-      "lowF": 37,
+      "lowF": 40,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -164,7 +164,7 @@
       "highF": 47,
       "lowF": 32,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "St. Louis",
@@ -200,7 +200,7 @@
       "highF": 40,
       "lowF": 32,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     },
     {
       "name": "Tampa",
@@ -218,7 +218,7 @@
       "highF": 48,
       "lowF": 38,
       "isDaytime": true,
-      "dayName": "Tuesday"
+      "dayName": "Monday"
     }
   ]
 }
