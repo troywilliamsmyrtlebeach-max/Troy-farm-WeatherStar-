@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T15:32:38-05:00",
+  "generatedAt": "2026-12-28T17:36:54-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -17,7 +17,7 @@
       "name": "Boston",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
       "shortForecast": "Heavy Rain",
-      "highF": 53,
+      "highF": 51,
       "lowF": 43,
       "isDaytime": true,
       "dayName": "Monday"
@@ -69,10 +69,10 @@
     },
     {
       "name": "Hartford",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
       "shortForecast": "Rain",
-      "highF": 49,
-      "lowF": 38,
+      "highF": 48,
+      "lowF": 39,
       "isDaytime": true,
       "dayName": "Monday"
     },
@@ -114,16 +114,16 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/snow,60?size=medium",
-      "shortForecast": "Rain And Snow Likely",
-      "highF": 36,
+      "iconLink": "https://api.weather.gov/icons/land/day/snow,40?size=medium",
+      "shortForecast": "Chance Rain And Snow",
+      "highF": 37,
       "lowF": 28,
       "isDaytime": true,
       "dayName": "Monday"
     },
     {
       "name": "New York",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
       "shortForecast": "Rain",
       "highF": 47,
       "lowF": 44,
@@ -132,8 +132,8 @@
     },
     {
       "name": "Norfolk",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,70?size=medium",
-      "shortForecast": "Light Rain Likely",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,50?size=medium",
+      "shortForecast": "Chance Light Rain",
       "highF": 49,
       "lowF": 39,
       "isDaytime": true,
@@ -141,8 +141,8 @@
     },
     {
       "name": "Orlando",
-      "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
-      "shortForecast": "Mostly Sunny",
+      "iconLink": "https://api.weather.gov/icons/land/day/few?size=medium",
+      "shortForecast": "Sunny",
       "highF": 64,
       "lowF": 42,
       "isDaytime": true,
@@ -150,8 +150,8 @@
     },
     {
       "name": "Philadelphia",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
-      "shortForecast": "Heavy Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
+      "shortForecast": "Light Rain",
       "highF": 48,
       "lowF": 40,
       "isDaytime": true,
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20?size=medium",
-      "shortForecast": "Slight Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
       "highF": 43,
       "lowF": 31,
       "isDaytime": true,
@@ -168,8 +168,8 @@
     },
     {
       "name": "St. Louis",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
-      "shortForecast": "Mostly Cloudy",
+      "iconLink": "https://api.weather.gov/icons/land/day/ovc?size=medium",
+      "shortForecast": "Cloudy",
       "highF": 47,
       "lowF": 32,
       "isDaytime": true,
@@ -177,7 +177,7 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
       "shortForecast": "Rain",
       "highF": 58,
       "lowF": 48,
@@ -213,7 +213,7 @@
     },
     {
       "name": "Washington DC",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,100?size=medium",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
       "shortForecast": "Light Rain",
       "highF": 46,
       "lowF": 37,
