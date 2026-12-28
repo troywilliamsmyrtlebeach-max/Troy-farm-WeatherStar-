@@ -2,33 +2,33 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-27T21:44:52.666473-05:00",
+ "generatedAt": "2026-12-27T22:47:20.214898-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -1.6,
- "windRatio": 0.46,
- "farmWindMph": 5,
- "farmGustMph": 6,
+ "biasF": -2.2,
+ "windRatio": 0.45,
+ "farmWindMph": 2,
+ "farmGustMph": 8,
  "recentGustMph": 18,
- "recentLowF": 45,
+ "recentLowF": 44,
  "recentHighF": 60,
- "farmTempF": 45,
+ "farmTempF": 44,
  "farmSkyConditionText": 3,
  "pressureTrend": "falling",
  "periods": [
   {
    "name": "Tonight",
-   "text": "Cloudy. Low around 42. Northwest winds around 9 mph.",
+   "text": "Cloudy. Low around 42. Northwest winds around 8 mph.",
    "sky": "Cloudy",
    "icon": "ovc",
    "tempF": 42,
    "isDay": false,
-   "precipChance": 20,
-   "start": "2026-12-27T21:44:52.666473-05:00",
+   "precipChance": 10,
+   "start": "2026-12-27T22:47:20.214898-05:00",
    "end": "2026-12-28T06:00:00-05:00"
   },
   {
    "name": "Tomorrow",
-   "text": "Fair. High around 54. Northwest winds around 16 mph.",
+   "text": "Fair. High around 54. Northwest winds around 15 mph.",
    "sky": "Fair",
    "icon": "few",
    "tempF": 54,
@@ -141,7 +141,7 @@
    "icon": "sct",
    "highF": 53,
    "lowF": 38,
-   "precipChance": 0
+   "precipChance": 10
   }
  ]
 }
