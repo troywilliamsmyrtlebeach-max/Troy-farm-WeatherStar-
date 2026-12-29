@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-29T05:32:37-05:00",
+  "generatedAt": "2026-12-29T06:32:43-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -16,7 +16,7 @@
     {
       "name": "Boston",
       "iconLink": "https://api.weather.gov/icons/land/day/rain,30/bkn?size=medium",
-      "shortForecast": "Chance Light Rain then Partly Sunny",
+      "shortForecast": "Chance Light Rain then Mostly Cloudy",
       "highF": 47,
       "lowF": 32,
       "isDaytime": true,
@@ -38,7 +38,7 @@
       "highF": 40,
       "lowF": 32,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Dallas",
@@ -65,7 +65,7 @@
       "highF": 42,
       "lowF": 28,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Hartford",
@@ -92,7 +92,7 @@
       "highF": 41,
       "lowF": 23,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Los Angeles",
@@ -110,7 +110,7 @@
       "highF": 66,
       "lowF": 55,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Minneapolis",
@@ -134,10 +134,10 @@
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 55,
+      "highF": 52,
       "lowF": 39,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Orlando",
@@ -146,7 +146,7 @@
       "highF": 61,
       "lowF": 39,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Philadelphia",
@@ -155,7 +155,7 @@
       "highF": 47,
       "lowF": 35,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Pittsburgh",
@@ -164,7 +164,7 @@
       "highF": 41,
       "lowF": 28,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "St. Louis",
@@ -200,7 +200,7 @@
       "highF": 36,
       "lowF": 28,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Tampa",
@@ -209,7 +209,7 @@
       "highF": 62,
       "lowF": 40,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Washington DC",
@@ -218,7 +218,7 @@
       "highF": 47,
       "lowF": 34,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     }
   ]
 }
