@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T22:32:48-05:00",
+  "generatedAt": "2026-12-28T23:34:08-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -88,8 +88,8 @@
     {
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Areas Of Fog then Partly Sunny",
-      "highF": 40,
+      "shortForecast": "Patchy Fog then Mostly Cloudy",
+      "highF": 41,
       "lowF": 27,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -114,9 +114,9 @@
     },
     {
       "name": "Minneapolis",
-      "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Areas Of Freezing Fog then Partly Sunny",
-      "highF": 34,
+      "iconLink": "https://api.weather.gov/icons/land/day/fog?size=medium",
+      "shortForecast": "Areas Of Freezing Fog",
+      "highF": 33,
       "lowF": 26,
       "isDaytime": true,
       "dayName": "Tuesday"
@@ -159,8 +159,8 @@
     },
     {
       "name": "Pittsburgh",
-      "iconLink": "https://api.weather.gov/icons/land/day/bkn/rain,30?size=medium",
-      "shortForecast": "Mostly Cloudy then Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+      "shortForecast": "Mostly Cloudy",
       "highF": 41,
       "lowF": 29,
       "isDaytime": true,
