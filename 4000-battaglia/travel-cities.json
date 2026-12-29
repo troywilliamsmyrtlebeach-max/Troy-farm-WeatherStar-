@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-29T07:32:39-05:00",
+  "generatedAt": "2026-12-29T08:32:31-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -56,7 +56,7 @@
       "highF": 49,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Detroit",
@@ -83,12 +83,12 @@
       "highF": 60,
       "lowF": 42,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Indianapolis",
       "iconLink": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-      "shortForecast": "Areas Of Freezing Fog then Mostly Cloudy",
+      "shortForecast": "Patchy Freezing Fog then Partly Sunny",
       "highF": 41,
       "lowF": 23,
       "isDaytime": true,
@@ -134,8 +134,8 @@
       "name": "Norfolk",
       "iconLink": "https://api.weather.gov/icons/land/day/sct?size=medium",
       "shortForecast": "Mostly Sunny",
-      "highF": 52,
-      "lowF": 39,
+      "highF": 53,
+      "lowF": 38,
       "isDaytime": true,
       "dayName": "Tuesday"
     },
@@ -173,7 +173,7 @@
       "highF": 48,
       "lowF": 27,
       "isDaytime": true,
-      "dayName": "Wednesday"
+      "dayName": "Tuesday"
     },
     {
       "name": "San Francisco",
