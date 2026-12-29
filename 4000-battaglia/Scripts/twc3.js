@@ -7684,30 +7684,24 @@ var PopulateCurrentConditions = function (WeatherParameters)
             switch (WeatherCurrentConditions.PressureDirection)
             {
                 case "R":
-                    // Shadow
-                    DrawTriangle(context, "#000000", 552, 302, 542, 312, 562, 312);
-                    DrawBox(context, "#000000", 549, 312, 6, 15);
-
-                    // Border
-                    DrawTriangle(context, "#000000", 550, 300, 540, 310, 560, 310);
-                    DrawBox(context, "#000000", 547, 310, 6, 15);
-
-                    // Fill
-                    DrawTriangle(context, "#FFFF00", 550, 301, 541, 309, 559, 309);
-                    DrawBox(context, "#FFFF00", 548, 309, 4, 15);
+                    // TROY 2026-12-29: pressure arrow BIG, BOLD, YELLOW,
+                    // matching netbymatt. Shadow, border, fill.
+                    DrawTriangle(context, "#000000", 554, 298, 540, 314, 568, 314);
+                    DrawBox(context, "#000000", 550, 314, 8, 16);
+                    DrawTriangle(context, "#000000", 552, 296, 538, 312, 566, 312);
+                    DrawBox(context, "#000000", 548, 312, 8, 16);
+                    DrawTriangle(context, "#FFFF00", 552, 298, 540, 311, 564, 311);
+                    DrawBox(context, "#FFFF00", 549, 311, 6, 16);
                     break;
                 case "F":
-                    // Shadow
-                    DrawTriangle(context, "#000000", 552, 327, 542, 317, 562, 317);
-                    DrawBox(context, "#000000", 549, 302, 6, 15);
-
-                    // Border
-                    DrawTriangle(context, "#000000", 550, 325, 540, 315, 560, 315);
-                    DrawBox(context, "#000000", 547, 300, 6, 15);
-
-                    // Fill
-                    DrawTriangle(context, "#FFFF00", 550, 324, 541, 314, 559, 314);
-                    DrawBox(context, "#FFFF00", 548, 301, 4, 15);
+                    // TROY 2026-12-29: pressure arrow BIG, BOLD, YELLOW,
+                    // matching netbymatt. Shadow, border, fill.
+                    DrawTriangle(context, "#000000", 554, 332, 540, 316, 568, 316);
+                    DrawBox(context, "#000000", 550, 300, 8, 16);
+                    DrawTriangle(context, "#000000", 552, 330, 538, 314, 566, 314);
+                    DrawBox(context, "#000000", 548, 298, 8, 16);
+                    DrawTriangle(context, "#FFFF00", 552, 328, 540, 315, 564, 315);
+                    DrawBox(context, "#FFFF00", 549, 299, 6, 16);
                     break;
             }
 
@@ -13642,14 +13636,14 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         if (_Units == Units.English)
         {
-            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 340, 105, String.fromCharCode(176) + "F", 2);
+            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 320, 105, String.fromCharCode(176) + "F", 2); // TROY 2026-12-29: temp a little further left
         }
         else if (_Units == Units.Metric)
         {
-            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 340, 105, String.fromCharCode(176) + "C", 2);
+            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 320, 105, String.fromCharCode(176) + "C", 2);
         }
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 395, 105, "WEATHER", 2);
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 535, 105, "WIND", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 405, 105, "WEATHER", 2); // TROY 2026-12-29: columns spaced out
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 545, 105, "WIND", 2);
 
         var y = 139;
 
@@ -13703,24 +13697,24 @@ var PopulateRegionalObservations = function (WeatherParameters)
             context.strokeStyle = "";
             context.shadowOffsetX = 0;
             context.shadowOffsetY = 0;
-            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 395, y);
+            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 405, y);
 
             //DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + (Array(6 - WeatherCurrentCondition.WindDirection.length - WeatherCurrentCondition.WindSpeed.toString().length).join(" ")) + WeatherCurrentCondition.WindSpeed), 2);
             //if (WeatherCurrentCondition.WindSpeed > 0)
             if (WindSpeed > 0 && WeatherCurrentCondition.WindDirection !== undefined)
             {
-                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 535, y);
+                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 545, y);
             }
             else if (WindSpeed == "NA")
             {
-                _loBold("NA", 535, y);
+                _loBold("NA", 545, y);
             }
             else
             {
-                _loBold("Calm", 535, y);
+                _loBold("Calm", 545, y);
             }
 
-            var x = (368 - (Temperature.toString().length * 14));
+            var x = (348 - (Temperature.toString().length * 14)); // TROY 2026-12-29: temp further left, daylight to sky/wind
             _loBold(Temperature.toString(), x, y);
 
             y += 41;
