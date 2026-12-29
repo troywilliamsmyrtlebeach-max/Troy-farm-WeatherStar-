@@ -1,28 +1,13 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T21:32:48-05:00",
-  "updateTime": "2026-12-29T02:32:49.164952+00:00",
+  "generatedAt": "2026-12-28T22:32:47-05:00",
+  "updateTime": "2026-12-29T03:32:48.166461+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
   "biasF": -0.8,
-  "windRatio": 0.49,
+  "windRatio": 0.46,
   "skyAnchor": "farm-data conditionText (WunderMap fetch failed)",
   "hours": [
-    {
-      "hourLabel": "9 PM",
-      "weekday": "Mon",
-      "tempF": 45,
-      "feelsLikeF": 39,
-      "dewpointF": 38,
-      "relativeHumidity": 75,
-      "shortForecast": "Clear",
-      "windDir": "W",
-      "windSpeedMph": 5,
-      "pop": 0,
-      "isDaytime": false,
-      "iconCode": "skc",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/../current-conditions/Clear.gif"
-    },
     {
       "hourLabel": "10 PM",
       "weekday": "Mon",
@@ -302,7 +287,7 @@
       "relativeHumidity": 74,
       "shortForecast": "Sunny",
       "windDir": "WSW",
-      "windSpeedMph": 9,
+      "windSpeedMph": 8,
       "pop": 0,
       "isDaytime": true,
       "iconCode": "skc",
@@ -367,6 +352,21 @@
       "isDaytime": false,
       "iconCode": "sct",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Partly-Clear-1994.gif"
+    },
+    {
+      "hourLabel": "9 PM",
+      "weekday": "Tue",
+      "tempF": 43,
+      "feelsLikeF": 37,
+      "dewpointF": 38,
+      "relativeHumidity": 81,
+      "shortForecast": "Clear",
+      "windDir": "W",
+      "windSpeedMph": 11,
+      "pop": 0,
+      "isDaytime": false,
+      "iconCode": "skc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/../current-conditions/Clear.gif"
     }
   ]
 }
