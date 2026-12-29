@@ -1,12 +1,12 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-29T02:12:04-05:00",
-  "updateTime": "2026-12-29T07:12:05.584398+00:00",
+  "generatedAt": "2026-12-29T02:32:27-05:00",
+  "updateTime": "2026-12-29T07:32:27.770223+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
-  "biasF": -2.2,
+  "biasF": -2.5,
   "windRatio": 0.4,
-  "skyAnchor": "WunderMap main picture 'Clear'",
+  "skyAnchor": "farm-data conditionText (WunderMap fetch failed)",
   "hours": [
     {
       "hourLabel": "2 AM",
@@ -26,8 +26,8 @@
     {
       "hourLabel": "3 AM",
       "weekday": "Tue",
-      "tempF": 38,
-      "feelsLikeF": 33,
+      "tempF": 37,
+      "feelsLikeF": 32,
       "dewpointF": 35,
       "relativeHumidity": 83,
       "shortForecast": "Clear",
@@ -56,7 +56,7 @@
     {
       "hourLabel": "5 AM",
       "weekday": "Tue",
-      "tempF": 37,
+      "tempF": 36,
       "feelsLikeF": 31,
       "dewpointF": 34,
       "relativeHumidity": 84,
@@ -87,7 +87,7 @@
       "hourLabel": "7 AM",
       "weekday": "Tue",
       "tempF": 36,
-      "feelsLikeF": 31,
+      "feelsLikeF": 30,
       "dewpointF": 33,
       "relativeHumidity": 86,
       "shortForecast": "Clear",
@@ -131,7 +131,7 @@
     {
       "hourLabel": "10 AM",
       "weekday": "Tue",
-      "tempF": 49,
+      "tempF": 48,
       "feelsLikeF": 45,
       "dewpointF": 39,
       "relativeHumidity": 74,
@@ -176,7 +176,7 @@
     {
       "hourLabel": "1 PM",
       "weekday": "Tue",
-      "tempF": 57,
+      "tempF": 56,
       "feelsLikeF": 50,
       "dewpointF": 42,
       "relativeHumidity": 63,
