@@ -5028,7 +5028,7 @@ var _PlayMsOffsets = {
     LatestObservations_Loaded: false,
     HourlyForecast_Start: 0,
     HourlyForecast_End: 0,
-    HourlyForecast_Length: 34600,
+    HourlyForecast_Length: 41600,
     HourlyForecast_Loaded: false,
     DaypartForecast_Start: 0,
     DaypartForecast_End: 0,
@@ -5150,7 +5150,7 @@ var AssignPlayMsOffsets = function (CalledFromProgress)
         // TROY-FARM P28 rebuild: hourly list scrolls continuously (see
         // _P28DrawHourly); slot 30s (was 36s) — TROY 2026-11-22 speed-up,
         // like Channel/International.
-        _PlayMsOffsets.HourlyForecast_Length = 34600;
+        _PlayMsOffsets.HourlyForecast_Length = 41600;
     }
     else
     {
@@ -5701,7 +5701,7 @@ var UpdatePlayPosition = function ()
             // TROY-FARM perf (2026-12-12, Troy: Travel Cities
             // "running pretty slow"): 6px/tick = 60px/s, same
             // crawl as Hourly Forecast (was 30px/s over a 60s slot).
-            _UpdateTravelCitiesY = 6 * ((SubMs - 3000) / _PlayInterval);
+            _UpdateTravelCitiesY = 4.8 * ((SubMs - 3000) / _PlayInterval);
         }
         if (_UpdateTravelCitiesY > cnvTravelCitiesScroll.height() - 289)
         {
@@ -5992,11 +5992,13 @@ if (!window._smoothScrollRaf)
     var _smoothScrollTick = function ()
     {
         requestAnimationFrame(_smoothScrollTick);
-        // Troy 2026-12-24: cap redraws at ~20fps. Full-canvas redraw
-        // every animation frame starved the stream computer (encoder
-        // sharing 1.5 CPU) and Hourly/Travel lagged behind on his TV.
+        // Troy 2026-12-29: redraw at the encoder's 30fps. The old
+        // 66ms cap (~15fps) stepped rows 3-4px per drawn frame and
+        // read as bouncing/jumping on his TV. Strip-slice copies are
+        // cheap now that Hourly no longer redraws the whole overlay
+        // (clock/ticker/logo) inside every scroll frame.
         var _nowDraw = performance.now();
-        if (_nowDraw - _smoothLastDrawAt < 66) return;
+        if (_nowDraw - _smoothLastDrawAt < 33) return;
         _smoothLastDrawAt = _nowDraw;
         if (typeof _CurrentCanvasType === "undefined") return;
 
@@ -6030,10 +6032,11 @@ if (!window._smoothScrollRaf)
         {
             var _tSubMs = _effPlayMs - _PlayMsOffsets.TravelForecast_Start;
             if (_tSubMs < 0 || _tSubMs >= _PlayMsOffsets.TravelForecast_Length) return;
-            _dy = (_tSubMs < 3000) ? 0 : 6 * ((_tSubMs - 3000) / _PlayInterval);
+            _dy = (_tSubMs < 3000) ? 0 : 4.8 * ((_tSubMs - 3000) / _PlayInterval);
             var _maxY = _scrollCanvas.height / 1.5 - 289; // HD strip bitmap is 1.5x
             if (_dy > _maxY) _dy = _maxY;
             if (_dy < 0) _dy = 0;
+            _dy = Math.round(_dy * 1.5) / 1.5; // land on bitmap pixels: no fractional-resample shimmer
             _UpdateTravelCitiesY = _dy;
         }
         else
@@ -11044,10 +11047,13 @@ var _P28ScrollMaxOffset = 1428;
 
 var _P28ScrollOffsetForMs = function (subMs)
 {
-    var _off = (subMs - 3000) * 0.05;
+    // Troy 2026-12-29: 40px/s (was 50), slower like Myrtle Beach.
+    // Quantized to HD bitmap pixels so text never resamples at a
+    // fractional offset (that shimmer read as bouncing).
+    var _off = (subMs - 3000) * 0.04;
     if (_off < 0) _off = 0;
     if (_off > _P28ScrollMaxOffset) _off = _P28ScrollMaxOffset;
-    return _off;
+    return Math.round(_off * 1.5) / 1.5;
 };
 
 // TROY-FARM (2026-11-22): Hourly Forecast icons match Channel/International.
@@ -11714,9 +11720,14 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
     _P28ScrollMaxOffset = Math.max(0, _rows.length * 72 - 300);
     var _offset = _P28ScrollOffsetForMs(subMs);
 
-    if (_P28HourlyBg && _P28HourlyBg.complete && _P28HourlyBg.naturalWidth > 0)
+    // Troy 2026-12-29: paint the static background ONCE. Repainting
+    // it every scroll frame erased the clock/ticker/logo that the
+    // 100ms overlay tick draws, forcing a duplicate overlay redraw
+    // inside every frame. Only the strip window + header move now.
+    if (_P28HourlyBg && _P28HourlyBg.complete && _P28HourlyBg.naturalWidth > 0 && !window._p28BgPainted)
     {
         context.drawImage(_P28HourlyBg, 0, 0);
+        window._p28BgPainted = true;
     }
 
     var _key = _rows.length + "|" + (_rows.length ? (_rows[0].weekday + _rows[0].hourLabel + _rows[0].tempF + "|" + _rows[_rows.length - 1].hourLabel + _rows[_rows.length - 1].tempF) : "");
@@ -11750,7 +11761,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
             while (_hDiv.children.length <= i)
             {
                 var _nImg = document.createElement("img");
-                _nImg.style.cssText = "position:absolute;left:290px;top:0px;pointer-events:none;will-change:transform;"; // TROY 2026-12-24: natural icon size, same as netbymatt hourly (was forced 70x64, bigger)
+                _nImg.style.cssText = "position:absolute;left:290px;top:0px;width:54px;height:42px;object-fit:contain;pointer-events:none;will-change:transform;"; // TROY 2026-12-26 Hourly icon 54x42; set once, not per frame
                 _hDiv.appendChild(_nImg);
             }
             var _hImg = _hDiv.children[i];
@@ -11760,9 +11771,6 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
                 continue;
             }
             if (_hImg.getAttribute("src") !== _url) _hImg.src = _url;
-            _hImg.style.width = "54px"; // TROY 2026-12-26: Hourly smaller than Current
-            _hImg.style.height = "42px";
-            _hImg.style.objectFit = "contain";
             _hImg.style.transform = "translate(-50%," + (_top + 20) + "px) translateY(-50%)";
             if (_hImg.style.display !== "block") _hImg.style.display = "block";
         }
@@ -11774,8 +11782,9 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
 
     // Header LAST, every frame: nothing scrolls over it, ever.
     _P28DrawHourlyHeader(context);
-
-    UpdateWeatherCanvas(WeatherParameters, canvasHourlyForecast);
+    // Troy 2026-12-29: no UpdateWeatherCanvas here — it redrew
+    // clock/logo/ticker inside every scroll frame (duplicate work
+    // that starved the 30fps scroll). The 100ms overlay tick owns it.
 
     context.fillStyle = "#ffffff";
     context.fillRect(0, 402, 640, 3);
