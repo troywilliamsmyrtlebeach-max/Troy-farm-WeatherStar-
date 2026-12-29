@@ -1,7 +1,7 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-28T21:01:59-05:00",
+  "generatedAt": "2026-12-28T21:32:49-05:00",
   "source": "NWS api.weather.gov gridpoint forecasts for 24 travel cities",
   "cities": [
     {
@@ -96,12 +96,12 @@
     },
     {
       "name": "Los Angeles",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
-      "shortForecast": "Light Rain Likely",
-      "highF": 71,
-      "lowF": 50,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,40?size=medium",
+      "shortForecast": "Chance Light Rain",
+      "highF": 62,
+      "lowF": 52,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Miami",
@@ -177,21 +177,21 @@
     },
     {
       "name": "San Francisco",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,90?size=medium",
-      "shortForecast": "Rain",
-      "highF": 58,
-      "lowF": 48,
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,90/tsra,100?size=medium",
+      "shortForecast": "Light Rain then Showers And Thunderstorms",
+      "highF": 59,
+      "lowF": 53,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Seattle",
-      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,50?size=medium",
-      "shortForecast": "Chance Light Rain",
+      "iconLink": "https://api.weather.gov/icons/land/day/rain,20/rain,70?size=medium",
+      "shortForecast": "Light Rain Likely",
       "highF": 50,
-      "lowF": 42,
+      "lowF": 41,
       "isDaytime": true,
-      "dayName": "Monday"
+      "dayName": "Tuesday"
     },
     {
       "name": "Syracuse",
