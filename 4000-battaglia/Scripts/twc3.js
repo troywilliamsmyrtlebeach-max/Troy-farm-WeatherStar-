@@ -13636,14 +13636,14 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
         if (_Units == Units.English)
         {
-            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 320, 105, String.fromCharCode(176) + "F", 2); // TROY 2026-12-29: temp a little further left
+            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 340, 105, String.fromCharCode(176) + "F", 2);
         }
         else if (_Units == Units.Metric)
         {
-            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 320, 105, String.fromCharCode(176) + "C", 2);
+            DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 340, 105, String.fromCharCode(176) + "C", 2);
         }
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 405, 105, "WEATHER", 2); // TROY 2026-12-29: columns spaced out
-        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 545, 105, "WIND", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 395, 105, "WEATHER", 2);
+        DrawText(context, "Star4000 Small", "22pt", "#FFFFFF", 535, 105, "WIND", 2);
 
         var y = 139;
 
@@ -13697,24 +13697,24 @@ var PopulateRegionalObservations = function (WeatherParameters)
             context.strokeStyle = "";
             context.shadowOffsetX = 0;
             context.shadowOffsetY = 0;
-            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 405, y);
+            _loBold(WeatherCurrentCondition.ShortConditions.substr(0, 9), 395, y);
 
             //DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + (Array(6 - WeatherCurrentCondition.WindDirection.length - WeatherCurrentCondition.WindSpeed.toString().length).join(" ")) + WeatherCurrentCondition.WindSpeed), 2);
             //if (WeatherCurrentCondition.WindSpeed > 0)
             if (WindSpeed > 0 && WeatherCurrentCondition.WindDirection !== undefined)
             {
-                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 545, y);
+                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 535, y);
             }
             else if (WindSpeed == "NA")
             {
-                _loBold("NA", 545, y);
+                _loBold("NA", 535, y);
             }
             else
             {
-                _loBold("Calm", 545, y);
+                _loBold("Calm", 535, y);
             }
 
-            var x = (348 - (Temperature.toString().length * 14)); // TROY 2026-12-29: temp further left, daylight to sky/wind
+            var x = (368 - (Temperature.toString().length * 14));
             _loBold(Temperature.toString(), x, y);
 
             y += 41;
