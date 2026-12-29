@@ -326,7 +326,8 @@ var _UpdateWeatherCanvasInterval = null;
 // "running pretty slow" on the live kiosk): overlay redraw was
 // every 50ms; 100ms still ticks the clock/ticker smoothly and
 // halves the canvas work on every screen.
-var _UpdateWeatherUpdateMs = 100;
+var _UpdateWeatherUpdateMs = 200; // Troy Dec 29 load: overlay tick 100->200ms, counters increment by this so timing is unchanged
+var _HdScale = 1.25; // Troy Dec 29: eased from 1.5 (960x720) to 800x600 bitmap, 31% fewer pixels, still sharper than 640x480
 var canvasBackGroundDateTime = null;
 var canvasBackGroundCurrentConditions = null;
 
@@ -4056,14 +4057,14 @@ setTimeout(() =>
             var _hdEl = WeatherCanvas[0];
             if (_hdEl && _hdEl.width === 640 && _hdEl.height === 480)
             {
-                _hdEl.width = 960;
-                _hdEl.height = 720;
+                _hdEl.width = 640 * _HdScale;
+                _hdEl.height = 480 * _HdScale;
                 _hdEl.style.width = "640px";
                 _hdEl.style.height = "480px";
                 var _hdCtx = _hdEl.getContext("2d", { willReadFrequently: true });
-                _hdCtx.scale(1.5, 1.5);
+                _hdCtx.scale(_HdScale, _HdScale);
                 _hdCtx.imageSmoothingEnabled = true;
-                _hdCtx.imageSmoothingQuality = "high";
+                _hdCtx.imageSmoothingQuality = "medium"; // Dec 29 load: high-quality resample every frame was waste
             }
             WeatherCanvas.css("position", "absolute");
             WeatherCanvas.css("top", "0px");
@@ -4881,7 +4882,7 @@ if (!window._IconOverlaySyncTimer)
             _div.style.display = _show ? "block" : "none";
             if (_show) _SyncIconOverlay(_div, _can);
         }
-    }, 250);
+    }, 1000); // Dec 29 load: was 250ms with getComputedStyle per pair
 }
 $.fn.scrollIntoView = function ()
 {
@@ -6033,10 +6034,10 @@ if (!window._smoothScrollRaf)
             var _tSubMs = _effPlayMs - _PlayMsOffsets.TravelForecast_Start;
             if (_tSubMs < 0 || _tSubMs >= _PlayMsOffsets.TravelForecast_Length) return;
             _dy = (_tSubMs < 3000) ? 0 : 4.8 * ((_tSubMs - 3000) / _PlayInterval);
-            var _maxY = _scrollCanvas.height / 1.5 - 289; // HD strip bitmap is 1.5x
+            var _maxY = _scrollCanvas.height / _HdScale - 289;
             if (_dy > _maxY) _dy = _maxY;
             if (_dy < 0) _dy = 0;
-            _dy = Math.round(_dy * 1.5) / 1.5; // land on bitmap pixels: no fractional-resample shimmer
+            _dy = Math.round(_dy * _HdScale) / _HdScale; // land on bitmap pixels: no fractional-resample shimmer
             _UpdateTravelCitiesY = _dy;
         }
         else
@@ -6047,7 +6048,7 @@ if (!window._smoothScrollRaf)
         }
 
         var _tContext = _travelCanvas.getContext("2d", { willReadFrequently: true });
-        _tContext.drawImage(_scrollCanvas, 0, _dy * 1.5, 960, 433.5, 0, 110, 640, 289);
+        _tContext.drawImage(_scrollCanvas, 0, _dy * _HdScale, 640 * _HdScale, 289 * _HdScale, 0, 110, 640, 289);
 
         var _tDiv = document.getElementById("divTravelIcons");
         if (_tDiv)
@@ -11053,7 +11054,7 @@ var _P28ScrollOffsetForMs = function (subMs)
     var _off = (subMs - 3000) * 0.04;
     if (_off < 0) _off = 0;
     if (_off > _P28ScrollMaxOffset) _off = _P28ScrollMaxOffset;
-    return Math.round(_off * 1.5) / 1.5;
+    return Math.round(_off * _HdScale) / _HdScale;
 };
 
 // TROY-FARM (2026-11-22): Hourly Forecast icons match Channel/International.
@@ -11680,11 +11681,11 @@ var _P28BuildHourlyStrip = function (_rows)
     var _strip = document.createElement("canvas");
     // TROY 2026-12-26 HD: strip rendered 1.5x so Hourly text is
     // crisp at TV size; drawing coords stay in 640-space.
-    _strip.width = 960;
-    _strip.height = Math.ceil(Math.max(300, _rows.length * 72 + 20) * 1.5);
+    _strip.width = 640 * _HdScale;
+    _strip.height = Math.ceil(Math.max(300, _rows.length * 72 + 20) * _HdScale);
     var _c = _strip.getContext("2d");
-    _c.scale(1.5, 1.5);
-    for (var _bandY = -338; _bandY < _strip.height / 1.5; _bandY += 338)
+    _c.scale(_HdScale, _HdScale);
+    for (var _bandY = -338; _bandY < _strip.height / _HdScale; _bandY += 338)
     {
         var _g = _c.createLinearGradient(0, _bandY, 0, _bandY + 338);
         _g.addColorStop(0, "#001040");
@@ -11740,7 +11741,7 @@ var _P28DrawHourly = function (WeatherParameters, subMs)
     context.beginPath();
     context.rect(0, 110, 640, 290);
     context.clip();
-    context.drawImage(_P28HourlyStrip, 0, _offset * 1.5, 960, 435, 0, 110, 640, 290);
+    context.drawImage(_P28HourlyStrip, 0, _offset * _HdScale, 640 * _HdScale, 290 * _HdScale, 0, 110, 640, 290);
     context.restore();
 
     var _hDiv = document.getElementById("divHourlyIcons");
@@ -12863,8 +12864,8 @@ var PopulateTravelCities = function (WeatherParameters)
             cnvTravelCitiesScroll = $("#" + cnvTravelCitiesScrollId);
             // TROY 2026-12-26 HD: strip bitmap 1.5x, CSS size
             // unchanged so layout/.height() math stays 640-space.
-            cnvTravelCitiesScroll.attr("width", "960");
-            cnvTravelCitiesScroll.attr("height", "2160");
+            cnvTravelCitiesScroll.attr("width", String(640 * _HdScale));
+            cnvTravelCitiesScroll.attr("height", String(1440 * _HdScale));
             cnvTravelCitiesScroll.css("width", "640px");
             cnvTravelCitiesScroll.css("height", "1440px");
             cnvTravelCitiesScroll[0].RelatedCanvas = canvasTravelForecast[0];
@@ -12872,7 +12873,7 @@ var PopulateTravelCities = function (WeatherParameters)
         }
         cnvTravelCitiesScroll = $("#" + cnvTravelCitiesScrollId);
         context = cnvTravelCitiesScroll[0].getContext("2d", { willReadFrequently: true });
-        context.scale(1.5, 1.5); // HD strip, 640-space coords
+        context.scale(_HdScale, _HdScale); // HD strip, 640-space coords
 
         DrawBox(context, "rgb(35, 50, 112)", 0, 0, 640, 1440);
 
@@ -12994,7 +12995,7 @@ var UpdateTravelCities = function (Offset)
             break;
     }
 
-    context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY * 1.5, 960, 433.5, 0, 110, 640, 289); // HD strip
+    context.drawImage(cnvTravelCitiesScroll[0], 0, _UpdateTravelCitiesY * _HdScale, 640 * _HdScale, 289 * _HdScale, 0, 110, 640, 289); // HD strip
 
     //// Wait 3 seconds and then start scrolling.
     //if (_UpdateTravelCitiesCounterMs == 0)
@@ -16713,8 +16714,8 @@ var Progress = function (e)
             DrawTriangle(context, "rgb(28, 10, 87)", 500, 30, 450, 90, 500, 90);
 
             //canvasBackGroundDateTime[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 0, 175, 60, 410, 30, 175, 60);
-            canvasBackGroundDateTime[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 615, 45, 262.5, 90, 0, 0, 175, 60); // HD bitmap source rect 1.5x
-            canvasBackGroundCurrentConditions[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 607.5, 960, 112.5, 0, 0, 640, 75); // HD bitmap source rect 1.5x
+            canvasBackGroundDateTime[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 410 * _HdScale, 30 * _HdScale, 175 * _HdScale, 60 * _HdScale, 0, 0, 175, 60);
+            canvasBackGroundCurrentConditions[0].getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 405 * _HdScale, 640 * _HdScale, 75 * _HdScale, 0, 0, 640, 75);
 
             ////DrawText(context, "Star4000 Large", "16pt", "#ffff00", 170, 55, "Current", 3);
             ////DrawText(context, "Star4000 Large", "16pt", "#ffff00", 170, 80, "Conditions", 3);
