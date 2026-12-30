@@ -3,9 +3,9 @@
     "cloudCover": 5,
     "conditionText": 0,
     "dewPoint": 3.3,
-    "feelsLike": 4.5,
+    "feelsLike": 2.2,
     "humidity": 89,
-    "lastUpdated": "2026-12-30T01:56:00-05:00",
+    "lastUpdated": "2026-12-30T01:59:00-05:00",
     "locationCity": "CALABASH-FARM AT BRUNSWICK",
     "pressure": 1012.22,
     "pressureTrend": "rising",
@@ -13,11 +13,11 @@
     "recentGustMph": 11,
     "recentHighF": 59,
     "recentLowF": 40,
-    "source": "Weather Underground live station KNCCAROL120 (Troy Dec 23, 2026 switch; watcher push, obs 2026-12-30T01:56:00-05:00, temp 40.1F, rain rate 0.0 in/hr, rain today 0.0 in). Sky/visibility/ceiling preserved from staged workflow data.",
+    "source": "Weather Underground live station KNCCAROL120 (Troy Dec 23, 2026 switch; watcher push, obs 2026-12-30T01:59:00-05:00, temp 40.1F, rain rate 0.0 in/hr, rain today 0.0 in). Sky/visibility/ceiling preserved from staged workflow data.",
     "temperature": 4.5,
     "uvIndex": null,
     "visibility": 16.09,
-    "windDirection": "SSW",
+    "windDirection": "NW",
     "windGust": 12.9,
-    "windSpeed": 3.2
+    "windSpeed": 9.7
 }
