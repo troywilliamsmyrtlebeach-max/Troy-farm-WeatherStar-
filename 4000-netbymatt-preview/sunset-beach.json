@@ -2,11 +2,11 @@
   "station": "Sunset Beach",
   "latitude": 33.88,
   "longitude": -78.51,
-  "generatedAt": "2026-12-30T04:15:20-05:00",
-  "updateTime": "2026-12-30T09:15:20.169498+00:00",
+  "generatedAt": "2026-12-30T05:03:06-05:00",
+  "updateTime": "2026-12-30T10:03:06.915415+00:00",
   "source": "Open-Meteo current 33.88,-78.51",
-  "temperatureC": 3.1,
+  "temperatureC": 2.9,
   "windSpeedKph": 11.3,
-  "windDirectionDeg": 312,
+  "windDirectionDeg": 319,
   "sky": "Fair"
 }
