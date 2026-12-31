@@ -2,14 +2,14 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-31T00:39:08.600328-05:00",
+ "generatedAt": "2026-12-31T01:36:08.998923-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -4.6,
+ "biasF": -3.9,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 8,
- "recentLowF": 29,
+ "recentLowF": 28,
  "recentHighF": 56,
  "farmTempF": 29,
  "farmSkyConditionText": 0,
@@ -17,13 +17,13 @@
  "periods": [
   {
    "name": "Overnight",
-   "text": "Clear early, becoming cloudy late. Low around 28. Light and variable winds. Freezing at the farm.",
+   "text": "Clear early, becoming mostly cloudy late. Low around 28. Light and variable winds. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 28,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-31T00:39:08.600328-05:00",
+   "start": "2026-12-31T01:36:08.998923-05:00",
    "end": "2026-12-31T06:00:00-05:00"
   },
   {
