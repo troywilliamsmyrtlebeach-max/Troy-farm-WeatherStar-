@@ -2,35 +2,35 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-30T21:48:09.398627-05:00",
+ "generatedAt": "2026-12-30T22:45:25.353964-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -3.8,
+ "biasF": -4.2,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 8,
- "recentLowF": 34,
+ "recentLowF": 32,
  "recentHighF": 56,
- "farmTempF": 34,
+ "farmTempF": 32,
  "farmSkyConditionText": 0,
  "pressureTrend": "rising",
  "periods": [
   {
    "name": "Tonight",
-   "text": "Clear early, becoming cloudy late. Low around 31. Light and variable winds. Freezing at the farm. Farm pressure rising.",
+   "text": "Clear early, becoming mostly cloudy late. Low around 30. Light and variable winds. Freezing at the farm. Farm pressure rising.",
    "sky": "Clear",
    "icon": "skc",
-   "tempF": 31,
+   "tempF": 30,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-30T21:48:09.398627-05:00",
+   "start": "2026-12-30T22:45:25.353964-05:00",
    "end": "2026-12-31T06:00:00-05:00"
   },
   {
    "name": "Tomorrow",
-   "text": "Fair. High around 49. North winds around 5 mph. Farm pressure rising.",
-   "sky": "Fair",
-   "icon": "few",
+   "text": "Partly Cloudy, clearing late. High around 49. North winds around 5 mph. Farm pressure rising.",
+   "sky": "Partly Cloudy",
+   "icon": "sct",
    "tempF": 49,
    "isDay": true,
    "precipChance": 0,
@@ -90,15 +90,15 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 56,
-   "lowF": 31,
+   "lowF": 30,
    "precipChance": 0
   },
   {
    "date": "2026-12-31",
    "dayName": "Thursday",
    "dayShortName": "Thu",
-   "conditions": "Mostly Sunny",
-   "icon": "few",
+   "conditions": "Variably Cloudy",
+   "icon": "sct",
    "highF": 49,
    "lowF": 32,
    "precipChance": 0
@@ -141,7 +141,7 @@
    "icon": "sct",
    "highF": 51,
    "lowF": 34,
-   "precipChance": 10
+   "precipChance": 0
   }
  ]
 }
