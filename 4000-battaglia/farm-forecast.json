@@ -2,7 +2,7 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-31T06:54:11.028135-05:00",
+ "generatedAt": "2026-12-31T07:39:11.707885-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
  "biasF": -4.7,
  "windRatio": 0.4,
@@ -11,7 +11,7 @@
  "recentGustMph": 8,
  "recentLowF": 28,
  "recentHighF": 56,
- "farmTempF": 28,
+ "farmTempF": 27,
  "farmSkyConditionText": 0,
  "pressureTrend": "steady",
  "periods": [
@@ -23,7 +23,7 @@
    "tempF": 28,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-31T06:54:11.028135-05:00",
+   "start": "2026-12-31T07:39:11.707885-05:00",
    "end": "2026-12-31T06:00:00-05:00"
   },
   {
