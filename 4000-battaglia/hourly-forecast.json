@@ -1,33 +1,18 @@
 {
   "station": "KNCCAROL120",
   "location": "CALABASH-FARM AT BRUNSWICK",
-  "generatedAt": "2026-12-30T18:58:36-05:00",
-  "updateTime": "2026-12-30T23:58:36.875497+00:00",
+  "generatedAt": "2026-12-30T19:54:06-05:00",
+  "updateTime": "2026-12-31T00:54:08.192633+00:00",
   "source": "Troy's Farm Hourly: farm-point model guidance corrected hourly by KNCCAROL120 (temp bias, sheltered wind, WunderMap sky anchor)",
-  "biasF": -5.2,
+  "biasF": -4.9,
   "windRatio": 0.4,
-  "skyAnchor": "farm-data conditionText (WunderMap fetch failed)",
+  "skyAnchor": "WunderMap main picture 'Clear'",
   "hours": [
-    {
-      "hourLabel": "6 PM",
-      "weekday": "Wed",
-      "tempF": 38,
-      "feelsLikeF": 31,
-      "dewpointF": 28,
-      "relativeHumidity": 56,
-      "shortForecast": "Clear",
-      "windDir": null,
-      "windSpeedMph": 0,
-      "pop": 0,
-      "isDaytime": false,
-      "iconCode": "skc",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/../current-conditions/Clear.gif"
-    },
     {
       "hourLabel": "7 PM",
       "weekday": "Wed",
       "tempF": 36,
-      "feelsLikeF": 30,
+      "feelsLikeF": 29,
       "dewpointF": 29,
       "relativeHumidity": 61,
       "shortForecast": "Clear",
@@ -42,7 +27,7 @@
       "hourLabel": "8 PM",
       "weekday": "Wed",
       "tempF": 35,
-      "feelsLikeF": 28,
+      "feelsLikeF": 29,
       "dewpointF": 29,
       "relativeHumidity": 66,
       "shortForecast": "Clear",
@@ -60,6 +45,21 @@
       "feelsLikeF": 29,
       "dewpointF": 28,
       "relativeHumidity": 66,
+      "shortForecast": "Clear",
+      "windDir": null,
+      "windSpeedMph": 0,
+      "pop": 0,
+      "isDaytime": false,
+      "iconCode": "skc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/../current-conditions/Clear.gif"
+    },
+    {
+      "hourLabel": "10 PM",
+      "weekday": "Wed",
+      "tempF": 34,
+      "feelsLikeF": 28,
+      "dewpointF": 27,
+      "relativeHumidity": 66,
       "shortForecast": "Fair",
       "windDir": null,
       "windSpeedMph": 0,
@@ -67,21 +67,6 @@
       "isDaytime": false,
       "iconCode": "few",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Partly-Cloudy-Night.gif"
-    },
-    {
-      "hourLabel": "10 PM",
-      "weekday": "Wed",
-      "tempF": 35,
-      "feelsLikeF": 28,
-      "dewpointF": 27,
-      "relativeHumidity": 66,
-      "shortForecast": "Overcast",
-      "windDir": null,
-      "windSpeedMph": 0,
-      "pop": 0,
-      "isDaytime": false,
-      "iconCode": "ovc",
-      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Cloudy.gif"
     },
     {
       "hourLabel": "11 PM",
@@ -367,6 +352,21 @@
       "isDaytime": true,
       "iconCode": "skc",
       "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/Sunny.gif"
+    },
+    {
+      "hourLabel": "6 PM",
+      "weekday": "Thu",
+      "tempF": 40,
+      "feelsLikeF": 35,
+      "dewpointF": 34,
+      "relativeHumidity": 78,
+      "shortForecast": "Clear",
+      "windDir": "N",
+      "windSpeedMph": 4,
+      "pop": 0,
+      "isDaytime": false,
+      "iconCode": "skc",
+      "iconUrl": "../4000-netbymatt-preview/images/icons/regional-maps/../current-conditions/Clear.gif"
     }
   ]
 }
