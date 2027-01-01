@@ -2,47 +2,36 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-31T20:59:45.104057-05:00",
+ "generatedAt": "2026-12-31T21:57:09.094412-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -3.8,
+ "biasF": -4.1,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 9,
- "recentLowF": 33,
+ "recentLowF": 32,
  "recentHighF": 54,
- "farmTempF": 34,
+ "farmTempF": 32,
  "farmSkyConditionText": 0,
  "pressureTrend": "rising",
  "periods": [
   {
-   "name": "This Evening",
-   "text": "Clear early, becoming partly cloudy late. Low around 32. Light and variable winds. Freezing at the farm. Farm pressure rising.",
+   "name": "Tonight",
+   "text": "Clear. Low around 30. Light and variable winds. Freezing at the farm. Farm pressure rising.",
    "sky": "Clear",
    "icon": "skc",
-   "tempF": 32,
+   "tempF": 30,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-31T20:59:45.104057-05:00",
-   "end": "2027-01-01T00:00:00-05:00"
-  },
-  {
-   "name": "Overnight",
-   "text": "Clear. Low around 31. Light and variable winds. Freezing at the farm. Farm pressure rising.",
-   "sky": "Clear",
-   "icon": "skc",
-   "tempF": 31,
-   "isDay": false,
-   "precipChance": 0,
-   "start": "2027-01-01T00:00:00-05:00",
+   "start": "2026-12-31T21:57:09.094412-05:00",
    "end": "2027-01-01T06:00:00-05:00"
   },
   {
    "name": "Tomorrow",
-   "text": "Mostly Cloudy, clearing late. High around 51. North winds around 5 mph.",
-   "sky": "Mostly Cloudy",
-   "icon": "bkn",
-   "tempF": 51,
+   "text": "Cloudy. High around 47. North winds around 5 mph.",
+   "sky": "Cloudy",
+   "icon": "ovc",
+   "tempF": 47,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-01T06:00:00-05:00",
@@ -50,10 +39,10 @@
   },
   {
    "name": "Tomorrow Night",
-   "text": "Fair. Low around 32. Light and variable winds. Freezing at the farm.",
-   "sky": "Fair",
-   "icon": "few",
-   "tempF": 32,
+   "text": "Partly Cloudy. Low around 33. West winds around 3 mph.",
+   "sky": "Partly Cloudy",
+   "icon": "sct",
+   "tempF": 33,
    "isDay": false,
    "precipChance": 0,
    "start": "2027-01-01T18:00:00-05:00",
@@ -61,10 +50,10 @@
   },
   {
    "name": "Saturday",
-   "text": "Partly Cloudy, clouds increasing late. High around 56. West winds around 5 mph.",
-   "sky": "Partly Cloudy",
-   "icon": "sct",
-   "tempF": 56,
+   "text": "Mostly Cloudy. High around 52. West winds around 5 mph.",
+   "sky": "Mostly Cloudy",
+   "icon": "bkn",
+   "tempF": 52,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-02T06:00:00-05:00",
@@ -80,6 +69,17 @@
    "precipChance": 0,
    "start": "2027-01-02T18:00:00-05:00",
    "end": "2027-01-03T06:00:00-05:00"
+  },
+  {
+   "name": "Sunday",
+   "text": "Sunny. High around 51. Northeast winds around 6 mph.",
+   "sky": "Sunny",
+   "icon": "skc",
+   "tempF": 51,
+   "isDay": true,
+   "precipChance": 0,
+   "start": "2027-01-03T06:00:00-05:00",
+   "end": "2027-01-03T18:00:00-05:00"
   }
  ],
  "days": [
@@ -90,17 +90,17 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 54,
-   "lowF": 31,
+   "lowF": 30,
    "precipChance": 0
   },
   {
    "date": "2027-01-01",
    "dayName": "Friday",
    "dayShortName": "Fri",
-   "conditions": "Variably Cloudy",
-   "icon": "sct",
-   "highF": 51,
-   "lowF": 32,
+   "conditions": "Overcast",
+   "icon": "ovc",
+   "highF": 47,
+   "lowF": 33,
    "precipChance": 0
   },
   {
@@ -109,7 +109,7 @@
    "dayShortName": "Sat",
    "conditions": "Variably Cloudy",
    "icon": "sct",
-   "highF": 56,
+   "highF": 52,
    "lowF": 34,
    "precipChance": 0
   },
@@ -141,7 +141,7 @@
    "icon": "ovc",
    "highF": 54,
    "lowF": 43,
-   "precipChance": 20
+   "precipChance": 10
   }
  ]
 }
