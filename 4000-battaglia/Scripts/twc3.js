@@ -260,28 +260,21 @@ var ApplyFarmConditions = function (WeatherParameters)
     cc.Pressure = parseFloat(parseFloat(f.pressure) * 0.02953).toFixed(2);
     cc.PressureC = ConvertInchesToMillibars(cc.Pressure);
     cc.PressureDirection = f.pressureTrend === "rising" ? "R" : (f.pressureTrend === "falling" ? "F" : "S");
-    // TROY-FARM wind rule (Troy 2026-11-16): gust below 16 mph ->
-    // show the HIGHER of sustained/gust, direction in front, ONE
-    // number, NO gust wording anywhere. Gust 16+ -> sustained (lower)
-    // first, then "Gusts to <gust>". Both 0 -> Calm, no direction.
+    // TROY-FARM wind rule (Troy 2027-01-01): ALWAYS show sustained
+    // AND gust together, e.g. W 5 / GUSTS TO 11, replacing the old
+    // below-16 higher-only rule. Both 0 -> Calm, no direction.
     // f.windSpeed / f.windGust are km/h; kmhToMph rounds to whole mph
     // and the branch is decided on the rounded mph display values.
     var sustMph = kmhToMph(f.windSpeed);
     var gustMph = kmhToMph(f.windGust);
     var sustKmh = Math.round(parseFloat(f.windSpeed || 0) * 10) / 10;
     var gustKmh = Math.round(parseFloat(f.windGust || 0) * 10) / 10;
-    if (gustMph >= 16) {
+    if (Math.max(sustMph, gustMph) > 0) {
         cc.WindDirection = f.windDirection || "";
         cc.WindSpeed = sustMph;
         cc.WindSpeedC = sustKmh;
-        cc.WindGust = gustMph;
-        cc.WindGustC = gustKmh;
-    } else if (Math.max(sustMph, gustMph) > 0) {
-        cc.WindDirection = f.windDirection || "";
-        cc.WindSpeed = Math.max(sustMph, gustMph);
-        cc.WindSpeedC = Math.max(sustKmh, gustKmh);
-        cc.WindGust = "";
-        cc.WindGustC = "";
+        cc.WindGust = gustMph > 0 ? gustMph : "";
+        cc.WindGustC = gustMph > 0 ? gustKmh : "";
     } else {
         cc.WindDirection = "";
         cc.WindSpeed = "Calm";
@@ -13458,10 +13451,9 @@ var _P23BuildFarmRow = function ()
     // TROY-FARM P23 (item 7): the Latest Observations farm row, built
     // from the live farm-data.json (the same source Current Conditions
     // uses) — NOT from a METAR. Whole numbers per Troy's display rules;
-    // wind is ALWAYS the higher of sustained/gust, no gust wording
-    // (Troy 2026-11-16 wind rule — the LO farm row is one number only,
-    // even at gust 16+). farm-data.json carries both windSpeed and
-    // windGust in km/h, so take the max here in-page.
+    // wind shows sustained AND gust together (Troy 2027-01-01),
+    // e.g. W 5 G11 in the wind column. farm-data.json carries both
+    // windSpeed and windGust in km/h.
     // Plain object: the draw loop reads only StationName, Temperature,
     // TemperatureC, ShortConditions, WindDirection, WindSpeed and
     // WindSpeedC. The label is "CALABASH-FARM" (13 chars) — the full
@@ -13476,7 +13468,9 @@ var _P23BuildFarmRow = function ()
     if (shortSky == "Variably Cloudy") shortSky = "V Cloudy";
     if (shortSky == "Light Rain") shortSky = "L RAIN";
     if (shortSky == "Heavy Rain") shortSky = "H RAIN";
-    var wmph = Math.max(kmhToMph(f.windSpeed), kmhToMph(f.windGust));
+    var sustMph = kmhToMph(f.windSpeed);
+    var gustMph = kmhToMph(f.windGust);
+    var wmph = Math.max(sustMph, gustMph);
     return {
         StationId: "KNCCAROL120",
         StationName: "CALABASH-FARM",
@@ -13485,8 +13479,9 @@ var _P23BuildFarmRow = function ()
         ShortConditions: shortSky,
         Conditions: sky,
         WindDirection: (wmph > 0 && f.windDirection) ? f.windDirection : "",
-        WindSpeed: (wmph > 0) ? wmph : 0,
-        WindSpeedC: Math.round(Math.max(parseFloat(f.windSpeed || 0), parseFloat(f.windGust || 0)))
+        WindSpeed: sustMph,
+        WindGustMph: gustMph,
+        WindSpeedC: Math.round(parseFloat(f.windSpeed || 0))
     };
 };
 
@@ -13578,7 +13573,7 @@ var PopulateRegionalObservations = function (WeatherParameters)
         Html += "<td>" + WeatherCurrentCondition.StationName + "</td>";
         Html += "<td>" + WeatherCurrentCondition.Temperature + "</td>";
         Html += "<td>" + WeatherCurrentCondition.ShortConditions + "</td>";
-        Html += "<td>" + (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + " " + WeatherCurrentCondition.WindSpeed) + "</td>";
+        Html += "<td>" + ((WeatherCurrentCondition.WindSpeed == 0 && !(WeatherCurrentCondition.WindGustMph > 0)) ? "Calm" : WeatherCurrentCondition.WindDirection + " " + WeatherCurrentCondition.WindSpeed + (WeatherCurrentCondition.WindGustMph > 0 ? " G" + WeatherCurrentCondition.WindGustMph : "")) + "</td>";
         Html += "</tr>";
         tbodyRegionalObservations.append(Html);
     });
@@ -13701,9 +13696,20 @@ var PopulateRegionalObservations = function (WeatherParameters)
 
             //DrawText(context, "Star4000", "24pt", "#FFFFFF", 495, y, (WeatherCurrentCondition.WindSpeed == 0 ? "Calm" : WeatherCurrentCondition.WindDirection + (Array(6 - WeatherCurrentCondition.WindDirection.length - WeatherCurrentCondition.WindSpeed.toString().length).join(" ")) + WeatherCurrentCondition.WindSpeed), 2);
             //if (WeatherCurrentCondition.WindSpeed > 0)
-            if (WindSpeed > 0 && WeatherCurrentCondition.WindDirection !== undefined)
+            if (((WindSpeed > 0) || (WeatherCurrentCondition.WindGustMph > 0)) && WeatherCurrentCondition.WindDirection !== undefined)
             {
-                _loBold(WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString(), 535, y);
+                var _windTxt = WeatherCurrentCondition.WindDirection + " " + WindSpeed.toString() + (WeatherCurrentCondition.WindGustMph > 0 ? " G" + WeatherCurrentCondition.WindGustMph : "");
+                // shrink farm-row wind only if sustained+gust would spill past panel edge
+                context.font = "bold 22pt 'Star4000'";
+                var _wsize = 22;
+                while (context.measureText(_windTxt).width > 100 && _wsize > 14) { _wsize -= 2; context.font = "bold " + _wsize + "pt 'Star4000'"; }
+                if (_wsize === 22) { _loBold(_windTxt, 535, y); }
+                else {
+                    context.textAlign = "start"; context.shadowColor = "#000000"; context.shadowOffsetX = 2; context.shadowOffsetY = 2;
+                    context.strokeStyle = "#000000"; context.lineWidth = 2; context.strokeText(_windTxt, 535, y);
+                    context.fillStyle = "#D9D9D9"; context.fillText(_windTxt, 535, y);
+                    context.fillStyle = ""; context.strokeStyle = ""; context.shadowOffsetX = 0; context.shadowOffsetY = 0;
+                }
             }
             else if (WindSpeed == "NA")
             {
@@ -17370,7 +17376,7 @@ var DrawCurrentConditions = function (WeatherParameters, context)
             text = "Barometric Pressure: " + Pressure + " " + PressureDirection;
             break;
         case CurrentConditionTypes.Wind:
-            if (WindSpeed > 0)
+            if (WindSpeed > 0 || (WindSpeed === 0 && WindGust != "" && WindGust > 0))
             {
                 text = "Wind: " + WindDirection + " " + WindSpeed + WindUnit;
             }
