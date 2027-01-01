@@ -2,28 +2,28 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2027-01-01T03:33:08.895334-05:00",
+ "generatedAt": "2027-01-01T04:30:10.933977-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -4.4,
+ "biasF": -4.6,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 9,
- "recentLowF": 27,
- "recentHighF": 51,
- "farmTempF": 27,
+ "recentLowF": 26,
+ "recentHighF": 50,
+ "farmTempF": 26,
  "farmSkyConditionText": 0,
  "pressureTrend": "falling",
  "periods": [
   {
    "name": "Overnight",
-   "text": "Clear. Low around 27. Light and variable winds. Freezing at the farm.",
+   "text": "Clear. Low around 26. Light and variable winds. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
-   "tempF": 27,
+   "tempF": 26,
    "isDay": false,
    "precipChance": 0,
-   "start": "2027-01-01T03:33:08.895334-05:00",
+   "start": "2027-01-01T04:30:10.933977-05:00",
    "end": "2027-01-01T06:00:00-05:00"
   },
   {
@@ -39,9 +39,9 @@
   },
   {
    "name": "Tonight",
-   "text": "Partly Cloudy, clearing overnight. Low around 32. Light and variable winds. Freezing at the farm.",
-   "sky": "Partly Cloudy",
-   "icon": "sct",
+   "text": "Fair. Low around 32. Light and variable winds. Freezing at the farm.",
+   "sky": "Fair",
+   "icon": "few",
    "tempF": 32,
    "isDay": false,
    "precipChance": 0,
@@ -89,7 +89,7 @@
    "dayShortName": "Fri",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 51,
+   "highF": 50,
    "lowF": 32,
    "precipChance": 0
   },
@@ -131,7 +131,7 @@
    "icon": "ovc",
    "highF": 53,
    "lowF": 41,
-   "precipChance": 10
+   "precipChance": 0
   },
   {
    "date": "2027-01-06",
