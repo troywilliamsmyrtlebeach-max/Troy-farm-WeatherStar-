@@ -2,28 +2,28 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2027-01-01T12:24:07.175035-05:00",
+ "generatedAt": "2027-01-01T13:09:08.343607-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
  "biasF": 4.0,
- "windRatio": 0.84,
- "farmWindMph": 7,
- "farmGustMph": 9,
+ "windRatio": 0.76,
+ "farmWindMph": 5,
+ "farmGustMph": 7,
  "recentGustMph": 9,
  "recentLowF": 25,
- "recentHighF": 50,
- "farmTempF": 50,
+ "recentHighF": 53,
+ "farmTempF": 53,
  "farmSkyConditionText": 0,
  "pressureTrend": "falling",
  "periods": [
   {
    "name": "This Afternoon",
-   "text": "Sunny early, becoming mostly cloudy late. High around 52. North winds around 8 mph.",
+   "text": "Sunny early, becoming overcast late. High around 53. North winds around 6 mph.",
    "sky": "Sunny",
    "icon": "skc",
-   "tempF": 52,
+   "tempF": 53,
    "isDay": true,
    "precipChance": 0,
-   "start": "2027-01-01T12:24:07.175035-05:00",
+   "start": "2027-01-01T13:09:08.343607-05:00",
    "end": "2027-01-01T18:00:00-05:00"
   },
   {
@@ -61,10 +61,10 @@
   },
   {
    "name": "Sunday",
-   "text": "Sunny. High around 51. North winds around 6 mph.",
+   "text": "Sunny. High around 50. North winds around 6 mph.",
    "sky": "Sunny",
    "icon": "skc",
-   "tempF": 51,
+   "tempF": 50,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-03T06:00:00-05:00",
@@ -72,7 +72,7 @@
   },
   {
    "name": "Sunday Night",
-   "text": "Clear. Low around 29. North winds around 7 mph. Freezing at the farm.",
+   "text": "Clear. Low around 29. Northeast winds around 7 mph. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 29,
@@ -89,7 +89,7 @@
    "dayShortName": "Fri",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 52,
+   "highF": 53,
    "lowF": 33,
    "precipChance": 0
   },
@@ -109,7 +109,7 @@
    "dayShortName": "Sun",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 51,
+   "highF": 50,
    "lowF": 29,
    "precipChance": 0
   },
@@ -120,7 +120,7 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 53,
-   "lowF": 36,
+   "lowF": 34,
    "precipChance": 0
   },
   {
@@ -129,8 +129,8 @@
    "dayShortName": "Tue",
    "conditions": "Overcast",
    "icon": "ovc",
-   "highF": 54,
-   "lowF": 42,
+   "highF": 53,
+   "lowF": 43,
    "precipChance": 0
   },
   {
@@ -139,8 +139,8 @@
    "dayShortName": "Wed",
    "conditions": "Few Showers",
    "icon": "rain_showers",
-   "highF": 66,
-   "lowF": 53,
+   "highF": 58,
+   "lowF": 43,
    "precipChance": 40
   }
  ]
