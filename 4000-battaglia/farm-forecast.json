@@ -2,44 +2,44 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2026-12-31T23:51:08.139410-05:00",
+ "generatedAt": "2027-01-01T00:48:08.658964-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -3.6,
+ "biasF": -3.8,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 9,
- "recentLowF": 29,
+ "recentLowF": 28,
  "recentHighF": 54,
- "farmTempF": 29,
+ "farmTempF": 28,
  "farmSkyConditionText": 0,
- "pressureTrend": "rising",
+ "pressureTrend": "steady",
  "periods": [
   {
-   "name": "Tonight",
-   "text": "Clear. Low around 29. Light and variable winds. Freezing at the farm. Farm pressure rising.",
+   "name": "Overnight",
+   "text": "Clear. Low around 28. Light and variable winds. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
-   "tempF": 29,
+   "tempF": 28,
    "isDay": false,
    "precipChance": 0,
-   "start": "2026-12-31T23:51:08.139410-05:00",
+   "start": "2027-01-01T00:48:08.658964-05:00",
    "end": "2027-01-01T06:00:00-05:00"
   },
   {
-   "name": "Tomorrow",
-   "text": "Mostly Cloudy, clearing late. High around 50. North winds around 5 mph.",
+   "name": "Today",
+   "text": "Mostly Cloudy, clearing late. High around 49. North winds around 5 mph.",
    "sky": "Mostly Cloudy",
    "icon": "bkn",
-   "tempF": 50,
+   "tempF": 49,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-01T06:00:00-05:00",
    "end": "2027-01-01T18:00:00-05:00"
   },
   {
-   "name": "Tomorrow Night",
-   "text": "Partly Cloudy. Low around 33. West winds around 3 mph.",
+   "name": "Tonight",
+   "text": "Partly Cloudy. Low around 33. Light and variable winds.",
    "sky": "Partly Cloudy",
    "icon": "sct",
    "tempF": 33,
@@ -49,7 +49,7 @@
    "end": "2027-01-02T06:00:00-05:00"
   },
   {
-   "name": "Saturday",
+   "name": "Tomorrow",
    "text": "Mostly Cloudy. High around 52. West winds around 5 mph.",
    "sky": "Mostly Cloudy",
    "icon": "bkn",
@@ -60,11 +60,11 @@
    "end": "2027-01-02T18:00:00-05:00"
   },
   {
-   "name": "Saturday Night",
-   "text": "Fair. Low around 34. Northeast winds around 7 mph.",
+   "name": "Tomorrow Night",
+   "text": "Fair. Low around 32. Northeast winds around 7 mph. Freezing at the farm.",
    "sky": "Fair",
    "icon": "few",
-   "tempF": 34,
+   "tempF": 32,
    "isDay": false,
    "precipChance": 0,
    "start": "2027-01-02T18:00:00-05:00",
@@ -72,7 +72,7 @@
   },
   {
    "name": "Sunday",
-   "text": "Sunny. High around 51. Northeast winds around 6 mph.",
+   "text": "Sunny. High around 51. North winds around 6 mph.",
    "sky": "Sunny",
    "icon": "skc",
    "tempF": 51,
@@ -84,22 +84,12 @@
  ],
  "days": [
   {
-   "date": "2026-12-31",
-   "dayName": "Thursday",
-   "dayShortName": "Thu",
-   "conditions": "Sunny",
-   "icon": "skc",
-   "highF": 54,
-   "lowF": 29,
-   "precipChance": 0
-  },
-  {
    "date": "2027-01-01",
    "dayName": "Friday",
    "dayShortName": "Fri",
-   "conditions": "Variably Cloudy",
-   "icon": "sct",
-   "highF": 50,
+   "conditions": "Sunny",
+   "icon": "skc",
+   "highF": 54,
    "lowF": 33,
    "precipChance": 0
   },
@@ -110,7 +100,7 @@
    "conditions": "Variably Cloudy",
    "icon": "sct",
    "highF": 52,
-   "lowF": 34,
+   "lowF": 32,
    "precipChance": 0
   },
   {
@@ -120,7 +110,7 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 51,
-   "lowF": 30,
+   "lowF": 28,
    "precipChance": 0
   },
   {
@@ -129,8 +119,8 @@
    "dayShortName": "Mon",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 54,
-   "lowF": 34,
+   "highF": 53,
+   "lowF": 35,
    "precipChance": 0
   },
   {
@@ -139,9 +129,19 @@
    "dayShortName": "Tue",
    "conditions": "Overcast",
    "icon": "ovc",
-   "highF": 54,
-   "lowF": 43,
+   "highF": 53,
+   "lowF": 41,
    "precipChance": 10
+  },
+  {
+   "date": "2027-01-06",
+   "dayName": "Wednesday",
+   "dayShortName": "Wed",
+   "conditions": "Showers",
+   "icon": "rain_showers",
+   "highF": 64,
+   "lowF": 47,
+   "precipChance": 50
   }
  ]
 }
