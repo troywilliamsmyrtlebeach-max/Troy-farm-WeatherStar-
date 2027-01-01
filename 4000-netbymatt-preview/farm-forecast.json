@@ -2,39 +2,28 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2027-01-01T04:58:20.402428-05:00",
+ "generatedAt": "2027-01-01T05:54:09.115548-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
  "biasF": -4.4,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 9,
- "recentLowF": 26,
- "recentHighF": 48,
+ "recentLowF": 25,
+ "recentHighF": 42,
  "farmTempF": 26,
  "farmSkyConditionText": 0,
- "pressureTrend": "falling",
+ "pressureTrend": "steady",
  "periods": [
   {
-   "name": "Overnight",
-   "text": "Clear. Low around 26. Light and variable winds. Freezing at the farm.",
-   "sky": "Clear",
-   "icon": "skc",
-   "tempF": 26,
-   "isDay": false,
-   "precipChance": 0,
-   "start": "2027-01-01T04:58:20.402428-05:00",
-   "end": "2027-01-01T06:00:00-05:00"
-  },
-  {
    "name": "Today",
-   "text": "Partly Cloudy, clearing late. High around 48. North winds around 5 mph.",
-   "sky": "Partly Cloudy",
-   "icon": "sct",
+   "text": "Sunny, clearing late. High around 48. North winds around 5 mph.",
+   "sky": "Sunny",
+   "icon": "skc",
    "tempF": 48,
    "isDay": true,
    "precipChance": 0,
-   "start": "2027-01-01T06:00:00-05:00",
+   "start": "2027-01-01T05:54:09.115548-05:00",
    "end": "2027-01-01T18:00:00-05:00"
   },
   {
@@ -80,6 +69,17 @@
    "precipChance": 0,
    "start": "2027-01-03T06:00:00-05:00",
    "end": "2027-01-03T18:00:00-05:00"
+  },
+  {
+   "name": "Sunday Night",
+   "text": "Fair. Low around 28. North winds around 7 mph. Freezing at the farm.",
+   "sky": "Fair",
+   "icon": "few",
+   "tempF": 28,
+   "isDay": false,
+   "precipChance": 0,
+   "start": "2027-01-03T18:00:00-05:00",
+   "end": "2027-01-04T06:00:00-05:00"
   }
  ],
  "days": [
