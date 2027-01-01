@@ -3,8 +3,8 @@
   "location": "Sunset Beach, NC",
   "latitude": 33.88,
   "longitude": -78.51,
-  "generatedAt": "2027-01-01T00:51:07-05:00",
-  "updateTime": "2027-01-01T05:51:07.571161+00:00",
+  "generatedAt": "2027-01-01T01:36:07-05:00",
+  "updateTime": "2027-01-01T06:36:07.718652+00:00",
   "source": "Open-Meteo current 33.88,-78.51 (Sunset Beach NC point; no METAR station)",
   "tempF": 32,
   "feelsLikeF": 25,
@@ -12,5 +12,5 @@
   "conditions": "Clear",
   "weatherCode": 0,
   "windDir": "N",
-  "windSpeedMph": 6
+  "windSpeedMph": 7
 }
