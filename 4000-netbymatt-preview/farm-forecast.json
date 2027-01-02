@@ -2,43 +2,43 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2027-01-01T23:48:07.146875-05:00",
+ "generatedAt": "2027-01-02T00:45:07.320368-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -2.7,
+ "biasF": -3.1,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 9,
- "recentLowF": 31,
+ "recentLowF": 30,
  "recentHighF": 57,
- "farmTempF": 31,
+ "farmTempF": 30,
  "farmSkyConditionText": 0,
  "pressureTrend": "falling",
  "periods": [
   {
-   "name": "Tonight",
+   "name": "Overnight",
    "text": "Clear. Low in the lower 30s. Light and variable winds. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 30,
    "isDay": false,
    "precipChance": 0,
-   "start": "2027-01-01T23:48:07.146875-05:00",
+   "start": "2027-01-02T00:45:07.320368-05:00",
    "end": "2027-01-02T06:00:00-05:00"
   },
   {
-   "name": "Saturday",
-   "text": "Cloudy. High in the upper 40s. West winds 5 to 10 mph.",
+   "name": "Today",
+   "text": "Cloudy. High in the lower 50s. Northwest winds 5 to 10 mph.",
    "sky": "Cloudy",
    "icon": "ovc",
-   "tempF": 47,
+   "tempF": 50,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-02T06:00:00-05:00",
    "end": "2027-01-02T18:00:00-05:00"
   },
   {
-   "name": "Saturday Night",
+   "name": "Tonight",
    "text": "Clear. Low in the lower 30s. Northeast winds 5 to 10 mph. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
@@ -61,10 +61,10 @@
   },
   {
    "name": "Sunday Night",
-   "text": "Clear. Low in the lower 30s. North winds 5 to 10 mph. Freezing at the farm.",
+   "text": "Clear. Low in the upper 20s. North winds 5 to 10 mph. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
-   "tempF": 30,
+   "tempF": 29,
    "isDay": false,
    "precipChance": 0,
    "start": "2027-01-03T18:00:00-05:00",
@@ -75,7 +75,7 @@
    "text": "Sunny. High in the lower 50s. North winds 5 to 10 mph.",
    "sky": "Sunny",
    "icon": "skc",
-   "tempF": 52,
+   "tempF": 53,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-04T06:00:00-05:00",
@@ -84,22 +84,12 @@
  ],
  "days": [
   {
-   "date": "2027-01-01",
-   "dayName": "Friday",
-   "dayShortName": "Fri",
-   "conditions": "Sunny",
-   "icon": "skc",
-   "highF": 57,
-   "lowF": 30,
-   "precipChance": 0
-  },
-  {
    "date": "2027-01-02",
    "dayName": "Saturday",
    "dayShortName": "Sat",
-   "conditions": "Overcast",
-   "icon": "ovc",
-   "highF": 47,
+   "conditions": "Sunny",
+   "icon": "skc",
+   "highF": 57,
    "lowF": 32,
    "precipChance": 0
   },
@@ -110,7 +100,7 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 47,
-   "lowF": 30,
+   "lowF": 29,
    "precipChance": 0
   },
   {
@@ -119,8 +109,8 @@
    "dayShortName": "Mon",
    "conditions": "Sunny",
    "icon": "skc",
-   "highF": 52,
-   "lowF": 33,
+   "highF": 53,
+   "lowF": 34,
    "precipChance": 0
   },
   {
@@ -129,8 +119,8 @@
    "dayShortName": "Tue",
    "conditions": "Overcast",
    "icon": "ovc",
-   "highF": 54,
-   "lowF": 41,
+   "highF": 52,
+   "lowF": 43,
    "precipChance": 0
   },
   {
@@ -139,9 +129,19 @@
    "dayShortName": "Wed",
    "conditions": "Showers",
    "icon": "rain_showers",
-   "highF": 57,
-   "lowF": 46,
+   "highF": 64,
+   "lowF": 51,
    "precipChance": 50
+  },
+  {
+   "date": "2027-01-07",
+   "dayName": "Thursday",
+   "dayShortName": "Thu",
+   "conditions": "Few Showers",
+   "icon": "rain_showers",
+   "highF": 58,
+   "lowF": 45,
+   "precipChance": 40
   }
  ]
 }
