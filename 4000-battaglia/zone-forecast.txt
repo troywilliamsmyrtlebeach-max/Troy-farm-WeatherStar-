@@ -1,606 +1,586 @@
-Expires:202701012315;;684003
-FPUS52 KILM 011014
+Expires:202701021415;;684003
+FPUS52 KILM 020114
 ZFPILM
 
 Zone Forecast Product
 National Weather Service Wilmington NC
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-NCZ106-012315-
+NCZ106-021415-
 Coastal Pender-
 Including the city of Surf City
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
+.OVERNIGHT...Mostly clear. Lows in the mid 30s. West winds around
 5 mph.
-.TONIGHT...Mostly clear. Lows in the lower 30s. Northwest winds
-around 5 mph.
 .SATURDAY...Mostly sunny. Highs in the mid 50s. West winds 5 to
 10 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Mostly clear. Lows around 30. North winds 5 to
+.SATURDAY NIGHT...Mostly clear. Lows in the lower 30s. North
+winds 5 to 10 mph with gusts up to 20 mph.
+.SUNDAY...Sunny. Highs around 50. North winds 10 to 15 mph.
+.SUNDAY NIGHT...Clear. Lows in the upper 20s. North winds 5 to
 10 mph with gusts up to 20 mph.
-.SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph
-with gusts up to 20 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s.
 .MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the mid 30s.
-.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
-50s. Lows in the mid 40s.
-.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
-chance of showers. Highs in the lower 60s. Lows in the upper 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+.MONDAY NIGHT AND TUESDAY...Partly cloudy. Lows in the mid 30s.
+Highs around 60.
+.TUESDAY NIGHT...Mostly cloudy. Lows in the mid 40s.
+.WEDNESDAY...Mostly cloudy. A chance of showers in the afternoon.
+Highs in the lower 60s. Chance of rain 40 percent.
+.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
+chance of showers. Lows in the upper 40s. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the upper
+40s. Highs in the lower 60s.
 
 $$
 
-NCZ105-012315-
+NCZ105-021415-
 Inland Pender-
 Including the city of Burgaw
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
-variable winds, becoming west around 5 mph after midnight.
-.SATURDAY...Partly sunny. Highs in the mid 50s. West winds around
-5 mph, becoming northwest around 5 mph in the afternoon.
-.SATURDAY NIGHT...Mostly clear. Lows in the upper 20s. North
-winds around 5 mph.
+.OVERNIGHT...Mostly clear. Lows in the upper 20s. Light and
+variable winds.
+.SATURDAY...Mostly sunny. Highs in the mid 50s. West winds around
+5 mph, becoming northwest in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows around 30. North winds
+around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s.
+.SUNDAY NIGHT...Clear. Lows in the mid 20s. North winds around
+5 mph.
 .MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the lower 30s.
-.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs around 60. Lows
-in the lower 40s.
-.WEDNESDAY THROUGH THURSDAY...Mostly cloudy with a 50 percent
-chance of showers. Highs in the mid 60s. Lows in the upper 40s.
+.MONDAY NIGHT AND TUESDAY...Partly cloudy. Lows in the lower 30s.
+Highs around 60.
+.TUESDAY NIGHT...Mostly cloudy. Lows in the lower 40s.
+.WEDNESDAY...Mostly cloudy. A chance of showers in the afternoon.
+Highs in the mid 60s. Chance of rain 40 percent.
+.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
+chance of showers. Lows in the upper 40s. Highs in the mid 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-NCZ108-012315-
+NCZ108-021415-
 Coastal New Hanover-
 Including the cities of Masonboro, Myrtle Grove, Ogden,
 Carolina Beach, and Seagate
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds 5 to
-10 mph.
-.TONIGHT...Mostly clear. Lows in the mid 30s. Northwest winds
-around 5 mph.
-.SATURDAY...Mostly sunny. Highs in the mid 50s. Northwest winds
-5 to 10 mph.
+.OVERNIGHT...Mostly clear. Lows in the mid 30s. West winds around
+5 mph.
+.SATURDAY...Sunny in the morning, then becoming partly sunny.
+Highs in the mid 50s. West winds 5 to 10 mph, becoming northwest
+in the afternoon.
 .SATURDAY NIGHT...Mostly clear. Lows in the mid 30s. North winds
-10 to 15 mph.
+10 to 15 mph with gusts up to 25 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 10 to
 15 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the lower 30s.
+.SUNDAY NIGHT...Clear. Lows in the lower 30s. North winds 10 to
+15 mph.
 .MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows around 40.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the upper 30s.
 .TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
 50s. Lows in the upper 40s.
-.WEDNESDAY THROUGH THURSDAY...Mostly cloudy with a 50 percent
-chance of showers. Highs in the lower 60s. Lows around 50.
+.WEDNESDAY...Mostly cloudy with a 40 percent chance of showers.
+Highs in the lower 60s.
+.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
+chance of showers. Lows in the lower 50s. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the upper
+40s. Highs in the lower 60s.
 
 $$
 
-NCZ107-012315-
+NCZ107-021415-
 Inland New Hanover-
 Including the city of Wilmington
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Mostly clear. Lows around 30. Light and variable
-winds, becoming west around 5 mph after midnight.
-.SATURDAY...Mostly sunny. Highs in the mid 50s. West winds around
-5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Mostly clear. Lows around 30. North winds 5 to
-10 mph.
+.OVERNIGHT...Mostly clear. Lows in the lower 30s. Light and
+variable winds, becoming west around 5 mph.
+.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
+around 5 mph, becoming northwest in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows in the lower 30s. North
+winds 5 to 10 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s.
+.SUNDAY NIGHT...Clear. Lows in the upper 20s. North winds around
+5 mph.
 .MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the mid 30s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the mid 30s.
 .TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs around 60. Lows
-in the lower 40s.
-.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
-chance of showers. Highs in the mid 60s. Lows in the upper 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+in the mid 40s.
+.WEDNESDAY...Mostly cloudy with a 40 percent chance of showers.
+Highs in the mid 60s.
+.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
+chance of showers. Lows in the upper 40s. Highs in the mid 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-NCZ110-012315-
+NCZ110-021415-
 Coastal Brunswick-
 Including the cities of Oak Island, Long Beach, Southport,
 and Sunset Beach
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds 5 to
-10 mph.
-.TONIGHT...Mostly clear. Lows in the lower 30s. Northwest winds
-around 5 mph.
+.OVERNIGHT...Mostly clear. Lows in the mid 30s. West winds around
+5 mph.
 .SATURDAY...Sunny in the morning, then becoming partly sunny.
-Highs in the mid 50s. Northwest winds 5 to 10 mph.
-.SATURDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly clear. Lows in the lower 30s. North winds 10 to 15 mph.
+Highs in the mid 50s. West winds 5 to 10 mph, becoming northwest
+in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows in the lower 30s. North
+winds 10 to 15 mph with gusts up to 25 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 10 to
 15 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s.
-.MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the upper 30s.
+.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s. North winds
+10 to 15 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the mid 30s.
 .TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
-50s. Lows in the mid 40s.
-.WEDNESDAY THROUGH THURSDAY...Mostly cloudy with a 50 percent
-chance of showers. Highs in the lower 60s. Lows in the upper 40s.
+50s. Lows in the upper 40s.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows around 50.
+.THURSDAY...Partly sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the upper
+40s. Highs in the lower 60s.
 
 $$
 
-NCZ109-012315-
+NCZ109-021415-
 Inland Brunswick-
 Including the cities of Boiling Spring Lakes, Leland,
 and Shallotte
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the mid 50s. North winds around
-5 mph.
-.TONIGHT...Mostly clear. Lows around 30. Light and variable
-winds, becoming west around 5 mph after midnight.
+.OVERNIGHT...Mostly clear. Lows around 30. Light and variable
+winds, becoming west around 5 mph.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
 around 5 mph, becoming northwest around 5 mph in the afternoon.
 .SATURDAY NIGHT...Mostly clear. Lows in the lower 30s. North
 winds around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s.
+.SUNDAY NIGHT...Clear. Lows in the upper 20s. North winds around
+5 mph.
 .MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the mid 30s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the mid 30s.
 .TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs around 60. Lows
-in the lower 40s.
-.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
-chance of showers. Highs in the mid 60s. Lows in the upper 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+in the mid 40s.
+.WEDNESDAY...Mostly cloudy with a 40 percent chance of showers.
+Highs in the mid 60s.
+.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
+chance of showers. Lows in the upper 40s. Highs in the mid 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-NCZ096-012315-
+NCZ096-021415-
 Bladen-
 Including the cities of Elizabethtown and Bladenboro
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the mid 50s. Northwest winds
+.OVERNIGHT...Mostly clear. Lows in the upper 20s. Southwest winds
 around 5 mph.
-.TONIGHT...Clear. Lows in the upper 20s. Light and variable
-winds, becoming southwest around 5 mph after midnight.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest around 5 mph in the afternoon.
+around 5 mph, becoming north in the afternoon.
 .SATURDAY NIGHT...Mostly clear. Lows in the upper 20s. North
 winds around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s.
-.MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the lower 30s.
-.TUESDAY...Partly sunny. Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
-midnight. Lows in the lower 40s. Chance of rain 30 percent.
+.SUNDAY NIGHT...Clear. Lows in the mid 20s. North winds around
+5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the lower 30s.
+.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
+50s. Lows in the lower 40s.
 .WEDNESDAY THROUGH THURSDAY...Mostly cloudy with a 50 percent
-chance of showers. Highs in the lower 60s. Lows in the mid 40s.
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-NCZ099-012315-
+NCZ099-021415-
 Columbus-
 Including the cities of Whiteville, Tabor City, Chadbourn,
 and Lake Waccamaw
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the mid 50s. North winds around
-5 mph.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
-variable winds.
+.OVERNIGHT...Mostly clear. Lows around 30. Light and variable
+winds.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Mostly clear. Lows in the upper 20s. North
-winds around 5 mph.
+around 5 mph, becoming northwest around 5 mph in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows around 30. North winds
+around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s.
-.MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly cloudy. Lows in the lower 30s.
-.TUESDAY...Partly sunny. Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
-midnight. Lows in the lower 40s. Chance of rain 30 percent.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers likely in the afternoon.
-Highs in the lower 60s. Chance of rain 60 percent.
-.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
-chance of showers. Lows in the upper 40s. Highs in the lower 60s.
+.SUNDAY NIGHT...Clear. Lows in the mid 20s. North winds around
+5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the lower 30s.
+.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
+50s. Lows in the lower 40s.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the mid 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-NCZ087-012315-
+NCZ087-021415-
 Robeson-
 Including the city of Lumberton
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the mid 50s. Light and variable
-winds, becoming northwest around 5 mph this afternoon.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
-variable winds, becoming southwest around 5 mph after midnight.
+.OVERNIGHT...Mostly clear. Lows around 30. Southwest winds around
+5 mph.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming north around 5 mph in the afternoon.
-.SATURDAY NIGHT...Mostly clear. Lows in the upper 20s. Northeast
-winds around 5 mph.
+around 5 mph, becoming north with gusts up to 20 mph in the
+afternoon.
+.SATURDAY NIGHT...Clear. Lows around 30. North winds 5 to 10 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
+.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s. North winds
+around 5 mph.
 .MONDAY...Sunny. Highs in the lower 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the lower 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 30 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs around 60. Chance of
-rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the mid 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the lower 30s.
+.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the mid 50s.
+Lows in the lower 40s.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs around 60. Lows in the mid 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-SCZ054-012315-
+SCZ054-021415-
 Coastal Horry-
 Including the cities of Myrtle Beach, Socastee,
 North Myrtle Beach, Garden City, and Little River
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Partly cloudy in the evening, then becoming clear.
-Lows in the lower 30s. Light and variable winds, becoming west
-around 5 mph after midnight.
-.SATURDAY...Mostly sunny. Highs in the mid 50s. West winds around
-5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then clearing.
-Lows in the lower 30s. North winds 5 to 10 mph.
+.OVERNIGHT...Mostly clear. Lows in the lower 30s. Light and
+variable winds, becoming west around 5 mph.
+.SATURDAY...Sunny in the morning, then becoming partly sunny.
+Highs in the upper 50s. West winds around 5 mph, becoming
+northwest around 5 mph in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows in the lower 30s. North
+winds 5 to 10 mph with gusts up to 20 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the upper 20s.
-.MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the upper 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 30 percent chance of
-showers. Lows in the mid 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the lower 60s.
-Chance of rain 60 percent.
+.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s. North winds
+5 to 10 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the mid 30s.
+.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
+50s. Lows in the mid 40s.
+.WEDNESDAY...Mostly cloudy with a 40 percent chance of showers.
+Highs in the lower 60s.
 .WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
 showers. Lows in the upper 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+.THURSDAY...Partly sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the upper
+40s. Highs in the lower 60s.
 
 $$
 
-SCZ058-012315-
+SCZ058-021415-
 Central Horry-
 Including the cities of Conway, Longs, and Bucksport
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
-variable winds.
-.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then clearing.
-Lows around 30. North winds around 5 mph.
+.OVERNIGHT...Mostly clear. Lows around 30. Light and variable
+winds.
+.SATURDAY...Sunny in the morning, then becoming partly sunny.
+Highs in the upper 50s. West winds around 5 mph, becoming
+northwest around 5 mph in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows in the lower 30s. North
+winds around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the upper 20s.
-.MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the mid 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 30 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers likely in the afternoon.
-Highs in the lower 60s. Chance of rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the upper 40s.
+.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s. North winds
+around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the lower 30s.
+.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
+50s. Lows in the lower 40s.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
 .THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+sunny. Highs in the mid 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-SCZ059-012315-
+SCZ059-021415-
 Northern Horry-
 Including the cities of Loris, Green Sea, and Aynor
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
+.OVERNIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly clear. Lows in the upper 20s. Northeast winds around
-5 mph.
+around 5 mph, becoming northwest around 5 mph in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows around 30. North winds
+around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
-.MONDAY...Sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the mid 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 30 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers likely in the afternoon.
-Highs in the lower 60s. Chance of rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the mid 40s.
+.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s. North winds
+around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Mostly clear in the evening, then becoming partly
+cloudy. Lows in the lower 30s.
+.TUESDAY AND TUESDAY NIGHT...Mostly cloudy. Highs in the upper
+50s. Lows in the lower 40s.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
 .THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-SCZ056-012315-
+SCZ056-021415-
 Coastal Georgetown-
 Including the cities of Georgetown and Murrells Inlet
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Partly cloudy in the evening, then clearing. Lows in
-the lower 30s. Light and variable winds, becoming west around
-5 mph after midnight.
-.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds 5 to
-10 mph.
+.OVERNIGHT...Mostly clear. Lows in the mid 30s. Light and
+variable winds, becoming west around 5 mph.
+.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
+around 5 mph, becoming northwest in the afternoon.
 .SATURDAY NIGHT...Partly cloudy in the evening, then clearing.
 Lows in the lower 30s. North winds 5 to 10 mph with gusts up to
 20 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph
 with gusts up to 20 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the lower 30s.
-.MONDAY...Mostly sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the upper 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 40 percent chance of
-showers. Lows in the mid 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the lower 60s.
-Chance of rain 60 percent.
-.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
-chance of showers. Lows in the upper 40s. Highs in the lower 60s.
+.SUNDAY NIGHT...Mostly clear. Lows around 30. North winds 5 to
+10 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy. Lows in the mid 30s.
+.TUESDAY...Partly sunny in the morning, then becoming mostly
+cloudy. Highs in the upper 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows in the mid 40s. Chance of rain 40 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
+.THURSDAY...Partly sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the lower 60s.
 
 $$
 
-SCZ055-012315-
+SCZ055-021415-
 Inland Georgetown-
 Including the city of Andrews
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. North winds around
-5 mph.
-.TONIGHT...Partly cloudy in the evening, then clearing. Lows
-around 30. Light and variable winds.
+.OVERNIGHT...Mostly clear. Lows in the lower 30s. Light and
+variable winds.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
 around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then clearing.
-Lows in the lower 30s. Northeast winds around 5 mph.
+.SATURDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly clear. Lows in the lower 30s. North winds around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the upper 20s.
-.MONDAY...Mostly sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the upper 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 40 percent chance of
-showers. Lows in the mid 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the lower 60s.
-Chance of rain 60 percent.
-.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
-chance of showers. Lows in the upper 40s. Highs in the lower 60s.
+.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s. North winds
+around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows in the mid 30s.
+.TUESDAY...Partly sunny. Highs in the upper 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows in the mid 40s. Chance of rain 40 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-SCZ024-012315-
+SCZ024-021415-
 Dillon-
 Including the city of Dillon
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. Light and variable
-winds, becoming northwest around 5 mph this afternoon.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
+.OVERNIGHT...Mostly clear. Lows around 30. Light and variable
+winds.
+.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
+around 5 mph, becoming north in the afternoon.
+.SATURDAY NIGHT...Clear. Lows around 30. Northeast winds around
+5 mph.
+.SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
+.SUNDAY NIGHT...Mostly clear. Lows in the upper 20s. North winds
+around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows in the lower 30s.
+.TUESDAY...Partly sunny. Highs in the mid 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows in the lower 40s. Chance of rain 30 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the upper 50s. Lows in the mid 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
+
+$$
+
+SCZ033-021415-
+Marion-
+Including the cities of Marion and Mullins
+814 PM EST Fri Jan 1 2027
+
+.OVERNIGHT...Mostly clear. Lows in the upper 20s. Light and
+variable winds.
+.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
+around 5 mph, becoming north in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows around 30. Northeast winds
+around 5 mph.
+.SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
+.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s. North winds
+around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows in the lower 30s.
+.TUESDAY...Partly sunny. Highs in the upper 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows in the lower 40s. Chance of rain 30 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the lower 60s. Lows in the upper 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
+
+$$
+
+SCZ032-021415-
+Florence-
+Including the city of Florence
+814 PM EST Fri Jan 1 2027
+
+.OVERNIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
 around 5 mph, becoming north in the afternoon.
 .SATURDAY NIGHT...Mostly clear. Lows in the upper 20s. Northeast
 winds around 5 mph.
-.SUNDAY...Sunny. Highs in the lower 50s. Northeast winds 5 to
-10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
-.MONDAY...Mostly sunny. Highs in the lower 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the lower 30s.
-Highs in the mid 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 30 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the upper 50s.
-Chance of rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the mid 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs in the lower 60s.
+.SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
+.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s. Northeast
+winds around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows around 30.
+.TUESDAY...Partly sunny. Highs in the mid 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows in the lower 40s. Chance of rain 40 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs around 60. Lows in the mid 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-SCZ033-012315-
-Marion-
-Including the cities of Marion and Mullins
-514 AM EST Fri Jan 1 2027
+SCZ039-021415-
+Williamsburg-
+Including the city of Kingstree
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. Light and variable
+.OVERNIGHT...Mostly clear. Lows around 30. Light and variable
 winds.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
-variable winds.
-.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly clear. Lows in the upper 20s. Northeast winds around
-5 mph.
+.SATURDAY...Sunny in the morning, then becoming partly sunny.
+Highs in the upper 50s. West winds around 5 mph, becoming
+northwest in the afternoon.
+.SATURDAY NIGHT...Mostly clear. Lows around 30. Northeast winds
+around 5 mph.
 .SUNDAY...Sunny. Highs in the lower 50s. North winds around
 5 mph.
 .SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
-.MONDAY...Mostly sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the mid 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 30 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Partly sunny with a chance of showers in the
-morning, then mostly cloudy with showers likely in the afternoon.
-Highs around 60. Chance of rain 60 percent.
-.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
-chance of showers. Lows in the mid 40s. Highs in the lower 60s.
+cloudy. Lows in the upper 20s. Northeast winds around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows in the lower 30s.
+.TUESDAY...Partly sunny. Highs in the mid 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows in the lower 40s. Chance of rain 40 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs around 60. Lows in the mid 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
-SCZ032-012315-
-Florence-
-Including the city of Florence
-514 AM EST Fri Jan 1 2027
-
-.TODAY...Patchy fog this morning. Mostly sunny. Highs in the
-lower 50s. Light and variable winds, becoming northwest around
-5 mph this afternoon.
-.TONIGHT...Partly cloudy in the evening, then becoming clear.
-Lows in the upper 20s. Light and variable winds.
-.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then clearing.
-Lows in the upper 20s. Northeast winds around 5 mph.
-.SUNDAY...Sunny. Highs in the lower 50s. Northeast winds around
-5 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
-.MONDAY...Mostly sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the lower 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 40 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs around 60. Chance of
-rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the mid 40s.
-.THURSDAY...Mostly cloudy with a chance of showers in the
-morning, then partly sunny in the afternoon. Highs in the lower
-60s. Chance of rain 40 percent.
-
-$$
-
-SCZ039-012315-
-Williamsburg-
-Including the city of Kingstree
-514 AM EST Fri Jan 1 2027
-
-.TODAY...Mostly sunny. Highs in the lower 50s. Light and variable
-winds.
-.TONIGHT...Partly cloudy in the evening, then clearing. Lows in
-the upper 20s. Light and variable winds.
-.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming northwest in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then clearing.
-Lows around 30. Northeast winds around 5 mph.
-.SUNDAY...Sunny. Highs in the lower 50s. Northeast winds around
-5 mph.
-.SUNDAY NIGHT...Partly cloudy. Lows in the mid 20s.
-.MONDAY...Mostly sunny. Highs in the mid 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the mid 30s.
-Highs in the upper 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 40 percent chance of
-showers. Lows in the lower 40s.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the lower 60s.
-Chance of rain 60 percent.
-.WEDNESDAY NIGHT AND THURSDAY...Mostly cloudy. A 50 percent
-chance of showers. Lows in the mid 40s. Highs in the lower 60s.
-
-$$
-
-SCZ017-012315-
+SCZ017-021415-
 Marlboro-
 Including the cities of Bennettsville and McColl
-514 AM EST Fri Jan 1 2027
+814 PM EST Fri Jan 1 2027
 
-.TODAY...Mostly sunny. Highs in the lower 50s. Light and variable
-winds, becoming west around 5 mph this afternoon.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
+.OVERNIGHT...Mostly clear. Lows in the upper 20s. Light and
 variable winds.
+.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
+around 5 mph, becoming north in the afternoon.
+.SATURDAY NIGHT...Clear. Lows in the upper 20s. Northeast winds
+around 5 mph.
+.SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
+.SUNDAY NIGHT...Mostly clear. Lows in the mid 20s. North winds
+around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT...Partly cloudy in the evening, then becoming
+mostly cloudy. Lows around 30.
+.TUESDAY...Partly sunny. Highs in the mid 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows around 40. Chance of rain 30 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the upper 50s. Lows in the mid 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the lower 60s.
+
+$$
+
+SCZ023-021415-
+Darlington-
+Including the cities of Hartsville, Darlington,
+and North Hartsville
+814 PM EST Fri Jan 1 2027
+
+.OVERNIGHT...Mostly clear. Lows in the lower 30s. Light and
+variable winds, becoming southwest around 5 mph.
 .SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
 around 5 mph, becoming north around 5 mph in the afternoon.
 .SATURDAY NIGHT...Mostly clear. Lows in the upper 20s. Northeast
 winds around 5 mph.
-.SUNDAY...Sunny. Highs in the lower 50s. Northeast winds 5 to
-10 mph.
+.SUNDAY...Sunny. Highs in the lower 50s. North winds 5 to 10 mph.
 .SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
-.MONDAY...Mostly sunny. Highs in the lower 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the lower 30s.
-Highs in the mid 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 40 percent chance of
-showers. Lows around 40.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the upper 50s.
-Chance of rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the mid 40s.
-.THURSDAY...Mostly cloudy in the morning, then becoming partly
-sunny. A 40 percent chance of showers. Highs around 60.
-
-$$
-
-SCZ023-012315-
-Darlington-
-Including the cities of Hartsville, Darlington,
-and North Hartsville
-514 AM EST Fri Jan 1 2027
-
-.TODAY...Mostly sunny. Highs in the lower 50s. Light and variable
-winds.
-.TONIGHT...Mostly clear. Lows in the upper 20s. Light and
-variable winds, becoming west around 5 mph after midnight.
-.SATURDAY...Mostly sunny. Highs in the upper 50s. West winds
-around 5 mph, becoming north in the afternoon.
-.SATURDAY NIGHT...Partly cloudy in the evening, then becoming
-mostly clear. Lows in the upper 20s. Northeast winds around
-5 mph.
-.SUNDAY...Sunny. Highs in the lower 50s. Northeast winds 5 to
-10 mph.
-.SUNDAY NIGHT...Mostly clear in the evening, then becoming partly
-cloudy. Lows in the mid 20s.
-.MONDAY...Mostly sunny. Highs in the lower 50s.
-.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows in the lower 30s.
-Highs in the mid 50s.
-.TUESDAY NIGHT...Mostly cloudy with a 40 percent chance of
-showers. Lows around 40.
-.WEDNESDAY...Mostly cloudy. A chance of showers in the morning,
-then showers likely in the afternoon. Highs in the upper 50s.
-Chance of rain 60 percent.
-.WEDNESDAY NIGHT...Mostly cloudy with a 50 percent chance of
-showers. Lows in the mid 40s.
-.THURSDAY...Partly sunny. A chance of showers in the morning.
-Highs in the lower 60s. Chance of rain 40 percent.
+cloudy. Lows in the mid 20s. Northeast winds around 5 mph.
+.MONDAY...Sunny. Highs in the lower 50s.
+.MONDAY NIGHT AND TUESDAY...Mostly cloudy. Lows around 30. Highs
+in the mid 50s.
+.TUESDAY NIGHT...Mostly cloudy. A chance of showers after
+midnight. Lows around 40. Chance of rain 40 percent.
+.WEDNESDAY AND WEDNESDAY NIGHT...Mostly cloudy with a 50 percent
+chance of showers. Highs in the upper 50s. Lows in the mid 40s.
+.THURSDAY...Mostly cloudy in the morning, then becoming mostly
+sunny. Highs in the lower 60s.
+.THURSDAY NIGHT AND FRIDAY...Partly cloudy. Lows in the mid 40s.
+Highs in the mid 60s.
 
 $$
 
