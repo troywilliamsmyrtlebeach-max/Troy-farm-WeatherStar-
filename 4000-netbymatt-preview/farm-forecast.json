@@ -2,55 +2,44 @@
  "station": "KNCCAROL120",
  "location": "CALABASH-FARM AT BRUNSWICK",
  "title": "TROY'S FARM FORECAST",
- "generatedAt": "2027-01-01T20:12:11.552390-05:00",
+ "generatedAt": "2027-01-01T20:26:45.604183-05:00",
  "source": "farm station-corrected model guidance (farm-point model, corrected hourly by KNCCAROL120 readings)",
- "biasF": -5.1,
+ "biasF": -4.1,
  "windRatio": 0.4,
  "farmWindMph": 0,
  "farmGustMph": 0,
  "recentGustMph": 9,
- "recentLowF": 26,
+ "recentLowF": 30,
  "recentHighF": 57,
  "farmTempF": 35,
  "farmSkyConditionText": 0,
- "pressureTrend": "falling",
+ "pressureTrend": "steady",
  "periods": [
   {
-   "name": "This Evening",
-   "text": "Clear, clearing overnight. Low around 26. Light and variable winds. Freezing at the farm.",
+   "name": "Tonight",
+   "text": "Clear early, becoming fair late. Low in the lower 30s. Light and variable winds. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
-   "tempF": 26,
+   "tempF": 30,
    "isDay": false,
    "precipChance": 0,
-   "start": "2027-01-01T20:12:11.552390-05:00",
-   "end": "2027-01-02T00:00:00-05:00"
-  },
-  {
-   "name": "Overnight",
-   "text": "Clear. Low around 32. Light and variable winds. Freezing at the farm.",
-   "sky": "Clear",
-   "icon": "skc",
-   "tempF": 32,
-   "isDay": false,
-   "precipChance": 0,
-   "start": "2027-01-02T00:00:00-05:00",
+   "start": "2027-01-01T20:26:45.604183-05:00",
    "end": "2027-01-02T06:00:00-05:00"
   },
   {
-   "name": "Tomorrow",
-   "text": "Cloudy. High around 49. West winds around 5 mph.",
+   "name": "Saturday",
+   "text": "Cloudy. High in the upper 40s. West winds 5 to 10 mph.",
    "sky": "Cloudy",
    "icon": "ovc",
-   "tempF": 49,
+   "tempF": 48,
    "isDay": true,
    "precipChance": 0,
    "start": "2027-01-02T06:00:00-05:00",
    "end": "2027-01-02T18:00:00-05:00"
   },
   {
-   "name": "Tomorrow Night",
-   "text": "Clear. Low around 32. North winds around 8 mph. Freezing at the farm.",
+   "name": "Saturday Night",
+   "text": "Clear. Low in the lower 30s. North winds 5 to 10 mph. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 32,
@@ -61,7 +50,7 @@
   },
   {
    "name": "Sunday",
-   "text": "Sunny. High around 50. North winds around 7 mph.",
+   "text": "Sunny. High in the lower 50s. North winds 5 to 10 mph.",
    "sky": "Sunny",
    "icon": "skc",
    "tempF": 50,
@@ -72,7 +61,7 @@
   },
   {
    "name": "Sunday Night",
-   "text": "Clear. Low around 30. North winds around 7 mph. Freezing at the farm.",
+   "text": "Clear. Low in the lower 30s. North winds 5 to 10 mph. Freezing at the farm.",
    "sky": "Clear",
    "icon": "skc",
    "tempF": 30,
@@ -80,6 +69,17 @@
    "precipChance": 0,
    "start": "2027-01-03T18:00:00-05:00",
    "end": "2027-01-04T06:00:00-05:00"
+  },
+  {
+   "name": "Monday",
+   "text": "Sunny. High in the lower 50s. North winds 5 to 10 mph.",
+   "sky": "Sunny",
+   "icon": "skc",
+   "tempF": 52,
+   "isDay": true,
+   "precipChance": 0,
+   "start": "2027-01-04T06:00:00-05:00",
+   "end": "2027-01-04T18:00:00-05:00"
   }
  ],
  "days": [
@@ -90,7 +90,7 @@
    "conditions": "Sunny",
    "icon": "skc",
    "highF": 57,
-   "lowF": 26,
+   "lowF": 30,
    "precipChance": 0
   },
   {
@@ -99,7 +99,7 @@
    "dayShortName": "Sat",
    "conditions": "Overcast",
    "icon": "ovc",
-   "highF": 49,
+   "highF": 48,
    "lowF": 32,
    "precipChance": 0
   },

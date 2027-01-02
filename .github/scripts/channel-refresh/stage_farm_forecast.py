@@ -330,7 +330,23 @@ def wind_phrase(hours, factor=1.0, storm_signal=False, farm_eff=0.0,
     shown = max(sust, gust)
     if not storm_signal and recent_gust < 16:
         shown = min(shown, 12)
-    return "%s winds around %d mph." % (d.capitalize(), max(1, rhu(shown)))
+    # Jan 1, 2027 Troy: wind as a range, "5 to 10 mph", not
+    # "around 6 mph". NWS-style 5-mph buckets around the value.
+    v = max(1, rhu(shown))
+    if v < 5:
+        return "%s winds %d to 5 mph." % (d.capitalize(), max(1, v - 1))
+    lo = max(5, int(round((v - 2) / 5.0)) * 5)
+    return "%s winds %d to %d mph." % (d.capitalize(), lo, lo + 5)
+
+
+def temp_phrase(kind, temp):
+    """Jan 1, 2027 Troy: 'Low in the mid 30s', not 'Low around 35';
+    same for highs, all days. Exact tempF still staged alongside."""
+    if 10 <= temp < 100:
+        ones = temp % 10
+        part = "lower" if ones <= 3 else "mid" if ones <= 6 else "upper"
+        return "%s in the %s %ds." % (kind, part, temp - ones)
+    return "%s around %d." % (kind, temp)
 
 
 
@@ -478,8 +494,9 @@ def main():
         bounds.append(("This Afternoon", now, day0 + timedelta(hours=18), True))
         cur = day0 + timedelta(hours=18)
     elif h < 21:
-        bounds.append(("This Evening", now, day0 + timedelta(days=1), False))
-        cur = day0 + timedelta(days=1)
+        # Jan 1 2027 Troy: Tonight (to 6 AM), then Saturday...
+        bounds.append(("Tonight", now, day0 + timedelta(days=1, hours=6), False))
+        cur = day0 + timedelta(days=1, hours=6)
     else:
         bounds.append(("Tonight", now, day0 + timedelta(days=1, hours=6), False))
         cur = day0 + timedelta(days=1, hours=6)
@@ -491,8 +508,6 @@ def main():
                    + timedelta(days=1 if cur.hour == 18 else 0))
             if d == today:
                 name = "Tonight"
-            elif (d - today).days == 1 and cur.hour == 18:
-                name = "Tomorrow Night"
             elif cur.hour == 0:
                 name = "Overnight"
             else:
@@ -500,12 +515,8 @@ def main():
             bounds.append((name, cur, end, False)); cur = end
         else:  # 06->18 day period
             end = datetime(d.year, d.month, d.day, 18, tzinfo=NY)
-            if d == today:
-                name = "Today"
-            elif (d - today).days == 1:
-                name = "Tomorrow"
-            else:
-                name = d.strftime("%A")
+            # Jan 1 2027 Troy: Saturday, not Tomorrow
+            name = "Today" if d == today else d.strftime("%A")
             bounds.append((name, cur, end, True)); cur = end
 
     periods = []
@@ -519,7 +530,7 @@ def main():
                 temp = max(temp, rhu(farm_temp_f))
                 if recent_high is not None:
                     temp = max(temp, rhu(float(recent_high)))
-            temp_txt = "High around %d." % temp
+            temp_txt = temp_phrase("High", temp)
         else:
             temp = rhu(min(corrected_temp(x) for x in ph))
             if idx == 0:
@@ -532,7 +543,7 @@ def main():
                 temp = min(temp, rhu(farm_temp_f))
                 if recent_low is not None:
                     temp = min(temp, rhu(float(recent_low)))
-            temp_txt = "Low around %d." % temp
+            temp_txt = temp_phrase("Low", temp)
         sky_txt = word + ((" " if extra.startswith("early") else ", ") + extra if extra else "") + "."
         codes = set(x["code"] for x in ph if x["code"] is not None)
         # Storm/front signal gates gust wording (Troy Dec 20 6:12 PM).
@@ -631,12 +642,13 @@ def main():
                 str(periods[0].get("start", ""))[:10] == _ovr["date"]:
             _p = periods[0]
             _p["tempF"] = max(int(_p["tempF"]), _hi)
-            _p["text"] = re.sub(r"High around \d+",
-                                "High around %d" % _p["tempF"], _p["text"])
-            _p["text"] = re.sub(r"winds around \d+ mph",
-                                "winds around %d mph" % _wind, _p["text"])
-            _p["text"] = re.sub(r"winds \d+ mph",
-                                "winds around %d mph" % _wind, _p["text"])
+            _p["text"] = re.sub(r"High (?:around \d+|in the \w+ \d+s)",
+                                temp_phrase("High", _p["tempF"])[:-1],
+                                _p["text"])
+            _lo = max(5, int(round((_wind - 2) / 5.0)) * 5)
+            _p["text"] = re.sub(r"winds (?:around )?\d+(?: to \d+)? mph",
+                                "winds %d to %d mph" % (_lo, _lo + 5),
+                                _p["text"])
         print("TROY FORECAST OVERRIDE applied: high %d wind %d (%s)"
               % (_hi, _wind, _ovr["date"]))
 
