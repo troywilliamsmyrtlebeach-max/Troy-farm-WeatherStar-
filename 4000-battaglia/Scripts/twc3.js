@@ -235,7 +235,7 @@ var ApplyFarmConditions = function (WeatherParameters)
     // the day/night icon variant.
     // TROY-FARM P20 (2026-11-14): farm-local hour in America/New_York — new Date().getHours() is the VIEWER's zone, so a UTC browser read 06:38 as day at 1:38 AM farm time and showed Sunny at night.
     var _p19h = parseInt(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: 'America/New_York' }).format(new Date()), 10);
-    var isDay = (_p19h >= 6 && _p19h < 18);
+    var isDay = (typeof f.isDaytime === 'boolean' ? f.isDaytime : _P23FarmIsDay()); // Troy 2027-01-01: real sunset/sunrise, not 6-18
     var word = "Clear";
     var ct = parseInt(f.conditionText, 10);
     if (ct === 1) word = "Fair";
@@ -10290,8 +10290,10 @@ var _P23MoonPhases = function ()
 
 var _P23FarmIsDay = function ()
 {
-    var h = parseInt(new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "America/New_York" }).format(new Date()), 10);
-    return (h >= 6 && h < 18);
+    // Troy 2027-01-01: solar elevation at farm (33.92,-78.57) > 0 =
+    // day. Sunny flips to Clear right at sunset (~5:20 PM winter),
+    // not fixed 6 PM; Clear flips to Sunny at sunrise.
+    return (function(){var now=new Date(),lat=33.92*Math.PI/180,lon=-78.57,doy=Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-Date.UTC(now.getUTCFullYear(),0,0))/864e5),frac=(now.getUTCHours()+now.getUTCMinutes()/60)/24,g=2*Math.PI/365*(doy-1+frac),decl=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),tst=(now.getUTCHours()*60+now.getUTCMinutes()+eq+4*lon)%1440,ha=(tst/4-180)*Math.PI/180,cosz=Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(ha);return (90-Math.acos(Math.max(-1,Math.min(1,cosz)))*180/Math.PI)>0;})();
 };
 
 var _P23PopulateLocalAlmanac = function (WeatherParameters)
@@ -13442,9 +13444,8 @@ var _P23FarmSkyWord = function (f)
     if (code == 73) return "Snow";
     if (code == 75) return "Heavy Snow";
     if (code == 95 || code == 99) return "Thunderstorm";
-    var hour = 12;
-    try { hour = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()), 10); } catch (e) { }
-    return (hour >= 6 && hour < 18) ? "Sunny" : "Clear";
+    if (farmData && (farmData.skyWord === "Sunny" || farmData.skyWord === "Clear")) return farmData.skyWord;
+    return _P23FarmIsDay() ? "Sunny" : "Clear";
 };
 var _P23BuildFarmRow = function ()
 {
@@ -13831,7 +13832,7 @@ var _P26BuildCalabashMapEntry = function (farmData, WeatherParameters, maxLat, m
     var tempC = parseFloat(farmData.temperature);
     if (isNaN(tempC)) return null;
     var sky = _P23FarmSkyWord(farmData);
-    var _isDay = (new Date().getHours() >= 6 && new Date().getHours() < 18); // TROY 2026-12-19: observations marker uses actual time (sun day/moon night), never the forecast-map night flag
+    var _isDay = _P23FarmIsDay(); // TROY 2026-12-19: observations marker uses actual time (sun day/moon night), never the forecast-map night flag
     var icon = GetWeatherIconFromSummary(WeatherParameters, sky, _isDay);
     if (!icon)
     {
